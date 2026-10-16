@@ -35,7 +35,7 @@ describe('ModalDialog.Body', () => {
     expect(component).toHaveClass('ams-modal-dialog__body extra')
   })
 
-  it('renders children', () => {
+  it('renders its children', () => {
     render(
       <ModalDialogBody>
         <p>Inside body</p>
@@ -120,7 +120,7 @@ describe('ModalDialog.Body', () => {
       expect(component).toHaveAttribute('tabindex', '0')
     })
 
-    it('keeps a provided tabIndex', () => {
+    it('keeps a custom tabIndex', () => {
       const { container } = render(<ModalDialogBody tabIndex={-1} />)
 
       const component = container.querySelector(':only-child') as HTMLDivElement

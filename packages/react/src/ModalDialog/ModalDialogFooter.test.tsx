@@ -35,7 +35,7 @@ describe('ModalDialog.Footer', () => {
     expect(component).toHaveClass('ams-modal-dialog__footer extra')
   })
 
-  it('renders children', () => {
+  it('renders its children', () => {
     render(
       <ModalDialogFooter>
         <button>Click Me</button>
