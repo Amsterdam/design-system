@@ -59,7 +59,7 @@ describe('KnownDateInput', () => {
     expect(screen.getByLabelText('Jaar')).toBeInTheDocument()
   })
 
-  it('does not render the autocomplete value on its container', () => {
+  it('does not set autocomplete on its container', () => {
     const { container } = render(<KnownDateInput autoComplete="birth-date" />)
 
     const component = container.querySelector(':only-child')
