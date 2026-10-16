@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { Accordion } from './Accordion'
 
-describe('AccordionSection', () => {
+describe('Accordion.Section', () => {
   const testLabel = 'Test title'
   const testContent = 'Test content'
 
@@ -223,7 +223,7 @@ describe('AccordionSection', () => {
     expect(accordionSection).toHaveClass('test')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(

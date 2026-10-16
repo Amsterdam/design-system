@@ -21,7 +21,7 @@ describe('Menu', () => {
     expect(component).toContainElement(list)
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Menu />)
 
     const component = container.querySelector(':only-child')
@@ -53,7 +53,7 @@ describe('Menu', () => {
     expect(component).toHaveClass('ams-menu--in-wide-window')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Menu ref={ref} />)

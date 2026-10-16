@@ -19,7 +19,7 @@ describe('Breadcrumb', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Breadcrumb />)
 
     const component = screen.getByRole('navigation')
@@ -83,7 +83,7 @@ describe('Breadcrumb', () => {
     expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(

@@ -11,7 +11,7 @@ import { ariaRoleForTag } from '../common/accessibility'
 import { Breakout } from './Breakout'
 import { breakoutCellTags } from './BreakoutCell'
 
-describe('BreakoutCell', () => {
+describe('Breakout.Cell', () => {
   it('renders', () => {
     const { container } = render(<Breakout.Cell />)
 
@@ -21,7 +21,7 @@ describe('BreakoutCell', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Breakout.Cell />)
 
     const component = container.querySelector(':only-child')
@@ -49,7 +49,7 @@ describe('BreakoutCell', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Breakout.Cell ref={ref} />)

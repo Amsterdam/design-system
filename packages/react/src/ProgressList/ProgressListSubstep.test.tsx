@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { ProgressList } from './ProgressList'
 
-describe('ProgressListSubstep', () => {
+describe('ProgressList.Substep', () => {
   it('renders', () => {
     render(<ProgressList.Substep>Content</ProgressList.Substep>)
 
@@ -19,7 +19,7 @@ describe('ProgressListSubstep', () => {
     expect(substep).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ProgressList.Substep>Content</ProgressList.Substep>)
 
     const substep = screen.getByRole('listitem')
@@ -83,7 +83,7 @@ describe('ProgressListSubstep', () => {
     expect(substep).not.toHaveAttribute('aria-current')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLLIElement>()
 
     render(<ProgressList.Substep ref={ref}>Content</ProgressList.Substep>)

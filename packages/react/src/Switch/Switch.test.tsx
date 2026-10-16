@@ -85,7 +85,7 @@ describe('Switch', () => {
     expect(switchElement).toBeChecked()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Switch />)
 
     const component = container.querySelector(':only-child')
@@ -101,7 +101,7 @@ describe('Switch', () => {
     expect(component).toHaveClass('ams-switch extra')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<Switch ref={ref} />)

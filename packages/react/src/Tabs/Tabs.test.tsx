@@ -20,7 +20,7 @@ describe('Tabs', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Tabs />)
 
     const component = container.querySelector(':only-child')
@@ -36,7 +36,7 @@ describe('Tabs', () => {
     expect(component).toHaveClass('ams-tabs extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Tabs ref={ref} />)

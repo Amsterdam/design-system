@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { FigureCaption } from './FigureCaption'
 
-describe('FigureCaption', () => {
+describe('Figure.Caption', () => {
   it('renders', () => {
     const { container } = render(<FigureCaption />)
 
@@ -19,7 +19,7 @@ describe('FigureCaption', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<FigureCaption />)
 
     const component = container.querySelector(':only-child')
@@ -43,7 +43,7 @@ describe('FigureCaption', () => {
     expect(component).toHaveClass('ams-figure__caption extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<FigureCaption ref={ref} />)

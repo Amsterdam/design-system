@@ -20,7 +20,7 @@ describe('TextArea', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TextArea />)
 
     const component = screen.getByRole('textbox')
@@ -102,7 +102,7 @@ describe('TextArea', () => {
     expect(component).toHaveValue('Hello')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTextAreaElement>()
 
     render(<TextArea ref={ref} />)

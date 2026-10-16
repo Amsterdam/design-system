@@ -19,7 +19,7 @@ describe('Table', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Table />)
 
     const component = screen.getByRole('table')
@@ -35,7 +35,7 @@ describe('Table', () => {
     expect(component).toHaveClass('ams-table__table extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTableElement>()
 
     render(<Table ref={ref} />)

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CardImage } from './CardImage'
 
-describe('CardImage', () => {
+describe('Card.Image', () => {
   it('renders', () => {
     render(<CardImage alt="" />)
 
@@ -19,7 +19,7 @@ describe('CardImage', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<CardImage alt="" />)
 
     const component = screen.getByRole('presentation')
@@ -67,7 +67,7 @@ describe('CardImage', () => {
     expect(component).not.toHaveClass('ams-image--contain')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLImageElement>()
 
     render(<CardImage alt="" ref={ref} />)

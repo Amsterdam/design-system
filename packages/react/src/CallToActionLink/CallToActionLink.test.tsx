@@ -21,7 +21,7 @@ describe('CallToActionLink', () => {
     expect(component).toHaveAttribute('href', '#')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<CallToActionLink href="#" />)
 
     const component = screen.getByRole('link')
@@ -37,7 +37,7 @@ describe('CallToActionLink', () => {
     expect(component).toHaveClass('ams-call-to-action-link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<CallToActionLink href="#" ref={ref} />)

@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CardLink } from './CardLink'
 
-describe('CardLink', () => {
+describe('Card.Link', () => {
   it('renders', () => {
     render(<CardLink href="/" />)
 
@@ -21,7 +21,7 @@ describe('CardLink', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<CardLink href="/" />)
 
     const component = screen.getByRole('link')
@@ -37,7 +37,7 @@ describe('CardLink', () => {
     expect(component).toHaveClass('ams-card__link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<CardLink href="/" ref={ref} />)

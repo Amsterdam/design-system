@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { PageFooter } from './PageFooter'
 
-describe('PageFooterMenu', () => {
+describe('PageFooter.Menu', () => {
   it('renders a footer menu with children', () => {
     render(
       <PageFooter.Menu>
@@ -29,7 +29,7 @@ describe('PageFooterMenu', () => {
     expect(items).toHaveLength(2)
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<PageFooter.Menu />)
 
     const menu = screen.getByRole('list')
@@ -67,7 +67,7 @@ describe('PageFooterMenu', () => {
     expect(heading.tagName).toBe('H4')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
     render(

@@ -37,7 +37,7 @@ describe('ImageSliderThumbnails', () => {
     expect(thumbs).toHaveLength(thumbnails.length)
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
 
     const component = container.querySelector(':only-child')

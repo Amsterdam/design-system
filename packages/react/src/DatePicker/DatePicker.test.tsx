@@ -33,7 +33,7 @@ describe('DatePicker', () => {
     expect(grid).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<DatePicker defaultMonth={march2026} onChange={noop} value={null} />)
 
     expect(container.querySelector(':only-child')).toHaveClass('ams-date-picker')
@@ -45,7 +45,7 @@ describe('DatePicker', () => {
     expect(container.querySelector(':only-child')).toHaveClass('ams-date-picker extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<DatePicker defaultMonth={march2026} onChange={noop} ref={ref} value={null} />)

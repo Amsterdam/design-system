@@ -11,7 +11,7 @@ import { ModalDialogHeader } from './ModalDialogHeader'
 
 const originalClose = HTMLDialogElement.prototype.close
 
-describe('ModalDialogHeader', () => {
+describe('ModalDialog.Header', () => {
   afterEach(() => {
     HTMLDialogElement.prototype.close = originalClose
   })
@@ -25,7 +25,7 @@ describe('ModalDialogHeader', () => {
     expect(component).toHaveTextContent('Header content')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ModalDialogHeader />)
 
     const component = screen.getByRole('banner')
@@ -41,7 +41,7 @@ describe('ModalDialogHeader', () => {
     expect(component).toHaveClass('ams-modal-dialog__header extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<ModalDialogHeader ref={ref} />)
@@ -71,7 +71,7 @@ describe('ModalDialogHeader', () => {
       expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
     })
 
-    it('renders design system BEM class names', () => {
+    it('renders the design system class names', () => {
       render(<ModalDialogHeader />)
 
       expect(screen.getByRole('button')).toHaveClass('ams-icon-button ams-modal-dialog__close-button')

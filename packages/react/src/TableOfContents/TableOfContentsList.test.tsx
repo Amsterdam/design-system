@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { TableOfContents } from './TableOfContents'
 
-describe('TableOfContentsList', () => {
+describe('TableOfContents.List', () => {
   it('renders an HTML ul element', () => {
     const { container } = render(<TableOfContents.List />)
     const list = container.querySelector('ul:only-child')
@@ -17,7 +17,7 @@ describe('TableOfContentsList', () => {
     expect(list).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TableOfContents.List />)
 
     const component = screen.getByRole('list')
@@ -51,7 +51,7 @@ describe('TableOfContentsList', () => {
     expect(items.length).toBe(3)
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
     render(<TableOfContents.List ref={ref} />)

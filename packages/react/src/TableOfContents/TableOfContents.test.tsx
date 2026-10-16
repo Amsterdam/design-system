@@ -41,7 +41,7 @@ describe('TableOfContents', () => {
     expect(heading).toHaveTextContent('Test heading')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<TableOfContents />)
 
     const component = container.querySelector(':only-child')
@@ -57,7 +57,7 @@ describe('TableOfContents', () => {
     expect(component).toHaveClass('ams-table-of-contents extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<TableOfContents ref={ref} />)

@@ -26,7 +26,7 @@ describe('ImageSliderSlide', () => {
     expect(image).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ImageSliderSlide {...defaultProps} />)
 
     const image = screen.getByRole('presentation')

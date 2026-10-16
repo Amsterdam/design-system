@@ -24,7 +24,7 @@ describe('StandaloneLink', () => {
     expect(component).toHaveAttribute('href', '#')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<StandaloneLink href="#" />)
 
     const component = screen.getByRole('link')
@@ -64,7 +64,7 @@ describe('StandaloneLink', () => {
     expect(component).toHaveClass('ams-standalone-link ams-standalone-link--inverse')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<StandaloneLink href="#" ref={ref} />)

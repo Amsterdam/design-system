@@ -55,7 +55,7 @@ describe('ModalDialog', () => {
     expect(component).not.toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ModalDialog open />)
 
     const component = screen.getByRole('dialog')
@@ -71,7 +71,7 @@ describe('ModalDialog', () => {
     expect(component).toHaveClass('ams-modal-dialog extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDialogElement>()
 
     render(<ModalDialog open ref={ref} />)

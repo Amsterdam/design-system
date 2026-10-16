@@ -57,7 +57,7 @@ describe('ImageSlider', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<ImageSlider images={images} />)
 
     const component = container.querySelector(':only-child')
@@ -73,7 +73,7 @@ describe('ImageSlider', () => {
     expect(component).toHaveClass('ams-image-slider extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<ImageSlider images={images} ref={ref} />)

@@ -19,7 +19,7 @@ describe('ActionGroup', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ActionGroup />)
 
     const component = screen.getByRole('group')
@@ -35,7 +35,7 @@ describe('ActionGroup', () => {
     expect(component).toHaveClass('ams-action-group extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     render(<ActionGroup ref={ref} />)

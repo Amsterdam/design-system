@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { DescriptionList } from './DescriptionList'
 
-describe('DescriptionListSection', () => {
+describe('DescriptionList.Section', () => {
   let warn: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
@@ -29,7 +29,7 @@ describe('DescriptionListSection', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<DescriptionList.Section>Test</DescriptionList.Section>)
 
     const component = container.querySelector(':only-child')
@@ -45,7 +45,7 @@ describe('DescriptionListSection', () => {
     expect(component).toHaveClass('ams-description-list__section extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<DescriptionList.Section ref={ref}>Test</DescriptionList.Section>)

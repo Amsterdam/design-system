@@ -21,7 +21,7 @@ describe('PasswordInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<PasswordInput />)
 
     const component = container.querySelector(':only-child')
@@ -80,7 +80,7 @@ describe('PasswordInput', () => {
     expect(component).toHaveValue('Hello')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     const { container } = render(<PasswordInput ref={ref} />)

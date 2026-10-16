@@ -25,7 +25,7 @@ Object.defineProperty(window, 'matchMedia', {
   writable: true,
 })
 
-describe('useIsAfterBreakpoint', () => {
+describe('useViewportHasMinWidth', () => {
   it('returns false when the window width is less than the medium breakpoint', () => {
     window.innerWidth = convertMediaQueryToPx(BREAKPOINTS.medium) - 1
     const { result } = renderHook(() => useViewportHasMinWidth('medium'))

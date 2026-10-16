@@ -26,7 +26,7 @@ describe('Paragraph', () => {
     expect(paragraph).toHaveStyle({ display: 'block' })
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Paragraph />)
 
     const paragraph = screen.getByRole('paragraph')
@@ -109,7 +109,7 @@ describe('Paragraph', () => {
     expect(paragraph).toHaveClass('ams-paragraph')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLParagraphElement>()
 
     render(<Paragraph ref={ref} />)

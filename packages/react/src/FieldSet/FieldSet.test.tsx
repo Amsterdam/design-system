@@ -19,7 +19,7 @@ describe('FieldSet', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<FieldSet legend="Test" />)
 
     const component = screen.getByRole('group', { name: 'Test' })
@@ -64,7 +64,7 @@ describe('FieldSet', () => {
     expect(screen.getByRole('textbox')).toBeDisabled()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLFieldSetElement>()
 
     render(<FieldSet legend="Test" ref={ref} />)

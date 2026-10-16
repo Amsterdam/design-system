@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 
 import { SearchFieldInput } from './SearchFieldInput'
 
-describe('SearchFieldInput', () => {
+describe('SearchField.Input', () => {
   it('renders', () => {
     render(<SearchFieldInput />)
 
@@ -20,7 +20,7 @@ describe('SearchFieldInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<SearchFieldInput />)
 
     const component = screen.getByRole('searchbox', { name: 'Zoeken' })
@@ -68,7 +68,7 @@ describe('SearchFieldInput', () => {
     expect(newComponentText).toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<SearchFieldInput ref={ref} />)

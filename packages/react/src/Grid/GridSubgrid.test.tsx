@@ -11,7 +11,7 @@ import { ariaRoleForTag } from '../common/accessibility'
 import { Grid, gridGaps } from './Grid'
 import { gridSubgridTags } from './GridSubgrid'
 
-describe('GridSubgrid', () => {
+describe('Grid.Subgrid', () => {
   it('renders', () => {
     const { container } = render(<Grid.Subgrid />)
 
@@ -21,7 +21,7 @@ describe('GridSubgrid', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Grid.Subgrid />)
 
     const component = container.querySelector(':only-child')
@@ -122,7 +122,7 @@ describe('GridSubgrid', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Grid.Subgrid ref={ref} />)

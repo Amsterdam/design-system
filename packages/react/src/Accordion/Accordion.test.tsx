@@ -58,7 +58,7 @@ describe('Accordion', () => {
     expect(firstButton).toHaveFocus()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Accordion headingLevel={2} ref={ref} />)

@@ -19,7 +19,7 @@ describe('Page', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Page />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Page', () => {
     expect(component).toHaveClass('ams-page extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Page ref={ref} />)

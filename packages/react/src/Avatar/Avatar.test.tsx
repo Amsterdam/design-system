@@ -26,7 +26,7 @@ describe('Avatar', () => {
     expect(screen.queryByText('Initialen gebruiker: NR')).not.toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Avatar label="RS" />)
 
     const component = container.querySelector(':only-child')
@@ -96,7 +96,7 @@ describe('Avatar', () => {
     }),
   )
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLSpanElement>()
 
     const { container } = render(<Avatar label="AL" ref={ref} />)

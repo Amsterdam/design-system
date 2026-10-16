@@ -23,7 +23,7 @@ describe('Alert', () => {
     expect(icon).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Alert heading="Let op!" headingLevel={2} />)
 
     const component = screen.getByRole('region', { name: 'Let op!' })
@@ -39,7 +39,7 @@ describe('Alert', () => {
     expect(component).toHaveClass('ams-alert extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     render(<Alert heading="Let op!" headingLevel={2} ref={ref} />)

@@ -26,7 +26,7 @@ describe('Radio', () => {
     expect(label).toBeVisible()
   })
 
-  it('renders design system BEM class names', () => {
+  it('renders the design system class names', () => {
     const { container } = render(<Radio />)
 
     const wrapper = container.querySelector(':only-child')
@@ -185,7 +185,7 @@ describe('Radio', () => {
     expect(icon).toHaveClass('test-class')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<Radio ref={ref} />)

@@ -21,7 +21,7 @@ describe('ProgressList', () => {
     expect(list.tagName).toBe('OL')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ProgressList headingLevel={3} />)
 
     const list = screen.getByRole('list')
@@ -59,7 +59,7 @@ describe('ProgressList', () => {
     expect(list).toHaveClass('ams-progress-list extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLOListElement>()
 
     render(<ProgressList headingLevel={3} ref={ref} />)

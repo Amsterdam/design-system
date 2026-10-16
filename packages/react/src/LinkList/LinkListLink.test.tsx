@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 
 import { LinkList } from './LinkList'
 
-describe('LinkListLink', () => {
+describe('LinkList.Link', () => {
   it('renders', () => {
     const { container } = render(<LinkList.Link href="#" />)
 
@@ -27,7 +27,7 @@ describe('LinkListLink', () => {
     expect(icon).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<LinkList.Link href="#" />)
 
     const listItem = screen.getByRole('listitem')
@@ -69,7 +69,7 @@ describe('LinkListLink', () => {
     expect(component).toHaveClass('ams-link-list__link--inverse')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<LinkList.Link href="#" ref={ref} />)

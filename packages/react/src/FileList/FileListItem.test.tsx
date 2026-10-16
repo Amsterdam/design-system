@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { FileListItem } from './FileListItem'
 
-describe('FileListItem', () => {
+describe('FileList.Item', () => {
   const file = new File(['sample content'], 'sample.txt', { type: 'text/plain' })
 
   afterEach(() => {
@@ -25,7 +25,7 @@ describe('FileListItem', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<FileListItem file={file} />)
 
     const component = screen.getByRole('listitem')
@@ -41,7 +41,7 @@ describe('FileListItem', () => {
     expect(component).toHaveClass('ams-file-list__item extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLLIElement>()
 
     render(<FileListItem file={file} ref={ref} />)

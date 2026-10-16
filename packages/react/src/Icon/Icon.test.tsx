@@ -43,7 +43,7 @@ describe('Icon', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Icon svg={WarningIcon} />)
 
     const icon = container.querySelector(':only-child')
@@ -93,7 +93,7 @@ describe('Icon', () => {
     expect(icon).toHaveClass('ams-icon extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLSpanElement>()
 
     const { container } = render(<Icon ref={ref} svg={WarningIcon} />)

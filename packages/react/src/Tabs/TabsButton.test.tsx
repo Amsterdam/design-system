@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { TabsButton } from './TabsButton'
 import { TabsContext } from './TabsContext'
 
-describe('TabsButton', () => {
+describe('Tabs.Button', () => {
   it('renders', () => {
     render(<TabsButton aria-controls="one" />)
 
@@ -20,7 +20,7 @@ describe('TabsButton', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabsButton aria-controls="one" />)
 
     const component = screen.getByRole('tab')
@@ -78,7 +78,7 @@ describe('TabsButton', () => {
     expect(mockUpdateTab).not.toHaveBeenCalled()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>()
 
     render(<TabsButton aria-controls="one" ref={ref} />)

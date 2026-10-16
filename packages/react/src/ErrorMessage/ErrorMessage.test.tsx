@@ -19,7 +19,7 @@ describe('ErrorMessage', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ErrorMessage />)
 
     const component = screen.getByRole('paragraph')
@@ -51,7 +51,7 @@ describe('ErrorMessage', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLParagraphElement>()
 
     render(<ErrorMessage ref={ref} />)

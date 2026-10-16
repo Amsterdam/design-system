@@ -19,7 +19,7 @@ describe('TimeInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<TimeInput />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('TimeInput', () => {
     expect(component).toHaveClass('ams-time-input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     const { container } = render(<TimeInput ref={ref} />)

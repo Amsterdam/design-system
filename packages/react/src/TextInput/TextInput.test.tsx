@@ -20,7 +20,7 @@ describe('TextInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TextInput />)
 
     const component = screen.getByRole('textbox')
@@ -70,7 +70,7 @@ describe('TextInput', () => {
     expect(component).toHaveValue('Hello')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<TextInput ref={ref} />)

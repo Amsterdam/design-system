@@ -12,7 +12,7 @@ import { TableBody } from './TableBody'
 import { TableCell } from './TableCell'
 import { TableRow } from './TableRow'
 
-describe('TableCell', () => {
+describe('Table.Cell', () => {
   it('renders', () => {
     render(
       <Table>
@@ -30,7 +30,7 @@ describe('TableCell', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <Table>
         <TableBody>
@@ -62,7 +62,7 @@ describe('TableCell', () => {
     expect(component).toHaveClass('ams-table__cell extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTableCellElement>()
 
     render(

@@ -25,7 +25,7 @@ describe('PageHeader', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<PageHeader />)
 
     const component = screen.getByRole('banner')
@@ -41,7 +41,7 @@ describe('PageHeader', () => {
     expect(component).toHaveClass('ams-page-header extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<PageHeader ref={ref} />)

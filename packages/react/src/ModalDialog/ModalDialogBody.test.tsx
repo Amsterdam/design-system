@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ModalDialogBody } from './ModalDialogBody'
 
-describe('ModalDialogBody', () => {
+describe('ModalDialog.Body', () => {
   it('renders', () => {
     const { container } = render(<ModalDialogBody>Body content</ModalDialogBody>)
 
@@ -19,7 +19,7 @@ describe('ModalDialogBody', () => {
     expect(component).toHaveTextContent('Body content')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<ModalDialogBody />)
 
     const component = container.querySelector(':only-child')
@@ -45,7 +45,7 @@ describe('ModalDialogBody', () => {
     expect(screen.getByText('Inside body')).toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<ModalDialogBody ref={ref} />)

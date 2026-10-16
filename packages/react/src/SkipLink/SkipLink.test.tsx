@@ -21,7 +21,7 @@ describe('SkipLink', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<SkipLink href="/" />)
 
     const component = screen.getByRole('link')
@@ -37,7 +37,7 @@ describe('SkipLink', () => {
     expect(component).toHaveClass('ams-skip-link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<SkipLink href="/" ref={ref} />)

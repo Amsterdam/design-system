@@ -13,7 +13,7 @@ import { TabNavigationLink } from './TabNavigationLink'
 
 const TestIcon = () => <svg data-testid="test-icon" />
 
-describe('TabNavigationLink', () => {
+describe('TabNavigation.Link', () => {
   it('renders', () => {
     render(<TabNavigationLink href="/" />)
 
@@ -23,7 +23,7 @@ describe('TabNavigationLink', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabNavigationLink href="/" />)
 
     const item = screen.getByRole('listitem')
@@ -90,7 +90,7 @@ describe('TabNavigationLink', () => {
     expect(icon).not.toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<TabNavigationLink href="/" ref={ref} />)

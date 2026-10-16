@@ -13,7 +13,7 @@ import { ariaRoleForTag } from '../common/accessibility'
 import { Grid } from './Grid'
 import { gridCellAppearances, gridCellTags } from './GridCell'
 
-describe('GridCell', () => {
+describe('Grid.Cell', () => {
   it('renders', () => {
     const { container } = render(<Grid.Cell />)
 
@@ -23,7 +23,7 @@ describe('GridCell', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Grid.Cell />)
 
     const component = container.querySelector(':only-child')
@@ -188,7 +188,7 @@ describe('GridCell', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Grid.Cell ref={ref} />)

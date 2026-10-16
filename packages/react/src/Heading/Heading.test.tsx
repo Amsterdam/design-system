@@ -21,7 +21,7 @@ describe('Heading', () => {
     expect(heading).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Heading level={1} />)
 
     const heading = screen.getByRole('heading')
@@ -117,7 +117,7 @@ describe('Heading', () => {
     expect(inlineMarkup).toBeInTheDocument()
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLHeadingElement>()
 
     render(<Heading level={1} ref={ref} />)

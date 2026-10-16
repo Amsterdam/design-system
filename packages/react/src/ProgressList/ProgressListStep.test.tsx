@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { ProgressList } from './ProgressList'
 
-describe('ProgressListStep', () => {
+describe('ProgressList.Step', () => {
   it('renders', () => {
     render(
       <ProgressList headingLevel={3}>
@@ -23,7 +23,7 @@ describe('ProgressListStep', () => {
     expect(step).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -201,7 +201,7 @@ describe('ProgressListStep', () => {
     substepMarkers.forEach((marker) => expect(marker).toBeInTheDocument())
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLLIElement>()
 
     render(

@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Metadata } from '../Metadata/Metadata'
 import { CardHeadingGroup } from './CardHeadingGroup'
 
-describe('CardHeadingGroup', () => {
+describe('Card.HeadingGroup', () => {
   afterEach(() => {
     vi.restoreAllMocks()
   })
@@ -24,7 +24,7 @@ describe('CardHeadingGroup', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<CardHeadingGroup />)
 
     const component = container.querySelector(':only-child')
@@ -66,7 +66,7 @@ describe('CardHeadingGroup', () => {
     expect(component?.querySelector('.ams-metadata')).not.toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<CardHeadingGroup ref={ref} />)

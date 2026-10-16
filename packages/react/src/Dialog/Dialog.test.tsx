@@ -21,7 +21,7 @@ describe('Dialog', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Dialog heading="Test heading" />)
 
     const component = screen.getByRole('dialog', { hidden: true })
@@ -37,7 +37,7 @@ describe('Dialog', () => {
     expect(component).toHaveClass('ams-dialog extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDialogElement>()
 
     render(<Dialog heading="Test heading" ref={ref} />)

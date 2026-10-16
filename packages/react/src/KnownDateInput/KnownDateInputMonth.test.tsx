@@ -20,7 +20,7 @@ describe('KnownDateInput.Month', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders design system BEM class names', () => {
+  it('renders the design system class names', () => {
     render(<KnownDateInputMonth />)
 
     expect(screen.getByRole('textbox')).not.toHaveClass('ams-known-date-input__input--year')
@@ -32,7 +32,7 @@ describe('KnownDateInput.Month', () => {
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<KnownDateInputMonth ref={ref} />)

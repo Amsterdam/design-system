@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { SearchField } from './SearchField'
 
-describe('SearchFieldButton', () => {
+describe('SearchField.Button', () => {
   it('renders a submit button', () => {
     render(<SearchField.Button>Click me!</SearchField.Button>)
 
@@ -50,7 +50,7 @@ describe('SearchFieldButton', () => {
     expect(button).toHaveClass('ams-button extra')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>()
 
     render(<SearchField.Button ref={ref}>Click me!</SearchField.Button>)

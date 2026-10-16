@@ -21,7 +21,7 @@ describe('AmsterdamLogo', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<AmsterdamLogo />)
 
     const component = screen.getByRole('img')
@@ -54,7 +54,7 @@ describe('AmsterdamLogo', () => {
     expect(component).not.toHaveAttribute('aria-hidden')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<SVGSVGElement>()
 
     render(<AmsterdamLogo ref={ref} />)

@@ -27,7 +27,7 @@ describe('Label', () => {
     expect(label).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Label htmlFor="form-control" />)
 
     const label = container.querySelector(':only-child')
@@ -81,7 +81,7 @@ describe('Label', () => {
     expect(label).toHaveClass('ams-label extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLLabelElement>()
 
     const { container } = render(<Label htmlFor="form-control" ref={ref} />)

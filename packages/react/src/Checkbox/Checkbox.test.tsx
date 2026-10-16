@@ -26,7 +26,7 @@ describe('Checkbox', () => {
     expect(label).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Checkbox />)
 
     const wrapper = container.querySelector(':only-child')
@@ -199,7 +199,7 @@ describe('Checkbox', () => {
     expect(icon).toHaveClass('test-class')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<Checkbox ref={ref} />)

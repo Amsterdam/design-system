@@ -18,7 +18,7 @@ describe('OrderedList', () => {
     expect(list).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<OrderedList />)
 
     const component = screen.getByRole('list')
@@ -76,7 +76,7 @@ describe('OrderedList', () => {
     expect(component).toHaveClass('ams-ordered-list--small')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLOListElement>()
 
     render(<OrderedList ref={ref} />)

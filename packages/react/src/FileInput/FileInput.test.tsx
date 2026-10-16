@@ -19,7 +19,7 @@ describe('FileInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<FileInput />)
 
     const component = container.querySelector('input[type="file"]')
@@ -35,7 +35,7 @@ describe('FileInput', () => {
     expect(component).toHaveClass('ams-file-input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     const { container } = render(<FileInput ref={ref} />)

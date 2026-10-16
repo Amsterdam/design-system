@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Select } from './Select'
 
-describe('SelectOptionGroup', () => {
+describe('Select.Group', () => {
   it('renders', () => {
     render(<Select.Group />)
 
@@ -29,7 +29,7 @@ describe('SelectOptionGroup', () => {
     expect(option).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Select.Group />)
 
     const component = screen.getByRole('group')
@@ -45,7 +45,7 @@ describe('SelectOptionGroup', () => {
     expect(component).toHaveClass('ams-select__group extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLOptGroupElement>()
 
     render(<Select.Group ref={ref} />)

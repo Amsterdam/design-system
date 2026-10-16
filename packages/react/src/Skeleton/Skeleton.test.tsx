@@ -21,7 +21,7 @@ describe('Skeleton', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Skeleton />)
 
     const component = container.querySelector(':only-child')
@@ -37,7 +37,7 @@ describe('Skeleton', () => {
     expect(component).toHaveClass('ams-skeleton extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Skeleton ref={ref} />)

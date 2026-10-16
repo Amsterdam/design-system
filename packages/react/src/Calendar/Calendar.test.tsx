@@ -21,7 +21,7 @@ describe('Calendar', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Calendar linkTemplate={() => undefined} />)
 
     expect(screen.getByRole('navigation')).toHaveClass('ams-calendar')
@@ -51,7 +51,7 @@ describe('Calendar', () => {
     expect(screen.getByRole('navigation')).toHaveAttribute('aria-labelledby', 'custom-id')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Calendar linkTemplate={() => undefined} ref={ref} />)

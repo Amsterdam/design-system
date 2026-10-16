@@ -19,7 +19,7 @@ describe('Overlap', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Overlap />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Overlap', () => {
     expect(component).toHaveClass('ams-overlap extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLImageElement>()
 
     const { container } = render(<Overlap ref={ref} />)

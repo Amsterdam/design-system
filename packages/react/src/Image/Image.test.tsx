@@ -21,7 +21,7 @@ describe('Image', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Image alt="" />)
 
     const component = screen.getByRole('presentation')
@@ -80,7 +80,7 @@ describe('Image', () => {
     expect(component).toHaveAttribute('width', '300')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLImageElement>()
 
     render(<Image alt="" ref={ref} />)

@@ -17,7 +17,7 @@ describe('UnorderedList', () => {
     expect(list).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<UnorderedList />)
 
     const component = screen.getByRole('list')
@@ -75,7 +75,7 @@ describe('UnorderedList', () => {
     expect(component).toHaveClass('ams-unordered-list--small')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
     render(<UnorderedList ref={ref} />)

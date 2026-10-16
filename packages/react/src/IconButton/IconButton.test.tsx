@@ -19,7 +19,7 @@ describe('IconButton', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<IconButton label="Test" />)
 
     const component = screen.getByRole('button')
@@ -59,7 +59,7 @@ describe('IconButton', () => {
     expect(component).toHaveClass('ams-icon-button--inverse')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>()
 
     render(<IconButton label="Test" ref={ref} />)

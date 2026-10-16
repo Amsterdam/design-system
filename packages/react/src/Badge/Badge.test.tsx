@@ -21,7 +21,7 @@ describe('Badge', () => {
     expect(component?.tagName).toBe('SPAN')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Badge label="test" />)
 
     const component = container.querySelector(':only-child')
@@ -37,7 +37,7 @@ describe('Badge', () => {
     expect(component).toHaveClass('ams-badge extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Badge label="test" ref={ref} />)

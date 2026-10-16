@@ -19,7 +19,7 @@ describe('Select', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Select />)
 
     const component = screen.getByRole('combobox')
@@ -35,7 +35,7 @@ describe('Select', () => {
     expect(component).toHaveClass('ams-select extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLSelectElement>()
 
     render(<Select ref={ref} />)

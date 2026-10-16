@@ -23,7 +23,7 @@ describe('Pagination', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Pagination linkTemplate={linkTemplate} totalPages={10} />)
 
     const component = screen.getByRole('navigation', { name: 'Paginering' })
@@ -244,7 +244,7 @@ describe('Pagination', () => {
     expect(customLink).toHaveAttribute('data-test')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<Pagination linkTemplate={linkTemplate} ref={ref} totalPages={10} />)

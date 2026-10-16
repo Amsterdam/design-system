@@ -19,7 +19,7 @@ describe('TabNavigation', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabNavigation />)
 
     const component = screen.getByRole('navigation')
@@ -76,7 +76,7 @@ describe('TabNavigation', () => {
     expect(links).toHaveLength(2)
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<TabNavigation ref={ref} />)

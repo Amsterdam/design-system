@@ -19,7 +19,7 @@ describe('Metadata', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Metadata />)
 
     const component = screen.getByRole('paragraph')
@@ -88,7 +88,7 @@ describe('Metadata', () => {
     expect(component.textContent).toBe('29 juli 2025')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLParagraphElement>()
 
     render(<Metadata ref={ref} />)

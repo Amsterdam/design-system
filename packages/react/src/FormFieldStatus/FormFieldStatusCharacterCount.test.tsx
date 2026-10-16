@@ -19,7 +19,7 @@ describe('FormFieldStatus.CharacterCount', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<FormFieldStatusCharacterCount length={7} maxLength={10} />)
 
     const component = container.querySelector(':only-child')
@@ -103,7 +103,7 @@ describe('FormFieldStatus.CharacterCount', () => {
     expect(container.querySelector('.ams-form-field-status__error')).toHaveTextContent('5 characters too many')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<FormFieldStatusCharacterCount length={7} maxLength={10} ref={ref} />)

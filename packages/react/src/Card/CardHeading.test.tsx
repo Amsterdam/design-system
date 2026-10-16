@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CardHeading } from './CardHeading'
 
-describe('CardHeading', () => {
+describe('Card.Heading', () => {
   it('renders', () => {
     render(<CardHeading level={1} />)
 
@@ -19,7 +19,7 @@ describe('CardHeading', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<CardHeading level={2} />)
 
     const component = screen.getByRole('heading')
@@ -47,7 +47,7 @@ describe('CardHeading', () => {
     expect(component).toHaveClass('ams-heading--1')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLHeadingElement>()
 
     render(<CardHeading level={4} ref={ref} />)

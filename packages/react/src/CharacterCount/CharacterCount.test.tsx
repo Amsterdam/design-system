@@ -29,7 +29,7 @@ describe('CharacterCount', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<CharacterCount length={10} maxLength={100} />)
 
     const component = screen.getByRole('status')
@@ -75,7 +75,7 @@ describe('CharacterCount', () => {
     expect(component).toHaveClass('ams-character-count--error')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     render(<CharacterCount length={10} maxLength={100} ref={ref} />)

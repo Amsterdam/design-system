@@ -20,7 +20,7 @@ describe('Grid', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Grid />)
 
     const component = container.querySelector(':only-child')
@@ -86,7 +86,7 @@ describe('Grid', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Grid ref={ref} />)

@@ -19,7 +19,7 @@ describe('SearchField', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders the design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<SearchField />)
 
     const component = screen.getByRole('search')
@@ -35,7 +35,7 @@ describe('SearchField', () => {
     expect(component).toHaveClass('ams-search-field extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLFormElement>()
 
     render(<SearchField ref={ref} />)

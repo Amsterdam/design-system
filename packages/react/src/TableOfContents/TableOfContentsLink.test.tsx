@@ -26,7 +26,7 @@ const renderCollapsible = (linkProps = {}, { collapsible = true } = {}) =>
 
 const getParentItem = () => screen.getByRole('button').closest('li') as HTMLLIElement
 
-describe('TableOfContentsLink', () => {
+describe('TableOfContents.Link', () => {
   it('renders', () => {
     render(<TableOfContents.Link href="#" label="Test label" />)
 
@@ -37,7 +37,7 @@ describe('TableOfContentsLink', () => {
     expect(link).toHaveTextContent('Test label')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TableOfContents.Link href="#" label="Test" />)
 
     const component = screen.getByRole('link')
@@ -53,7 +53,7 @@ describe('TableOfContentsLink', () => {
     expect(component).toHaveClass('ams-table-of-contents__link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<TableOfContents.Link href="#" label="Test" ref={ref} />)

@@ -28,7 +28,7 @@ describe('Blockquote', () => {
     expect(quote).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Blockquote />)
 
     const quote = screen.getByRole('blockquote')
@@ -52,7 +52,7 @@ describe('Blockquote', () => {
     expect(quote).toHaveClass('ams-blockquote--inverse')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLQuoteElement>()
 
     render(<Blockquote ref={ref} />)

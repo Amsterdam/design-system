@@ -21,7 +21,7 @@ describe('Link', () => {
     expect(component).toHaveAttribute('href', '#')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Link href="#" />)
 
     const component = screen.getByRole('link')
@@ -53,7 +53,7 @@ describe('Link', () => {
     expect(component).toHaveClass('ams-link ams-link--inverse')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<Link href="#" ref={ref} />)

@@ -19,7 +19,7 @@ describe('DescriptionList', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<DescriptionList />)
 
     const component = container.querySelector(':only-child')
@@ -45,7 +45,7 @@ describe('DescriptionList', () => {
     }),
   )
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDListElement>()
 
     const { container } = render(<DescriptionList ref={ref} />)

@@ -22,7 +22,7 @@ describe('Button', () => {
     expect(button).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Button>Click me!</Button>)
 
     const button = screen.getByRole('button', {
@@ -118,7 +118,7 @@ describe('Button', () => {
     expect(buttonTertiary).toBeDisabled()
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>()
 
     render(<Button ref={ref}>Click me!</Button>)
