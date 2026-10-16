@@ -45,7 +45,7 @@ describe('TimeInput', () => {
     expect(ref.current).toBe(component)
   })
 
-  describe('Invalid state', () => {
+  describe('invalid', () => {
     it('is not invalid by default', () => {
       const { container } = render(<TimeInput />)
 
@@ -54,7 +54,7 @@ describe('TimeInput', () => {
       expect(component).not.toBeInvalid()
     })
 
-    it('can have an invalid state', () => {
+    it('is invalid when invalid', () => {
       const { container } = render(<TimeInput invalid />)
 
       const component = container.querySelector(':only-child')
@@ -63,7 +63,7 @@ describe('TimeInput', () => {
       expect(component).toBeInvalid()
     })
 
-    it('omits non-essential invalid attributes when not invalid', () => {
+    it('omits aria-invalid when invalid is false', () => {
       const { container } = render(<TimeInput invalid={false} />)
 
       const component = container.querySelector(':only-child')
