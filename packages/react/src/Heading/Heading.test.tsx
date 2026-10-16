@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Heading } from './Heading'
 
 describe('Heading', () => {
-  it('renders an element with role heading', () => {
+  it('renders', () => {
     render(<Heading level={1}>Breaking news</Heading>)
 
     const heading = screen.getByRole('heading', {
@@ -37,7 +37,7 @@ describe('Heading', () => {
     expect(heading).toHaveClass('ams-heading extra')
   })
 
-  it('renders the allowed levels correctly', () => {
+  it('renders an h1 to h4 element for level 1 to 4', () => {
     render(
       <>
         <Heading level={1}>Heading 1</Heading>
@@ -58,7 +58,7 @@ describe('Heading', () => {
     expect(h4).toBeInTheDocument()
   })
 
-  it('renders the correct size level class', () => {
+  it('renders the class name for size', () => {
     render(
       <>
         <Heading level={1} size="level-1">
@@ -92,7 +92,7 @@ describe('Heading', () => {
     expect(sizeLevel5).toHaveClass('ams-heading--5')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     render(
       <Heading color="inverse" level={1}>
         Heading
@@ -104,7 +104,7 @@ describe('Heading', () => {
     expect(heading).toHaveClass('ams-heading--inverse')
   })
 
-  it('renders inline markup', () => {
+  it('renders inline markup in its children', () => {
     render(
       <Heading level={1}>
         <strong>Breaking</strong> news
