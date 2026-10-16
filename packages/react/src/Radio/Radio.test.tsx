@@ -50,7 +50,7 @@ describe('Radio', () => {
     expect(wrapper).toHaveClass('ams-radio extra')
   })
 
-  describe('Checked state', () => {
+  describe('checked', () => {
     it('is not checked by default', () => {
       render(<Radio />)
 
@@ -59,7 +59,7 @@ describe('Radio', () => {
       expect(input).not.toBeChecked()
     })
 
-    it('can have a checked state', () => {
+    it('is checked when checked', () => {
       const handleChange = () => {}
       render(<Radio checked onChange={handleChange} />)
 
@@ -69,7 +69,7 @@ describe('Radio', () => {
     })
   })
 
-  describe('Invalid state', () => {
+  describe('invalid', () => {
     it('is not invalid by default', () => {
       render(<Radio />)
 
@@ -78,7 +78,7 @@ describe('Radio', () => {
       expect(input).not.toBeInvalid()
     })
 
-    it('can have an invalid state', () => {
+    it('is invalid when invalid', () => {
       render(<Radio invalid />)
 
       const input = screen.getByRole('radio')
@@ -87,7 +87,7 @@ describe('Radio', () => {
       expect(input).toBeInvalid()
     })
 
-    it('omits non-essential invalid attributes when not invalid', () => {
+    it('omits aria-invalid when invalid is false', () => {
       render(<Radio invalid={false} />)
 
       const input = screen.getByRole('radio')
@@ -96,7 +96,7 @@ describe('Radio', () => {
     })
   })
 
-  describe('Disabled state', () => {
+  describe('disabled', () => {
     it('is not disabled by default', () => {
       render(<Radio />)
 
@@ -105,7 +105,7 @@ describe('Radio', () => {
       expect(input).not.toBeDisabled()
     })
 
-    it('can have a disabled state', () => {
+    it('is disabled when disabled', () => {
       render(<Radio disabled />)
 
       const input = screen.getByRole('radio')
@@ -114,8 +114,8 @@ describe('Radio', () => {
     })
   })
 
-  describe('Disabled invalid state', () => {
-    it('can have a disabled invalid state', () => {
+  describe('disabled and invalid', () => {
+    it('is disabled and invalid when disabled and invalid', () => {
       render(<Radio disabled invalid />)
 
       const input = screen.getByRole('radio')
@@ -125,7 +125,7 @@ describe('Radio', () => {
     })
   })
 
-  it('can trigger a change event', () => {
+  it('calls onChange when clicked', () => {
     const handleChange = vi.fn()
 
     render(<Radio onChange={handleChange} />)
@@ -137,7 +137,7 @@ describe('Radio', () => {
     expect(handleChange).toHaveBeenCalled()
   })
 
-  it('does not trigger a change event when disabled', () => {
+  it('does not call onChange when disabled', () => {
     const handleChange = vi.fn()
 
     render(<Radio disabled onChange={handleChange} />)
@@ -149,7 +149,7 @@ describe('Radio', () => {
     expect(handleChange).not.toHaveBeenCalled()
   })
 
-  it('can trigger a change event by clicking on label', () => {
+  it('calls onChange when its label is clicked', () => {
     const handleChange = vi.fn()
 
     const { container } = render(<Radio onChange={handleChange} />)
@@ -161,7 +161,7 @@ describe('Radio', () => {
     expect(handleChange).toHaveBeenCalled()
   })
 
-  it('can use a custom id', () => {
+  it('uses a custom id', () => {
     const handleChange = vi.fn()
 
     const { container } = render(<Radio id="test-id" onChange={handleChange} />)
@@ -177,7 +177,7 @@ describe('Radio', () => {
     expect(handleChange).toHaveBeenCalled()
   })
 
-  it('shows a custom icon', () => {
+  it('renders a custom icon', () => {
     const { container } = render(<Radio icon={<StarIcon className="test-class" />} />)
 
     const icon = container.querySelector('svg')
