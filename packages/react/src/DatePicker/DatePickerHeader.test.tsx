@@ -19,7 +19,7 @@ const defaultProps = {
 }
 
 describe('DatePickerHeader', () => {
-  it('shows the month and year caption with the given id', () => {
+  it('renders the month and year caption with captionId', () => {
     render(<DatePickerHeader {...defaultProps} />)
 
     expect(screen.getByText('maart 2026')).toHaveAttribute('id', 'caption')
@@ -34,7 +34,7 @@ describe('DatePickerHeader', () => {
     expect(screen.getByRole('button', { name: 'Volgend jaar' })).toBeInTheDocument()
   })
 
-  it('calls the navigation handlers when buttons are clicked', () => {
+  it('calls the matching callback for each navigation button', () => {
     const goToNextMonth = vi.fn()
     const goToPreviousYear = vi.fn()
 
@@ -55,20 +55,20 @@ describe('DatePickerHeader', () => {
     expect(screen.getByRole('button', { name: 'Vorige maand' })).not.toBeDisabled()
   })
 
-  it('uses a custom navigation button label', () => {
+  it('renders a custom navigation button label', () => {
     render(<DatePickerHeader {...defaultProps} nextMonthButtonLabel="Volgende" />)
 
     expect(screen.getByRole('button', { name: 'Volgende' })).toBeInTheDocument()
   })
 
-  it('renders directional default icons so they mirror in a right-to-left context', () => {
+  it('renders directional default icons', () => {
     const { container } = render(<DatePickerHeader {...defaultProps} />)
 
     // The default chevrons carry `data-directional`, so the Icon styles flip them under `dir="rtl"`.
     expect(container.querySelectorAll('svg[data-directional="true"]')).toHaveLength(4)
   })
 
-  it('uses custom navigation button icons', () => {
+  it('renders custom navigation button icons', () => {
     render(
       <DatePickerHeader
         {...defaultProps}

@@ -28,13 +28,13 @@ const renderBody = (locale = 'nl-NL') =>
   )
 
 describe('DatePickerBody', () => {
-  it('labels the grid with the caption id', () => {
+  it('labels the grid with captionId', () => {
     renderBody()
 
     expect(screen.getByRole('grid')).toHaveAttribute('aria-labelledby', 'caption')
   })
 
-  it('renders seven weekday column headers starting on Monday', () => {
+  it('renders seven weekday column headers from Monday', () => {
     renderBody()
 
     const headers = screen.getAllByRole('columnheader')
@@ -44,7 +44,7 @@ describe('DatePickerBody', () => {
     expect(headers[6]).toHaveTextContent('zo')
   })
 
-  it('uses narrow weekday names for Arabic, whose ‘short’ names are the full ones', () => {
+  it('uses narrow weekday names for Arabic', () => {
     renderBody('ar-MA')
 
     const monday = new Date(2026, 5, 1)
@@ -54,7 +54,7 @@ describe('DatePickerBody', () => {
     expect(screen.getAllByRole('columnheader')[0]).toHaveTextContent(narrow)
   })
 
-  it('renders full weeks of seven cells each', () => {
+  it('renders weeks of seven cells', () => {
     renderBody()
 
     // The first row holds the weekday headers; the remaining rows are weeks of dates.
