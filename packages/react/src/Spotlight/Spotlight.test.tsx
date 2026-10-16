@@ -37,7 +37,7 @@ describe('Spotlight', () => {
   })
 
   spotlightTags.forEach((tag) => {
-    it(`renders with a custom ${tag} tag`, () => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(
         <Spotlight aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />,
       )
@@ -59,7 +59,7 @@ describe('Spotlight', () => {
   })
 
   spotlightColors.map((color) =>
-    it(`renders with ${color} color`, () => {
+    it(`renders the class name for color ‘${color}’`, () => {
       const { container } = render(<Spotlight color={color} />)
 
       const component = container.querySelector(':only-child')
