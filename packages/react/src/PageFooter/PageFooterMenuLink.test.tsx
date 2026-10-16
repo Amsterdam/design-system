@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 import { PageFooter } from './PageFooter'
 
 describe('PageFooter.MenuLink', () => {
-  it('renders with href attribute', () => {
+  it('renders the href', () => {
     render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
 
     const component = screen.getByRole('link')

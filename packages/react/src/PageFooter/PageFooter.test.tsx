@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { PageFooter } from './PageFooter'
 
 describe('PageFooter', () => {
-  it('renders an HTML footer element', () => {
+  it('renders', () => {
     render(<PageFooter />)
 
     const component = screen.getByRole('contentinfo')
