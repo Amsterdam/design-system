@@ -47,7 +47,7 @@ describe('Badge', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders with a number label', () => {
+  it('renders a number as its label', () => {
     const { container } = render(<Badge label={1} />)
 
     const component = container.querySelector(':only-child')
@@ -56,7 +56,7 @@ describe('Badge', () => {
   })
 
   badgeColors.map((color) =>
-    it(`renders with ${color} color`, () => {
+    it(`renders the class name for color ‘${color}’`, () => {
       const { container } = render(<Badge color={color} label="test" />)
 
       const component = container.querySelector(':only-child')
@@ -65,7 +65,7 @@ describe('Badge', () => {
     }),
   )
 
-  it('shows an icon', () => {
+  it('renders an icon', () => {
     const { container } = render(<Badge icon={CalendarFillIcon} label="test" />)
 
     const iconWrapper = container.querySelector('.ams-icon')
