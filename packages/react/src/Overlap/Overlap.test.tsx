@@ -45,7 +45,7 @@ describe('Overlap', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders children', () => {
+  it('renders its children', () => {
     render(
       <Overlap>
         <p>Test Child</p>
