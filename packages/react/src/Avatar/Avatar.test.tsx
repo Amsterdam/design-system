@@ -19,7 +19,7 @@ describe('Avatar', () => {
     expect(component).toBeVisible()
   })
 
-  it('accepts a custom accessible name for the initials', () => {
+  it('renders a custom initialsAccessibleName', () => {
     render(<Avatar initialsAccessibleName="User initials: NR" label="NR" />)
 
     expect(screen.getByText('User initials: NR')).toBeInTheDocument()
@@ -42,7 +42,7 @@ describe('Avatar', () => {
     expect(component).toHaveClass('ams-avatar extra')
   })
 
-  it('renders with a label consisting of no more than two, uppercase letters', () => {
+  it('renders the first two letters of the label in uppercase', () => {
     const { container } = render(<Avatar label="Design System" />)
 
     const component = container.querySelector(':only-child')
@@ -50,7 +50,7 @@ describe('Avatar', () => {
     expect(component).toHaveTextContent('DE')
   })
 
-  it('renders with default content and title', () => {
+  it('renders a default user icon and accessible name for an empty label', () => {
     const { container } = render(<Avatar label="" />)
 
     const component = screen.getByText('Gebruiker')
@@ -61,14 +61,14 @@ describe('Avatar', () => {
     expect(svg).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
   })
 
-  it('accepts a custom accessible name for the empty label', () => {
+  it('renders a custom userAccessibleName for an empty label', () => {
     render(<Avatar label="" userAccessibleName="User" />)
 
     expect(screen.getByText('User')).toBeInTheDocument()
     expect(screen.queryByText('Gebruiker')).not.toBeInTheDocument()
   })
 
-  it('renders with a profile picture', () => {
+  it('renders a profile picture from imageSrc', () => {
     const { container } = render(<Avatar imageSrc="image-source" label="RS" />)
 
     const component = screen.getByText('Initialen gebruiker: RS')
@@ -78,7 +78,7 @@ describe('Avatar', () => {
     expect(image).toBeVisible()
   })
 
-  it('shortens a label that is too long', () => {
+  it('shortens a long label', () => {
     const { container } = render(<Avatar label="ABC" />)
 
     const component = container.querySelector(':only-child')
@@ -87,7 +87,7 @@ describe('Avatar', () => {
   })
 
   avatarColors.map((color) =>
-    it(`renders with ${color} color`, () => {
+    it(`renders the class name for color ‘${color}’`, () => {
       const { container } = render(<Avatar color={color} label="AL" />)
 
       const component = container.querySelector(':only-child')
