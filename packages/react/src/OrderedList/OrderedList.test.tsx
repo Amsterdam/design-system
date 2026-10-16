@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { OrderedList } from './OrderedList'
 
 describe('OrderedList', () => {
-  it('renders an HTML ol element', () => {
+  it('renders', () => {
     const { container } = render(<OrderedList />)
 
     const list = container.querySelector('ol:only-child')
@@ -26,7 +26,7 @@ describe('OrderedList', () => {
     expect(component).toHaveClass('ams-ordered-list')
   })
 
-  it('renders a no markers class', () => {
+  it('renders the class name when markers is false', () => {
     render(<OrderedList markers={false} />)
 
     const component = screen.getByRole('list')
@@ -34,7 +34,7 @@ describe('OrderedList', () => {
     expect(component).toHaveClass('ams-ordered-list--no-markers')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     render(<OrderedList color="inverse" />)
 
     const component = screen.getByRole('list')
@@ -50,7 +50,7 @@ describe('OrderedList', () => {
     expect(component).toHaveClass('ams-ordered-list extra')
   })
 
-  it('renders its subcomponent', () => {
+  it('renders its subcomponents', () => {
     const listItems = ['Item 1', 'Item 2', 'Item 3']
 
     const { container } = render(
@@ -68,7 +68,7 @@ describe('OrderedList', () => {
     expect(items.length).toBe(3)
   })
 
-  it('renders the small size class', () => {
+  it('renders the class name for size ‘small’', () => {
     render(<OrderedList size="small" />)
 
     const component = screen.getByRole('list')
