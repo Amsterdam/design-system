@@ -29,7 +29,7 @@ describe('AmsterdamLogo', () => {
     expect(component).toHaveClass('ams-logo')
   })
 
-  it('renders with at least ‘emblem’ and ‘primary text’ paths', () => {
+  it('renders the emblem and the primary text', () => {
     render(<AmsterdamLogo />)
 
     const component = screen.getByRole('img')
@@ -38,7 +38,7 @@ describe('AmsterdamLogo', () => {
     expect(component.querySelector('.ams-logo__text-primary')).toBeInTheDocument()
   })
 
-  it('renders with height="2.5rem"', () => {
+  it('sets height ‘2.5rem’', () => {
     render(<AmsterdamLogo />)
 
     const component = screen.getByRole('img')
@@ -46,7 +46,7 @@ describe('AmsterdamLogo', () => {
     expect(component).toHaveAttribute('height', '2.5rem')
   })
 
-  it('does not render aria-hidden by default', () => {
+  it('does not set aria-hidden by default', () => {
     render(<AmsterdamLogo />)
 
     const component = screen.getByRole('img')
