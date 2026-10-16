@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Metadata } from './Metadata'
 
 describe('Metadata', () => {
-  it('renders an HTML p element', () => {
+  it('renders', () => {
     render(<Metadata />)
 
     const component = screen.getByRole('paragraph')
@@ -35,7 +35,7 @@ describe('Metadata', () => {
     expect(component).toHaveClass('ams-metadata extra')
   })
 
-  it('is a regular metadata line without specifying props', () => {
+  it('renders no size or color class name by default', () => {
     render(<Metadata />)
 
     const component = screen.getByRole('paragraph')
@@ -44,7 +44,7 @@ describe('Metadata', () => {
     expect(component).not.toHaveClass('ams-metadata--inverse')
   })
 
-  it('renders the small size class', () => {
+  it('renders the class name for size ‘small’', () => {
     render(<Metadata size="small" />)
 
     const component = screen.getByRole('paragraph')
@@ -52,7 +52,7 @@ describe('Metadata', () => {
     expect(component).toHaveClass('ams-metadata--small')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     render(<Metadata color="inverse" />)
 
     const component = screen.getByRole('paragraph')
@@ -60,7 +60,7 @@ describe('Metadata', () => {
     expect(component).toHaveClass('ams-metadata--inverse')
   })
 
-  it('reads as one line of text, separator included, without a stylesheet', () => {
+  it('reads as one line of text with its separator', () => {
     render(
       <Metadata>
         <time dateTime="2026-01-01">1 januari 2026</time>
@@ -75,7 +75,7 @@ describe('Metadata', () => {
     expect(component.textContent).toBe('1 januari 2026 – Belastingen, Wonen, WOZ')
   })
 
-  it('needs no separator for a single kind of metadata', () => {
+  it('renders no separator for a single item', () => {
     render(
       <Metadata>
         <time dateTime="2025-07-29">29 juli 2025</time>

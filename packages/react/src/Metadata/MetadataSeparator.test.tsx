@@ -35,7 +35,7 @@ describe('Metadata.Separator', () => {
     expect(component).toHaveClass('ams-metadata__separator extra')
   })
 
-  it('renders an en dash with a space on either side', () => {
+  it('renders an en dash between two spaces', () => {
     const { container } = render(<MetadataSeparator />)
 
     const component = container.querySelector(':only-child')
