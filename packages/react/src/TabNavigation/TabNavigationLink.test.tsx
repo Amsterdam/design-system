@@ -43,7 +43,7 @@ describe('TabNavigation.Link', () => {
     expect(component).toHaveClass('ams-tab-navigation__link extra')
   })
 
-  it('renders the href attribute', () => {
+  it('renders the href', () => {
     render(<TabNavigationLink href="/test" />)
 
     const component = screen.getByRole('link')
@@ -51,7 +51,7 @@ describe('TabNavigation.Link', () => {
     expect(component).toHaveAttribute('href', '/test')
   })
 
-  it('supports aria-current attribute', () => {
+  it('passes aria-current', () => {
     render(<TabNavigationLink aria-current="page" href="/" />)
 
     const component = screen.getByRole('link')
@@ -82,7 +82,7 @@ describe('TabNavigation.Link', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('does not render an icon by default', () => {
+  it('renders no icon by default', () => {
     const { container } = render(<TabNavigationLink href="/" />)
 
     const icon = container.querySelector('.ams-icon')
