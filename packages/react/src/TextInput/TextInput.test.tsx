@@ -36,7 +36,7 @@ describe('TextInput', () => {
     expect(component).toHaveClass('ams-text-input extra')
   })
 
-  it('should be working in a controlled state', async () => {
+  it('updates its value when controlled', async () => {
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
@@ -59,7 +59,7 @@ describe('TextInput', () => {
     expect(newComponentText).toBeInTheDocument()
   })
 
-  it('should not update the value when disabled', async () => {
+  it('does not change its value when disabled', async () => {
     render(<TextInput defaultValue="Hello" disabled />)
 
     const component = screen.getByRole('textbox')
@@ -80,7 +80,7 @@ describe('TextInput', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders bidirectional by default using `dir="auto"`', () => {
+  it('sets dir ‘auto’ by default', () => {
     render(<TextInput />)
 
     const component = screen.getByRole('textbox')
@@ -88,7 +88,7 @@ describe('TextInput', () => {
     expect(component).toHaveAttribute('dir', 'auto')
   })
 
-  it('renders left-to-right by using `dir="ltr"`', () => {
+  it('sets a custom dir', () => {
     render(<TextInput dir="ltr" />)
 
     const component = screen.getByRole('textbox')
@@ -96,7 +96,7 @@ describe('TextInput', () => {
     expect(component).toHaveAttribute('dir', 'ltr')
   })
 
-  describe('Invalid state', () => {
+  describe('invalid', () => {
     it('is not invalid by default', () => {
       render(<TextInput />)
 
@@ -105,7 +105,7 @@ describe('TextInput', () => {
       expect(component).not.toBeInvalid()
     })
 
-    it('can have an invalid state', () => {
+    it('is invalid when invalid', () => {
       render(<TextInput invalid />)
 
       const component = screen.getByRole('textbox')
@@ -115,7 +115,7 @@ describe('TextInput', () => {
       expect(component).toBeInvalid()
     })
 
-    it('omits non-essential invalid attributes when not invalid', () => {
+    it('omits aria-invalid when invalid is false', () => {
       render(<TextInput invalid={false} />)
 
       const component = screen.getByRole('textbox')
@@ -124,9 +124,9 @@ describe('TextInput', () => {
     })
   })
 
-  describe('Type', () => {
+  describe('type', () => {
     textInputTypes.map((type) =>
-      it(`sets the ‘${type}’ type`, () => {
+      it(`sets type ‘${type}’`, () => {
         render(<TextInput type={type} />)
 
         const component = screen.getByRole('textbox')
