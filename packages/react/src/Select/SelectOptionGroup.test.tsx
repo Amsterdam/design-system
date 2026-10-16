@@ -19,7 +19,7 @@ describe('Select.Group', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders an group role element with a text label', () => {
+  it('renders its label', () => {
     render(<Select.Group label="Options" />)
 
     const option = screen.getByRole('group', {
@@ -55,7 +55,7 @@ describe('Select.Group', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('can be disabled', () => {
+  it('is disabled when disabled', () => {
     render(<Select.Group disabled />)
 
     const component = screen.getByRole('group')

@@ -45,7 +45,7 @@ describe('Select', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders options', () => {
+  it('renders its options', () => {
     render(
       <Select>
         <Select.Option value="a">Option A</Select.Option>
@@ -62,7 +62,7 @@ describe('Select', () => {
     expect(select).toContain(option)
   })
 
-  it('can be disabled', () => {
+  it('is disabled when disabled', () => {
     render(<Select disabled />)
 
     const component = screen.getByRole('combobox')
@@ -70,7 +70,7 @@ describe('Select', () => {
     expect(component).toBeDisabled()
   })
 
-  describe('Invalid state', () => {
+  describe('invalid', () => {
     it('is not invalid by default', () => {
       render(<Select />)
 
@@ -79,7 +79,7 @@ describe('Select', () => {
       expect(component).not.toBeInvalid()
     })
 
-    it('can have an invalid state', () => {
+    it('is invalid when invalid', () => {
       render(<Select invalid />)
 
       const component = screen.getByRole('combobox')
@@ -88,7 +88,7 @@ describe('Select', () => {
       expect(component).toBeInvalid()
     })
 
-    it('omits non-essential invalid attributes when not invalid', () => {
+    it('omits aria-invalid when invalid is false', () => {
       render(<Select invalid={false} />)
 
       const component = screen.getByRole('combobox')
@@ -105,7 +105,7 @@ describe('Select', () => {
     expect(component).not.toBeRequired()
   })
 
-  it('omits the required attribute when not required', () => {
+  it('omits required when required is false', () => {
     render(<Select required={false} />)
 
     const component = screen.getByRole('combobox')

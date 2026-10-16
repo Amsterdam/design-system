@@ -19,7 +19,7 @@ describe('Select.Option', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders an option role element with a text label', () => {
+  it('renders its children as the label', () => {
     render(<Select.Option>Option</Select.Option>)
 
     const option = screen.getByRole('option', {
@@ -55,7 +55,7 @@ describe('Select.Option', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('can be disabled', () => {
+  it('is disabled when disabled', () => {
     render(<Select.Option disabled />)
 
     const component = screen.getByRole('option')
