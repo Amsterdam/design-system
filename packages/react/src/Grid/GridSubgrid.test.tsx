@@ -102,12 +102,14 @@ describe('Grid.Subgrid', () => {
     )
   })
 
-  it.each(gridGaps)('renders a class name for the %s vertical gap', (gap) => {
-    const { container } = render(<Grid.Subgrid gapVertical={gap} />)
+  gridGaps.forEach((gap) => {
+    it(`renders the class name for gapVertical ‘${gap}’`, () => {
+      const { container } = render(<Grid.Subgrid gapVertical={gap} />)
 
-    const component = container.querySelector(':only-child')
+      const component = container.querySelector(':only-child')
 
-    expect(component).toHaveClass(`ams-grid__subgrid--gap-vertical--${gap}`)
+      expect(component).toHaveClass(`ams-grid__subgrid--gap-vertical--${gap}`)
+    })
   })
 
   gridSubgridTags.forEach((tag) => {
