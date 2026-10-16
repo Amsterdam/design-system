@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { Icon, iconSizes } from './Icon'
 
 describe('Icon', () => {
-  it('renders a span element', () => {
+  it('renders', () => {
     const { container } = render(<Icon svg={WarningIcon} />)
 
     const icon = container.querySelector('span:only-child')
@@ -19,7 +19,7 @@ describe('Icon', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders with a React node for the svg prop', () => {
+  it('renders a ReactNode in svg', () => {
     const { container } = render(<Icon svg={<WarningIcon />} />)
 
     const icon = container.querySelector('span:only-child')
@@ -27,7 +27,7 @@ describe('Icon', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders with a zero-argument function for the svg prop', () => {
+  it('renders a function without arguments in svg', () => {
     const { container } = render(<Icon svg={() => <WarningIcon />} />)
 
     const icon = container.querySelector(':only-child svg')
@@ -35,7 +35,7 @@ describe('Icon', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders with a props-accepting function for the svg prop', () => {
+  it('renders a function with props in svg', () => {
     const { container } = render(<Icon svg={(props) => <WarningIcon {...props} />} />)
 
     const icon = container.querySelector(':only-child svg')
@@ -51,7 +51,7 @@ describe('Icon', () => {
     expect(icon).toHaveClass('ams-icon')
   })
 
-  it('renders an svg child', () => {
+  it('renders an svg element', () => {
     const { container } = render(<Icon svg={WarningIcon} />)
 
     const svg = container.querySelector(':only-child svg')
@@ -60,7 +60,7 @@ describe('Icon', () => {
   })
 
   iconSizes.forEach((size) => {
-    it(`renders the correct class name for a ‘${size}’ icon`, () => {
+    it(`renders the class name for size ‘${size}’`, () => {
       const { container } = render(<Icon size={size} svg={WarningIcon} />)
 
       const icon = container.querySelector(':only-child')
@@ -69,7 +69,7 @@ describe('Icon', () => {
     })
   })
 
-  it('renders the right square class', () => {
+  it('renders the class name for square', () => {
     const { container } = render(<Icon square svg={WarningIcon} />)
 
     const icon = container.querySelector('span:only-child')
@@ -77,7 +77,7 @@ describe('Icon', () => {
     expect(icon).toHaveClass('ams-icon--square')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     const { container } = render(<Icon color="inverse" svg={WarningIcon} />)
 
     const icon = container.querySelector('span:only-child')
@@ -103,7 +103,7 @@ describe('Icon', () => {
     expect(ref.current).toBe(icon)
   })
 
-  it('renders the data-directional attribute for a directional icon', () => {
+  it('renders data-directional for a directional icon', () => {
     const { container } = render(<Icon svg={ArrowBackwardIcon} />)
 
     const svg = container.querySelector(':only-child svg')
@@ -111,7 +111,7 @@ describe('Icon', () => {
     expect(svg).toHaveAttribute('data-directional', 'true')
   })
 
-  it('does not render the data-directional attribute for a non-directional icon', () => {
+  it('does not render data-directional for a non-directional icon', () => {
     const { container } = render(<Icon svg={WarningIcon} />)
 
     const svg = container.querySelector(':only-child svg')
