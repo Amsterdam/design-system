@@ -35,7 +35,7 @@ describe('IconButton', () => {
     expect(component).toHaveClass('ams-icon-button extra')
   })
 
-  it('renders an accessible label', () => {
+  it('renders label as its accessible name', () => {
     render(<IconButton className="extra" label="Test" />)
 
     const component = screen.getByRole('button', { name: 'Test' })
@@ -43,7 +43,7 @@ describe('IconButton', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the class name for contrast color', () => {
+  it('renders the class name for color ‘contrast’', () => {
     render(<IconButton color="contrast" label="Test" />)
 
     const component = screen.getByRole('button')
@@ -51,7 +51,7 @@ describe('IconButton', () => {
     expect(component).toHaveClass('ams-icon-button--contrast')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     render(<IconButton color="inverse" label="Test" />)
 
     const component = screen.getByRole('button')
