@@ -36,7 +36,7 @@ describe('Tabs.Button', () => {
     expect(component).toHaveClass('ams-tabs__button extra')
   })
 
-  it('renders a label', () => {
+  it('renders its label', () => {
     render(<TabsButton aria-controls="one">Label</TabsButton>)
 
     const component = screen.getByRole('tab', { name: 'Label' })
@@ -44,7 +44,7 @@ describe('Tabs.Button', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the correct id based on the tabs prop', () => {
+  it('derives its id from tab', () => {
     const { container } = render(<TabsButton aria-controls="one" />)
 
     const component = container.querySelector('#button-one')
@@ -52,7 +52,7 @@ describe('Tabs.Button', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('should associate the button with the correct tab', () => {
+  it('links the button to its panel with aria-controls', () => {
     render(<TabsButton aria-controls="one" />)
 
     const component = screen.getByRole('tab')
@@ -60,7 +60,7 @@ describe('Tabs.Button', () => {
     expect(component).toHaveAttribute('aria-controls', 'one')
   })
 
-  it('does not call updateTab if event.preventDefault is invoked', async () => {
+  it('does not select its tab when onClick calls preventDefault', async () => {
     const user = userEvent.setup()
     const mockUpdateTab = vi.fn()
 

@@ -55,7 +55,7 @@ describe('Tabs.Panel', () => {
     expect(component).toHaveClass('ams-tabs__panel extra')
   })
 
-  it('renders the correct id based on the tabs prop', () => {
+  it('derives its id from tab', () => {
     render(
       <Tabs>
         <Tabs.List>
@@ -70,7 +70,7 @@ describe('Tabs.Panel', () => {
     expect(component).toHaveAttribute('id', 'one')
   })
 
-  it('should associate the tab with the correct button', () => {
+  it('labels the panel with its button with aria-labelledby', () => {
     render(
       <Tabs>
         <Tabs.List>
