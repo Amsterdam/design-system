@@ -35,7 +35,7 @@ describe('Card.Heading', () => {
     expect(component).toHaveClass('ams-card__heading extra')
   })
 
-  it('renders the correct size level class', () => {
+  it('renders the class name for size ‘level-1’', () => {
     render(
       <CardHeading level={3} size="level-1">
         Size level 1

@@ -35,7 +35,7 @@ describe('Card.Image', () => {
     expect(component).toHaveClass('ams-card__image extra')
   })
 
-  it('renders a design system Image class name', () => {
+  it('renders the Image class name', () => {
     render(<CardImage alt="" />)
 
     const component = screen.getByRole('presentation')
@@ -43,7 +43,7 @@ describe('Card.Image', () => {
     expect(component).toHaveClass('ams-image')
   })
 
-  it('renders the class name for the aspect ratio of the image', () => {
+  it('renders the class name for aspectRatio', () => {
     render(<CardImage alt="" aspectRatio="3:4" />)
 
     const component = screen.getByRole('presentation')
@@ -51,7 +51,7 @@ describe('Card.Image', () => {
     expect(component).toHaveClass('ams-card__image ams-aspect-ratio-3-4')
   })
 
-  it('fits the image inside the area when fit is set to contain', () => {
+  it('renders the class name for fit ‘contain’', () => {
     render(<CardImage alt="" fit="contain" />)
 
     const component = screen.getByRole('presentation')
@@ -59,7 +59,7 @@ describe('Card.Image', () => {
     expect(component).toHaveClass('ams-image--contain')
   })
 
-  it('crops the image by default', () => {
+  it('renders the class name for fit ‘cover’ by default', () => {
     render(<CardImage alt="" />)
 
     const component = screen.getByRole('presentation')
