@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Paragraph } from './Paragraph'
 
 describe('Paragraph', () => {
-  it('renders an HTML p element', () => {
+  it('renders', () => {
     render(<Paragraph />)
 
     const paragraph = screen.getByRole('paragraph')
@@ -18,7 +18,7 @@ describe('Paragraph', () => {
     expect(paragraph).toBeInTheDocument()
   })
 
-  it('renders a block element', () => {
+  it('displays as a block', () => {
     render(<Paragraph />)
 
     const paragraph = screen.getByRole('paragraph')
@@ -34,7 +34,7 @@ describe('Paragraph', () => {
     expect(paragraph).toHaveClass('ams-paragraph')
   })
 
-  it('renders rich text content', () => {
+  it('renders inline markup in its children', () => {
     render(
       <Paragraph>
         Hello, <strong>world</strong>
@@ -47,7 +47,7 @@ describe('Paragraph', () => {
     expect(strong).toBeInTheDocument()
   })
 
-  it('is a default paragraph without specifying props', () => {
+  it('renders no size class name by default', () => {
     render(<Paragraph />)
 
     const paragraph = screen.getByRole('paragraph')
@@ -56,7 +56,7 @@ describe('Paragraph', () => {
     expect(paragraph).not.toHaveClass('ams-paragraph--small')
   })
 
-  it('renders the large size class', () => {
+  it('renders the class name for size ‘large’', () => {
     render(<Paragraph size="large">Large paragraph</Paragraph>)
 
     const paragraph = screen.getByRole('paragraph')
@@ -64,7 +64,7 @@ describe('Paragraph', () => {
     expect(paragraph).toHaveClass('ams-paragraph--large')
   })
 
-  it('renders a <b> element for a large paragraph', () => {
+  it('wraps its children in a b element for size ‘large’', () => {
     render(<Paragraph size="large">Large text</Paragraph>)
 
     const paragraph = screen.getByRole('paragraph')
@@ -74,7 +74,7 @@ describe('Paragraph', () => {
     expect(bold).toHaveClass('ams-paragraph__b')
   })
 
-  it('renders the small size class', () => {
+  it('renders the class name for size ‘small’', () => {
     render(<Paragraph size="small">Small paragraph</Paragraph>)
 
     const paragraph = screen.getByRole('paragraph')
@@ -82,7 +82,7 @@ describe('Paragraph', () => {
     expect(paragraph).toHaveClass('ams-paragraph--small')
   })
 
-  it('renders a <small> element for a small paragraph', () => {
+  it('wraps its children in a small element for size ‘small’', () => {
     render(<Paragraph size="small">Small text</Paragraph>)
 
     const paragraph = screen.getByRole('paragraph')
@@ -92,7 +92,7 @@ describe('Paragraph', () => {
     expect(small).toHaveClass('ams-paragraph__small')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     render(<Paragraph color="inverse">Paragraph</Paragraph>)
 
     const paragraph = screen.getByRole('paragraph')
