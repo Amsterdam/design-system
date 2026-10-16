@@ -11,7 +11,7 @@ import { LinkItem } from './LinkItem'
 describe('LinkItem', () => {
   const linkTemplate = (page: number) => `#?pagina=${page}`
 
-  it('renders nothing when linkComponent is not provided', () => {
+  it('renders nothing without linkComponent', () => {
     const { container } = render(<LinkItem currentPage={1} linkTemplate={linkTemplate} pageNumber={1} />)
 
     expect(container).toBeEmptyDOMElement()
