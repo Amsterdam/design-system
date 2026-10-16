@@ -69,7 +69,7 @@ describe('DescriptionList.Section', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('warns that Description List Section has been renamed', () => {
+  it('warns that Description List Section is deprecated', () => {
     render(<DescriptionList.Section>Test</DescriptionList.Section>)
 
     expect(warn).toHaveBeenCalledTimes(1)
@@ -77,7 +77,7 @@ describe('DescriptionList.Section', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Use `DescriptionList.Item` instead.'))
   })
 
-  it('does not warn again on rerender', () => {
+  it('warns only once across rerenders', () => {
     const { rerender } = render(<DescriptionList.Section>Test</DescriptionList.Section>)
 
     warn.mockClear()

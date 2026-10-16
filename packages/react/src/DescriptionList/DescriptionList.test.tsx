@@ -36,7 +36,7 @@ describe('DescriptionList', () => {
   })
 
   descriptionListTermsWidths.map((width) =>
-    it(`renders the class name for the ‘${width}’ terms column width`, () => {
+    it(`renders the class name for termsWidth ‘${width}’`, () => {
       const { container } = render(<DescriptionList termsWidth={width} />)
 
       const component = container.querySelector(':only-child')
@@ -55,7 +55,7 @@ describe('DescriptionList', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     const { container } = render(<DescriptionList color="inverse" />)
 
     const component = container.querySelector(':only-child')
