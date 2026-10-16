@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 import { Link } from './Link'
 
 describe('Link', () => {
-  it('renders with href attribute', () => {
+  it('renders the href', () => {
     render(<Link href="#" />)
 
     const component = screen.getByRole('link')
@@ -37,7 +37,7 @@ describe('Link', () => {
     expect(component).toHaveClass('ams-link extra')
   })
 
-  it('renders the class name for contrast color', () => {
+  it('renders the class name for color ‘contrast’', () => {
     render(<Link color="contrast" href="#" />)
 
     const component = screen.getByRole('link')
@@ -45,7 +45,7 @@ describe('Link', () => {
     expect(component).toHaveClass('ams-link ams-link--contrast')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     render(<Link color="inverse" href="#" />)
 
     const component = screen.getByRole('link')
