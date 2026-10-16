@@ -14,7 +14,7 @@ import { StandaloneLink } from './StandaloneLink'
 const TestIcon = (props: SVGProps<SVGSVGElement>) => <svg {...props} className="test-class" />
 
 describe('StandaloneLink', () => {
-  it('renders with href attribute', () => {
+  it('renders the href', () => {
     render(<StandaloneLink href="#" />)
 
     const component = screen.getByRole('link')
@@ -48,7 +48,7 @@ describe('StandaloneLink', () => {
     expect(icon).toHaveClass('test-class')
   })
 
-  it('renders the class name for contrast color', () => {
+  it('renders the class name for color ‘contrast’', () => {
     render(<StandaloneLink color="contrast" href="#" />)
 
     const component = screen.getByRole('link')
@@ -56,7 +56,7 @@ describe('StandaloneLink', () => {
     expect(component).toHaveClass('ams-standalone-link ams-standalone-link--contrast')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     render(<StandaloneLink color="inverse" href="#" />)
 
     const component = screen.getByRole('link')
