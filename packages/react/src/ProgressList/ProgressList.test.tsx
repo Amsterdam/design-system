@@ -30,7 +30,7 @@ describe('ProgressList', () => {
   })
 
   progressListHeadingLevels.forEach((level) => {
-    it(`adds the class for heading level ${level}`, () => {
+    it(`renders the class name for headingLevel ${level}`, () => {
       render(<ProgressList headingLevel={level} />)
 
       const list = screen.getByRole('list')
@@ -38,7 +38,7 @@ describe('ProgressList', () => {
       expect(list).toHaveClass(`ams-progress-list--heading-${level}`)
     })
 
-    it(`renders the heading with level ${level}`, () => {
+    it(`renders its step headings at level ${level}`, () => {
       render(
         <ProgressList headingLevel={level}>
           <ProgressList.Step heading={`Heading ${level}`} />
@@ -69,7 +69,7 @@ describe('ProgressList', () => {
     expect(ref.current).toBe(list)
   })
 
-  it('supports composition using subcomponents', () => {
+  it('renders its subcomponents', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step hasSubsteps heading="Step">
@@ -107,7 +107,7 @@ describe('ProgressList', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
-  it('does not handle keyboard navigation by default', () => {
+  it('ignores arrow keys by default', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="one">Content</ProgressList.Step>
@@ -143,7 +143,7 @@ describe('ProgressList', () => {
   })
 
   describe('when collapsible', () => {
-    it('sets focus on step buttons when using arrow keys', async () => {
+    it('moves focus between the step buttons with the arrow keys', async () => {
       const user = userEvent.setup()
 
       render(

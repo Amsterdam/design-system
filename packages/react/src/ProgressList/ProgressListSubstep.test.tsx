@@ -51,7 +51,7 @@ describe('ProgressList.Substep', () => {
     expect(substep).toHaveClass('ams-progress-list-substeps__step extra')
   })
 
-  it('renders the current status class name', () => {
+  it('renders the class name for status ‘current’', () => {
     render(<ProgressList.Substep status="current">Content</ProgressList.Substep>)
 
     const substep = screen.getByRole('listitem')
@@ -59,7 +59,7 @@ describe('ProgressList.Substep', () => {
     expect(substep).toHaveClass('ams-progress-list-substeps__step--current')
   })
 
-  it('renders the completed status class name', () => {
+  it('renders the class name for status ‘completed’', () => {
     render(<ProgressList.Substep status="completed">Content</ProgressList.Substep>)
 
     const substep = screen.getByRole('listitem')
@@ -67,7 +67,7 @@ describe('ProgressList.Substep', () => {
     expect(substep).toHaveClass('ams-progress-list-substeps__step--completed')
   })
 
-  it('renders aria-current attribute when status is current', () => {
+  it('sets aria-current for status ‘current’', () => {
     render(<ProgressList.Substep status="current">Content</ProgressList.Substep>)
 
     const substep = screen.getByRole('listitem')
@@ -75,7 +75,7 @@ describe('ProgressList.Substep', () => {
     expect(substep).toHaveAttribute('aria-current', 'step')
   })
 
-  it('does not render aria-current attribute when status is completed', () => {
+  it('does not set aria-current for status ‘completed’', () => {
     render(<ProgressList.Substep status="completed">Content</ProgressList.Substep>)
 
     const substep = screen.getByRole('listitem')
