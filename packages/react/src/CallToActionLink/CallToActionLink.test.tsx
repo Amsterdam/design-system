@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 import { CallToActionLink } from './CallToActionLink'
 
 describe('CallToActionLink', () => {
-  it('renders with href attribute', () => {
+  it('renders the href', () => {
     render(<CallToActionLink href="#" />)
 
     const component = screen.getByRole('link')
