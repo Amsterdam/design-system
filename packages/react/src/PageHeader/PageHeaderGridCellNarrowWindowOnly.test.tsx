@@ -19,7 +19,7 @@ describe('PageHeader.GridCellNarrowWindowOnly', () => {
     expect(component).not.toBeVisible() // The component is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders a Grid.Cell', () => {
+  it('renders the Grid.Cell class name', () => {
     const { container } = render(<PageHeaderGridCellNarrowWindowOnly />)
 
     const component = container.querySelector(':only-child')

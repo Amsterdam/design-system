@@ -42,7 +42,7 @@ describe('PageHeader.MenuLink', () => {
     expect(component).toHaveClass('ams-page-header__menu-link extra')
   })
 
-  it('renders the href attribute', () => {
+  it('renders the href', () => {
     render(<PageHeaderMenuLink href="/" />)
 
     const component = screen.getByRole('link')
@@ -50,7 +50,7 @@ describe('PageHeader.MenuLink', () => {
     expect(component).toHaveAttribute('href', '/')
   })
 
-  it('renders the ‘fixed’ prop classname', () => {
+  it('renders the class name when fixed', () => {
     render(<PageHeaderMenuLink fixed href="/" />)
 
     const component = screen.getByRole('listitem')
