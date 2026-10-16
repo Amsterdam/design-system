@@ -45,7 +45,7 @@ describe('Page', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the with-menu class when withMenu is true', () => {
+  it('renders the class name when withMenu', () => {
     const { container } = render(<Page withMenu />)
 
     const component = container.querySelector(':only-child')
