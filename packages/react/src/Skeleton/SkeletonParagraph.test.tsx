@@ -51,7 +51,7 @@ describe('Skeleton.Paragraph', () => {
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(3)
   })
 
-  it('renders the requested number of lines', () => {
+  it('renders the number of lines in lines', () => {
     const { container } = render(<SkeletonParagraph lines={5} />)
 
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(5)

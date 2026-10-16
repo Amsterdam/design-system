@@ -48,7 +48,7 @@ describe('Skeleton.Image', () => {
   })
 
   aspectRatioOptions.forEach((aspectRatio) => {
-    it(`renders the class name for the ${aspectRatio} aspect ratio`, () => {
+    it(`renders the class name for aspectRatio ‘${aspectRatio}’`, () => {
       const { container } = render(<SkeletonImage aspectRatio={aspectRatio} />)
 
       const component = container.querySelector(':only-child')

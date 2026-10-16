@@ -47,7 +47,7 @@ describe('Skeleton', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('is hidden from assistive technologies by default', () => {
+  it('is hidden from assistive technologies', () => {
     const { container } = render(<Skeleton />)
 
     const component = container.querySelector(':only-child')
@@ -55,7 +55,7 @@ describe('Skeleton', () => {
     expect(component).toHaveAttribute('aria-hidden', 'true')
   })
 
-  it('stays hidden from assistive technologies even when a value slips in through untyped props', () => {
+  it('stays hidden from assistive technologies when aria-hidden is false', () => {
     // `aria-hidden` is omitted from the props, so cast to reach the element the way an untyped consumer could.
     const { container } = render(<Skeleton {...({ 'aria-hidden': false } as ComponentProps<'div'>)} />)
 
@@ -64,7 +64,7 @@ describe('Skeleton', () => {
     expect(component).toHaveAttribute('aria-hidden', 'true')
   })
 
-  it('composes its subcomponents', () => {
+  it('renders its subcomponents', () => {
     const { container } = render(
       <Skeleton>
         <Skeleton.Image />

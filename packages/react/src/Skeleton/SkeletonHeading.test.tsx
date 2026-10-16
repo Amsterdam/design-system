@@ -51,7 +51,7 @@ describe('Skeleton.Heading', () => {
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(1)
   })
 
-  it('renders the requested number of lines', () => {
+  it('renders the number of lines in lines', () => {
     const { container } = render(<SkeletonHeading lines={3} />)
 
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(3)

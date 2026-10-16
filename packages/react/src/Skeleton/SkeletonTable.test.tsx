@@ -45,7 +45,7 @@ describe('Skeleton.Table', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the requested rows and columns', () => {
+  it('renders the number of rows and columns in rows and columns', () => {
     const { container } = render(<SkeletonTable columns={4} rows={2} />)
 
     expect(container.querySelectorAll('.ams-skeleton__table-row')).toHaveLength(2)
