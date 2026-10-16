@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { SearchField } from './SearchField'
 
 describe('SearchField.Button', () => {
-  it('renders a submit button', () => {
+  it('renders', () => {
     render(<SearchField.Button>Click me!</SearchField.Button>)
 
     const button = screen.getByRole('button', {
@@ -30,7 +30,7 @@ describe('SearchField.Button', () => {
     expect(button).toHaveTextContent('Zoeken')
   })
 
-  it('renders the primary variant of the Button component', () => {
+  it('renders the Button class names for variant ‘primary’', () => {
     render(<SearchField.Button>Click me!</SearchField.Button>)
 
     const button = screen.getByRole('button', {

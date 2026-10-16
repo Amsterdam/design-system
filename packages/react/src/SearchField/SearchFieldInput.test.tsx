@@ -36,7 +36,7 @@ describe('SearchField.Input', () => {
     expect(component).toHaveClass('ams-search-field__input extra')
   })
 
-  it('supports a custom label', () => {
+  it('renders a custom label', () => {
     render(<SearchFieldInput label="Test label" />)
 
     const component = screen.getByRole('searchbox', { name: 'Test label' })
@@ -45,7 +45,7 @@ describe('SearchField.Input', () => {
     expect(component).toBeVisible()
   })
 
-  it('should be working in a controlled state', async () => {
+  it('updates its value when controlled', async () => {
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
@@ -78,7 +78,7 @@ describe('SearchField.Input', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders bidirectional by default using `dir="auto"`', () => {
+  it('sets dir ‘auto’ by default', () => {
     render(<SearchFieldInput />)
 
     const component = screen.getByRole('searchbox', { name: 'Zoeken' })
@@ -86,7 +86,7 @@ describe('SearchField.Input', () => {
     expect(component).toHaveAttribute('dir', 'auto')
   })
 
-  it('renders left-to-right by using `dir="ltr"`', () => {
+  it('sets a custom dir', () => {
     render(<SearchFieldInput dir="ltr" />)
 
     const component = screen.getByRole('searchbox', { name: 'Zoeken' })
