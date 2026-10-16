@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Blockquote } from './Blockquote'
 
 describe('Blockquote', () => {
-  it('renders a blockquote HTML element', () => {
+  it('renders', () => {
     render(<Blockquote />)
 
     const quote = screen.getByRole('blockquote')
@@ -19,7 +19,7 @@ describe('Blockquote', () => {
     expect(quote).toBeVisible()
   })
 
-  it('renders its content', () => {
+  it('renders its children', () => {
     render(<Blockquote>Quote</Blockquote>)
 
     const quote = screen.getByText('Quote')
@@ -44,7 +44,7 @@ describe('Blockquote', () => {
     expect(quote).toHaveClass('ams-blockquote extra')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     render(<Blockquote color="inverse" />)
 
     const quote = screen.getByRole('blockquote')
