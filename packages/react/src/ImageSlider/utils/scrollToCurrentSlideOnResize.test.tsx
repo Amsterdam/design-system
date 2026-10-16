@@ -35,7 +35,7 @@ describe('scrollToCurrentSlideOnResize', () => {
     expect(scrollToSlide).toHaveBeenCalledWith(0, ref)
   })
 
-  it('does not call scrollToSlide if scrollerRef.current is null', () => {
+  it('does not call scrollToSlide when scrollerRef.current is null', () => {
     const scrollToSlide = vi.fn()
 
     vi.mocked(scrollUtils.scrollToSlide).mockImplementation(scrollToSlide)
@@ -47,7 +47,7 @@ describe('scrollToCurrentSlideOnResize', () => {
     expect(scrollToSlide).not.toHaveBeenCalled()
   })
 
-  it('does not call scrollToSlide if currentSlideElement is null', () => {
+  it('does not call scrollToSlide when currentSlideElement is null', () => {
     const scrollToSlide = vi.fn()
 
     vi.mocked(scrollUtils.scrollToSlide).mockImplementation(scrollToSlide)

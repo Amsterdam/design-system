@@ -45,7 +45,7 @@ describe('ImageSliderThumbnails', () => {
     expect(component).toHaveClass('ams-image-slider__thumbnails')
   })
 
-  it('calls scrollToSlide on ArrowRight keydown', async () => {
+  it('calls scrollToSlide on ArrowRight', async () => {
     const scrollToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -62,7 +62,7 @@ describe('ImageSliderThumbnails', () => {
     expect(scrollToSlide).toHaveBeenCalledWith(1)
   })
 
-  it('does not call scrollToSlide on ArrowRight keydown when at end', async () => {
+  it('does not call scrollToSlide on ArrowRight at the last thumbnail', async () => {
     const scrollToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -81,7 +81,7 @@ describe('ImageSliderThumbnails', () => {
     expect(scrollToSlide).not.toHaveBeenCalled()
   })
 
-  it('calls scrollToSlide on ArrowLeft keydown', async () => {
+  it('calls scrollToSlide on ArrowLeft', async () => {
     const scrollToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -100,7 +100,7 @@ describe('ImageSliderThumbnails', () => {
     expect(scrollToSlide).toHaveBeenCalledWith(0)
   })
 
-  it('does not call scrollToSlide on ArrowLeft keydown when at start', async () => {
+  it('does not call scrollToSlide on ArrowLeft at the first thumbnail', async () => {
     const scrollToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -119,7 +119,7 @@ describe('ImageSliderThumbnails', () => {
     expect(scrollToSlide).not.toHaveBeenCalled()
   })
 
-  it('calls scrollToSlide on thumbnail click', async () => {
+  it('calls scrollToSlide when a thumbnail is clicked', async () => {
     const scrollToSlide = vi.fn()
 
     const user = userEvent.setup()

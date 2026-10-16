@@ -91,7 +91,7 @@ describe('ImageSlider', () => {
     expect(controls).not.toBeInTheDocument()
   })
 
-  it('renders controls when the controls prop is true', () => {
+  it('renders controls when controls', () => {
     const { container } = render(<ImageSlider controls images={images} />)
 
     const controls = container.querySelector('.ams-image-slider__controls')
@@ -115,7 +115,7 @@ describe('ImageSlider', () => {
     expect(thirdImage.src).toBe('https://picsum.photos/id/153/320/180')
   })
 
-  it('scrolls to the next image when clicking the next button', async () => {
+  it('scrolls to the next image when the next button is clicked', async () => {
     const user = userEvent.setup()
 
     const { getByRole } = render(<ImageSlider controls images={images} />)
@@ -135,7 +135,7 @@ describe('ImageSlider', () => {
     expect(scrollIntoView).toHaveBeenCalledTimes(2)
   })
 
-  it('renders custom labels for next and previous buttons', () => {
+  it('renders custom nextLabel and previousLabel', () => {
     const { getByRole } = render(
       <ImageSlider controls images={images} nextLabel="Next image" previousLabel="Previous image" />,
     )
@@ -153,13 +153,13 @@ describe('ImageSlider', () => {
     expect(container.querySelector('.ams-image-slider__thumbnails')).toBeInTheDocument()
   })
 
-  it('does not render anything if there are no images', () => {
+  it('renders nothing without images', () => {
     const { container } = render(<ImageSlider images={[]} />)
 
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('calls scrollToSlide when a thumbnail is clicked', async () => {
+  it('scrolls to the matching slide when a thumbnail is clicked', async () => {
     scrollIntoView.mockClear()
     const user = userEvent.setup()
 
@@ -174,7 +174,7 @@ describe('ImageSlider', () => {
     expect(scrollIntoView).toHaveBeenCalledTimes(scrollIntoViewCallCountAfterRender + 1)
   })
 
-  it('fires the IntersectionObserver callback and enables the previous button', async () => {
+  it('enables the previous button when a later slide becomes visible', async () => {
     let observerCallback: ((entries: IntersectionObserverEntry[]) => void) | undefined
 
     const originalIntersectionObserver = window.IntersectionObserver
@@ -213,7 +213,7 @@ describe('ImageSlider', () => {
     }
   })
 
-  it('calls scrollToCurrentSlideOnResize after a window resize event', () => {
+  it('scrolls to the current slide when the window is resized', () => {
     vi.useFakeTimers()
     try {
       render(<ImageSlider images={images} />)
