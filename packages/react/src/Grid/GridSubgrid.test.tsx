@@ -37,7 +37,7 @@ describe('Grid.Subgrid', () => {
     expect(component).toHaveClass('ams-grid__subgrid extra')
   })
 
-  it('renders no class names for undefined values for span, start, rowSpan and rowStart', () => {
+  it('renders no column or row class names by default', () => {
     const { container } = render(<Grid.Subgrid />)
 
     expect(container.querySelector('[class*="ams-grid__subgrid--span"]')).not.toBeInTheDocument()
@@ -46,7 +46,7 @@ describe('Grid.Subgrid', () => {
     expect(container.querySelector('[class*="ams-grid__subgrid--row-start"]')).not.toBeInTheDocument()
   })
 
-  it('renders class names for single number values for span and start', () => {
+  it('renders the class names for a number span and start', () => {
     const { container } = render(<Grid.Subgrid span={9} start={4} />)
 
     const component = container.querySelector(':only-child')
@@ -54,7 +54,7 @@ describe('Grid.Subgrid', () => {
     expect(component).toHaveClass('ams-grid__subgrid--span-9 ams-grid__subgrid--start-4')
   })
 
-  it('renders class names for objects for span and start', () => {
+  it('renders the class names for an object span and start', () => {
     const { container } = render(
       <Grid.Subgrid span={{ narrow: 4, medium: 6, wide: 9 }} start={{ narrow: 1, medium: 3, wide: 4 }} />,
     )
@@ -66,7 +66,7 @@ describe('Grid.Subgrid', () => {
     )
   })
 
-  it('renders a class name for a span of all columns', () => {
+  it('renders the class name for span ‘all’', () => {
     const { container } = render(<Grid.Subgrid span="all" />)
 
     const component = container.querySelector(':only-child')
@@ -74,7 +74,7 @@ describe('Grid.Subgrid', () => {
     expect(component).toHaveClass('ams-grid__subgrid--span-all')
   })
 
-  it('renders a class name for a row span', () => {
+  it('renders the class name for a number rowSpan', () => {
     const { container } = render(<Grid.Subgrid rowSpan={2} />)
 
     const component = container.querySelector(':only-child')
@@ -82,7 +82,7 @@ describe('Grid.Subgrid', () => {
     expect(component).toHaveClass('ams-grid__subgrid--row-span-2')
   })
 
-  it('renders a class name for a single number value for rowStart', () => {
+  it('renders the class name for a number rowStart', () => {
     const { container } = render(<Grid.Subgrid rowStart={2} />)
 
     const component = container.querySelector(':only-child')
@@ -90,7 +90,7 @@ describe('Grid.Subgrid', () => {
     expect(component).toHaveClass('ams-grid__subgrid--row-start-2')
   })
 
-  it('renders class names for objects for rowSpan and rowStart', () => {
+  it('renders the class names for an object rowSpan and rowStart', () => {
     const { container } = render(
       <Grid.Subgrid rowSpan={{ narrow: 1, medium: 2, wide: 3 }} rowStart={{ narrow: 2, medium: 3, wide: 4 }} />,
     )
@@ -111,7 +111,7 @@ describe('Grid.Subgrid', () => {
   })
 
   gridSubgridTags.forEach((tag) => {
-    it(`renders with a custom ${tag} tag`, () => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(
         <Grid.Subgrid aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />,
       )
