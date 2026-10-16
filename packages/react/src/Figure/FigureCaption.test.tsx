@@ -27,7 +27,7 @@ describe('Figure.Caption', () => {
     expect(component).toHaveClass('ams-figure__caption')
   })
 
-  it('renders the class name for inverse color', () => {
+  it('renders the class name for color ‘inverse’', () => {
     const { container } = render(<FigureCaption color="inverse">Caption</FigureCaption>)
 
     const component = container.querySelector(':only-child')
