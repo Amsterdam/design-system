@@ -55,7 +55,7 @@ describe('Table', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('wraps the table in a keyboard-focusable group so it can be scrolled horizontally', () => {
+  it('wraps the table in a focusable group for horizontal scrolling', () => {
     render(<Table />)
 
     const group = screen.getByRole('group')

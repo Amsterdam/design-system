@@ -30,7 +30,7 @@ describe('Table.HeaderCell', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a rowheader when you specify it', () => {
+  it('renders a rowheader for scope ‘row’', () => {
     render(
       <Table>
         <TableHeader>
@@ -107,7 +107,7 @@ describe('Table.HeaderCell', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders an alignment modifier class when align is set', () => {
+  it('renders the class name for align', () => {
     render(
       <Table>
         <TableHeader>

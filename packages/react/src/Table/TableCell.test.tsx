@@ -90,7 +90,7 @@ describe('Table.Cell', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders an alignment modifier class when align is set', () => {
+  it('renders the class name for align', () => {
     render(
       <Table>
         <TableBody>
