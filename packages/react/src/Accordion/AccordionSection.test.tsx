@@ -13,7 +13,7 @@ describe('Accordion.Section', () => {
   const testLabel = 'Test title'
   const testContent = 'Test content'
 
-  it('renders an accordion section', () => {
+  it('renders', () => {
     const { container } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const accordionSection = container.querySelector('.ams-accordion__section')
@@ -22,7 +22,7 @@ describe('Accordion.Section', () => {
     expect(accordionSection).toBeVisible()
   })
 
-  it('renders the accordion section BEM class names', () => {
+  it('renders the design system class names for the button and the panel', () => {
     const { container } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const button = screen.getByRole('button', {
@@ -34,7 +34,7 @@ describe('Accordion.Section', () => {
     expect(section).toBeInTheDocument()
   })
 
-  it('adds and removes --expanded class when the button is clicked', () => {
+  it('toggles the expanded class name when the button is clicked', () => {
     const { getByText } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const button = screen.getByRole('button', {
@@ -53,7 +53,7 @@ describe('Accordion.Section', () => {
     expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
   })
 
-  it('calls onToggle with the new expanded state when the button is clicked', () => {
+  it('calls onToggle with the new state when the button is clicked', () => {
     const onToggle = vi.fn()
 
     render(
@@ -74,7 +74,7 @@ describe('Accordion.Section', () => {
     expect(onToggle).toHaveBeenLastCalledWith(false)
   })
 
-  it('does not throw when onToggle is not provided', () => {
+  it('does not throw without onToggle', () => {
     render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const button = screen.getByRole('button', { name: testLabel })
@@ -82,7 +82,7 @@ describe('Accordion.Section', () => {
     expect(() => fireEvent.click(button)).not.toThrow()
   })
 
-  it('adds --expanded class when defaultExpanded prop is true', () => {
+  it('renders the expanded class name when defaultExpanded', () => {
     const { getByText } = render(
       <Accordion.Section defaultExpanded label={testLabel}>
         {testContent}
@@ -94,7 +94,7 @@ describe('Accordion.Section', () => {
     expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
   })
 
-  it('still supports the deprecated expanded prop', () => {
+  it('supports the deprecated expanded prop', () => {
     const { getByText } = render(
       <Accordion.Section expanded label={testLabel}>
         {testContent}
@@ -106,7 +106,7 @@ describe('Accordion.Section', () => {
     expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
   })
 
-  it('lets defaultExpanded take priority over expanded', () => {
+  it('prefers defaultExpanded over expanded', () => {
     const { getByText } = render(
       <Accordion.Section defaultExpanded={false} expanded label={testLabel}>
         {testContent}
@@ -134,7 +134,7 @@ describe('Accordion.Section', () => {
     spy.mockRestore()
   })
 
-  it('renders a section HTML tag by default', () => {
+  it('renders a section element by default', () => {
     render(
       <Accordion headingLevel={2}>
         <Accordion.Section label={testLabel}>{testContent}</Accordion.Section>
@@ -146,7 +146,7 @@ describe('Accordion.Section', () => {
     expect(sectionQuery).toBeInTheDocument()
   })
 
-  it('does not render a section HTML tag when the sectionAs is "div"', () => {
+  it('renders a div element for sectionAs ‘div’', () => {
     render(
       <Accordion headingLevel={2} sectionAs="div">
         <Accordion.Section label={testLabel}>{testContent}</Accordion.Section>
@@ -158,7 +158,7 @@ describe('Accordion.Section', () => {
     expect(sectionQuery).not.toBeInTheDocument()
   })
 
-  it('renders an accessible heading', () => {
+  it('renders its label as a heading at the level of headingLevel', () => {
     render(
       <Accordion headingLevel={3}>
         <Accordion.Section label={testLabel}>{testContent}</Accordion.Section>
@@ -174,7 +174,7 @@ describe('Accordion.Section', () => {
     expect(heading).toBeVisible()
   })
 
-  it('renders the allowed levels correctly', () => {
+  it('renders the heading at the level of headingLevel', () => {
     render(
       <>
         <Accordion headingLevel={2}>
@@ -200,7 +200,7 @@ describe('Accordion.Section', () => {
     expect(headingLevel4).toBeInTheDocument()
   })
 
-  it('renders an icon', () => {
+  it('renders a chevron icon in the button', () => {
     render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const button = screen.getByRole('button', {
