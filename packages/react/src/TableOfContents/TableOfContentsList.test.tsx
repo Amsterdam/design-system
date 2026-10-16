@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { TableOfContents } from './TableOfContents'
 
 describe('TableOfContents.List', () => {
-  it('renders an HTML ul element', () => {
+  it('renders', () => {
     const { container } = render(<TableOfContents.List />)
     const list = container.querySelector('ul:only-child')
 
@@ -33,7 +33,7 @@ describe('TableOfContents.List', () => {
     expect(component).toHaveClass('ams-table-of-contents__list extra')
   })
 
-  it('renders its subcomponent', () => {
+  it('renders its subcomponents', () => {
     const listItems = ['Item 1', 'Item 2', 'Item 3']
 
     const { container } = render(

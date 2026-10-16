@@ -117,13 +117,13 @@ describe('TableOfContents.Link', () => {
       expect(screen.getByRole('button', { name: /Parent/ })).toBeInTheDocument()
     })
 
-    it('does not render a toggle button when the parent is not collapsible', () => {
+    it('does not render a toggle button unless the parent is collapsible', () => {
       renderCollapsible({}, { collapsible: false })
 
       expect(screen.queryByRole('button')).not.toBeInTheDocument()
     })
 
-    it('does not render a toggle button for a link without a nested list', () => {
+    it('renders no toggle button for a link without a nested list', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -142,14 +142,14 @@ describe('TableOfContents.Link', () => {
       expect(screen.getByRole('button', { name: /Parent/ })).toHaveAttribute('aria-expanded', 'false')
     })
 
-    it('expands initially when defaultExpanded is set', () => {
+    it('expands when defaultExpanded', () => {
       renderCollapsible({ defaultExpanded: true })
 
       expect(getParentItem()).not.toHaveClass('ams-table-of-contents__item--collapsed')
       expect(screen.getByRole('button', { name: /Parent/ })).toHaveAttribute('aria-expanded', 'true')
     })
 
-    it('links the toggle button to the nested list via aria-controls', () => {
+    it('links the toggle button to the nested list with aria-controls', () => {
       renderCollapsible()
 
       const button = screen.getByRole('button', { name: /Parent/ })
@@ -160,7 +160,7 @@ describe('TableOfContents.Link', () => {
       expect(nestedList).toHaveAttribute('id', nestedListId)
     })
 
-    it('toggles the expanded state when the button is clicked', () => {
+    it('toggles expanded when the button is clicked', () => {
       renderCollapsible()
 
       const item = getParentItem()
@@ -178,7 +178,7 @@ describe('TableOfContents.Link', () => {
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('calls onToggle with the new expanded state when the button is clicked', () => {
+    it('calls onToggle with the new state when the button is clicked', () => {
       const onToggle = vi.fn()
       renderCollapsible({ onToggle })
 
@@ -194,7 +194,7 @@ describe('TableOfContents.Link', () => {
       expect(onToggle).toHaveBeenLastCalledWith(false)
     })
 
-    it('does not throw when onToggle is not provided', () => {
+    it('does not throw without onToggle', () => {
       renderCollapsible()
 
       const button = screen.getByRole('button', { name: /Parent/ })
@@ -202,25 +202,25 @@ describe('TableOfContents.Link', () => {
       expect(() => fireEvent.click(button)).not.toThrow()
     })
 
-    it('respects the expanded prop when true', () => {
+    it('expands when expanded', () => {
       renderCollapsible({ expanded: true })
 
       expect(getParentItem()).not.toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('respects the expanded prop when false', () => {
+    it('collapses when expanded is false', () => {
       renderCollapsible({ expanded: false })
 
       expect(getParentItem()).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('ignores defaultExpanded when expanded is provided', () => {
+    it('ignores defaultExpanded when expanded is set', () => {
       renderCollapsible({ defaultExpanded: true, expanded: false })
 
       expect(getParentItem()).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('does not toggle internally when controlled', () => {
+    it('does not toggle itself when controlled', () => {
       renderCollapsible({ expanded: false })
 
       const item = getParentItem()
@@ -231,7 +231,7 @@ describe('TableOfContents.Link', () => {
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('calls onToggle in controlled mode with the desired next state', () => {
+    it('calls onToggle with the next state when controlled', () => {
       const onToggle = vi.fn()
       renderCollapsible({ expanded: false, onToggle })
 
@@ -242,7 +242,7 @@ describe('TableOfContents.Link', () => {
       expect(getParentItem()).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('responds to controlled prop changes', () => {
+    it('follows changes to expanded', () => {
       const { rerender } = renderCollapsible({ expanded: false })
 
       expect(getParentItem()).toHaveClass('ams-table-of-contents__item--collapsed')
@@ -262,13 +262,13 @@ describe('TableOfContents.Link', () => {
       expect(getParentItem()).not.toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('ignores the expanded prop when the parent is not collapsible', () => {
+    it('ignores expanded unless the parent is collapsible', () => {
       renderCollapsible({ expanded: true }, { collapsible: false })
 
       expect(screen.queryByRole('button')).not.toBeInTheDocument()
     })
 
-    it('moves focus to the toggle button when a collapse hides the focused nested link', () => {
+    it('moves focus to the toggle button when collapsing hides the focused link', () => {
       renderCollapsible({ defaultExpanded: true })
 
       const button = screen.getByRole('button', { name: /Parent/ })
