@@ -35,7 +35,7 @@ describe('FormFieldStatus', () => {
     expect(component).toHaveClass('ams-form-field-status extra')
   })
 
-  it('renders free status text passed as children', () => {
+  it('renders its children as a status', () => {
     render(<FormFieldStatus>Je wachtwoord is sterk genoeg.</FormFieldStatus>)
 
     const component = screen.getByRole('status')
@@ -43,7 +43,7 @@ describe('FormFieldStatus', () => {
     expect(component).toHaveTextContent('Je wachtwoord is sterk genoeg.')
   })
 
-  it('renders one live region for the parts composed inside it', () => {
+  it('renders one live region for its parts', () => {
     render(
       <FormFieldStatus>
         <FormFieldStatus.CharacterCount length={7} maxLength={10} />
