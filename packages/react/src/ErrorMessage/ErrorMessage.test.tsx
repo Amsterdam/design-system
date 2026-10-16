@@ -61,7 +61,7 @@ describe('ErrorMessage', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('shows an icon', () => {
+  it('renders an icon', () => {
     const { container } = render(<ErrorMessage />)
 
     const iconWrapper = container.querySelector('.ams-icon')
@@ -73,7 +73,7 @@ describe('ErrorMessage', () => {
 
   // TODO: we can't currently test this, because we can't pass a class or anything to the SVG
   // We plan on changing this, so we can test this in the future
-  it.skip('shows a custom icon', () => {})
+  it.skip('renders a custom icon', () => {})
 
   it('passes additional props', () => {
     render(<ErrorMessage aria-hidden={false} data-test="data-test" id="id" />)
