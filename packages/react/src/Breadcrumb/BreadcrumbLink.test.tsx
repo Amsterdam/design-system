@@ -41,7 +41,7 @@ describe('Breadcrumb.Link', () => {
     expect(component).toHaveClass('ams-breadcrumb__link extra')
   })
 
-  it('renders the href attribute', () => {
+  it('renders the href', () => {
     render(<BreadcrumbLink href="/" />)
 
     const component = screen.getByRole('link')
