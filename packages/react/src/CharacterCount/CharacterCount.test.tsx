@@ -53,7 +53,7 @@ describe('CharacterCount', () => {
     expect(component).toHaveTextContent('7 van 10 tekens')
   })
 
-  it('renders custom text through formatText', () => {
+  it('renders a custom text from formatText', () => {
     render(
       <CharacterCount
         formatText={(length, maxLength) => `${length} of ${maxLength} characters`}
@@ -67,7 +67,7 @@ describe('CharacterCount', () => {
     expect(component).toHaveTextContent('7 of 10 characters')
   })
 
-  it('renders an error class when length is larger than maxLength', () => {
+  it('renders the error class name when length exceeds maxLength', () => {
     render(<CharacterCount length={101} maxLength={100} />)
 
     const component = screen.getByRole('status')
@@ -95,7 +95,7 @@ describe('CharacterCount', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('warns that Character Count has been replaced', () => {
+  it('warns that Character Count is deprecated', () => {
     render(<CharacterCount length={10} maxLength={100} />)
 
     expect(warn).toHaveBeenCalledTimes(1)
@@ -105,7 +105,7 @@ describe('CharacterCount', () => {
     )
   })
 
-  it('does not warn again on rerender', () => {
+  it('warns only once across rerenders', () => {
     const { rerender } = render(<CharacterCount length={10} maxLength={100} />)
 
     warn.mockClear()
