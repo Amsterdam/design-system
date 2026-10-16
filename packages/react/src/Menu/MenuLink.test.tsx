@@ -54,7 +54,7 @@ describe('Menu.Link', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('shows a custom icon', () => {
+  it('renders a custom icon', () => {
     render(<Menu.Link href="#" icon={<StarIcon className="test-class" />} />)
 
     const component = screen.getByRole('link')

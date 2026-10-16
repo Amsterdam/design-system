@@ -37,7 +37,7 @@ describe('Menu', () => {
     expect(component).toHaveClass('ams-menu extra')
   })
 
-  it('renders a `nav` element with the `inWideWindow` prop', () => {
+  it('renders a nav element when inWideWindow', () => {
     render(<Menu inWideWindow />)
 
     const component = screen.getByRole('navigation')
@@ -45,7 +45,7 @@ describe('Menu', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the class name for the `inWideWindow` prop', () => {
+  it('renders the class name when inWideWindow', () => {
     const { container } = render(<Menu inWideWindow />)
 
     const component = container.querySelector(':only-child')
@@ -63,7 +63,7 @@ describe('Menu', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the default accessible name', () => {
+  it('labels the navigation with a default accessibleName', () => {
     render(<Menu inWideWindow />)
 
     const component = screen.getByRole('navigation', { name: 'Hoofdmenu' })
@@ -71,7 +71,7 @@ describe('Menu', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders a custom accessible name', () => {
+  it('labels the navigation with a custom accessibleName', () => {
     render(<Menu accessibleName="Custom accessible name" inWideWindow />)
 
     const component = screen.getByRole('navigation', { name: 'Custom accessible name' })
@@ -79,7 +79,7 @@ describe('Menu', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('doesn’t render a custom accessible name if not in a wide window', () => {
+  it('does not label the navigation with accessibleName unless inWideWindow', () => {
     render(<Menu accessibleName="Custom accessible name" />)
 
     const component = screen.queryByRole('navigation', { name: 'Custom accessible name' })
