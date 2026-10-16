@@ -47,7 +47,7 @@ describe('Dialog', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('is not visible when open attribute is not used', () => {
+  it('is not visible without open', () => {
     render(<Dialog heading="Test heading" />)
 
     const component = screen.getByRole('dialog', { hidden: true })
@@ -56,7 +56,7 @@ describe('Dialog', () => {
     expect(component).not.toBeVisible()
   })
 
-  it('renders a heading', () => {
+  it('renders the heading', () => {
     render(<Dialog heading="Test heading" open />)
 
     const heading = screen.getByRole('heading', {
@@ -66,13 +66,13 @@ describe('Dialog', () => {
     expect(heading).toBeInTheDocument()
   })
 
-  it('renders children', () => {
+  it('renders its children', () => {
     const { getByText } = render(<Dialog heading="Test heading">Test content</Dialog>)
 
     expect(getByText('Test content')).toBeInTheDocument()
   })
 
-  it('wraps the body in a keyboard-focusable group so long content can be scrolled', () => {
+  it('wraps the body in a focusable group for scrolling', () => {
     render(
       <Dialog heading="Test heading" open>
         Long content
@@ -86,7 +86,7 @@ describe('Dialog', () => {
     expect(group).toHaveTextContent('Long content')
   })
 
-  it('renders footer when provided', () => {
+  it('renders the footer', () => {
     render(<Dialog footer={<button>Click Me</button>} heading="Test heading" open />)
 
     const footer = screen.getByRole('contentinfo')
@@ -98,7 +98,7 @@ describe('Dialog', () => {
     expect(button).toBeInTheDocument()
   })
 
-  it('does not render footer when not provided', () => {
+  it('does not render a footer without footer', () => {
     const { container } = render(<Dialog heading="Test heading" />)
 
     const component = container.querySelector('footer')
@@ -106,7 +106,7 @@ describe('Dialog', () => {
     expect(component).not.toBeInTheDocument()
   })
 
-  it('renders DialogClose button', () => {
+  it('renders a close button', () => {
     render(<Dialog heading="Test heading" open />)
 
     const closeButton = screen.getByRole('button', { name: 'Sluiten' })
@@ -114,7 +114,7 @@ describe('Dialog', () => {
     expect(closeButton).toBeInTheDocument()
   })
 
-  it('renders a custom close label', () => {
+  it('renders a custom closeButtonLabel', () => {
     render(<Dialog closeButtonLabel="Close" heading="Test heading" open />)
 
     const closeButton = screen.getByRole('button', { name: 'Close' })
@@ -122,17 +122,17 @@ describe('Dialog', () => {
     expect(closeButton).toBeInTheDocument()
   })
 
-  it.skip('can be closed with the Close button', () => {
+  it.skip('closes when the close button is clicked', () => {
     // We currently can't test this because dialog isn't properly supported in jsdom
     // https://github.com/jsdom/jsdom/issues/3294
   })
 
-  it.skip('has no accessible content when it is closed', () => {
+  it.skip('hides its content from assistive technologies when closed', () => {
     // We currently can't test this because dialog isn't properly supported in jsdom
     // https://github.com/jsdom/jsdom/issues/3294
   })
 
-  it('Dialog.close calls close on the closest dialog element', () => {
+  it('calls close on the closest dialog element', () => {
     const mockClose = vi.fn()
     const event = {
       currentTarget: {
@@ -146,7 +146,7 @@ describe('Dialog', () => {
     expect(mockClose).toHaveBeenCalled()
   })
 
-  it('Dialog.close does nothing when there is no ancestor dialog element', () => {
+  it('does not throw without an ancestor dialog element', () => {
     const event = {
       currentTarget: {
         closest: vi.fn().mockReturnValue(null),
@@ -156,7 +156,7 @@ describe('Dialog', () => {
     expect(() => Dialog.close(event)).not.toThrow()
   })
 
-  it('Dialog.open calls showModal on the selected dialog element', () => {
+  it('opens the dialog matching the selector', () => {
     const mockShowModal = vi.fn()
     const dialog = document.createElement('dialog')
     dialog.id = 'test-dialog'
@@ -169,7 +169,7 @@ describe('Dialog', () => {
     dialog.remove()
   })
 
-  it('Dialog.open does nothing when the selector does not match any element', () => {
+  it('does not throw when the selector matches nothing', () => {
     expect(() => Dialog.open('#nonexistent-dialog')).not.toThrow()
   })
 
