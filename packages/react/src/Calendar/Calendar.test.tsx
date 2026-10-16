@@ -33,19 +33,19 @@ describe('Calendar', () => {
     expect(screen.getByRole('navigation')).toHaveClass('ams-calendar extra')
   })
 
-  it('renders the default accessible name', () => {
+  it('labels the navigation with a default accessibleName', () => {
     render(<Calendar linkTemplate={() => undefined} />)
 
     expect(screen.getByRole('navigation', { name: 'Kalender' })).toBeInTheDocument()
   })
 
-  it('renders a custom accessible name', () => {
+  it('labels the navigation with a custom accessibleName', () => {
     render(<Calendar accessibleName="Activiteiten" linkTemplate={() => undefined} />)
 
     expect(screen.getByRole('navigation', { name: 'Activiteiten' })).toBeInTheDocument()
   })
 
-  it('sets a custom id for the accessible name', () => {
+  it('uses a custom accessibleNameId for the accessible name', () => {
     render(<Calendar accessibleNameId="custom-id" linkTemplate={() => undefined} />)
 
     expect(screen.getByRole('navigation')).toHaveAttribute('aria-labelledby', 'custom-id')
@@ -59,7 +59,7 @@ describe('Calendar', () => {
     expect(ref.current).toBe(container.querySelector(':only-child'))
   })
 
-  it('shows the default month', () => {
+  it('shows defaultMonth', () => {
     render(<Calendar defaultMonth={june2026} linkTemplate={() => undefined} />)
 
     expect(screen.getByText('juni 2026')).toBeInTheDocument()
@@ -81,13 +81,13 @@ describe('Calendar', () => {
     expect(screen.getByText('juni 2025')).toBeInTheDocument()
   })
 
-  it('renders dates as links built by linkTemplate', () => {
+  it('renders each date as a link built by linkTemplate', () => {
     render(<Calendar defaultMonth={june2026} linkTemplate={(date) => `/day/${date.getDate()}`} />)
 
     expect(screen.getByRole('link', { name: 'maandag 15 juni 2026' })).toHaveAttribute('href', '/day/15')
   })
 
-  it('renders without a linkTemplate', () => {
+  it('renders no links without linkTemplate', () => {
     render(<Calendar defaultMonth={june2026} />)
 
     expect(screen.getByRole('navigation')).toBeInTheDocument()

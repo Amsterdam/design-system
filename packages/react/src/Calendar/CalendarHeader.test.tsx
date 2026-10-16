@@ -13,7 +13,7 @@ const june2026 = new Date(2026, 5, 1)
 const noop = () => {}
 
 describe('CalendarHeader', () => {
-  it('renders the month and year for the given locale', () => {
+  it('renders the month and year in the locale', () => {
     render(
       <CalendarHeader
         goToNextMonth={noop}
@@ -56,7 +56,7 @@ describe('CalendarHeader', () => {
     expect(goToNextYear).toHaveBeenCalledOnce()
   })
 
-  it('uses custom navigation button labels', () => {
+  it('renders custom navigation button labels', () => {
     render(
       <CalendarHeader
         goToNextMonth={noop}
@@ -78,7 +78,7 @@ describe('CalendarHeader', () => {
     expect(screen.getByRole('button', { name: 'Next year' })).toBeInTheDocument()
   })
 
-  it('renders directional default icons so they mirror in a right-to-left context', () => {
+  it('renders directional default icons', () => {
     const { container } = render(
       <CalendarHeader
         goToNextMonth={noop}
@@ -94,7 +94,7 @@ describe('CalendarHeader', () => {
     expect(container.querySelectorAll('svg[data-directional="true"]')).toHaveLength(4)
   })
 
-  it('uses custom navigation button icons', () => {
+  it('renders custom navigation button icons', () => {
     render(
       <CalendarHeader
         goToNextMonth={noop}
