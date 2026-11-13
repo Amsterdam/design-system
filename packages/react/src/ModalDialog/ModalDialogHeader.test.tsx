@@ -59,7 +59,7 @@ describe('ModalDialog.Header', () => {
   })
 
   describe('close button', () => {
-    it('names the close button with a default accessible name', () => {
+    it('renders a default accessible name', () => {
       render(<ModalDialogHeader />)
 
       expect(screen.getByRole('button', { name: 'Sluiten' })).toBeInTheDocument()
@@ -128,7 +128,7 @@ describe('ModalDialog.Header', () => {
       expect(closeMock).toHaveBeenCalledOnce()
     })
 
-    it('renders closeButtonComponent="button" with an accessible name', () => {
+    it('renders a button element for closeButtonComponent ‘button’', () => {
       render(<ModalDialogHeader closeButtonAccessibleName="Close" closeButtonComponent="button" />)
 
       const button = screen.getByRole('button', { name: 'Close' })
@@ -137,7 +137,7 @@ describe('ModalDialog.Header', () => {
       expect(button).toHaveAttribute('type', 'button')
     })
 
-    it('closes the dialog containing the header with closeButtonComponent="button"', () => {
+    it('closes the enclosing dialog when clicked for closeButtonComponent ‘button’', () => {
       const closeMock = vi.fn()
       HTMLDialogElement.prototype.close = closeMock
 
@@ -152,7 +152,7 @@ describe('ModalDialog.Header', () => {
       expect(closeMock).toHaveBeenCalledOnce()
     })
 
-    it('closes the dialog when a custom close button calls onClick without an event', () => {
+    it('closes the dialog when a custom button calls onClick without an event', () => {
       const closeMock = vi.fn()
       HTMLDialogElement.prototype.close = closeMock
       const CloseButton = ({ onClick }: { readonly onClick: () => void }) => (
@@ -172,7 +172,7 @@ describe('ModalDialog.Header', () => {
       expect(closeMock).toHaveBeenCalledOnce()
     })
 
-    it('passes only the className, onClick, type and accessible name to a custom close button', () => {
+    it('passes only children, className, onClick and type to a custom button', () => {
       const CloseButton = vi.fn(({ children }: { children: string }) => <button>{children}</button>)
 
       render(
