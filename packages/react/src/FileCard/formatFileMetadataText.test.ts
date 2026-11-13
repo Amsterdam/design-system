@@ -8,11 +8,11 @@ import { describe, expect, it } from 'vitest'
 import { formatFileMetadataTextEn, formatFileMetadataTextNl } from './formatFileMetadataText'
 
 describe('formatFileMetadataText', () => {
-  it('formats the type and size metadata in Dutch', () => {
+  it('formats the type and size in Dutch', () => {
     expect(formatFileMetadataTextNl({ size: 1536000, type: 'application/pdf' })).toBe('(pdf, 1,5 MB)')
   })
 
-  it('formats the type and size metadata in English', () => {
+  it('formats the type and size in English', () => {
     expect(formatFileMetadataTextEn({ size: 1536000, type: 'application/pdf' })).toBe('(pdf, 1.5 MB)')
   })
 
@@ -28,7 +28,7 @@ describe('formatFileMetadataText', () => {
     expect(formatFileMetadataTextNl({})).toBe('')
   })
 
-  it('names the application for the media types that people do not recognise by their subtype', () => {
+  it('names the application for media types without a recognisable subtype', () => {
     expect(formatFileMetadataTextNl({ type: 'application/msword' })).toBe('(Word)')
     expect(formatFileMetadataTextNl({ type: 'application/vnd.ms-excel' })).toBe('(Excel)')
     expect(formatFileMetadataTextNl({ type: 'application/vnd.ms-excel.sheet.macroEnabled.12' })).toBe('(Excel)')
@@ -37,7 +37,7 @@ describe('formatFileMetadataText', () => {
     expect(formatFileMetadataTextNl({ type: 'text/plain' })).toBe('(txt)')
   })
 
-  it('falls back to the subtype rather than to a single word for every other media type', () => {
+  it('falls back to the subtype for other media types', () => {
     expect(formatFileMetadataTextNl({ type: 'application/zip' })).toBe('(zip)')
     expect(formatFileMetadataTextNl({ type: 'image/png' })).toBe('(png)')
     expect(formatFileMetadataTextNl({ type: 'text/csv' })).toBe('(csv)')
@@ -54,7 +54,7 @@ describe('formatFileMetadataText', () => {
     expect(formatFileMetadataTextNl({ size: 512 })).toBe('(512 bytes)')
   })
 
-  it('scales the unit up to terabytes without ever running out', () => {
+  it('scales the unit up to terabytes', () => {
     expect(formatFileMetadataTextNl({ size: 1500 })).toBe('(1,5 kB)')
     expect(formatFileMetadataTextNl({ size: 1_500_000 })).toBe('(1,5 MB)')
     expect(formatFileMetadataTextNl({ size: 1_500_000_000 })).toBe('(1,5 GB)')
@@ -62,7 +62,7 @@ describe('formatFileMetadataText', () => {
     expect(formatFileMetadataTextNl({ size: 5_000_000_000_000_000 })).toBe('(5.000 TB)')
   })
 
-  it('drops a trailing zero rather than padding to a fixed precision', () => {
+  it('drops a trailing zero', () => {
     expect(formatFileMetadataTextNl({ size: 2_000_000 })).toBe('(2 MB)')
     expect(formatFileMetadataTextEn({ size: 2_000_000 })).toBe('(2 MB)')
   })
