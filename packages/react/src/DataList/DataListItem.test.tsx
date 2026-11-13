@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { DataList } from './DataList'
 
-describe('DataListItem', () => {
+describe('DataList.Item', () => {
   it('renders', () => {
     const { container } = render(<DataList.Item />)
 
@@ -19,7 +19,7 @@ describe('DataListItem', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<DataList.Item />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('DataListItem', () => {
     expect(component).toHaveClass('ams-data-list__item extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<DataList.Item ref={ref} />)

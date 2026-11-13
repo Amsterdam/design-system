@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { DataList } from './DataList'
 
-describe('DataListActions', () => {
+describe('DataList.Actions', () => {
   it('renders', () => {
     render(<DataList.Actions>Test</DataList.Actions>)
 
@@ -19,7 +19,7 @@ describe('DataListActions', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<DataList.Actions>Test</DataList.Actions>)
 
     const component = screen.getByRole('definition')
@@ -35,7 +35,26 @@ describe('DataListActions', () => {
     expect(component).toHaveClass('ams-data-list__actions extra')
   })
 
-  it('renders any type of action', () => {
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    render(<DataList.Actions ref={ref}>Test</DataList.Actions>)
+
+    const component = screen.getByRole('definition')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<DataList.Actions aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('definition')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+  it('renders a link or a button as an action', () => {
     render(
       <>
         <DataList.Actions>
@@ -87,25 +106,5 @@ describe('DataListActions', () => {
 
     expect(screen.getByRole('link', { name: 'Wijzigen geboortedatum' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Wijzigen woonplaats' })).toBeInTheDocument()
-  })
-
-  it('supports ForwardRef in React', () => {
-    const ref = createRef<HTMLElement>()
-
-    render(<DataList.Actions ref={ref}>Test</DataList.Actions>)
-
-    const component = screen.getByRole('definition')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<DataList.Actions aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('definition')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })
