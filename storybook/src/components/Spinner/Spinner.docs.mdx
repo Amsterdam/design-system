@@ -1,6 +1,6 @@
 {/* @license CC0-1.0 */}
 
-import { Canvas, Controls, Description, Meta, Primary, Title } from "@storybook/addon-docs/blocks";
+import { Canvas, Description, Meta, Primary, Title } from "@storybook/addon-docs/blocks";
 
 import { DesignTokensTable } from "#storybook/_components/DesignTokensTable/DesignTokensTable";
 import tokens from "#tokens/components/ams/spinner.tokens.json";
@@ -15,40 +15,30 @@ import * as SpinnerStories from "./Spinner.stories.tsx";
 
 <Primary />
 
-<Controls />
-
 ## Usage guidelines
 
 ### When to use
 
 Use a Spinner when content is loading for a short or unknown amount of time.
-For example, when a button is submitting a form or a widget is refreshing its data.
+Place it next to text that describes the action or content being loaded.
 
 ### When not to use
 
-Do not use a Spinner when the duration or progress is known, such as with a file upload.
-Show the actual progress instead.
-
-For loading a whole page or a large part of a page, where loading takes around 1 to 10 seconds, use Skeleton instead.
+When large items like cards or tables are loading, render Skeleton instead.
 A Skeleton shows users what the content will look like while it is loading, which a Spinner does not.
 
-Do not show a Spinner for content that is already available.
-Show the content immediately instead.
+Do not use a Spinner when the duration or progress is known, such as with a file upload.
+Show the actual progress instead.
 
 Avoid using multiple loading indicators in the same view.
 
 ### How to use
 
 Only show a Spinner while the content or action is loading.
-Remove the Spinner and show the result or an error as soon as loading is finished.
+Remove the Spinner and show the result, or an error, as soon as loading is finished.
 
 Consider waiting a short moment before showing the Spinner.
 This prevents the Spinner from briefly appearing when loading finishes almost immediately.
-
-Without a size, a Spinner is as tall as an uppercase letter of the text next to it.
-Use it next to text or inside a button.
-
-Use the large size next to large body text, or for a loading state that needs more attention.
 
 A Spinner is decorative and hidden from screen readers, so it does not announce anything itself.
 The region containing the Spinner announces the loading state instead.
@@ -62,40 +52,31 @@ Give the region one status message that stays available and changes from a loadi
   <p className="ams-visually-hidden" role="status">
     Zoekresultaten worden geladen
   </p>
-  <Spinner size="medium" />
+  <Spinner />
 </section>
 ```
 
 When the content has loaded, replace the Spinner with it, set `aria-busy` to `false` and change the status message for example to ‘10 resultaten gevonden’.
 
-#### Customising the animation
-
-The animation is set through two custom properties, which each hold a CSS `animation` shorthand.
-`--ams-spinner-animation` applies to users who have no preference about motion.
-`--ams-spinner-reduced-motion-animation` applies to users who prefer reduced motion.
-
-You can change them to fit your theme.
-For example, you can:
-
-- Change the speed so that the spinner is rotating faster or slower.
-- Use your own @keyframes to change the animation.
-- Set `--ams-spinner-animation` to none to disable the animation.
-
 Users who prefer reduced motion get a slower rotation by default, so the ring does not look frozen.
 Keep the reduced motion animation calmer than the regular one.
 Avoid setting it to none, because a static ring can look like something is broken.
 
+## Examples
+
+### With text
+
+<Canvas of={SpinnerStories.WithText} />
+
 ## Features
 
-A Spinner does not have a fixed duration or children.
-It is one self-contained element that only shows that something is loading.
+A Spinner is one self-contained element that only shows that something is loading.
 It does not show how much of the process is finished or what the content will look like.
 
-A Spinner is as tall as an uppercase letter of body text and stands on the same baseline.
-It reserves the same line height as the text, so it fits next to text without changing the height of the line.
-There is also a large size, which matches large body text.
-
 ## Design
+
+A Spinner ring is 1rem in size, rounded to an even number of pixels to prevent wobbling, and stands on the text baseline.
+It reserves the same line height as body text, so it fits next to text without changing the height of the line.
 
 The ring uses two colours.
 A neutral track is always visible, while an accent colour moves around one part of the circle.
@@ -114,9 +95,8 @@ This meets [WCAG 4.1.3](https://www.w3.org/TR/WCAG22/#status-messages).
 aria-busy can also help assistive technology wait with announcing updates until the region has finished loading.
 This is allowed by the ARIA specification, but not every screen reader supports this in the same way.
 
-Users who have not enabled reduced motion see a steady rotation.
 Users who prefer reduced motion see a slower rotation, so the ring does not look frozen.
-In forced colors mode, the ring remains visible and the moving part stays distinguishable by using system colours.
+In forced colors mode, the ring remains visible, and the moving part stays distinguishable by using system colours.
 
 ## See also
 
