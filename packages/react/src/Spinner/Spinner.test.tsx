@@ -27,22 +27,6 @@ describe('Spinner', () => {
     expect(component).toHaveClass('ams-spinner')
   })
 
-  it('renders without a size modifier by default', () => {
-    const { container } = render(<Spinner />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).not.toHaveClass('ams-spinner--large')
-  })
-
-  it('renders the large size', () => {
-    const { container } = render(<Spinner size="large" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-spinner--large')
-  })
-
   it('renders an extra class name', () => {
     const { container } = render(<Spinner className="extra" />)
 

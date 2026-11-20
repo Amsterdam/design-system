@@ -29,6 +29,14 @@
           }
         }
       },
+      "block-size": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "The size of the Spinner ring."
+      },
       "border-width": {
         "$value": {
           "value": 0.125,
@@ -50,31 +58,6 @@
         "$extensions": {
           "nl.amsterdam.subtype": "lineHeight",
           "nl.amsterdam.type": "number"
-        }
-      },
-      "large": {
-        "border-width": {
-          "$value": {
-            "value": 0.125,
-            "unit": "rem"
-          },
-          "$type": "dimension",
-          "$description": "The border width of a large Spinner."
-        },
-        "font-size": {
-          "$value": "{ams.typography.body-text.large.font-size}",
-          "$description": "The font size that a large Spinner is sized from. It matches the size of large body text.",
-          "$extensions": {
-            "nl.amsterdam.type": "fontSize"
-          }
-        },
-        "line-height": {
-          "$value": "{ams.typography.body-text.large.line-height}",
-          "$description": "The height of the space a large Spinner reserves. It matches the line height of large body text.",
-          "$extensions": {
-            "nl.amsterdam.subtype": "lineHeight",
-            "nl.amsterdam.type": "number"
-          }
         }
       }
     }

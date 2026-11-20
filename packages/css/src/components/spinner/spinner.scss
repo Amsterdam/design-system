@@ -15,8 +15,8 @@
 
   &::before {
     aspect-ratio: 1;
-    /* stylelint-disable-next-line plugin/use-baseline -- Progressive enhancement. */
-    block-size: round(1cap, 2px); // The ring is as tall as an uppercase letter and stands on the baseline.
+    /* stylelint-disable-next-line plugin/use-baseline, defensive-css/no-fixed-sizes -- The pixel increment is required for rounding. */
+    block-size: round(var(--ams-spinner-block-size), 2px);
     border-block-end-color: var(--ams-spinner-track-border-color);
     border-block-start-color: var(--ams-spinner-accent-border-color);
     border-inline-end-color: var(--ams-spinner-track-border-color);
@@ -37,14 +37,5 @@
 
   &::after {
     content: "\00200B"; // This zero width space enables baseline alignment.
-  }
-}
-
-.ams-spinner--large {
-  font-size: var(--ams-spinner-large-font-size);
-  line-height: var(--ams-spinner-large-line-height);
-
-  &::before {
-    border-width: var(--ams-spinner-large-border-width);
   }
 }
