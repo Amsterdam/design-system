@@ -18,12 +18,6 @@ import * as TabNavigationLinkStories from "./TabNavigationLink.stories.tsx";
 
 <Controls />
 
-## Badges
-
-Tabs can display badges to indicate additional information, such as the number of items or a status.
-
-<Canvas of={TabNavigationStories.Badges} />
-
 ## Subcomponents
 
 The List wraps the Links and has no props of its own; the example above shows it in place.
@@ -77,6 +71,12 @@ Each link can display an icon before its label.
 The links scroll horizontally when their width exceeds the available space.
 
 <Canvas of={TabNavigationStories.WithManyLinks} />
+
+### With badges
+
+Tabs can display badges to indicate additional information, such as the number of items or a status.
+
+<Canvas of={TabNavigationStories.Badges} />
 
 ### Full page template
 
