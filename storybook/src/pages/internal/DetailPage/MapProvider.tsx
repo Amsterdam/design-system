@@ -132,7 +132,12 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
 
   return (
     <div className="_ams-object-information-map">
-      <div className="_ams-object-information-map__container" ref={containerRef} />
+      <div
+        aria-labelledby="kaart"
+        className="_ams-object-information-map__container"
+        ref={containerRef}
+        role="region"
+      />
       {mapInstance !== null ? <MapContext.Provider value={{ mapInstance }}>{children}</MapContext.Provider> : null}
     </div>
   )
