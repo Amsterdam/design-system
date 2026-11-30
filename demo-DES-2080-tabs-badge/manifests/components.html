@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.6s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>4.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -39699,7 +39699,7 @@ orientation?: &quot;horizontal&quot; | &quot;vertical&quot;</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/TabNavigation/TabNavigation.docs.mdx</div>
-              <div>## Badges Tabs can display badges to indicate additional information, such as the number o...</div>
+              <div>## Subcomponents The List wraps the Links and has no props of its own; the example above s...</div>
               <div class="mdx-content"><pre><code>{/* @license CC0-1.0 */}
 
 import { Canvas, Controls, Description, Meta, Primary, Title } from &quot;@storybook/addon-docs/blocks&quot;;
@@ -39719,12 +39719,6 @@ import * as TabNavigationLinkStories from &quot;./TabNavigationLink.stories.tsx&
 &lt;Primary /&gt;
 
 &lt;Controls /&gt;
-
-## Badges
-
-Tabs can display badges to indicate additional information, such as the number of items or a status.
-
-&lt;Canvas of={TabNavigationStories.Badges} /&gt;
 
 ## Subcomponents
 
@@ -39779,6 +39773,12 @@ Each link can display an icon before its label.
 The links scroll horizontally when their width exceeds the available space.
 
 &lt;Canvas of={TabNavigationStories.WithManyLinks} /&gt;
+
+### With badges
+
+Tabs can display badges to indicate additional information, such as the number of items or a status.
+
+&lt;Canvas of={TabNavigationStories.Badges} /&gt;
 
 ### Full page template
 
@@ -40034,7 +40034,7 @@ import { Tabs } from '@amsterdam/design-system-react/src';</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/Tabs/Tabs.docs.mdx</div>
-              <div>## Badges Tabs can display badges to indicate additional information, such as the number o...</div>
+              <div>## Subcomponents The List groups the Buttons of all tabs; it has no props of its own and i...</div>
               <div class="mdx-content"><pre><code>{/* @license CC0-1.0 */}
 
 import { Canvas, Controls, Description, Meta, Primary, Title } from &quot;@storybook/addon-docs/blocks&quot;;
@@ -40055,12 +40055,6 @@ import * as TabsPanelStories from &quot;./TabsPanel.stories.tsx&quot;;
 &lt;Primary /&gt;
 
 &lt;Controls /&gt;
-
-## Badges
-
-Tabs can display badges to indicate additional information, such as the number of items or a status.
-
-&lt;Canvas of={TabsStories.Badges} /&gt;
 
 ## Subcomponents
 
@@ -40083,6 +40077,14 @@ Its `id` connects it to the Button that controls it.
 &lt;Canvas of={TabsPanelStories.Panel} /&gt;
 
 &lt;Controls of={TabsPanelStories.Panel} /&gt;
+
+## Examples
+
+### Badges
+
+Tabs can display badges to indicate additional information, such as the number of items or a status.
+
+&lt;Canvas of={TabsStories.Badges} /&gt;
 
 ## Usage guidelines
 
