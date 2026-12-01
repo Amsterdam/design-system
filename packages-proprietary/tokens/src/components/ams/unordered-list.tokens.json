@@ -26,7 +26,7 @@
         }
       },
       "gap": {
-        "$deprecated": "Use `ams.unordered-list.item.margin-block-end` instead. Will be removed on or after 2027-03-25.",
+        "$deprecated": "Use `ams.unordered-list.item.margin-block-end` instead. Will be removed on or after 2027-06-01.",
         "$value": "{ams.unordered-list.item.margin-block-end}",
         "$extensions": {
           "nl.amsterdam.subtype": "space",
@@ -100,7 +100,7 @@
       },
       "unordered-list": {
         "gap": {
-          "$deprecated": "Use `ams.unordered-list.unordered-list.item.margin-block-end` instead. Will be removed on or after 2027-03-25.",
+          "$deprecated": "Use `ams.unordered-list.unordered-list.item.margin-block-end` instead. Will be removed on or after 2027-06-01.",
           "$value": "{ams.unordered-list.unordered-list.item.margin-block-end}",
           "$extensions": {
             "nl.amsterdam.subtype": "space",

@@ -2,7 +2,7 @@
   "ams": {
     "link-list": {
       "gap": {
-        "$deprecated": "Use `ams.link-list.item.margin-block-end` instead. Will be removed on or after 2027-03-25.",
+        "$deprecated": "Use `ams.link-list.item.margin-block-end` instead. Will be removed on or after 2027-06-01.",
         "$value": "{ams.link-list.item.margin-block-end}",
         "$extensions": {
           "nl.amsterdam.subtype": "space",
