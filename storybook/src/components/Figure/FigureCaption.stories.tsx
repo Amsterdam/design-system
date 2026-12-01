@@ -9,6 +9,7 @@ import { Image } from '@amsterdam/design-system-react'
 import { Figure } from '@amsterdam/design-system-react/src'
 
 import { childrenArgType, inverseColorArgType } from '#storybook/_common/argTypes'
+import { maximiseInlineSize } from '#storybook/_common/decorators'
 import { exampleCaption } from '#storybook/_common/exampleContent'
 
 const meta = {
@@ -41,4 +42,12 @@ export const Caption: Story = {
   args: {
     children: exampleCaption(),
   },
+}
+
+export const InverseColour: Story = {
+  args: {
+    children: exampleCaption(),
+    color: 'inverse',
+  },
+  decorators: [maximiseInlineSize('vi-medium')],
 }
