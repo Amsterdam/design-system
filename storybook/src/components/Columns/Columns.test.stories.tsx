@@ -7,6 +7,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { LinkList } from '@amsterdam/design-system-react'
 import { Columns } from '@amsterdam/design-system-react/src'
+import { columnsCounts } from '@amsterdam/design-system-react/src/Columns/Columns'
 import { expect, within } from 'storybook/test'
 
 import { default as columnsMeta } from './Columns.stories'
@@ -32,21 +33,24 @@ const items = [
   'Wonen, bouwen en verbouwen',
 ]
 
+const list = (
+  <ul>
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+)
+
 export const Test: Story = {
-  args: {
-    children: (
-      <ul>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    ),
-  },
-  play: async ({ canvas, canvasElement, step }) => {
+  /*
+   * Built by hand, because a generated matrix cannot produce the object form of `count`.
+   * Chromatic snapshots a wide window: a number writes a `-medium` class, so the object shows the `-wide` one.
+   */
+  play: async ({ canvasElement, step }) => {
     await step('Columns: keep link list items aligned and unbroken', async () => {
       await canvasElement.ownerDocument.fonts.ready
 
-      const linkList = within(canvas.getAllByRole('list')[1])
+      const linkList = within(canvasElement.querySelector('.ams-link-list') as HTMLElement)
       const items = linkList.getAllByRole('listitem')
       const links = linkList.getAllByRole('link')
       const rects = items.map((item) => item.getBoundingClientRect())
@@ -66,7 +70,15 @@ export const Test: Story = {
   },
   render: (args) => (
     <div className="_ams-tests-stack">
-      <Columns {...args} />
+      <Columns {...args}>{list}</Columns>
+      {columnsCounts.map((count) => (
+        <Columns {...args} count={count} key={count}>
+          {list}
+        </Columns>
+      ))}
+      <Columns {...args} count={{ narrow: 1, medium: 2, wide: 3 }}>
+        {list}
+      </Columns>
       <Columns>
         <LinkList>
           {items.map((item) => (

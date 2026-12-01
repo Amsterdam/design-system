@@ -7,8 +7,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { LinkList, Paragraph, UnorderedList } from '@amsterdam/design-system-react'
 import { Columns } from '@amsterdam/design-system-react/src'
+import { columnsCounts } from '@amsterdam/design-system-react/src/Columns/Columns'
 
-import { childrenArgType } from '#storybook/_common/argTypes'
 import { exampleParagraph, topics } from '#storybook/_common/exampleContent'
 
 const paragraphs = Array.from({ length: 3 }, exampleParagraph)
@@ -17,7 +17,10 @@ const meta = {
   title: 'Components/Layout/Columns',
   component: Columns,
   argTypes: {
-    children: childrenArgType('The content to flow into columns.'),
+    count: {
+      control: 'radio',
+      options: columnsCounts,
+    },
   },
 } satisfies Meta<typeof Columns>
 
@@ -25,17 +28,26 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+const topicLinks = (
+  <LinkList>
+    {topics.map((topic) => (
+      <LinkList.Link href="#" key={topic}>
+        {topic}
+      </LinkList.Link>
+    ))}
+  </LinkList>
+)
+
 export const Default: Story = {
   args: {
-    children: (
-      <LinkList>
-        {topics.map((topic) => (
-          <LinkList.Link href="#" key={topic}>
-            {topic}
-          </LinkList.Link>
-        ))}
-      </LinkList>
-    ),
+    children: topicLinks,
+  },
+}
+
+export const ResponsiveCount: Story = {
+  args: {
+    children: topicLinks,
+    count: { narrow: 1, medium: 2, wide: 3 },
   },
 }
 
@@ -66,12 +78,7 @@ export const WithUnorderedList: Story = {
 
 export const WithProse: Story = {
   args: {
-    children: (
-      <div className="ams-prose">
-        {paragraphs.map((paragraph, index) => (
-          <Paragraph key={index}>{paragraph}</Paragraph>
-        ))}
-      </div>
-    ),
+    children: paragraphs.map((paragraph, index) => <Paragraph key={index}>{paragraph}</Paragraph>),
+    className: 'ams-prose',
   },
 }

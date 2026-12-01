@@ -76,10 +76,14 @@ export const PageLayout = ({
           </LinkList>
         </PageHeader.GridCellNarrowWindowOnly>
         <Grid.Cell span="all">
-          <Heading className="ams-mb-s" level={2}>
+          <Heading className="ams-mb-s" level={2} size="level-3">
             Alle onderwerpen
           </Heading>
-          <Columns>
+          {/*
+           * Columns keeps the topics one list, so a screen reader announces it once with all its items.
+           * This Cell spans the whole Grid, so two columns in a medium window and three in a wide one line up with it.
+           */}
+          <Columns count={{ narrow: 1, medium: 2, wide: 3 }}>
             <LinkList>
               {topics.map((topic) => (
                 <LinkList.Link href="#" key={topic}>
