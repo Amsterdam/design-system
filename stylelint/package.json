@@ -11,10 +11,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "postcss": "8.5.33"
+    "postcss": "8.5.34"
   },
   "devDependencies": {
     "stylelint": "17.16.0",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
