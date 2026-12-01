@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/94 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/94 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">19/94 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/330 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">45/330 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">131 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/94 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/94 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/94 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/332 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/332 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">132 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.6s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>3.7s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -5846,7 +5846,7 @@ The `as` prop can render an `article` or a `section` instead, which does reach a
   no-info
   no-story-error
   has-story-warning
-  missing-api
+  
   no-doc-error"
   role="listitem"
   aria-label="Columns">
@@ -5854,9 +5854,9 @@ The `as` prop can render an `article` or a `section` instead, which does reach a
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Columns</h2>
       <div class="badges">
-        <span class="badge">no API description</span>
+        <label for="c-18-components-layout-columns-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-18-components-layout-columns-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        <label for="c-18-components-layout-columns-stories" class="badge ok as-toggle">4 stories · 1 incomplete</label>
         <label for="c-18-components-layout-columns-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -5874,12 +5874,28 @@ The content stays in one piece, so a long list remains one list for screen reade
   <input id="c-18-components-layout-columns-stories" class="tg tg-stories" type="checkbox" hidden />
   <input id="c-18-components-layout-columns-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  
+  <input id="c-18-components-layout-columns-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
     
     
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">1 prop type</span>
+            </div>
+            <pre><code>Component: ../packages/react/src/index.ts::Columns</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * The number of columns.
+ * A number sets it from the medium breakpoint of the Grid, and a narrow window keeps one column.
+ * An object sets it for narrow, medium, and wide windows separately.
+ */
+count?: 3 | 1 | 2 | 4 | ColumnsCounts | undefined = 2 from the medium breakpoint, 1 below it</code></pre>
+          </div>
+        </div>
     
         <div class="panel panel-stories">
           
@@ -5903,6 +5919,22 @@ import { topics } from '#storybook/_common/exampleContent';</code></pre>
               
               
               <pre><code>const Default = () =&gt; &lt;Columns&gt;(&lt;LinkList&gt;
+      {topics.map((topic) =&gt; (
+        &lt;LinkList.Link href=&quot;#&quot; key={topic}&gt;
+          {topic}
+        &lt;/LinkList.Link&gt;
+      ))}
+    &lt;/LinkList&gt;)&lt;/Columns&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Responsive Count</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ResponsiveCount = () =&gt; &lt;Columns count={{ narrow: 1, medium: 2, wide: 3 }}&gt;(&lt;LinkList&gt;
       {topics.map((topic) =&gt; (
         &lt;LinkList.Link href=&quot;#&quot; key={topic}&gt;
           {topic}
@@ -5945,11 +5977,7 @@ import { topics } from '#storybook/_common/exampleContent';</code></pre>
               </div>
               
               
-              <pre><code>const WithProse = () =&gt; &lt;Columns&gt;(&lt;div className=&quot;ams-prose&quot;&gt;
-      {paragraphs.map((paragraph, index) =&gt; (
-        &lt;Paragraph key={index}&gt;{paragraph}&lt;/Paragraph&gt;
-      ))}
-    &lt;/div&gt;)&lt;/Columns&gt;;</code></pre>
+              <pre><code>const WithProse = () =&gt; &lt;Columns className=&quot;ams-prose&quot;&gt;{paragraphs.map((paragraph, index) =&gt; &lt;Paragraph key={index}&gt;{paragraph}&lt;/Paragraph&gt;)}&lt;/Columns&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `paragraphs` could not be resolved statically.</div>
             </div>
         </div>
@@ -5963,10 +5991,10 @@ import { topics } from '#storybook/_common/exampleContent';</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/Columns/Columns.docs.mdx</div>
-              <div>This component has no props to configure. ## Usage guidelines ### When to use Use Columns ...</div>
+              <div>## Usage guidelines ### When to use Use Columns for content with many short parts, such as...</div>
               <div class="mdx-content"><pre><code>{/* @license CC0-1.0 */}
 
-import { Canvas, Description, Meta, Primary, Title } from &quot;@storybook/addon-docs/blocks&quot;;
+import { Canvas, Controls, Description, Meta, Primary, Title } from &quot;@storybook/addon-docs/blocks&quot;;
 
 import { DesignTokensTable } from &quot;#storybook/_components/DesignTokensTable/DesignTokensTable&quot;;
 import tokens from &quot;#tokens/components/ams/columns.tokens.json&quot;;
@@ -5981,74 +6009,103 @@ import * as ColumnsStories from &quot;./Columns.stories.tsx&quot;;
 
 &lt;Primary /&gt;
 
-This component has no props to configure.
+&lt;Controls /&gt;
 
 ## Usage guidelines
 
 ### When to use
 
-Use Columns for content made of many short parts, such as a long list: the topics in a mega menu or the facilities of a location.
-The content uses the width it has, and takes up less height.
+Use Columns for content with many short parts, such as the topics in a mega menu or the facilities of a location.
+It spreads the content over the width, so it takes up less height.
 
 ### When not to use
 
-To place separate blocks of content side by side, use the [Grid](/docs/components-layout-grid--docs).
+Use the [Grid](/docs/components-layout-grid--docs) to put separate blocks of content side by side.
 
 ### How to use
+
+Make the gaps line up with the Grid.
+In a Cell that spans 8 Grid columns, for example, use 2 or 4 columns, not 3.
+
+Make sure each column is wide enough for its content.
+This matters most in a narrow Cell.
+
+Use one column in a narrow window.
+Only use more if each part is a word or two, such as the names of the city districts.
+Otherwise the text wraps over many short lines.
 
 Keep the parts short.
 A long one can break across two columns.
 
-The content reads down the first column, then the next.
-Sort a list so it can be scanned that way, for example alphabetically.
+People read down the first column, then the next.
+Sort a list so it makes sense in that order, for example alphabetically.
 
-Small layout glitches in Safari, described under Features, are fine as long as the content stays easy to read.
+Safari shows some small layout errors, described under Features.
+These are fine as long as the content stays easy to read.
 
 ## Examples
 
+### Responsive count
+
+The number of columns can vary with the window width.
+Give `count` three values, for narrow, medium, and wide windows.
+These topics show one column in a narrow window, two in a medium one, and three in a wide one.
+
+&lt;Canvas of={ColumnsStories.ResponsiveCount} /&gt;
+
 ### With Unordered List
 
-Columns makes the columns, so there is no need to split a long list with HTML.
-That would make its semantics incorrect.
+A long list stays one list, while Columns spreads it over the columns.
 
 &lt;Canvas of={ColumnsStories.WithUnorderedList} /&gt;
 
 ### With Prose
 
-A few paragraphs could flow into columns as well.
-Keep it short.
-A longer text makes readers scroll back up to continue in the next column.
+A few paragraphs can go into columns too.
+Keep them short, or readers have to scroll back up to read the next column.
 
 &lt;Canvas of={ColumnsStories.WithProse} /&gt;
 
 ## Features
 
-Columns shows at most one column in a narrow window, two in a medium one and three in a wide one.
-It uses the breakpoints of the Grid.
-Each column is at least `14rem` wide, so a Cell that is too narrow for that many columns shows fewer.
+By default, Columns shows two columns from the medium breakpoint of the Grid.
+A narrow window shows one column.
+
+A number for `count` changes the number of columns from the medium breakpoint.
+A narrow window still shows one column.
+An object for `count` sets the number for narrow, medium, and wide windows separately.
 
 The columns end at about the same height.
 A nested Link List keeps each item together at a column break, and its columns start at the same height in Safari, Chrome and Firefox.
 
-**Note:** Safari has two known issues with other content in columns.
-Content laid out as a grid or with flexbox can have a line cut in half where a column ends.
-And the space between two parts can move to the top of the next column, so that column starts lower than the first.
+Safari has two known issues with other content in columns:
+
+- **Cut lines:** a line can be cut in half where a column ends.
+  This happens in content that uses grid or flexbox, such as a [Column](/docs/components-layout-column--docs).
+- **Uneven columns:** the space between two parts can move to the top of the next column.
+  That column then starts lower than the first.
+
+WebKit tracks these in its bugs about [grid](https://bugs.webkit.org/show_bug.cgi?id=233397), [flexbox](https://bugs.webkit.org/show_bug.cgi?id=78562), and [spacing](https://bugs.webkit.org/show_bug.cgi?id=242313).
 
 ## Design
 
-The space between the columns is the same as between the columns of the Grid.
-In a Cell that spans the whole Grid, the columns line up with the columns of the Grid.
-Each takes four, because the Grid has four, eight and twelve columns.
+The space between the columns is the same as in the Grid.
+The gap between two columns lines up with a gap of the Grid in any Cell that spans an even number of Grid columns.
+That is why two is the default.
+In some situations the columns can sit slightly off the Grid, which is fine.
 
 ## Accessibility
 
 Columns renders a `div`, which adds nothing to the accessibility tree.
-It changes how its content is laid out, not the markup.
-A list inside stays one list, so its structure reaches assistive technology as [WCAG 1.3.1](https://www.w3.org/TR/WCAG22/#info-and-relationships) requires: a screen reader announces one list with all its items.
-Screen readers and the keyboard follow the markup, down the first column and then the next, which is also the order in which the content reads on screen.
+It changes the layout, not the markup.
+A list inside stays one list.
+A screen reader announces it once, with all its items, as [WCAG 1.3.1](https://www.w3.org/TR/WCAG22/#info-and-relationships) requires.
+Screen readers and the keyboard go down the first column, then the next.
+That is the same order in which the content reads on screen.
 
 In Safari, a link at the top of the second or a later column loses the top edge of its focus outline.
 This is a known issue.
+WebKit cuts off shadows in the same way, and [tracks it as a bug](https://bugs.webkit.org/show_bug.cgi?id=14137).
 
 ## See also
 
@@ -20264,7 +20321,7 @@ import ExampleLogo from './ExampleLogo';</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/Logo/Logo.docs.mdx</div>
-              <div>## Usage guidelines The Logo is always displayed. It is left-aligned in the Page Header. T...</div>
+              <div>## Usage guidelines Find the [full guidelines on Stijlweb](https://www.amsterdam.nl/stijlw...</div>
               <div class="mdx-content"><pre><code>{/* @license CC0-1.0 */}
 
 import { Canvas, Controls, Description, Meta, Primary, Title } from &quot;@storybook/addon-docs/blocks&quot;;
@@ -20285,6 +20342,8 @@ import * as LogoStories from &quot;./Logo.stories.tsx&quot;;
 &lt;Controls /&gt;
 
 ## Usage guidelines
+
+Find the [full guidelines on Stijlweb](https://www.amsterdam.nl/stijlweb/uitgangspunten/logo-gemeente-amsterdam/).
 
 The Logo is always displayed.
 It is left-aligned in the Page Header.
@@ -20322,10 +20381,8 @@ The colours are applied to the parts of the drawing — the emblem, the wordmark
 Each brand therefore uses the same three tokens, and a theme can restyle all of them at once.
 The artwork also names its own colours, so a Logo still appears in the right red before the stylesheet arrives.
 
-Websites operated by one of the sub-brands use their specific logo.
+Websites operated by one of our sub-brands ([Stijlweb lists them](https://www.amsterdam.nl/stijlweb/uitgangspunten/logo-gemeente-amsterdam/#hbab93411-6797-410f-8c1d-40fb988dd077)) use their specific logo.
 They have a separate status because of their unique service provision not directly associated with the City.
-
-[Stijlweb](https://www.amsterdam.nl/stijlweb/uitgangspunten/logo-gemeente-amsterdam/#hbab93411-6797-410f-8c1d-40fb988dd077) lists the sub-brands and their logos.
 
 ## Accessibility
 
@@ -20337,7 +20394,7 @@ That label is fixed text, not something automatic translation picks up, which is
 ## See also
 
 - [Page Header](/docs/components-containers-page-header--docs) – the container that holds the Logo.
-- [Logo set for websites and apps (ZIP, 10 kB)](https://assets.amsterdam.nl/publish/pages/1007650/logoset_voor_websites_en_apps.zip) – downloadable logo set.
+- [Download logos from Stijlweb](https://www.amsterdam.nl/stijlweb/downloads/logoset-gemeente-amsterdam/) – if you can’t use our components.
 
 ## Design tokens
 
@@ -20680,7 +20737,7 @@ The component cannot make up for that on its own, so what the highlight conveys 
   no-error
   no-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -20691,7 +20748,7 @@ The component cannot make up for that on its own, so what the highlight conveys 
       <div class="badges">
         <label for="c-54-components-navigation-menu-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-54-components-navigation-menu-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-54-components-navigation-menu-stories" class="badge ok as-toggle">1 story</label>
         <label for="c-54-components-navigation-menu-docs" class="badge ok as-toggle">1 doc</label>
         <label for="c-54-components-navigation-menu-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -20750,6 +20807,7 @@ inWideWindow?: boolean</code></pre>
   PieChartFillIcon,
   SettingsFillIcon,
 } from '@amsterdam/design-system-react-icons';
+import { Grid } from '@amsterdam/design-system-react';
 import { Menu } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
           
@@ -20757,16 +20815,32 @@ import { Menu } from '@amsterdam/design-system-react/src';</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Default = () =&gt; &lt;Menu inWideWindow={false}&gt;{menuItems.map(({ text, ...restProps }) =&gt; (
-      &lt;Menu.Link {...restProps} key={text}&gt;
-        {text}
-      &lt;/Menu.Link&gt;
-    ))}&lt;/Menu&gt;;</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `menuItems` could not be resolved statically.</div>
+              <pre><code>const Default = () =&gt; {
+    const [current, setCurrent] = useState(menuItems[0].text)
+
+    return (
+        &lt;Menu inWideWindow={false}&gt;
+            {menuItems.map(({ text, ...restProps }) =&gt; (
+              &lt;Menu.Link
+                {...restProps}
+                aria-current={current === text ? &#39;page&#39; : undefined}
+                key={text}
+                onClick={(event) =&gt; {
+                  event.preventDefault()
+                  setCurrent(text)
+                }}
+              &gt;
+                {text}
+              &lt;/Menu.Link&gt;
+            ))}
+        &lt;/Menu&gt;
+    );
+};</code></pre>
+              
             </div>
         </div>
     
@@ -20837,9 +20911,11 @@ They should offer navigation using the Page Header only.
 
 Do not use this component anywhere other than the Page Header and the side of the Page.
 
-### How to write
+### How to use
 
 Use filled icons for the links.
+Mark the link to the current page with `aria-current=&quot;page&quot;`.
+Apply it to one link per Menu.
 
 ## Examples
 
@@ -20861,10 +20937,13 @@ In narrow and medium windows the Menu reaches both edges of the window by cancel
 That ties the component to the one context it is used in, which is accepted here: it is the only way for a band of colour to span the window while the links stay aligned with the content around them.
 Where that padding grows to clear a display cutout, the margin grows with it, so the blue still runs to the physical edge of the screen while the links move in.
 
-A link is only as wide as its icon and label in the narrow layout, so the area that responds to a click does not extend across the empty space beside the text.
-In the wide layout the links do stretch, since the column is barely wider than the labels themselves.
+Links stretch across the Menu in every layout, so their backgrounds and clickable areas reach its edges.
+In narrow and medium windows, each link has padding on both sides to keep its icon and label clear of display cutouts and aligned with the surrounding content.
 
 ## Accessibility
+
+Screen readers announce the link marked with `aria-current=&quot;page&quot;` as the current page.
+The bold label and the border mark it visually as well, so colour alone doesn’t carry the meaning.
 
 Without `inWideWindow` the Menu renders a `div`, because it then sits inside the `nav` element of the [Page Header](/docs/components-containers-page-header--docs).
 With the prop it renders a `nav` of its own, named by a visually hidden heading that `accessibleName` fills.
@@ -26165,7 +26244,7 @@ linkComponent?: ElementType | undefined</code></pre>
       <div class="badges">
         <label for="c-64-components-containers-page-header-props" class="badge ok as-toggle">17 prop types</label>
         
-        <label for="c-64-components-containers-page-header-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-64-components-containers-page-header-stories" class="badge ok as-toggle">9 stories</label>
         <label for="c-64-components-containers-page-header-docs" class="badge ok as-toggle">1 doc</label>
         <label for="c-64-components-containers-page-header-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -26295,10 +26374,11 @@ open?: boolean</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Grid, Heading, LinkList } from '@amsterdam/design-system-react';
+                <pre><code>import { Columns, Grid, Heading, LinkList } from '@amsterdam/design-system-react';
 import { PageHeader } from '@amsterdam/design-system-react/src';
-import { collapsibleMenuItems, headerMenuItems } from './content';
+import { topics } from '#storybook/_common/exampleContent';
 import { SearchIcon, LogInIcon, PlusIcon } from '@amsterdam/design-system-react-icons';
+import { collapsibleMenuItems, headerMenuItems } from './content';
 import ExampleLogo from '../Logo/ExampleLogo';</code></pre>
               </div>
           
@@ -26311,6 +26391,64 @@ import ExampleLogo from '../Logo/ExampleLogo';</code></pre>
               
               
               <pre><code>const Default = args =&gt; {
+    const [open, setOpen] = useState(args.defaultOpen ?? false)
+
+    return (
+        &lt;PageHeader
+            menuItems={[
+              &lt;PageHeader.MenuLink href=&quot;#&quot; key={1} lang=&quot;en&quot;&gt;
+                English
+              &lt;/PageHeader.MenuLink&gt;,
+              &lt;PageHeader.MenuLink fixed href=&quot;#&quot; icon={SearchIcon} key={2}&gt;
+                Zoeken
+              &lt;/PageHeader.MenuLink&gt;,
+            ]}
+            onClick={(event) =&gt; {
+              // The links are placeholders; keep any Page Header link (logo, inline menu, mega menu) from
+              // navigating, and close the mega menu the way an app would on navigation.
+              if (event.target instanceof Element &amp;&amp; event.target.closest(&#39;a&#39;)) {
+                event.preventDefault()
+                setOpen(false)
+              }
+            }}
+            onOpenChange={(nextOpen) =&gt; {
+              setOpen(nextOpen)
+              args.onOpenChange?.(nextOpen)
+            }}
+            open={args.open ?? open}&gt;&lt;Grid&gt;
+                &lt;PageHeader.GridCellNarrowWindowOnly span=&quot;all&quot;&gt;
+                    &lt;LinkList&gt;
+                        &lt;LinkList.Link href=&quot;#&quot; lang=&quot;en&quot;&gt;English
+                                        &lt;/LinkList.Link&gt;
+                    &lt;/LinkList&gt;
+                &lt;/PageHeader.GridCellNarrowWindowOnly&gt;
+                &lt;Grid.Cell span=&quot;all&quot;&gt;
+                    &lt;Heading className=&quot;ams-mb-s&quot; level={2} size=&quot;level-3&quot;&gt;Alle onderwerpen
+                                  &lt;/Heading&gt;
+                    {/* Columns spreads the topics over the width of the menu, while they stay one list. */}
+                    &lt;Columns count={{ narrow: 1, medium: 2, wide: 3 }}&gt;
+                        &lt;LinkList&gt;
+                            {topics.map((topic) =&gt; (
+                              &lt;LinkList.Link href=&quot;#&quot; key={topic}&gt;
+                                {topic}
+                              &lt;/LinkList.Link&gt;
+                            ))}
+                        &lt;/LinkList&gt;
+                    &lt;/Columns&gt;
+                &lt;/Grid.Cell&gt;
+            &lt;/Grid&gt;&lt;/PageHeader&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Groups Of Links</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithGroupsOfLinks = args =&gt; {
     const [open, setOpen] = useState(args.defaultOpen ?? false)
 
     return (
@@ -26766,6 +26904,9 @@ Don’t add whitespace to the Grid in the collapsible menu – its container alr
 
 If the collapsible menu contains [Headings](/docs/components-text-heading--docs), give them level 2 and a size of ‘level-3’.
 
+Put a long list of links, such as all the topics of the website, in [Columns](/docs/components-layout-columns--docs).
+It uses the width of the menu, and the links stay one list.
+
 #### Controlling the menu
 
 By default the Page Header keeps track of whether the collapsible menu is open.
@@ -26797,6 +26938,14 @@ function Header() {
 ```
 
 ## Examples
+
+### With groups of links
+
+The links in the collapsible menu can fall into a few groups, each with a heading.
+Place each group in a Grid Cell of its own.
+The groups are separate lists, so they don’t need Columns.
+
+&lt;Canvas of={PageHeaderStories.WithGroupsOfLinks} /&gt;
 
 ### With moving links
 
@@ -29243,6 +29392,11 @@ export const Location: StoryObj = {
     &lt;Grid paddingVertical=&quot;x-large&quot;&gt;
       &lt;Grid.Cell className=&quot;ams-prose&quot; span={{ narrow: 4, medium: 8, wide: 10 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
         &lt;Heading level={2} size=&quot;level-3&quot;&gt;Faciliteiten&lt;/Heading&gt;
+        {/*
+         * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+         * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+         * Grid columns of this Cell.
+         */}
         &lt;Columns&gt;
           &lt;UnorderedList&gt;
             &lt;UnorderedList.Item&gt;3 x FIFA-gecertificeerde kunstgrasvelden naast elkaar&lt;/UnorderedList.Item&gt;
@@ -29406,6 +29560,11 @@ export const Location: StoryObj = {
             &lt;Heading level={2} size=&quot;level-3&quot;&gt;
               Faciliteiten
             &lt;/Heading&gt;
+            {/*
+             * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+             * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+             * Grid columns of this Cell.
+             */}
             &lt;Columns&gt;
               &lt;UnorderedList&gt;
                 &lt;UnorderedList.Item&gt;3 x FIFA-gecertificeerde kunstgrasvelden naast elkaar&lt;/UnorderedList.Item&gt;
@@ -29669,6 +29828,11 @@ export const LocationLarge: StoryObj = {
     &lt;Grid paddingBottom=&quot;x-large&quot;&gt;
       &lt;Grid.Cell className=&quot;ams-prose&quot; span={{ narrow: 4, medium: 8, wide: 10 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
         &lt;Heading level={2} size=&quot;level-3&quot;&gt;Faciliteiten&lt;/Heading&gt;
+        {/*
+         * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+         * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+         * Grid columns of this Cell.
+         */}
         &lt;Columns&gt;
           &lt;UnorderedList&gt;
             &lt;UnorderedList.Item&gt;
@@ -29957,6 +30121,11 @@ export const LocationLarge: StoryObj = {
             &lt;Heading level={2} size=&quot;level-3&quot;&gt;
               Faciliteiten
             &lt;/Heading&gt;
+            {/*
+             * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+             * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+             * Grid columns of this Cell.
+             */}
             &lt;Columns&gt;
               &lt;UnorderedList&gt;
                 &lt;UnorderedList.Item&gt;
@@ -30996,6 +31165,11 @@ import { PhotoPlaceholder } from '@amsterdam/storybook';</code></pre>
           &lt;Heading level={2} size=&quot;level-3&quot;&gt;
             Faciliteiten
           &lt;/Heading&gt;
+          {/*
+           * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+           * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+           * Grid columns of this Cell.
+           */}
           &lt;Columns&gt;
             &lt;UnorderedList&gt;
               &lt;UnorderedList.Item&gt;3 x FIFA-gecertificeerde kunstgrasvelden naast elkaar&lt;/UnorderedList.Item&gt;
@@ -31276,6 +31450,11 @@ import { PhotoPlaceholder } from '@amsterdam/storybook';</code></pre>
           &lt;Heading level={2} size=&quot;level-3&quot;&gt;
             Faciliteiten
           &lt;/Heading&gt;
+          {/*
+           * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+           * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+           * Grid columns of this Cell.
+           */}
           &lt;Columns&gt;
             &lt;UnorderedList&gt;
               &lt;UnorderedList.Item&gt;
@@ -53594,6 +53773,11 @@ export const Location: StoryObj = {
     &lt;Grid paddingVertical=&quot;x-large&quot;&gt;
       &lt;Grid.Cell className=&quot;ams-prose&quot; span={{ narrow: 4, medium: 8, wide: 10 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
         &lt;Heading level={2} size=&quot;level-3&quot;&gt;Faciliteiten&lt;/Heading&gt;
+        {/*
+         * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+         * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+         * Grid columns of this Cell.
+         */}
         &lt;Columns&gt;
           &lt;UnorderedList&gt;
             &lt;UnorderedList.Item&gt;3 x FIFA-gecertificeerde kunstgrasvelden naast elkaar&lt;/UnorderedList.Item&gt;
@@ -53757,6 +53941,11 @@ export const Location: StoryObj = {
             &lt;Heading level={2} size=&quot;level-3&quot;&gt;
               Faciliteiten
             &lt;/Heading&gt;
+            {/*
+             * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+             * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+             * Grid columns of this Cell.
+             */}
             &lt;Columns&gt;
               &lt;UnorderedList&gt;
                 &lt;UnorderedList.Item&gt;3 x FIFA-gecertificeerde kunstgrasvelden naast elkaar&lt;/UnorderedList.Item&gt;
@@ -54020,6 +54209,11 @@ export const LocationLarge: StoryObj = {
     &lt;Grid paddingBottom=&quot;x-large&quot;&gt;
       &lt;Grid.Cell className=&quot;ams-prose&quot; span={{ narrow: 4, medium: 8, wide: 10 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
         &lt;Heading level={2} size=&quot;level-3&quot;&gt;Faciliteiten&lt;/Heading&gt;
+        {/*
+         * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+         * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+         * Grid columns of this Cell.
+         */}
         &lt;Columns&gt;
           &lt;UnorderedList&gt;
             &lt;UnorderedList.Item&gt;
@@ -54308,6 +54502,11 @@ export const LocationLarge: StoryObj = {
             &lt;Heading level={2} size=&quot;level-3&quot;&gt;
               Faciliteiten
             &lt;/Heading&gt;
+            {/*
+             * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+             * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+             * Grid columns of this Cell.
+             */}
             &lt;Columns&gt;
               &lt;UnorderedList&gt;
                 &lt;UnorderedList.Item&gt;
@@ -55347,6 +55546,11 @@ import { PhotoPlaceholder } from '@amsterdam/storybook';</code></pre>
           &lt;Heading level={2} size=&quot;level-3&quot;&gt;
             Faciliteiten
           &lt;/Heading&gt;
+          {/*
+           * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+           * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+           * Grid columns of this Cell.
+           */}
           &lt;Columns&gt;
             &lt;UnorderedList&gt;
               &lt;UnorderedList.Item&gt;3 x FIFA-gecertificeerde kunstgrasvelden naast elkaar&lt;/UnorderedList.Item&gt;
@@ -55627,6 +55831,11 @@ import { PhotoPlaceholder } from '@amsterdam/storybook';</code></pre>
           &lt;Heading level={2} size=&quot;level-3&quot;&gt;
             Faciliteiten
           &lt;/Heading&gt;
+          {/*
+           * Columns keeps the facilities one list, so a screen reader announces it once with all its items.
+           * Without a count it shows two columns from the medium breakpoint, which line up with the 8 and 10
+           * Grid columns of this Cell.
+           */}
           &lt;Columns&gt;
             &lt;UnorderedList&gt;
               &lt;UnorderedList.Item&gt;
@@ -62521,10 +62730,76 @@ Use these tokens if you recreate our React components with different technology,
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Motion</h2>
+      <div class="badges">
+        
+        <label for="doc-27-brand-design-tokens-motion-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/brand/design-tokens/motion.docs.mdx">brand-design-tokens-motion--docs · ./src/brand/design-tokens/motion.docs.mdx</div>
+    <div># Motion Several components move in the same way when their state changes. This set of com...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-27-brand-design-tokens-motion-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>{/* @license CC0-1.0 */}
+
+import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import { DesignTokensTable } from &quot;#storybook/_components/DesignTokensTable/DesignTokensTable&quot;;
+import tokens from &quot;#tokens/common/ams/motion.tokens.json&quot;;
+
+&lt;Meta title=&quot;Brand/Design tokens/Motion&quot; /&gt;
+
+# Motion
+
+Several components move in the same way when their state changes.
+This set of common tokens keeps that motion consistent.
+
+These tokens are used by
+[Accordion](/docs/components-containers-accordion--docs),
+[Progress List](/docs/components-containers-progress-list--docs), and
+[Table of Contents](/docs/components-navigation-table-of-contents--docs).
+
+## Transition
+
+A transition between two states takes this long and follows this curve.
+
+&lt;DesignTokensTable hideExamples path=&quot;ams.motion.transition&quot; showDescriptions tokens={tokens} /&gt;
+
+## Collapsible
+
+The button that expands and collapses a section holds a chevron icon.
+The icon turns half a circle when the section expands, and back when it collapses.
+
+&lt;DesignTokensTable hideExamples path=&quot;ams.motion.collapsible&quot; showDescriptions tokens={tokens} /&gt;
+
+## How to use
+
+Use these tokens if you recreate our React components with different technology, or if you create a new component that expands and collapses.
+Apply the transition only if the user has no preference for reduced motion.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Space</h2>
       <div class="badges">
         
-        <label for="doc-27-brand-design-tokens-space-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-28-brand-design-tokens-space-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/space.docs.mdx">brand-design-tokens-space--docs · ./src/brand/design-tokens/space.docs.mdx</div>
@@ -62533,7 +62808,7 @@ Use these tokens if you recreate our React components with different technology,
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-27-brand-design-tokens-space-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-28-brand-design-tokens-space-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62608,7 +62883,7 @@ The responsive values above are specified using the [clamp function](https://dev
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Typography</h2>
       <div class="badges">
         
-        <label for="doc-28-brand-design-tokens-typography-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-29-brand-design-tokens-typography-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/typography.docs.mdx">brand-design-tokens-typography--docs · ./src/brand/design-tokens/typography.docs.mdx</div>
@@ -62617,7 +62892,7 @@ The responsive values above are specified using the [clamp function](https://dev
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-28-brand-design-tokens-typography-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-29-brand-design-tokens-typography-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62811,7 +63086,7 @@ They use [Compact Mode](/docs/docs-guidelines-modes--docs), where both body text
       <h2><span class="status-dot dot-ok"></span> Pages/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-29-pages-introduction-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-30-pages-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/Introduction.docs.mdx">pages-introduction--docs · ./src/pages/Introduction.docs.mdx</div>
@@ -62820,7 +63095,7 @@ They use [Compact Mode](/docs/docs-guidelines-modes--docs), where both body text
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-29-pages-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-30-pages-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62883,7 +63158,7 @@ Use the ‘Go to full screen’ (or press `alt+F`) or ‘Open canvas in new tab�
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Choosing a page type</h2>
       <div class="badges">
         
-        <label for="doc-30-pages-guidelines-choosing-a-page-type-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-31-pages-guidelines-choosing-a-page-type-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/choosing-a-page-type.docs.mdx">pages-guidelines-choosing-a-page-type--docs · ./src/pages/guidelines/choosing-a-page-type.docs.mdx</div>
@@ -62892,7 +63167,7 @@ Use the ‘Go to full screen’ (or press `alt+F`) or ‘Open canvas in new tab�
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-30-pages-guidelines-choosing-a-page-type-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-31-pages-guidelines-choosing-a-page-type-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62956,7 +63231,7 @@ Where your context needs something else, design it, and tell us about it: templa
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Page structure</h2>
       <div class="badges">
         
-        <label for="doc-31-pages-guidelines-page-structure-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-32-pages-guidelines-page-structure-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/page-structure.docs.mdx">pages-guidelines-page-structure--docs · ./src/pages/guidelines/page-structure.docs.mdx</div>
@@ -62965,7 +63240,7 @@ Where your context needs something else, design it, and tell us about it: templa
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-31-pages-guidelines-page-structure-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-32-pages-guidelines-page-structure-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63088,7 +63363,7 @@ Compact Mode already sets the type down a step, and a second reduction would lea
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Layout and spacing</h2>
       <div class="badges">
         
-        <label for="doc-32-pages-guidelines-layout-and-spacing-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-33-pages-guidelines-layout-and-spacing-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/layout-and-spacing.docs.mdx">pages-guidelines-layout-and-spacing--docs · ./src/pages/guidelines/layout-and-spacing.docs.mdx</div>
@@ -63097,7 +63372,7 @@ Compact Mode already sets the type down a step, and a second reduction would lea
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-32-pages-guidelines-layout-and-spacing-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-33-pages-guidelines-layout-and-spacing-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63309,7 +63584,7 @@ These layouts require **4 columns** for each Card, which can be achieved with a 
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Reading the anatomy</h2>
       <div class="badges">
         
-        <label for="doc-33-pages-guidelines-reading-the-anatomy-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-34-pages-guidelines-reading-the-anatomy-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/reading-the-anatomy.docs.mdx">pages-guidelines-reading-the-anatomy--docs · ./src/pages/guidelines/reading-the-anatomy.docs.mdx</div>
@@ -63318,7 +63593,7 @@ These layouts require **4 columns** for each Card, which can be achieved with a 
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-33-pages-guidelines-reading-the-anatomy-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-34-pages-guidelines-reading-the-anatomy-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63367,7 +63642,7 @@ It all happens per Grid variant, because a run that fills a phone from top to bo
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Composing your own page</h2>
       <div class="badges">
         
-        <label for="doc-34-pages-guidelines-composing-your-own-page-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-35-pages-guidelines-composing-your-own-page-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/composing-your-own-page.docs.mdx">pages-guidelines-composing-your-own-page--docs · ./src/pages/guidelines/composing-your-own-page.docs.mdx</div>
@@ -63376,7 +63651,7 @@ It all happens per Grid variant, because a run that fills a phone from top to bo
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-34-pages-guidelines-composing-your-own-page-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-35-pages-guidelines-composing-your-own-page-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63449,7 +63724,7 @@ Tell us what you built and what you had to invent for it, and we will look at ta
       <h2><span class="status-dot dot-ok"></span> Pages/Public/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-35-pages-public-introduction-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-36-pages-public-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/public/Introduction.docs.mdx">pages-public-introduction--docs · ./src/pages/public/Introduction.docs.mdx</div>
@@ -63458,7 +63733,7 @@ Tell us what you built and what you had to invent for it, and we will look at ta
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-35-pages-public-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-36-pages-public-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63511,7 +63786,7 @@ Both differences are covered where the rules are: [Page structure](/docs/pages-g
       <h2><span class="status-dot dot-ok"></span> Pages/Internal/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-36-pages-internal-introduction-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-37-pages-internal-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/internal/Introduction.docs.mdx">pages-internal-introduction--docs · ./src/pages/internal/Introduction.docs.mdx</div>
@@ -63520,7 +63795,7 @@ Both differences are covered where the rules are: [Page structure](/docs/pages-g
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-36-pages-internal-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-37-pages-internal-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
