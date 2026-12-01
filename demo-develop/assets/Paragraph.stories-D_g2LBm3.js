@@ -1,0 +1,24 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{N as n}from"./iframe-4IcUKEok.js";import{O as r,q as i}from"./index.esm-4g4HJkhK.js";import{r as a,t as o}from"./Icon-DTpCVzg1.js";import{n as s,t as c}from"./Row-C6Cv0DH3.js";import{n as l,t as u}from"./Paragraph-DPIAEWRS.js";import{f as d,h as f,p,r as m}from"./argTypes-wd7-Lkhj.js";import{f as h,g}from"./exampleContent-CHbB4EeL.js";var _=t({Default:()=>x,InverseColour:()=>w,LargeText:()=>S,SmallText:()=>C,WithIcon:()=>T,__namedExportsOrder:()=>E,default:()=>b}),v,y,b,x,S,C,w,T,E;function D(){return(D=e((()=>{i(),a(),l(),s(),d(),g(),v=n(),y=h(),b={title:`Components/Text/Paragraph`,component:u,args:{children:y},argTypes:{children:m(`The paragraph text.`),color:p,size:f([`small`,void 0,`large`])}},x={},S={args:{size:`large`}},C={args:{size:`small`}},w={args:{color:`inverse`}},T={args:{children:`Heading text`},render:({children:e,...t})=>(0,v.jsxs)(c,{gap:`small`,children:[(0,v.jsx)(o,{color:t.color,size:t.size,svg:(0,v.jsx)(r,{})}),(0,v.jsx)(u,{...t,children:e})]})},E=[`Default`,`LargeText`,`SmallText`,`InverseColour`,`WithIcon`],x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+  args: {
+    size: 'large'
+  }
+}`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+  args: {
+    size: 'small'
+  }
+}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+  args: {
+    color: 'inverse'
+  }
+}`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+  args: {
+    children: 'Heading text'
+  },
+  render: ({
+    children,
+    ...args
+  }) => <Row gap="small">
+      <Icon color={args.color} size={args.size} svg={<MailIcon />} />
+      <Paragraph {...args}>{children}</Paragraph>
+    </Row>
+}`,...T.parameters?.docs?.source}}}})))()}export{T as a,C as i,S as n,D as o,_ as r,b as s,w as t};
