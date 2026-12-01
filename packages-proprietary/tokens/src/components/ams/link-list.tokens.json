@@ -2,8 +2,8 @@
   "ams": {
     "link-list": {
       "gap": {
-        "$deprecated": "Use `ams.link-list.item.margin-block-end` instead. Will be removed on or after 2027-06-01.",
-        "$value": "{ams.link-list.item.margin-block-end}",
+        "$deprecated": "Use `ams.link-list.item.padding-block-end` instead. Will be removed on or after 2027-06-01.",
+        "$value": "{ams.link-list.item.padding-block-end}",
         "$extensions": {
           "nl.amsterdam.subtype": "space",
           "nl.amsterdam.type": "dimension"
@@ -16,7 +16,7 @@
         }
       },
       "item": {
-        "margin-block-end": {
+        "padding-block-end": {
           "$value": "{ams.space.s}",
           "$extensions": {
             "nl.amsterdam.subtype": "space",

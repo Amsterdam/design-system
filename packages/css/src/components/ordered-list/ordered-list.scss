@@ -19,8 +19,9 @@
     break-inside: avoid;
   }
 
+  // Padding rather than margin, because Safari can move a margin at a column break to the top of the next column.
   > :not(:last-child) {
-    margin-block-end: var(--ams-ordered-list-gap /* @deprecated */, var(--ams-ordered-list-item-margin-block-end));
+    padding-block-end: var(--ams-ordered-list-gap /* @deprecated */, var(--ams-ordered-list-item-padding-block-end));
   }
 }
 
@@ -62,9 +63,9 @@
     }
 
     > :not(:last-child) {
-      margin-block-end: var(
+      padding-block-end: var(
         --ams-ordered-list-ordered-list-gap /* @deprecated */,
-        var(--ams-ordered-list-ordered-list-item-margin-block-end)
+        var(--ams-ordered-list-ordered-list-item-padding-block-end)
       );
     }
   }
