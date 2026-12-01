@@ -41,10 +41,7 @@ const list = (
 )
 
 export const Test: Story = {
-  /*
-   * Built by hand, because a generated matrix cannot produce the object form of `count`.
-   * Chromatic snapshots a wide window: a number writes a `-medium` class, so the object shows the `-wide` one.
-   */
+  // Chromatic runs this in Chrome only, so it guards against regressions there, not against the Safari bug itself.
   play: async ({ canvasElement, step }) => {
     await step('Columns: keep link list items aligned and unbroken', async () => {
       await canvasElement.ownerDocument.fonts.ready
@@ -71,6 +68,10 @@ export const Test: Story = {
       }
     })
   },
+  /*
+   * Built by hand, because a generated matrix cannot produce the object form of `count`.
+   * Chromatic snapshots a wide window: a number writes a `-medium` class, so the object shows the `-wide` one.
+   */
   render: (args) => (
     <div className="_ams-tests-stack">
       <Columns {...args}>{list}</Columns>
