@@ -25,6 +25,10 @@ This component has no props to configure.
 The Link List Link renders both the `<li>` and `<a>` elements.
 Any attributes and the `ref` are passed on to the `<a>` element.
 
+**Note**: In your own HTML, give each `<li>` the class `ams-link-list__item`.
+Styling items without it is **deprecated**.
+It keeps working until its removal on or after 1 June 2027.
+
 <Canvas of={LinkListLinkStories.Link} />
 
 <Controls of={LinkListLinkStories.Link} />
