@@ -5,8 +5,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { LinkList } from '@amsterdam/design-system-react'
-import { Columns } from '@amsterdam/design-system-react/src'
+import { Columns, LinkList } from '@amsterdam/design-system-react/src'
 import { columnsCounts } from '@amsterdam/design-system-react/src/Columns/Columns'
 import { expect, within } from 'storybook/test'
 
