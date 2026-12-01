@@ -60,6 +60,10 @@ export const Test: Story = {
           await expect(Math.abs(rect.top - firstTop)).toBeLessThan(1)
         }
 
+        // An element split over two columns has a rectangle for each part, but only one bounding rectangle.
+        await expect(items[index].getClientRects()).toHaveLength(1)
+        await expect(links[index].getClientRects()).toHaveLength(1)
+
         const linkRect = links[index].getBoundingClientRect()
 
         await expect(linkRect.top).toBeGreaterThanOrEqual(rect.top)
