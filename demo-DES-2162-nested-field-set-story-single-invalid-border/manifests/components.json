@@ -4562,7 +4562,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Whether the field set has an input with a validation error.",
+            "description": "Whether the question the field set asks has a validation error.\nUse this for a field set that asks one question, such as a list of checkboxes or radios.",
             "defaultValue": null,
             "parent": {
               "name": "FieldSetProps",
@@ -13100,6 +13100,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5508
+    "durationMs": 3405
   }
 }
