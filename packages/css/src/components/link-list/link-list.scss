@@ -7,8 +7,6 @@
 @use "../../common/resets" as *;
 @use "../../common/text-rendering" as *;
 
-/* @deprecated `.ams-link-list > li` styles items without a class. Use `ams-link-list__item` instead. Will be removed on or after 2027-06-01. */
-
 .ams-link-list {
   @include reset-ul;
 
@@ -18,6 +16,7 @@
   @include hyphenation;
   @include text-rendering;
 
+  /* @deprecated `.ams-link-list > li` styles items without a class. Use `ams-link-list__item` instead. Will be removed on or after 2027-06-01. */
   > li,
   > .ams-link-list__item {
     break-inside: avoid;
