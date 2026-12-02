@@ -192,9 +192,9 @@ export const WithValidation: Story = {
     invalid: true,
   },
   render: (args) => (
-    <FieldSet aria-describedby="description-c" invalid={args.invalid} legend={args.legend}>
+    <FieldSet aria-describedby="description-c" legend={args.legend}>
       <Paragraph id="description-c">Vul uw naam in zoals in uw paspoort staat.</Paragraph>
-      <Field>
+      <Field invalid={args.invalid}>
         <Label htmlFor="input-c1" inFieldSet>
           Voornaam
         </Label>
@@ -207,7 +207,7 @@ export const WithValidation: Story = {
           value=""
         />
       </Field>
-      <Field>
+      <Field invalid={args.invalid}>
         <Label htmlFor="input-c2" inFieldSet>
           Achternaam
         </Label>
