@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.6s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>3.7s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -9689,7 +9689,7 @@ Use the `inFieldSet` prop on the Labels of the Fields to show them in a lighter 
 
 ### In a Field Set with validation
 
-Mark only the Field that holds the error as invalid, not the Field Set around it.
+When the error belongs to one input, mark only its Field as invalid, not the Field Set around it.
 
 &lt;Canvas of={FieldStories.InAFieldSetWithValidation} /&gt;
 
@@ -10208,7 +10208,7 @@ Use the `inFieldSet` prop to show the legend in a lighter style.
 ### In a Field Set with validation
 
 Mark only the Field Set that holds the error as invalid, not the one around it.
-Give it an [Error Message](/docs/components-forms-error-message--docs) that says what is wrong.
+Give it an [Error Message](/docs/components-forms-error-message--docs) that says what is wrong, and connect it to the Field Set [as the Checkbox docs explain](/docs/components-forms-checkbox--docs#with-validation).
 
 &lt;Canvas of={FieldSetStories.InAFieldSetWithValidation} /&gt;
 
