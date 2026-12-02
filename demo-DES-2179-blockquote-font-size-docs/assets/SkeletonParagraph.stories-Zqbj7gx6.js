@@ -1,0 +1,5 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{N as n}from"./iframe-Djra2Ch0.js";import{n as r,t as i}from"./Skeleton-CXMfE-8Y.js";var a=t({Paragraph:()=>c,__namedExportsOrder:()=>l,default:()=>s}),o,s,c,l;function u(){return(u=e((()=>{r(),o=n(),s={title:`Components/Feedback/Skeleton`,component:i.Paragraph,argTypes:{lines:{control:{min:1,step:1,type:`number`}}},render:e=>(0,o.jsx)(i,{children:(0,o.jsx)(i.Paragraph,{...e})}),tags:[`!manifest`]},c={args:{lines:3}},l=[`Paragraph`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  args: {
+    lines: 3
+  }
+}`,...c.parameters?.docs?.source}}}})))()}export{a as n,u as r,c as t};
