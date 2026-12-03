@@ -4,6 +4,7 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { CSSProperties } from 'react'
 
 import {
   Button,
@@ -221,4 +222,117 @@ export const WithHeader: Story = {
       <DataList {...args} />
     </>
   ),
+}
+
+type SeveralListsArgs = {
+  readonly keyInlineSize?: string
+}
+
+const SeveralListsExample = ({ keyInlineSize }: SeveralListsArgs) => (
+  <Column
+    gap="large"
+    style={
+      keyInlineSize ? ({ '--ams-data-list-key-vi-medium-inline-size': keyInlineSize } as CSSProperties) : undefined
+    }
+  >
+    <section>
+      <Heading className="ams-mb-s" level={2}>
+        Objectdetails
+      </Heading>
+      <DataList>
+        <DataList.Item>
+          <DataList.Key>Naam</DataList.Key>
+          <DataList.Value>Magere Brug</DataList.Value>
+          <DataList.Actions>
+            <StandaloneLink href="#" icon={EditIcon}>
+              Wijzigen<span className="ams-visually-hidden"> naam</span>
+            </StandaloneLink>
+          </DataList.Actions>
+        </DataList.Item>
+        <DataList.Item>
+          <DataList.Key>Type</DataList.Key>
+          <DataList.Value>Ophaalbrug</DataList.Value>
+        </DataList.Item>
+        <DataList.Item>
+          <DataList.Key>Monumentstatus</DataList.Key>
+          <DataList.Value>Rijksmonument</DataList.Value>
+        </DataList.Item>
+      </DataList>
+    </section>
+    <section>
+      <Heading className="ams-mb-s" level={2}>
+        Gebied
+      </Heading>
+      <DataList>
+        <DataList.Item>
+          <DataList.Key>Stadsdeel</DataList.Key>
+          <DataList.Value>Centrum</DataList.Value>
+        </DataList.Item>
+        <DataList.Item>
+          <DataList.Key>Buurt</DataList.Key>
+          <DataList.Value>Weteringschans</DataList.Value>
+        </DataList.Item>
+      </DataList>
+    </section>
+    <section>
+      <Heading className="ams-mb-s" level={2}>
+        Beheer en onderhoud
+      </Heading>
+      <DataList>
+        <DataList.Item>
+          <DataList.Key>Beheerder</DataList.Key>
+          <DataList.Value>Gemeente Amsterdam</DataList.Value>
+          <DataList.Actions>
+            <StandaloneLink href="#" icon={EditIcon}>
+              Wijzigen<span className="ams-visually-hidden"> beheerder</span>
+            </StandaloneLink>
+          </DataList.Actions>
+        </DataList.Item>
+        <DataList.Item>
+          <DataList.Key>Datum van de laatste grote renovatie</DataList.Key>
+          <DataList.Value>1969</DataList.Value>
+        </DataList.Item>
+        <DataList.Item>
+          <DataList.Key>Maximaal toegestane doorvaarthoogte bij gesloten brug</DataList.Key>
+          <DataList.Value>2,30 meter</DataList.Value>
+          <DataList.Actions>
+            <StandaloneLink href="#" icon={EditIcon}>
+              Wijzigen<span className="ams-visually-hidden"> maximaal toegestane doorvaarthoogte</span>
+            </StandaloneLink>
+          </DataList.Actions>
+        </DataList.Item>
+      </DataList>
+    </section>
+  </Column>
+)
+
+type SeveralListsStory = StoryObj<SeveralListsArgs>
+
+export const SeveralLists: SeveralListsStory = {
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => <SeveralListsExample />,
+}
+
+export const SeveralListsWithFixedKeyColumn: SeveralListsStory = {
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => <SeveralListsExample keyInlineSize="min(15rem, 30%)" />,
+}
+
+export const SeveralListsWithCustomKeyWidth: SeveralListsStory = {
+  args: { keyInlineSize: '10rem' },
+  argTypes: {
+    keyInlineSize: {
+      control: 'text',
+      description:
+        'Any CSS track size, such as `12rem`, `30%`, `min(15rem, 30%)` or `fit-content(20rem)`. The story sets it as `--ams-data-list-key-vi-medium-inline-size` on the element that contains all lists.',
+    },
+  },
+  parameters: {
+    controls: { include: ['keyInlineSize'] },
+  },
+  render: SeveralListsExample,
 }
