@@ -33,3 +33,9 @@
   overflow-wrap: anywhere;
   text-align: center;
 }
+
+/* body:has(._ams-icon-gallery-v2) was added to prevent the toc from disappearing on other pages when switching from the icon overview. */
+/* stylelint-disable selector-class-pattern */
+body:has(._ams-icon-gallery-v2) .toc-wrapper {
+  display: none;
+}
