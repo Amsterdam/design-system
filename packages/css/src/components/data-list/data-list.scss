@@ -55,7 +55,10 @@ $ams-data-list-breakpoint: 32rem;
 @container ams-query-container-inline-size (inline-size >= #{$ams-data-list-breakpoint}) {
   .ams-data-list:not(.ams-data-list--vertical) {
     column-gap: var(--ams-data-list-vi-medium-column-gap);
-    grid-template-columns: var(--ams-data-list-vi-medium-grid-template-columns);
+    grid-template-columns:
+      var(--ams-data-list-key-vi-medium-inline-size)
+      minmax(0, 1fr)
+      var(--ams-data-list-actions-vi-medium-inline-size);
 
     // Every item follows the columns of the list, so values line up whatever actions an item has.
     .ams-data-list__item {
