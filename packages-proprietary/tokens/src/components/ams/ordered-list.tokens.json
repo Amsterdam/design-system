@@ -26,7 +26,7 @@
         }
       },
       "gap": {
-        "$deprecated": "Use `ams.ordered-list.item.padding-block-end` instead. Will be removed on or after 2027-06-01.",
+        "$deprecated": "Use `ams.ordered-list.item.padding-block-end` instead. Will be removed on or after NEXT_DEPRECATION_DATE.",
         "$value": "{ams.ordered-list.item.padding-block-end}",
         "$extensions": {
           "nl.amsterdam.subtype": "space",
@@ -100,7 +100,7 @@
       },
       "ordered-list": {
         "gap": {
-          "$deprecated": "Use `ams.ordered-list.ordered-list.item.padding-block-end` instead. Will be removed on or after 2027-06-01.",
+          "$deprecated": "Use `ams.ordered-list.ordered-list.item.padding-block-end` instead. Will be removed on or after NEXT_DEPRECATION_DATE.",
           "$value": "{ams.ordered-list.ordered-list.item.padding-block-end}",
           "$extensions": {
             "nl.amsterdam.subtype": "space",

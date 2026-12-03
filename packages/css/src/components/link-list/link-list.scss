@@ -16,7 +16,7 @@
   @include hyphenation;
   @include text-rendering;
 
-  /* @deprecated `.ams-link-list > li` styles items without a class. Use `ams-link-list__item` instead. Will be removed on or after 2027-06-01. */
+  /* @deprecated `.ams-link-list > li` styles items without a class. Use `ams-link-list__item` instead. Will be removed on or after NEXT_DEPRECATION_DATE. */
   > li,
   > .ams-link-list__item {
     break-inside: avoid;
