@@ -17,14 +17,14 @@ export type MenuProps = {
    * @default Hoofdmenu
    */
   readonly accessibleName?: string
-  /** Hides the component on narrow windows. */
+  /** Shows the component as a sidebar on wide windows and hides it on narrower windows unless `open` is true. */
   readonly inWideWindow?: boolean
+  /** Shows the Menu on narrow and medium windows when `inWideWindow` is set. */
+  readonly open?: boolean
 } & Readonly<PropsWithChildren<HTMLAttributes<HTMLElement>>>
 
 export const MenuRoot = forwardRef<HTMLElement, MenuProps>(
-  ({ accessibleName = 'Hoofdmenu', children, className, inWideWindow, ...restProps }, ref) => {
-    // In a medium or narrow window, the Menu is a child of the `nav` of Page Header.
-    // In a wide window, we render a `nav` element and the related accessibility features.
+  ({ accessibleName = 'Hoofdmenu', children, className, inWideWindow, open, ...restProps }, ref) => {
     const Tag = (inWideWindow ? 'nav' : 'div') as ElementType
 
     const accessibleLabelId = useId()
@@ -33,7 +33,7 @@ export const MenuRoot = forwardRef<HTMLElement, MenuProps>(
       <Tag
         {...restProps}
         aria-labelledby={inWideWindow ? accessibleLabelId : undefined}
-        className={clsx('ams-menu', inWideWindow && `ams-menu--in-wide-window`, className)}
+        className={clsx('ams-menu', inWideWindow && `ams-menu--in-wide-window`, open && 'ams-menu--open', className)}
         ref={ref}
       >
         {inWideWindow && (

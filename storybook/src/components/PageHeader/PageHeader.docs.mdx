@@ -6,6 +6,7 @@ import { DesignTokensTable } from "#storybook/_components/DesignTokensTable/Desi
 import tokens from "#tokens/components/ams/page-header.tokens.json";
 
 import * as PageHeaderStories from "./PageHeader.stories.tsx";
+import * as PageHeaderMenuButtonStories from "./PageHeaderMenuButton.stories.tsx";
 import * as PageHeaderMenuLinkStories from "./PageHeaderMenuLink.stories.tsx";
 
 <Meta of={PageHeaderStories} />
@@ -20,6 +21,7 @@ import * as PageHeaderMenuLinkStories from "./PageHeaderMenuLink.stories.tsx";
 
 ## Subcomponents
 
+Menu Link adds an inline navigation link, and Menu Button controls a menu outside the Page Header.
 The Grid Cell Narrow Window Only subcomponent accepts all Grid Cell props and is only displayed in narrow windows.
 The primary example uses it to repeat a menu link below the header.
 
@@ -31,6 +33,25 @@ Set `fixed` to keep the link visible next to the menu button in narrow windows, 
 <Canvas of={PageHeaderMenuLinkStories.MenuLink} />
 
 <Controls of={PageHeaderMenuLinkStories.MenuLink} />
+
+### Menu Button
+
+Place `PageHeader.MenuButton` in `menuItems` to control an external [Menu](/docs/components-navigation-menu--docs).
+Keep the state in the layout, pass it to the button’s `aria-expanded` and the Menu’s `open`, and toggle it with `onClick`.
+Use `useId` to connect `aria-controls` on the button to `id` on the Menu.
+The button does not manage state itself.
+
+Set `hideOnWideWindow` when the external Menu uses `inWideWindow` to stay visible as a sidebar.
+The button derives its icon and accessible action text from `aria-expanded`.
+Use `children` for the visible label, and `textForShow` and `textForHide` for the accessible action text.
+Websites for the City of Amsterdam must keep the default icon.
+
+This example requires Compact Mode.
+Open the story and choose a narrow or medium viewport to use the button.
+
+<Canvas of={PageHeaderMenuButtonStories.MenuButton} story={{ inline: false, height: "320px" }} />
+
+<Controls of={PageHeaderMenuButtonStories.MenuButton} />
 
 ## Usage guidelines
 
@@ -74,9 +95,10 @@ Links move into the collapsible menu on narrow windows, unless they have the `fi
 
 #### Menu button
 
-The ‘Menu’ button opens the collapsible menu.
+The built-in ‘Menu’ button opens the collapsible menu inside the Page Header.
 It does not appear when the Page Header has no child content.
-Use `noMenuButtonOnWideWindow` to hide the menu button on wide windows when there are only a few links.
+For an external Menu, leave the Page Header’s children empty and add `PageHeader.MenuButton` to `menuItems` instead.
+Use `noMenuButtonOnWideWindow` to hide the built-in button on wide windows when there are only a few links.
 
 #### Collapsible menu
 
@@ -247,6 +269,7 @@ If that stylesheet never arrives, the collapsible menu stays visible in full ins
 
 - [Page](/docs/components-containers-page--docs) – contains the Page Header.
 - [Page Footer](/docs/components-containers-page-footer--docs) – sits at the bottom of the Page.
+- [Menu](/docs/components-navigation-menu--docs) – external navigation for internal websites, controlled with Menu Button.
 - [Logo](/docs/components-media-logo--docs) – the logo shown in the Page Header.
 
 ## Design tokens

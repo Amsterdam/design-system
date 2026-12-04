@@ -53,6 +53,29 @@ describe('Menu', () => {
     expect(component).toHaveClass('ams-menu--in-wide-window')
   })
 
+  it('shows the narrow Menu when open', () => {
+    render(<Menu inWideWindow open />)
+
+    const component = screen.getByRole('navigation')
+
+    expect(component).toHaveClass('ams-menu ams-menu--in-wide-window ams-menu--open')
+    expect(component).not.toHaveAttribute('open')
+  })
+
+  it('removes the open class when closed by its parent', () => {
+    const { rerender } = render(<Menu inWideWindow open />)
+
+    rerender(<Menu inWideWindow open={false} />)
+
+    expect(screen.getByRole('navigation')).not.toHaveClass('ams-menu--open')
+  })
+
+  it('does not open the narrow Menu by default', () => {
+    render(<Menu inWideWindow />)
+
+    expect(screen.getByRole('navigation')).not.toHaveClass('ams-menu--open')
+  })
+
   it('supports ForwardRef in React', () => {
     const ref = createRef<HTMLElement>()
 
