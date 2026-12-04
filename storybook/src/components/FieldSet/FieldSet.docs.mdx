@@ -65,8 +65,9 @@ Set `legendIsPageHeading` to include an `h1` element to reflect this.
 
 ### With validation
 
-A Field Set can indicate whether any of the inputs it contains has a validation error.
-Use an [Error Message](/docs/components-forms-error-message--docs) to describe the error.
+Mark a Field Set as invalid only when it asks one question, such as a list of Checkboxes or Radios.
+When it groups several questions, mark the [Field](/docs/components-forms-field--docs) of each input that has an error instead.
+Use an [Error Message](/docs/components-forms-error-message--docs) to describe each error.
 Make sure to connect the Error Message to the correct input in the Field Set,
 otherwise it won’t be read by a screen reader.
 Add an `aria-describedby` attribute to the input and provide the `id` of Error Message as its value.
@@ -84,12 +85,19 @@ Each control inside shows that it is unavailable in its own way, so a [Text Inpu
 
 <Canvas of={FieldSetStories.Disabled} />
 
-### With a nested Field Set
+### In a Field Set
 
 A Field Set can be nested inside another Field Set.
 Use the `inFieldSet` prop to show the legend in a lighter style.
 
-<Canvas of={FieldSetStories.WithANestedFieldSet} />
+<Canvas of={FieldSetStories.InAFieldSet} />
+
+### In a Field Set with validation
+
+Mark only the Field Set that holds the error as invalid, not the one around it.
+Give it an [Error Message](/docs/components-forms-error-message--docs) that says what is wrong, and connect it to the Field Set [as the Checkbox docs explain](/docs/components-forms-checkbox--docs#with-validation).
+
+<Canvas of={FieldSetStories.InAFieldSetWithValidation} />
 
 ## Features
 
