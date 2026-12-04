@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.9s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -63266,19 +63266,39 @@ They should offer navigation using the Page Header only.
 ## An internal page
 
 ```tsx
-&lt;Page withMenu&gt;
-  &lt;SkipLink className=&quot;ams-page__area--skip-link&quot; href=&quot;#inhoud&quot;&gt;
-    Direct naar inhoud
-  &lt;/SkipLink&gt;
-  &lt;PageHeader className=&quot;ams-page__area--header&quot; noMenuButtonOnWideWindow&gt;
-    &lt;Menu /&gt;
-  &lt;/PageHeader&gt;
-  &lt;Menu className=&quot;ams-page__area--menu&quot; inWideWindow /&gt;
-  &lt;main className=&quot;ams-page__area--body&quot; id=&quot;inhoud&quot;&gt;
-    &lt;Grid /&gt;
-  &lt;/main&gt;
-  &lt;PageFooter className=&quot;ams-page__area--footer&quot; /&gt;
-&lt;/Page&gt;
+const InternalPage = () =&gt; {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    &lt;Page withMenu&gt;
+      &lt;SkipLink className=&quot;ams-page__area--skip-link&quot; href=&quot;#inhoud&quot;&gt;
+        Direct naar inhoud
+      &lt;/SkipLink&gt;
+      &lt;PageHeader
+        className=&quot;ams-page__area--header&quot;
+        menuItems={
+          &lt;li className=&quot;ams-page-header__mega-menu-button-item--hide-on-wide-window&quot;&gt;
+            &lt;button
+              aria-controls=&quot;hoofdmenu&quot;
+              aria-expanded={menuOpen}
+              className=&quot;ams-page-header__mega-menu-button&quot;
+              onClick={() =&gt; setMenuOpen((open) =&gt; !open)}
+              type=&quot;button&quot;
+            &gt;
+              Menu
+            &lt;/button&gt;
+          &lt;/li&gt;
+        }
+        navigationLabel=&quot;Menu&quot;
+      /&gt;
+      &lt;Menu className={clsx(&quot;ams-page__area--menu&quot;, menuOpen &amp;&amp; &quot;ams-menu--open&quot;)} id=&quot;hoofdmenu&quot; inWideWindow /&gt;
+      &lt;main className=&quot;ams-page__area--body&quot; id=&quot;inhoud&quot;&gt;
+        &lt;Grid /&gt;
+      &lt;/main&gt;
+      &lt;PageFooter className=&quot;ams-page__area--footer&quot; /&gt;
+    &lt;/Page&gt;
+  );
+};
 ```
 
 All children of `Page` have a class name starting with `ams-page__area--` to lay them out correctly on the underlying grid.
@@ -63286,16 +63306,9 @@ All children of `Page` have a class name starting with `ams-page__area--` to lay
 Internal websites may use a [Menu](/docs/components-navigation-menu--docs) to support navigation across major functional areas or modules.
 This pattern helps users move efficiently between different parts of the website while keeping the structure clear and predictable.
 
-The component must be rendered twice.
-
-1. One instance, for narrow and medium windows, sits in the Page Header.
-   The user can access it through the menu button.
-   Hide the menu button on wide windows: this instance hides itself there, so the button would open an empty menu.
-2. A second Menu goes between the Page Header and the main content.
-   This is for wide windows, where the menu is positioned to the side.
-   The `inWideWindow` prop ensures that only one of both components is present at all times.
-
-Make sure that both menus have the same items.
+Render the Menu once as a direct child of `Page`, outside the Page Header.
+At narrow and medium windows, the Page Header menu button toggles `ams-menu--open` on the Menu.
+At wide windows, `inWideWindow` shows the Menu in the sidebar and the button is hidden.
 
 ## Landmarks
 
