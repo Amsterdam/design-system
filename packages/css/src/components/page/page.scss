@@ -45,6 +45,8 @@
 
   > .ams-page__area--menu {
     grid-area: menu;
+    margin-inline: 0;
+    padding-block-start: 0;
 
     @media (min-width: $ams-breakpoint-wide) {
       display: grid;

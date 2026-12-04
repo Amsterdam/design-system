@@ -7,9 +7,9 @@ import type { HTMLAttributes, PropsWithChildren } from 'react'
 
 import { Page, PageFooter, PageHeader, SkipLink } from '@amsterdam/design-system-react'
 import { UserAccountIcon } from '@amsterdam/design-system-react-icons'
-import { SaintAndrewsCrossesIcon } from '@amsterdam/design-system-react-icons/src'
 import { Icon } from '@amsterdam/design-system-react/src'
 import useViewportHasMinWidth from '@amsterdam/design-system-react/src/common/useViewportHasMinWidth'
+import { PageHeaderMenuIcon } from '@amsterdam/design-system-react/src/PageHeader/PageHeaderMenuIcon'
 import clsx from 'clsx'
 import { useState } from 'react'
 
@@ -61,7 +61,13 @@ export const PageLayout = ({ children, ...restProps }: PageLayoutProps) => {
                 <span className="ams-visually-hidden">
                   {isMenuVisible ? 'Verberg navigatiemenu' : 'Laat navigatiemenu zien'}
                 </span>
-                <Icon svg={SaintAndrewsCrossesIcon} />
+                <Icon
+                  svg={
+                    <PageHeaderMenuIcon
+                      className={clsx('ams-page-header__menu-icon', isOpen && 'ams-page-header__menu-icon--open')}
+                    />
+                  }
+                />
               </button>
             </span>
           </>
