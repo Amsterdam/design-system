@@ -82,14 +82,11 @@ A narrow window still shows one column.
 An object for `count` sets the number for narrow, medium, and wide windows separately.
 
 The columns end at about the same height.
+A Link List, Ordered List, or Unordered List inside Columns keeps each item together at a column break.
 
-Safari has two known issues with content in columns:
-
-- **Cut lines:** a line can be cut in half where a column ends.
-  This happens in content that uses grid or flexbox, such as a [Link List](/docs/components-navigation-link-list--docs), an [Ordered List](/docs/components-text-ordered-list--docs), an [Unordered List](/docs/components-text-unordered-list--docs), or a [Column](/docs/components-layout-column--docs).
-- **Uneven columns:** the space between two parts can move to the top of the next column.
-  That column then starts lower than the first.
-
+Safari has two known issues with other content in columns.
+Content that uses grid or flexbox can be cut in half where a column ends.
+Uneven columns can start lower than the others, because space between two parts can move to the top of the next column.
 WebKit tracks these in its bugs about [grid](https://bugs.webkit.org/show_bug.cgi?id=233397), [flexbox](https://bugs.webkit.org/show_bug.cgi?id=78562), and [spacing](https://bugs.webkit.org/show_bug.cgi?id=242313).
 
 ## Design
