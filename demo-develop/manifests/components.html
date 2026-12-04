@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/94 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/94 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/94 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/331 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/331 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">132 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/94 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/94 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/94 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/333 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/333 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">132 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.9s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -9722,7 +9722,7 @@ That is what lets a browser or an extension offer to put the activity in a calen
       <div class="badges">
         <label for="c-26-components-forms-field-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-26-components-forms-field-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-26-components-forms-field-stories" class="badge ok as-toggle">5 stories</label>
         <label for="c-26-components-forms-field-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -9859,6 +9859,32 @@ import { Field } from '@amsterdam/design-system-react/src';</code></pre>
 &lt;/FieldSet&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In A Field Set With Validation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InAFieldSetWithValidation = () =&gt; &lt;FieldSet legend=&quot;Wat is uw naam?&quot;&gt;
+    &lt;Field invalid&gt;
+        &lt;Label htmlFor=&quot;input-b1&quot; inFieldSet&gt;Voornaam
+                    &lt;/Label&gt;
+        &lt;TextInput aria-required=&quot;true&quot; defaultValue={givenName} id=&quot;input-b1&quot; /&gt;
+    &lt;/Field&gt;
+    &lt;Field invalid={invalid}&gt;
+        &lt;Label htmlFor=&quot;input-b2&quot; inFieldSet&gt;Achternaam
+                    &lt;/Label&gt;
+        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-b2&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
+        &lt;TextInput
+            aria-describedby={invalid ? &#39;error-b2&#39; : undefined}
+            aria-required=&quot;true&quot;
+            id=&quot;input-b2&quot;
+            invalid={invalid} /&gt;
+    &lt;/Field&gt;
+&lt;/FieldSet&gt;;</code></pre>
+              
+            </div>
         </div>
     
         <div class="panel panel-docs">
@@ -9940,6 +9966,12 @@ Use the `inFieldSet` prop on the Labels of the Fields to show them in a lighter 
 
 &lt;Canvas of={FieldStories.InAFieldSet} /&gt;
 
+### In a Field Set with validation
+
+When the error belongs to one input, mark only its Field as invalid, not the Field Set around it.
+
+&lt;Canvas of={FieldStories.InAFieldSetWithValidation} /&gt;
+
 ## Features
 
 There’s no need to add white space between the children of a Field.
@@ -10001,7 +10033,7 @@ The hidden prefix inside the message is what says that something went wrong.
       <div class="badges">
         <label for="c-27-components-forms-field-set-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-27-components-forms-field-set-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-27-components-forms-field-set-stories" class="badge ok as-toggle">8 stories</label>
         <label for="c-27-components-forms-field-set-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -10044,7 +10076,8 @@ hint?: string
 inFieldSet?: boolean
 
 /**
- * Whether the field set has an input with a validation error.
+ * Whether the question the field set asks has a validation error.
+ * Use this for a field set that asks one question, such as a list of checkboxes or radios.
  */
 invalid?: boolean
 
@@ -10232,9 +10265,9 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const WithValidation = args =&gt; &lt;FieldSet aria-describedby=&quot;description-c&quot; invalid legend=&quot;Wat is uw naam?&quot;&gt;
+              <pre><code>const WithValidation = args =&gt; &lt;FieldSet aria-describedby=&quot;description-c&quot; legend=&quot;Wat is uw naam?&quot;&gt;
     &lt;Paragraph id=&quot;description-c&quot;&gt;Vul uw naam in zoals in uw paspoort staat.&lt;/Paragraph&gt;
-    &lt;Field&gt;
+    &lt;Field invalid&gt;
         &lt;Label htmlFor=&quot;input-c1&quot; inFieldSet&gt;Voornaam
                     &lt;/Label&gt;
         {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-c1&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
@@ -10245,7 +10278,7 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
             invalid
             value=&quot;&quot; /&gt;
     &lt;/Field&gt;
-    &lt;Field&gt;
+    &lt;Field invalid&gt;
         &lt;Label htmlFor=&quot;input-c2&quot; inFieldSet&gt;Achternaam
                     &lt;/Label&gt;
         {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-c2&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
@@ -10282,26 +10315,65 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">With A Nested Field Set</span>
+                <span class="ex-name">In A Field Set</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const WithANestedFieldSet = () =&gt; &lt;FieldSet disabled={false} invalid={false} legend=&quot;Contact&quot;&gt;
+              <pre><code>const InAFieldSet = () =&gt; &lt;FieldSet disabled={false} invalid={false} legend=&quot;Uw evenement&quot;&gt;
     &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-i1&quot; inFieldSet&gt;Waarover wilt u contact opnemen?
+        &lt;Label htmlFor=&quot;input-i1&quot; inFieldSet&gt;Wat gaat u organiseren?
                     &lt;/Label&gt;
-        &lt;TextArea cols={42} id=&quot;input-i1&quot; invalid={false} /&gt;
+        &lt;TextArea cols={42} id=&quot;input-i1&quot; /&gt;
     &lt;/Field&gt;
     &lt;FieldSet
+        aria-labelledby={invalid ? &#39;fieldset-i2 error-i2&#39; : undefined}
         id=&quot;fieldset-i2&quot;
         inFieldSet
-        invalid={false}
-        legend=&quot;Hoe wilt u benaderd worden?&quot;&gt;
+        invalid={invalid}
+        legend=&quot;Waar vindt het plaats?&quot;&gt;
+        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-i2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
         &lt;Column gap=&quot;x-small&quot;&gt;
-            &lt;Checkbox invalid={false} name=&quot;preferred-contact&quot; value=&quot;tel&quot;&gt;Telefoon
+            &lt;Checkbox invalid={invalid} name=&quot;location-i&quot; value=&quot;straat&quot;&gt;Op straat
                           &lt;/Checkbox&gt;
-            &lt;Checkbox invalid={false} name=&quot;preferred-contact&quot; value=&quot;email&quot;&gt;E-mail
+            &lt;Checkbox invalid={invalid} name=&quot;location-i&quot; value=&quot;park&quot;&gt;In een park
+                          &lt;/Checkbox&gt;
+            &lt;Checkbox invalid={invalid} name=&quot;location-i&quot; value=&quot;water&quot;&gt;Op het water
+                          &lt;/Checkbox&gt;
+        &lt;/Column&gt;
+    &lt;/FieldSet&gt;
+&lt;/FieldSet&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In A Field Set With Validation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InAFieldSetWithValidation = () =&gt; &lt;FieldSet disabled={false} invalid legend=&quot;Uw evenement&quot;&gt;
+    &lt;Field&gt;
+        &lt;Label htmlFor=&quot;input-j1&quot; inFieldSet&gt;Wat gaat u organiseren?
+                    &lt;/Label&gt;
+        &lt;TextArea
+            cols={42}
+            defaultValue=&quot;Een buurtfeest met muziek en een rommelmarkt.&quot;
+            id=&quot;input-j1&quot; /&gt;
+    &lt;/Field&gt;
+    &lt;FieldSet
+        aria-labelledby={invalid ? &#39;fieldset-j2 error-j2&#39; : undefined}
+        id=&quot;fieldset-j2&quot;
+        inFieldSet
+        invalid={invalid}
+        legend=&quot;Waar vindt het plaats?&quot;&gt;
+        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-j2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
+        &lt;Column gap=&quot;x-small&quot;&gt;
+            &lt;Checkbox invalid={invalid} name=&quot;location-j&quot; value=&quot;straat&quot;&gt;Op straat
+                          &lt;/Checkbox&gt;
+            &lt;Checkbox invalid={invalid} name=&quot;location-j&quot; value=&quot;park&quot;&gt;In een park
+                          &lt;/Checkbox&gt;
+            &lt;Checkbox invalid={invalid} name=&quot;location-j&quot; value=&quot;water&quot;&gt;Op het water
                           &lt;/Checkbox&gt;
         &lt;/Column&gt;
     &lt;/FieldSet&gt;
@@ -10387,8 +10459,9 @@ Set `legendIsPageHeading` to include an `h1` element to reflect this.
 
 ### With validation
 
-A Field Set can indicate whether any of the inputs it contains has a validation error.
-Use an [Error Message](/docs/components-forms-error-message--docs) to describe the error.
+Mark a Field Set as invalid only when it asks one question, such as a list of Checkboxes or Radios.
+When it groups several questions, mark the [Field](/docs/components-forms-field--docs) of each input that has an error instead.
+Use an [Error Message](/docs/components-forms-error-message--docs) to describe each error.
 Make sure to connect the Error Message to the correct input in the Field Set,
 otherwise it won’t be read by a screen reader.
 Add an `aria-describedby` attribute to the input and provide the `id` of Error Message as its value.
@@ -10406,12 +10479,19 @@ Each control inside shows that it is unavailable in its own way, so a [Text Inpu
 
 &lt;Canvas of={FieldSetStories.Disabled} /&gt;
 
-### With a nested Field Set
+### In a Field Set
 
 A Field Set can be nested inside another Field Set.
 Use the `inFieldSet` prop to show the legend in a lighter style.
 
-&lt;Canvas of={FieldSetStories.WithANestedFieldSet} /&gt;
+&lt;Canvas of={FieldSetStories.InAFieldSet} /&gt;
+
+### In a Field Set with validation
+
+Mark only the Field Set that holds the error as invalid, not the one around it.
+Give it an [Error Message](/docs/components-forms-error-message--docs) that says what is wrong, and connect it to the Field Set [as the Checkbox docs explain](/docs/components-forms-checkbox--docs#with-validation).
+
+&lt;Canvas of={FieldSetStories.InAFieldSetWithValidation} /&gt;
 
 ## Features
 
