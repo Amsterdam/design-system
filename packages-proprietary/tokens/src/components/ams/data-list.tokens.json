@@ -44,12 +44,13 @@
             "nl.amsterdam.subtype": "space",
             "nl.amsterdam.type": "dimension"
           }
-        },
-        "grid-template-columns": {
-          "$value": "fit-content(min(15rem, 30%)) minmax(0, 1fr) fit-content(25%)",
-          "$description": "Three columns that every item shares: the key, the value, and the optional actions. The key column fits its content with a limit of 15rem or 30% of the list, whichever is smaller. The actions column fits its content with a limit of a quarter of the list, and collapses when no item has actions. Min-content sizing can exceed these limits.",
-          "$extensions": {
-            "nl.amsterdam.type": "gridTemplateColumns"
+        }
+      },
+      "actions": {
+        "vi-medium": {
+          "inline-size": {
+            "$value": "fit-content(25%)",
+            "$description": "The width of the actions column. It fits its content with a limit of a quarter of the list, and collapses when no item has actions."
           }
         }
       },
@@ -97,6 +98,12 @@
             "nl.amsterdam.hint": "Only applies when the key sits above its value. Must be a single value: it sets a longhand property, which takes only one.",
             "nl.amsterdam.subtype": "space",
             "nl.amsterdam.type": "dimension"
+          }
+        },
+        "vi-medium": {
+          "inline-size": {
+            "$value": "fit-content(min(15rem, 30%))",
+            "$description": "The width of the key column when keys sit beside their values. By default, the column fits the longest key, with a limit of 15rem or 30% of the list, whichever is smaller. Set a fixed width on a common ancestor to align the keys of several lists."
           }
         }
       },
