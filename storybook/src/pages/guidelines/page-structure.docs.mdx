@@ -39,8 +39,12 @@ They should offer navigation using the Page Header only.
 ## An internal page
 
 ```tsx
+import { Grid, Menu, Page, PageFooter, PageHeader, SkipLink } from "@amsterdam/design-system-react";
+import { useId, useState } from "react";
+
 const InternalPage = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
 
   return (
     <Page withMenu>
@@ -50,21 +54,16 @@ const InternalPage = () => {
       <PageHeader
         className="ams-page__area--header"
         menuItems={
-          <li className="ams-page-header__mega-menu-button-item--hide-on-wide-window">
-            <button
-              aria-controls="hoofdmenu"
-              aria-expanded={menuOpen}
-              className="ams-page-header__mega-menu-button"
-              onClick={() => setMenuOpen((open) => !open)}
-              type="button"
-            >
-              Menu
-            </button>
-          </li>
+          <PageHeader.MenuButton
+            aria-controls={menuId}
+            aria-expanded={menuOpen}
+            hideOnWideWindow
+            onClick={() => setMenuOpen((open) => !open)}
+          />
         }
         navigationLabel="Menu"
       />
-      <Menu className={clsx("ams-page__area--menu", menuOpen && "ams-menu--open")} id="hoofdmenu" inWideWindow />
+      <Menu className="ams-page__area--menu" id={menuId} inWideWindow open={menuOpen} />
       <main className="ams-page__area--body" id="inhoud">
         <Grid />
       </main>
@@ -80,8 +79,11 @@ Internal websites may use a [Menu](/docs/components-navigation-menu--docs) to su
 This pattern helps users move efficiently between different parts of the website while keeping the structure clear and predictable.
 
 Render the Menu once as a direct child of `Page`, outside the Page Header.
-At narrow and medium windows, the Page Header menu button toggles `ams-menu--open` on the Menu.
-At wide windows, `inWideWindow` shows the Menu in the sidebar and the button is hidden.
+Keep the open state in the layout and pass it to the Menu’s `open` and the Menu Button’s `aria-expanded` props.
+Connect the button to the Menu by passing the same generated id to `aria-controls` and `id`.
+At narrow and medium windows, the button toggles the Menu.
+At wide windows, `inWideWindow` keeps the Menu visible in the sidebar and `hideOnWideWindow` hides the button.
+Resizing the window does not reset the open state.
 
 ## Landmarks
 

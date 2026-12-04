@@ -5,4 +5,5 @@
 
 export { PageHeader } from './PageHeader'
 export type { PageHeaderProps } from './PageHeader'
+export type { PageHeaderMenuButtonProps } from './PageHeaderMenuButton'
 export type { PageHeaderMenuLinkProps } from './PageHeaderMenuLink'

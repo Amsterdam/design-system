@@ -13,10 +13,9 @@ import type { LogoBrand } from '../Logo/Logo'
 import type { LogoBrandConfig } from '../Logo/Logo'
 
 import useViewportHasMinWidth from '../common/useViewportHasMinWidth'
-import { Icon } from '../Icon/Icon'
 import { LogoLinkContent } from './LogoLinkContent'
 import { PageHeaderGridCellNarrowWindowOnly } from './PageHeaderGridCellNarrowWindowOnly'
-import { PageHeaderMenuIcon } from './PageHeaderMenuIcon'
+import { PageHeaderMenuButton } from './PageHeaderMenuButton'
 import { PageHeaderMenuLink } from './PageHeaderMenuLink'
 
 const DefaultLogoLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props} />
@@ -57,7 +56,7 @@ export type PageHeaderProps = {
   readonly menuButtonTextForHide?: string
   /** The text for screen readers when the button shows the menu. */
   readonly menuButtonTextForShow?: string
-  /** A slot for the menu items. Use PageHeader.MenuLink here. */
+  /** A slot for the menu items. Use PageHeader.MenuLink or PageHeader.MenuButton here. */
   readonly menuItems?: ReactNode
   /**
    * The accessible label for the navigation section.
@@ -183,37 +182,17 @@ const PageHeaderRoot = forwardRef(
             <ul className="ams-page-header__menu">
               {menuItems}
               {hasMegaMenu && (
-                <li
-                  className={clsx(
-                    'ams-page-header__mega-menu-button-item',
-                    noMenuButtonOnWideWindow && 'ams-page-header__mega-menu-button-item--hide-on-wide-window',
-                  )}
-                  hidden // Hide the list item containing the menu button until its CSS loads. If it doesn't load, the menu will always be visible.
+                <PageHeaderMenuButton
+                  aria-controls={megaMenuId}
+                  aria-expanded={isOpen}
+                  hideOnWideWindow={noMenuButtonOnWideWindow}
+                  icon={menuButtonIcon}
+                  onClick={handleMenuButtonClick}
+                  textForHide={menuButtonTextForHide}
+                  textForShow={menuButtonTextForShow}
                 >
-                  <button
-                    aria-controls={megaMenuId}
-                    aria-expanded={isOpen}
-                    className="ams-page-header__mega-menu-button"
-                    onClick={handleMenuButtonClick}
-                    type="button"
-                  >
-                    <span aria-hidden="true" className="ams-page-header__mega-menu-button-label">
-                      {menuButtonText}
-                    </span>
-                    <span className="ams-visually-hidden">
-                      {isOpen ? menuButtonTextForHide : menuButtonTextForShow}
-                    </span>
-                    <Icon
-                      svg={
-                        menuButtonIcon ?? (
-                          <PageHeaderMenuIcon
-                            className={clsx('ams-page-header__menu-icon', isOpen && 'ams-page-header__menu-icon--open')}
-                          />
-                        )
-                      }
-                    />
-                  </button>
-                </li>
+                  {menuButtonText}
+                </PageHeaderMenuButton>
               )}
             </ul>
 
@@ -241,5 +220,6 @@ PageHeaderRoot.displayName = 'PageHeader'
  */
 export const PageHeader = Object.assign(PageHeaderRoot, {
   GridCellNarrowWindowOnly: PageHeaderGridCellNarrowWindowOnly,
+  MenuButton: PageHeaderMenuButton,
   MenuLink: PageHeaderMenuLink,
 })
