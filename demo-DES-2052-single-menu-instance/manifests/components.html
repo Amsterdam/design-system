@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.1s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>3.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -20724,7 +20724,7 @@ The component cannot make up for that on its own, so what the highlight conveys 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Menu</h2>
       <div class="badges">
-        <label for="c-54-components-navigation-menu-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-54-components-navigation-menu-props" class="badge ok as-toggle">3 prop types</label>
         
         <label for="c-54-components-navigation-menu-stories" class="badge ok as-toggle">1 story</label>
         <label for="c-54-components-navigation-menu-docs" class="badge ok as-toggle">1 doc</label>
@@ -20753,7 +20753,7 @@ The component cannot make up for that on its own, so what the highlight conveys 
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">2 prop types</span>
+              <span class="badge ok">3 prop types</span>
             </div>
             <pre><code>Component: ../packages/react/src/index.ts::Menu</code></pre>
             <pre><code>Props:</code></pre>
@@ -20764,9 +20764,14 @@ The component cannot make up for that on its own, so what the highlight conveys 
 accessibleName?: string = &#39;Hoofdmenu&#39;
 
 /**
- * Hides the component on narrow windows.
+ * Shows the component as a sidebar on wide windows and hides it on narrower windows unless `open` is true.
  */
-inWideWindow?: boolean</code></pre>
+inWideWindow?: boolean
+
+/**
+ * Shows the Menu on narrow and medium windows when `inWideWindow` is set.
+ */
+open?: boolean</code></pre>
           </div>
         </div>
     
@@ -20801,7 +20806,7 @@ import { Menu } from '@amsterdam/design-system-react/src';</code></pre>
     const [current, setCurrent] = useState(menuItems[0].text)
 
     return (
-        &lt;Menu inWideWindow={false}&gt;
+        &lt;Menu inWideWindow open&gt;
             {menuItems.map(({ text, ...restProps }) =&gt; (
               &lt;Menu.Link
                 {...restProps}
@@ -20877,8 +20882,8 @@ Use the filled variant.
 
 ### When to use
 
-Include this component twice: one in the Page Header and one to the side of the Page.
-Set the `inWideWindow` prop to the latter to ensure only one of them is visible, and to get the correct appearance.
+Use this component for navigation between the main areas of an internal website.
+Render it once as a direct child of [Page](/docs/components-containers-page--docs), outside the Page Header.
 
 This component must only be used in [Compact Mode](/docs/docs-guidelines-modes--docs).
 
@@ -20887,9 +20892,20 @@ This component must only be used in [Compact Mode](/docs/docs-guidelines-modes--
 This component must not be used for public websites.
 They should offer navigation using the Page Header only.
 
-Do not use this component anywhere other than the Page Header and the side of the Page.
+Do not use this component for navigation within a page.
 
 ### How to use
+
+Set `withMenu` on Page and give the Menu `className=&quot;ams-page__area--menu&quot;` and `inWideWindow`.
+Keep the open state in the layout and pass it to the Menu’s `open` and [Page Header Menu Button](/docs/components-containers-page-header--docs#menu-button)’s `aria-expanded` props.
+Place the button in the Page Header’s `menuItems` and toggle the shared state with `onClick`.
+Connect its `aria-controls` to the Menu’s `id`, generated with `useId`.
+Leave the Page Header’s children empty so it does not add a separate collapsible menu.
+
+Set `hideOnWideWindow` on the button.
+The Menu then stays visible as a sidebar in wide windows, while the button is hidden.
+In narrow and medium windows, `open` determines whether the Menu is visible.
+Keep the state when resizing: a Menu opened in a narrow window stays open when returning from a wide window.
 
 Use filled icons for the links.
 Mark the link to the current page with `aria-current=&quot;page&quot;`.
@@ -20897,7 +20913,8 @@ Apply it to one link per Menu.
 
 ## Examples
 
-See the [Internal Home Page](/story/pages-internal-home-page--default) template for a full-page example.
+The primary example sets `open` so the links remain visible at every window size.
+See the [Page with Menu](/story/components-containers-page--with-menu) story for a controlled Menu, or the [Internal Home Page](/story/pages-internal-home-page--default) template for a full-page example.
 
 ## Design
 
@@ -20908,12 +20925,10 @@ In a narrow window, the menu occupies the full width.
 The icon and label of the link sit next to each other.
 
 In a wide window, the menu has a maximum width of 8rem.
-It adds whitespace at the top to align with the baseline of Page Header.
+
 The icon is larger and positioned above the label.
 
-In narrow and medium windows the Menu reaches both edges of the window by cancelling the horizontal padding of the Page Header with a negative margin of the same size.
-That ties the component to the one context it is used in, which is accepted here: it is the only way for a band of colour to span the window while the links stay aligned with the content around them.
-Where that padding grows to clear a display cutout, the margin grows with it, so the blue still runs to the physical edge of the screen while the links move in.
+As a direct child of Page, the Menu spans the full width in narrow and medium windows.
 
 Links stretch across the Menu in every layout, so their backgrounds and clickable areas reach its edges.
 In narrow and medium windows, each link has padding on both sides to keep its icon and label clear of display cutouts and aligned with the surrounding content.
@@ -20923,15 +20938,16 @@ In narrow and medium windows, each link has padding on both sides to keep its ic
 Screen readers announce the link marked with `aria-current=&quot;page&quot;` as the current page.
 The bold label and the border mark it visually as well, so colour alone doesn’t carry the meaning.
 
-Without `inWideWindow` the Menu renders a `div`, because it then sits inside the `nav` element of the [Page Header](/docs/components-containers-page-header--docs).
-With the prop it renders a `nav` of its own, named by a visually hidden heading that `accessibleName` fills.
+With `inWideWindow`, the Menu renders a `nav` at every window size, named by a visually hidden heading that `accessibleName` fills.
+Without that prop it renders a `div`, for use inside an existing navigation landmark.
 
 That name defaults to ‘Hoofdmenu’, and so does the `navigationLabel` of the Page Header.
-A wide window shows both navigations, so give one of the two another name.
+Give one of the two another name so users can distinguish them when both are visible.
 
 ## See also
 
-- [Page Header](/docs/components-containers-page-header--docs) – contains one instance of the Menu.
+- [Page Header](/docs/components-containers-page-header--docs) – provides the button that controls the Menu.
+- [Page](/docs/components-containers-page--docs) – lays out the header, Menu, body, and footer.
 
 ## Design tokens
 
@@ -25715,31 +25731,41 @@ import { SettingsFillIcon } from '@amsterdam/design-system-react-icons';</code><
               </div>
               
               
-              <pre><code>const WithMenu = () =&gt; &lt;Page withMenu&gt;
-    &lt;SkipLink className=&quot;ams-page__area--skip-link&quot; href=&quot;#inhoud&quot;&gt;Direct naar inhoud
-              &lt;/SkipLink&gt;
-    &lt;PageHeader
-        brandName=&quot;Page Header&quot;
-        className=&quot;ams-page__area--header&quot;
-        noMenuButtonOnWideWindow&gt;
-        &lt;Menu&gt;
-            &lt;Menu.Link href=&quot;#&quot; icon={&lt;SettingsFillIcon /&gt;}&gt;Menu item
-                          &lt;/Menu.Link&gt;
-        &lt;/Menu&gt;
-    &lt;/PageHeader&gt;
-    &lt;Menu className=&quot;ams-page__area--menu&quot; inWideWindow&gt;
-        &lt;Menu.Link href=&quot;#&quot; icon={&lt;SettingsFillIcon /&gt;}&gt;Menu item
-                    &lt;/Menu.Link&gt;
-    &lt;/Menu&gt;
-    &lt;main className=&quot;ams-page__area--body&quot; id=&quot;inhoud&quot;&gt;
-        {children}
-    &lt;/main&gt;
-    &lt;PageFooter className=&quot;ams-page__area--footer&quot;&gt;
-        &lt;PageFooter.Menu&gt;
-            &lt;PageFooter.MenuLink href=&quot;/&quot;&gt;Page Footer Menu&lt;/PageFooter.MenuLink&gt;
-        &lt;/PageFooter.Menu&gt;
-    &lt;/PageFooter&gt;
-&lt;/Page&gt;;</code></pre>
+              <pre><code>const WithMenu = () =&gt; {
+    const [menuOpen, setMenuOpen] = useState(false)
+    const menuId = useId()
+
+    return (
+        &lt;Page withMenu&gt;
+            &lt;SkipLink className=&quot;ams-page__area--skip-link&quot; href=&quot;#inhoud&quot;&gt;Direct naar inhoud
+                        &lt;/SkipLink&gt;
+            &lt;PageHeader
+                brandName=&quot;Page Header&quot;
+                className=&quot;ams-page__area--header&quot;
+                menuItems={
+                  &lt;PageHeader.MenuButton
+                    aria-controls={menuId}
+                    aria-expanded={menuOpen}
+                    hideOnWideWindow
+                    onClick={() =&gt; setMenuOpen((open) =&gt; !open)}
+                  /&gt;
+                }
+                navigationLabel=&quot;Menu&quot; /&gt;
+            &lt;Menu className=&quot;ams-page__area--menu&quot; id={menuId} inWideWindow open={menuOpen}&gt;
+                &lt;Menu.Link href=&quot;#&quot; icon={&lt;SettingsFillIcon /&gt;}&gt;Instellingen
+                              &lt;/Menu.Link&gt;
+            &lt;/Menu&gt;
+            &lt;main className=&quot;ams-page__area--body&quot; id=&quot;inhoud&quot;&gt;
+                {children}
+            &lt;/main&gt;
+            &lt;PageFooter className=&quot;ams-page__area--footer&quot;&gt;
+                &lt;PageFooter.Menu&gt;
+                    &lt;PageFooter.MenuLink href=&quot;/&quot;&gt;Page Footer Menu&lt;/PageFooter.MenuLink&gt;
+                &lt;/PageFooter.Menu&gt;
+            &lt;/PageFooter&gt;
+        &lt;/Page&gt;
+    );
+};</code></pre>
               <div class="snippet-warning">Incomplete snippet: `PageBody` could not be resolved statically.</div>
             </div>
         </div>
@@ -26224,7 +26250,7 @@ linkComponent?: ElementType | undefined</code></pre>
         
         <label for="c-64-components-containers-page-header-stories" class="badge ok as-toggle">9 stories</label>
         <label for="c-64-components-containers-page-header-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-64-components-containers-page-header-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-64-components-containers-page-header-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/PageHeader/PageHeader.stories.tsx">components-containers-page-header · ./src/components/PageHeader/PageHeader.stories.tsx</div>
@@ -26317,7 +26343,7 @@ menuButtonTextForHide?: string = &#39;Verberg navigatiemenu&#39;
 menuButtonTextForShow?: string = &#39;Laat navigatiemenu zien&#39;
 
 /**
- * A slot for the menu items. Use PageHeader.MenuLink here.
+ * A slot for the menu items. Use PageHeader.MenuLink or PageHeader.MenuButton here.
  */
 menuItems?: ReactNode
 
@@ -26793,7 +26819,7 @@ import ExampleLogo from '../Logo/ExampleLogo';</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/PageHeader/PageHeader.docs.mdx</div>
-              <div>## Subcomponents The Grid Cell Narrow Window Only subcomponent accepts all Grid Cell props...</div>
+              <div>## Subcomponents Menu Link adds an inline navigation link, and Menu Button controls a menu...</div>
               <div class="mdx-content"><pre><code>{/* @license CC0-1.0 */}
 
 import { Canvas, Controls, Description, Meta, Primary, Title } from &quot;@storybook/addon-docs/blocks&quot;;
@@ -26802,6 +26828,7 @@ import { DesignTokensTable } from &quot;#storybook/_components/DesignTokensTable
 import tokens from &quot;#tokens/components/ams/page-header.tokens.json&quot;;
 
 import * as PageHeaderStories from &quot;./PageHeader.stories.tsx&quot;;
+import * as PageHeaderMenuButtonStories from &quot;./PageHeaderMenuButton.stories.tsx&quot;;
 import * as PageHeaderMenuLinkStories from &quot;./PageHeaderMenuLink.stories.tsx&quot;;
 
 &lt;Meta of={PageHeaderStories} /&gt;
@@ -26816,6 +26843,7 @@ import * as PageHeaderMenuLinkStories from &quot;./PageHeaderMenuLink.stories.ts
 
 ## Subcomponents
 
+Menu Link adds an inline navigation link, and Menu Button controls a menu outside the Page Header.
 The Grid Cell Narrow Window Only subcomponent accepts all Grid Cell props and is only displayed in narrow windows.
 The primary example uses it to repeat a menu link below the header.
 
@@ -26827,6 +26855,25 @@ Set `fixed` to keep the link visible next to the menu button in narrow windows, 
 &lt;Canvas of={PageHeaderMenuLinkStories.MenuLink} /&gt;
 
 &lt;Controls of={PageHeaderMenuLinkStories.MenuLink} /&gt;
+
+### Menu Button
+
+Place `PageHeader.MenuButton` in `menuItems` to control an external [Menu](/docs/components-navigation-menu--docs).
+Keep the state in the layout, pass it to the button’s `aria-expanded` and the Menu’s `open`, and toggle it with `onClick`.
+Use `useId` to connect `aria-controls` on the button to `id` on the Menu.
+The button does not manage state itself.
+
+Set `hideOnWideWindow` when the external Menu uses `inWideWindow` to stay visible as a sidebar.
+The button derives its icon and accessible action text from `aria-expanded`.
+Use `children` for the visible label, and `textForShow` and `textForHide` for the accessible action text.
+Websites for the City of Amsterdam must keep the default icon.
+
+This example requires Compact Mode.
+Open the story and choose a narrow or medium viewport to use the button.
+
+&lt;Canvas of={PageHeaderMenuButtonStories.MenuButton} story={{ inline: false, height: &quot;320px&quot; }} /&gt;
+
+&lt;Controls of={PageHeaderMenuButtonStories.MenuButton} /&gt;
 
 ## Usage guidelines
 
@@ -26870,9 +26917,10 @@ Links move into the collapsible menu on narrow windows, unless they have the `fi
 
 #### Menu button
 
-The ‘Menu’ button opens the collapsible menu.
+The built-in ‘Menu’ button opens the collapsible menu inside the Page Header.
 It does not appear when the Page Header has no child content.
-Use `noMenuButtonOnWideWindow` to hide the menu button on wide windows when there are only a few links.
+For an external Menu, leave the Page Header’s children empty and add `PageHeader.MenuButton` to `menuItems` instead.
+Use `noMenuButtonOnWideWindow` to hide the built-in button on wide windows when there are only a few links.
 
 #### Collapsible menu
 
@@ -27043,6 +27091,7 @@ If that stylesheet never arrives, the collapsible menu stays visible in full ins
 
 - [Page](/docs/components-containers-page--docs) – contains the Page Header.
 - [Page Footer](/docs/components-containers-page-footer--docs) – sits at the bottom of the Page.
+- [Menu](/docs/components-navigation-menu--docs) – external navigation for internal websites, controlled with Menu Button.
 - [Logo](/docs/components-media-logo--docs) – the logo shown in the Page Header.
 
 ## Design tokens
@@ -27054,6 +27103,43 @@ If that stylesheet never arrives, the collapsible menu stays visible in full ins
     
         <div class="panel panel-subcomponents">
           
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">PageHeader.MenuButton</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">/home/runner/work/design-system/design-system/packages/react/src/index.ts</div>
+      
+      <div class="hint">A button in the Page Header that controls the visibility of navigation.</div>
+      
+      <pre><code>import { PageHeader } from &#39;@amsterdam/design-system-react/src&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: ../packages/react/src/index.ts::PageHeader (react-component-meta)</code></pre>
+          <pre><code>/**
+ * Hides the button on wide windows.
+ */
+hideOnWideWindow?: boolean
+
+/**
+ * An icon to display instead of the default menu icon.
+ */
+icon?: IconSvg | undefined
+
+/**
+ * The text for screen readers when the button hides the menu.
+ */
+textForHide?: string = &#39;Verberg navigatiemenu&#39;
+
+/**
+ * The text for screen readers when the button shows the menu.
+ */
+textForShow?: string = &#39;Laat navigatiemenu zien&#39;</code></pre>
+    </div>
+  
     <div class="note ok">
       <div class="row">
         <span class="ex-name">PageHeader.MenuLink</span>
@@ -63266,8 +63352,12 @@ They should offer navigation using the Page Header only.
 ## An internal page
 
 ```tsx
+import { Grid, Menu, Page, PageFooter, PageHeader, SkipLink } from &quot;@amsterdam/design-system-react&quot;;
+import { useId, useState } from &quot;react&quot;;
+
 const InternalPage = () =&gt; {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
 
   return (
     &lt;Page withMenu&gt;
@@ -63277,21 +63367,16 @@ const InternalPage = () =&gt; {
       &lt;PageHeader
         className=&quot;ams-page__area--header&quot;
         menuItems={
-          &lt;li className=&quot;ams-page-header__mega-menu-button-item--hide-on-wide-window&quot;&gt;
-            &lt;button
-              aria-controls=&quot;hoofdmenu&quot;
-              aria-expanded={menuOpen}
-              className=&quot;ams-page-header__mega-menu-button&quot;
-              onClick={() =&gt; setMenuOpen((open) =&gt; !open)}
-              type=&quot;button&quot;
-            &gt;
-              Menu
-            &lt;/button&gt;
-          &lt;/li&gt;
+          &lt;PageHeader.MenuButton
+            aria-controls={menuId}
+            aria-expanded={menuOpen}
+            hideOnWideWindow
+            onClick={() =&gt; setMenuOpen((open) =&gt; !open)}
+          /&gt;
         }
         navigationLabel=&quot;Menu&quot;
       /&gt;
-      &lt;Menu className={clsx(&quot;ams-page__area--menu&quot;, menuOpen &amp;&amp; &quot;ams-menu--open&quot;)} id=&quot;hoofdmenu&quot; inWideWindow /&gt;
+      &lt;Menu className=&quot;ams-page__area--menu&quot; id={menuId} inWideWindow open={menuOpen} /&gt;
       &lt;main className=&quot;ams-page__area--body&quot; id=&quot;inhoud&quot;&gt;
         &lt;Grid /&gt;
       &lt;/main&gt;
@@ -63307,8 +63392,11 @@ Internal websites may use a [Menu](/docs/components-navigation-menu--docs) to su
 This pattern helps users move efficiently between different parts of the website while keeping the structure clear and predictable.
 
 Render the Menu once as a direct child of `Page`, outside the Page Header.
-At narrow and medium windows, the Page Header menu button toggles `ams-menu--open` on the Menu.
-At wide windows, `inWideWindow` shows the Menu in the sidebar and the button is hidden.
+Keep the open state in the layout and pass it to the Menu’s `open` and the Menu Button’s `aria-expanded` props.
+Connect the button to the Menu by passing the same generated id to `aria-controls` and `id`.
+At narrow and medium windows, the button toggles the Menu.
+At wide windows, `inWideWindow` keeps the Menu visible in the sidebar and `hideOnWideWindow` hides the button.
+Resizing the window does not reset the open state.
 
 ## Landmarks
 
