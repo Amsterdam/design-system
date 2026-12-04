@@ -3,8 +3,11 @@
  * Copyright Gemeente Amsterdam
  */
 
+import type { FormEvent } from 'react'
+
 import { Icon, SearchField } from '@amsterdam/design-system-react'
 import * as Icons from '@amsterdam/design-system-react-icons/src'
+import { useState } from 'react'
 
 import './icon-gallery.css'
 
@@ -15,12 +18,22 @@ type IconGalleryProps = {
   readonly icons?: Set<IconName> | IconName[]
 }
 
+const normalizeSearchTerm = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
+
 const toSet = (value?: Set<IconName> | IconName[]): Set<IconName> | undefined => {
   if (!value) return undefined
   return value instanceof Set ? value : new Set(value)
 }
 
 export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const value = new FormData(event.currentTarget).get('search-box')
+    setQuery(typeof value === 'string' ? value.trim() : '')
+  }
+
+  const [query, setQuery] = useState('')
+
   const allIcons = Object.keys(Icons) as IconName[]
 
   const iconsSet = toSet(icons)
@@ -34,26 +47,41 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
     filteredIcons = filteredIcons.filter((icon) => !excludeIconsSet.has(icon))
   }
 
-  // Sort alphabetically for consistent order
-  const sortedIcons = [...filteredIcons].sort((a, b) => a.localeCompare(b))
+  // Only keep icons whose name contains the submitted query, then sort alphabetically
+  const normalizedQuery = normalizeSearchTerm(query)
+  const sortedIcons = filteredIcons
+    .filter((iconName) => normalizeSearchTerm(iconName.substring(0, iconName.length - 4)).includes(normalizedQuery))
+    .sort((a, b) => a.localeCompare(b))
+
+  const status = query ? `${sortedIcons.length} icon(s) found for ‘${query}’` : ''
 
   return (
     <>
-      <SearchField>
-        <SearchField.Input label="Search an icon with name or synonym" placeholder="Search for icons..." />
+      <SearchField onSubmit={handleSearch}>
+        <SearchField.Input label="Search an icon by name" name="search-box" placeholder="Search for icons..." />
         <SearchField.Button>Search</SearchField.Button>
       </SearchField>
 
-      <div className="_ams-icon-gallery-v2 sb-unstyled">
-        {sortedIcons.map((iconName) => (
-          <div className="_ams-icon-gallery-v2__item" key={iconName}>
-            <div className="_ams-icon-gallery-v2__icons">
-              <Icon size="heading-2" svg={Icons[iconName]} />
+      <p className="ams-visually-hidden" role="status">
+        {status}
+      </p>
+
+      {sortedIcons.length === 0 ? (
+        <p>
+          No icons were found that use <b>{query}</b> in their name.
+        </p>
+      ) : (
+        <div className="_ams-icon-gallery-v2 sb-unstyled">
+          {sortedIcons.map((iconName) => (
+            <div className="_ams-icon-gallery-v2__item" key={iconName}>
+              <div className="_ams-icon-gallery-v2__icons">
+                <Icon size="heading-2" svg={Icons[iconName]} />
+              </div>
+              <p className="_ams-icon-gallery-v2__name">{iconName.substring(0, iconName.length - 4)}</p>
             </div>
-            <p className="_ams-icon-gallery-v2__name">{iconName.substring(0, iconName.length - 4)}</p>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </>
   )
 }
