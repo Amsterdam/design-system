@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t}from"./iframe-S-_10DPH.js";import{i as n,t as r}from"./Grid-DuM1yCh9.js";var i,a;function o(){return(o=e((()=>{n(),i=t(),a=()=>(0,i.jsx)(r,{className:`_ams-grid-columns-guide`,children:Array.from(Array(12).keys()).map(e=>(0,i.jsx)(r.Cell,{className:`_ams-grid-columns-guide__cell`},e))})})))()}export{o as n,a as t};
