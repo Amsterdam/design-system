@@ -21,13 +21,17 @@ import * as IconButtonStories from "./IconButton.stories.tsx";
 
 ### When to use
 
-Choose an Icon Button instead of a regular Button when it must align with text.
-Match the size of the Icon Button to the surrounding text.
+Use an Icon Button for an action that belongs to a line of text, such as closing a Dialog next to its heading.
+It is as tall as one line of that text and has no padding, so the line keeps its height.
+Match the size of the Icon Button to that text.
 
 ### When not to use
 
 Only [functional icons](/docs/brand-assets-icons--docs#functional-icons) belong in an Icon Button.
 For other icons, use a [Button](/docs/components-buttons-button--docs) so that the user can read its label.
+
+An action that stands on its own, or sits beside inputs and other Buttons, needs an [icon-only Button](/docs/components-buttons-button--docs#with-icon-only).
+That one is as tall as they are.
 
 Do not use an Icon Button to submit a form; that is a [Button](/docs/components-buttons-button--docs)’s job.
 Even the one icon-only submit in the system — the search button — is a Button, not an Icon Button.
@@ -61,7 +65,8 @@ It will make the icon white.
 ## Design
 
 An Icon Button has no shape of its own: no border, no background, and no padding.
-It takes up no more room than the icon it holds, which is what lets it sit inside a line of text without disturbing the line.
+It is a square as tall as one line of the text it is sized to, which is what lets it sit inside that line without disturbing it.
+Its actions are among the best known and sit in a fixed place, such as the close button of a Dialog, so they need no more affordance than this.
 
 The icon is given a square box, so the area that responds to the pointer is a square centred on the icon rather than a shape that follows its outline.
 Hovering tints that square with the icon’s own colour at one-eighth opacity instead of filling it, so the affordance appears without the icon shifting or changing weight.
