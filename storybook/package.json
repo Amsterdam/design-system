@@ -33,7 +33,7 @@
     "@linus_janns/storybook-addon-html": "9.0.0",
     "@mdx-js/react": "3.1.1",
     "@storybook/addon-a11y": "10.6.5",
-    "@storybook/addon-docs": "10.6.5",
+    "@storybook/addon-docs": "11.0.2",
     "@storybook/addon-links": "10.6.5",
     "@storybook/addon-mcp": "10.6.9",
     "@storybook/mdx2-csf": "1.1.0",
