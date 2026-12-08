@@ -82,10 +82,8 @@
       },
       "inverse": {
         "background-color": {
-          "$value": "{ams.color.interactive.default}",
-          "$extensions": {
-            "nl.amsterdam.type": "color"
-          }
+          "$value": "transparent",
+          "$type": "color"
         },
         "color": {
           "$value": "{ams.color.interactive.inverse}",
@@ -95,10 +93,8 @@
         },
         "hover": {
           "background-color": {
-            "$value": "{ams.color.interactive.hover}",
-            "$extensions": {
-              "nl.amsterdam.type": "color"
-            }
+            "$value": "rgb(32 32 32 / 12.5%)",
+            "$type": "color"
           },
           "color": {
             "$value": "{ams.color.interactive.inverse}",
