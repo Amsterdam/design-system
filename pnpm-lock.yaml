@@ -494,8 +494,8 @@ importers:
         specifier: 10.6.5
         version: 10.6.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))
       '@storybook/addon-links':
-        specifier: 10.6.5
-        version: 10.6.5(@types/react@18.3.31)(react@18.3.1)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))
+        specifier: 11.0.2
+        version: 11.0.2(@types/react@18.3.31)(react@18.3.1)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))
       '@storybook/addon-mcp':
         specifier: 10.6.9
         version: 10.6.9(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))(typescript@6.0.3)
@@ -1892,12 +1892,12 @@ packages:
       '@types/react':
         optional: true
 
-  '@storybook/addon-links@10.6.5':
-    resolution: {integrity: sha512-O0DN6C3tRmrpMRZIuMD2SDLAgS02zI7Yca0h4RBiBKPxm7i6a9lwc7gqrZ9HCJHVFbfapub0bhj7BD3FK0XDsA==}
+  '@storybook/addon-links@11.0.2':
+    resolution: {integrity: sha512-BEeaG07wZKri05ETaC9bpLMXTspmwU+Kl78TOHA1D3dXGsOvIOYEAfDdaFQtEyOUdyFiIpW1+sFNhEDenrtXEg==}
     peerDependencies:
-      '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      storybook: ^10.6.5
+      '@types/react': ^18.0.0 || ^19.0.0
+      react: ^18.0.0 || ^19.0.0
+      storybook: ^11.0.2
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -7215,9 +7215,8 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react-dom'
 
-  '@storybook/addon-links@10.6.5(@types/react@18.3.31)(react@18.3.1)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))':
+  '@storybook/addon-links@11.0.2(@types/react@18.3.31)(react@18.3.1)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))':
     dependencies:
-      '@storybook/global': 5.0.0
       storybook: 10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1)
     optionalDependencies:
       '@types/react': 18.3.31
