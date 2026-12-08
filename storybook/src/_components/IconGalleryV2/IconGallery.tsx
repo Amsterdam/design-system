@@ -66,22 +66,22 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
         {status}
       </p>
 
-      {sortedIcons.length === 0 ? (
-        <p>
-          No icons were found that use <b>{query}</b> in their name.
-        </p>
-      ) : (
-        <div className="_ams-icon-gallery-v2 sb-unstyled">
-          {sortedIcons.map((iconName) => (
+      <div className="_ams-icon-gallery-v2 sb-unstyled">
+        {sortedIcons.length === 0 ? (
+          <p className="_ams-icon-gallery-v2__empty">
+            No icons were found that use <b>{query}</b> in their name.
+          </p>
+        ) : (
+          sortedIcons.map((iconName) => (
             <div className="_ams-icon-gallery-v2__item" key={iconName}>
               <div className="_ams-icon-gallery-v2__icons">
                 <Icon size="heading-2" svg={Icons[iconName]} />
               </div>
               <p className="_ams-icon-gallery-v2__name">{iconName.substring(0, iconName.length - 4)}</p>
             </div>
-          ))}
-        </div>
-      )}
+          ))
+        )}
+      </div>
     </>
   )
 }
