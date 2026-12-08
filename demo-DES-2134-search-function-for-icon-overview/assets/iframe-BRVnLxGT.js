@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BASPT0E-.js";e();
