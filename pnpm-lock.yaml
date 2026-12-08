@@ -497,8 +497,8 @@ importers:
         specifier: 10.6.5
         version: 10.6.5(@types/react@18.3.31)(react@18.3.1)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))
       '@storybook/addon-mcp':
-        specifier: 10.6.9
-        version: 10.6.9(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))(typescript@6.0.3)
+        specifier: 11.0.2
+        version: 11.0.2(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))(typescript@6.0.3)
       '@storybook/mdx2-csf':
         specifier: 1.1.0
         version: 1.1.0
@@ -1904,11 +1904,11 @@ packages:
       react:
         optional: true
 
-  '@storybook/addon-mcp@10.6.9':
-    resolution: {integrity: sha512-NgeFvNCysWRYwYv4HVNTCPo+d3K5i6YTgEpv8HSMCZNggdAXlQ+3IuSeY1PvRiBbgjQ27q9gZrpn/kMcSw4WLg==}
+  '@storybook/addon-mcp@11.0.2':
+    resolution: {integrity: sha512-dDsGgjvNBORJrsaLvfRL1u0GsorgeD0enWn2y9a6MnknwkbTC6u+Z7CvotIvb5Qm5zIKGTm1KZQPGtYWONb52w==}
     peerDependencies:
-      '@storybook/addon-vitest': ^10.6.9
-      storybook: ^10.6.9
+      '@storybook/addon-vitest': ^11.0.2
+      storybook: ^11.0.2
     peerDependenciesMeta:
       '@storybook/addon-vitest':
         optional: true
@@ -2103,16 +2103,16 @@ packages:
       tmcp: ^1.17.0
       valibot: ^1.4.2
 
-  '@tmcp/session-manager@0.2.2':
-    resolution: {integrity: sha512-UrCRpTsxh5XnMbplspvftEYboiZWgAiXqqAUbyFTHoHMJ0LoNDy8bQd0+7qtxtT4S5Qsnv650gvs/Nbec5NTCQ==}
+  '@tmcp/session-manager@0.3.1':
+    resolution: {integrity: sha512-nU78GdXHxrCW82RpjX7k179xhQ9IekDOLw9ylFD73Kao3RUDMgX5OTxxwZ8nHo1Cv5C6i+fnFELiDRLUwZeCBw==}
     peerDependencies:
-      tmcp: ^1.16.3
+      tmcp: ^1.20.0-next.0 || ^1.20.0
 
-  '@tmcp/transport-http@0.8.6':
-    resolution: {integrity: sha512-iLcxu+tEMbkVHbhFfyXQhxfPDDTfm+F0kEw8Xg/a1rm29s4cBg1vwcpbtk02XTxsdDh8RJ1AZkQwF9WDGeb/IA==}
+  '@tmcp/transport-http@0.9.2':
+    resolution: {integrity: sha512-UxnTRgQqro26KePUD0bQrLX3Ovq7Uz9TBb8PPoEOXHoJd6I3QuGDPWLNCVejKyI8+go9pAp3FnLVd795ndWNDQ==}
     peerDependencies:
-      '@tmcp/auth': ^0.3.3 || ^0.4.0
-      tmcp: ^1.18.0
+      '@tmcp/auth': ^0.3.3 || ^0.4.0 || ^0.5.0-next.0
+      tmcp: ^1.20.0-next.0 || ^1.20.0
     peerDependenciesMeta:
       '@tmcp/auth':
         optional: true
@@ -5631,8 +5631,8 @@ packages:
     resolution: {integrity: sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ==}
     hasBin: true
 
-  tmcp@1.19.4:
-    resolution: {integrity: sha512-fMoUJ3Gef9iA0yKZNeW2SQCCKTluCwghUyOz/qxPS8XxrQk6Jlw4lgql3S+s6L//FteLeSJ7erKxMWl727mZoQ==}
+  tmcp@1.20.1:
+    resolution: {integrity: sha512-fpUliSYZnYOlFbgpUtUAdyKWoLsjyyt1DZc/zvpY5r0aUUUwcp57od4iJGemLcrEQrRF2V7Niktmt7S5DYIqhw==}
 
   to-regex-range@5.0.1:
     resolution: {integrity: sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==}
@@ -7223,12 +7223,12 @@ snapshots:
       '@types/react': 18.3.31
       react: 18.3.1
 
-  '@storybook/addon-mcp@10.6.9(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))(typescript@6.0.3)':
+  '@storybook/addon-mcp@11.0.2(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1))(typescript@6.0.3)':
     dependencies:
-      '@tmcp/adapter-valibot': 0.1.6(tmcp@1.19.4(typescript@6.0.3))(valibot@1.4.2(typescript@6.0.3))
-      '@tmcp/transport-http': 0.8.6(tmcp@1.19.4(typescript@6.0.3))
+      '@tmcp/adapter-valibot': 0.1.6(tmcp@1.20.1(typescript@6.0.3))(valibot@1.4.2(typescript@6.0.3))
+      '@tmcp/transport-http': 0.9.2(tmcp@1.20.1(typescript@6.0.3))
       storybook: 10.6.5(@types/react@18.3.31)(prettier@3.10.1)(react@18.3.1)
-      tmcp: 1.19.4(typescript@6.0.3)
+      tmcp: 1.20.1(typescript@6.0.3)
       valibot: 1.4.2(typescript@6.0.3)
     transitivePeerDependencies:
       - '@tmcp/auth'
@@ -7443,22 +7443,23 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
-  '@tmcp/adapter-valibot@0.1.6(tmcp@1.19.4(typescript@6.0.3))(valibot@1.4.2(typescript@6.0.3))':
+  '@tmcp/adapter-valibot@0.1.6(tmcp@1.20.1(typescript@6.0.3))(valibot@1.4.2(typescript@6.0.3))':
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@valibot/to-json-schema': 1.7.1(valibot@1.4.2(typescript@6.0.3))
-      tmcp: 1.19.4(typescript@6.0.3)
+      tmcp: 1.20.1(typescript@6.0.3)
       valibot: 1.4.2(typescript@6.0.3)
 
-  '@tmcp/session-manager@0.2.2(tmcp@1.19.4(typescript@6.0.3))':
+  '@tmcp/session-manager@0.3.1(tmcp@1.20.1(typescript@6.0.3))':
     dependencies:
-      tmcp: 1.19.4(typescript@6.0.3)
+      json-rpc-2.0: 1.7.1
+      tmcp: 1.20.1(typescript@6.0.3)
 
-  '@tmcp/transport-http@0.8.6(tmcp@1.19.4(typescript@6.0.3))':
+  '@tmcp/transport-http@0.9.2(tmcp@1.20.1(typescript@6.0.3))':
     dependencies:
-      '@tmcp/session-manager': 0.2.2(tmcp@1.19.4(typescript@6.0.3))
+      '@tmcp/session-manager': 0.3.1(tmcp@1.20.1(typescript@6.0.3))
       esm-env: 1.2.2
-      tmcp: 1.19.4(typescript@6.0.3)
+      tmcp: 1.20.1(typescript@6.0.3)
 
   '@tybys/wasm-util@0.10.3':
     dependencies:
@@ -11643,9 +11644,10 @@ snapshots:
     dependencies:
       tldts-core: 6.1.86
 
-  tmcp@1.19.4(typescript@6.0.3):
+  tmcp@1.20.1(typescript@6.0.3):
     dependencies:
       '@standard-schema/spec': 1.1.0
+      '@types/json-schema': 7.0.15
       json-rpc-2.0: 1.7.1
       sqids: 0.3.0
       uri-template-matcher: 1.1.2
