@@ -21,6 +21,15 @@
         },
         "$description": "The timing function of the transition."
       },
+      "fill": {
+        "background-color": {
+          "$value": "{ams.color.progress.completed}",
+          "$description": "The colour of the completed part of the ProgressBar.",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
       "text": {
         "color": {
           "$value": "{ams.color.text.default}",
@@ -29,32 +38,23 @@
             "nl.amsterdam.type": "color"
           }
         },
+        "font-family": {
+          "$value": "{ams.typography.font-family}",
+          "$type": "fontFamily",
+          "$description": "The font family of the ProgressBar's text."
+        },
         "font-size": {
           "$value": "{ams.typography.body-text.font-size}",
           "$description": "The font size of the ProgressBar's text.",
           "$extensions": {
             "nl.amsterdam.type": "fontSize"
           }
-        },
-        "font-family": {
-          "$value": "{ams.typography.font-family}",
-          "$type": "fontFamily",
-          "$description": "The font family of the ProgressBar's text."
         }
       },
       "track": {
         "background-color": {
           "$value": "#d1d1d1",
           "$description": "A neutral grey for the part that is not completed yet. No brand colour represents this use.",
-          "$extensions": {
-            "nl.amsterdam.type": "color"
-          }
-        }
-      },
-      "fill": {
-        "background-color": {
-          "$value": "{ams.color.progress.completed}",
-          "$description": "The colour of the completed part of the ProgressBar.",
           "$extensions": {
             "nl.amsterdam.type": "color"
           }
