@@ -123,6 +123,7 @@
         "color": {
           "$value": "{ams.color.text.inverse}",
           "$extensions": {
+            "nl.amsterdam.hint": "Uses a text colour: we consider icons and spinners special kinds of text for now.",
             "nl.amsterdam.type": "color"
           }
         }
