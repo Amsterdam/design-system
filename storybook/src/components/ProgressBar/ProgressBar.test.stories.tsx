@@ -21,6 +21,17 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Test: Story = {
+  args: {
+    'aria-labelledby': 'report-count-label',
+  },
+  decorators: [
+    (Story) => (
+      <>
+        <p id="report-count-label">12 van de 30 meldingen afgehandeld</p>
+        <Story />
+      </>
+    ),
+  ],
   render: (args, context) => renderComponentVariants(ProgressBar, { args }, context),
   tags: ['!dev', '!autodocs', '!manifest'],
 }

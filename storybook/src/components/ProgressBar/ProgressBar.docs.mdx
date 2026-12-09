@@ -34,13 +34,21 @@ Use a Progress List instead, which shows which steps are completed, current, or 
 
 ### How to use
 
-The `max`, `text`, and `value` props are required.
+A Progress Bar is only the bar.
+Put a text next to it that states the progress, for example in a Paragraph above it in a Column, or beside it in a Row.
+Do not derive that text from `value` and `max` alone: say what is being counted, as in ‘12 van de 30 meldingen afgehandeld’.
 
-The text is not calculated from `value` and `max`, because a text like ‘nog maximaal 8 vragen’ cannot be derived from those two numbers.
-Provide it yourself, for example ‘4 van de 10 stappen’.
+Give that text an `id` and pass it to the Progress Bar through `aria-labelledby`.
+Screen readers then announce the text as the name of the bar.
+
+```tsx
+<Column gap="x-small">
+  <Paragraph id="report-count-label">12 van de 30 meldingen afgehandeld</Paragraph>
+  <ProgressBar aria-labelledby="report-count-label" max={30} value={12} />
+</Column>
+```
 
 Only show a total if it holds true for the entire process.
-If the total may change, use a text such as ‘nog maximaal 8 vragen’.
 
 A Progress Bar does not announce a change of its value.
 If screen reader users should hear the change, let the page announce it with a single status message.
@@ -57,7 +65,8 @@ It will make the track white and the fill black.
 ### Inverse colour
 
 Use the inverse colour on an azure, blue, green, magenta, or purple background.
-It will make the track and the text white.
+It will make the track white.
+Set the inverse colour on the text as well.
 
 <Canvas of={ProgressBarStories.InverseColour} />
 
@@ -70,7 +79,6 @@ A Progress Bar takes the full width of its container and adds no space around it
 
 ## Design
 
-The text is centred above the bar and has the size of body text.
 The bar is a green fill on a grey track, without rounded corners.
 
 We draw the fill ourselves instead of styling the `<progress>` element of the browser.
@@ -78,8 +86,9 @@ This keeps the bar the same in every browser and lets the fill animate.
 
 ## Accessibility
 
-A visually hidden `<progress>` element carries the value and the maximum, and takes the text as its accessible name.
-The visible text and the fill are hidden from assistive technologies, so screen readers announce the text once.
+A visually hidden `<progress>` element carries the value and the maximum.
+It receives the `aria-labelledby` attribute, so it takes its accessible name from the text next to the bar.
+The fill is hidden from assistive technologies.
 
 Users who prefer reduced motion see the fill move to its new value without animation.
 In forced colours mode, the track and the fill take system colours.

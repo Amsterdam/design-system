@@ -5,6 +5,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { Column, Paragraph } from '@amsterdam/design-system-react'
 import { ProgressBar } from '@amsterdam/design-system-react/src'
 
 import { contrastInverseColorArgType } from '#storybook/_common/argTypes'
@@ -13,12 +14,23 @@ const meta = {
   title: 'Components/Feedback/Progress Bar',
   component: ProgressBar,
   args: {
-    max: 10,
-    text: '4 van de 10 stappen',
-    value: 4,
+    max: 30,
+    value: 12,
   },
   argTypes: {
     color: contrastInverseColorArgType,
+  },
+  render: (args) => {
+    const labelId = args.color ? `report-count-label-${args.color}` : 'report-count-label'
+
+    return (
+      <Column gap="x-small">
+        <Paragraph color={args.color === 'inverse' ? 'inverse' : undefined} id={labelId}>
+          12 van de 30 meldingen afgehandeld
+        </Paragraph>
+        <ProgressBar {...args} aria-labelledby={labelId} />
+      </Column>
+    )
   },
 } satisfies Meta<typeof ProgressBar>
 

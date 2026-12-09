@@ -1,6 +1,13 @@
 {
   "ams": {
     "progress-bar": {
+      "background-color": {
+        "$value": "#d1d1d1",
+        "$description": "A neutral grey for the part that is not completed yet. No brand colour represents this use.",
+        "$extensions": {
+          "nl.amsterdam.type": "color"
+        }
+      },
       "block-size": {
         "$value": {
           "value": 1,
@@ -26,34 +33,13 @@
           }
         }
       },
-      "text": {
-        "color": {
-          "$value": "{ams.color.text.default}",
-          "$extensions": {
-            "nl.amsterdam.type": "color"
-          }
-        },
-        "font-family": {
-          "$value": "{ams.typography.font-family}",
-          "$type": "fontFamily"
-        },
-        "font-size": {
-          "$value": "{ams.typography.body-text.font-size}",
-          "$extensions": {
-            "nl.amsterdam.type": "fontSize"
-          }
-        }
-      },
-      "track": {
-        "background-color": {
-          "$value": "#d1d1d1",
-          "$description": "A neutral grey for the part that is not completed yet. No brand colour represents this use.",
-          "$extensions": {
-            "nl.amsterdam.type": "color"
-          }
-        }
-      },
       "contrast": {
+        "background-color": {
+          "$value": "{ams.color.background.default}",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        },
         "fill": {
           "background-color": {
             "$value": "{ams.color.text.default}",
@@ -62,31 +48,13 @@
               "nl.amsterdam.type": "color"
             }
           }
-        },
-        "track": {
-          "background-color": {
-            "$value": "{ams.color.background.default}",
-            "$extensions": {
-              "nl.amsterdam.type": "color"
-            }
-          }
         }
       },
       "inverse": {
-        "text": {
-          "color": {
-            "$value": "{ams.color.text.inverse}",
-            "$extensions": {
-              "nl.amsterdam.type": "color"
-            }
-          }
-        },
-        "track": {
-          "background-color": {
-            "$value": "{ams.color.background.default}",
-            "$extensions": {
-              "nl.amsterdam.type": "color"
-            }
+        "background-color": {
+          "$value": "{ams.color.background.default}",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
           }
         }
       }

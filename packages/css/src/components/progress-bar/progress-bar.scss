@@ -5,16 +5,8 @@
 
 @use "animation";
 
-.ams-progress-bar__text {
-  color: var(--ams-progress-bar-text-color);
-  direction: ltr;
-  font-family: var(--ams-progress-bar-text-font-family);
-  font-size: var(--ams-progress-bar-text-font-size);
-  text-align: center;
-}
-
-.ams-progress-bar__track {
-  background-color: var(--ams-progress-bar-track-background-color);
+.ams-progress-bar {
+  background-color: var(--ams-progress-bar-background-color);
   block-size: var(--ams-progress-bar-block-size);
   inline-size: 100%;
   overflow: hidden;
@@ -32,27 +24,21 @@
   transform-origin: right;
 }
 
+.ams-progress-bar--contrast {
+  background-color: var(--ams-progress-bar-contrast-background-color);
+}
+
 .ams-progress-bar--contrast .ams-progress-bar__fill {
   background-color: var(--ams-progress-bar-contrast-fill-background-color);
 }
 
-.ams-progress-bar--contrast .ams-progress-bar__track {
-  background-color: var(--ams-progress-bar-contrast-track-background-color);
-}
-
-.ams-progress-bar--inverse .ams-progress-bar__text {
-  color: var(--ams-progress-bar-inverse-text-color);
-}
-
-.ams-progress-bar--inverse .ams-progress-bar__track {
-  background-color: var(--ams-progress-bar-inverse-track-background-color);
+.ams-progress-bar--inverse {
+  background-color: var(--ams-progress-bar-inverse-background-color);
 }
 
 // Backgrounds set to system colours remain visible in forced-colors mode.
 @media (forced-colors: active) {
-  .ams-progress-bar__track,
-  .ams-progress-bar--contrast .ams-progress-bar__track,
-  .ams-progress-bar--inverse .ams-progress-bar__track {
+  .ams-progress-bar {
     background-color: GrayText;
   }
 
@@ -63,7 +49,7 @@
 }
 
 @media print {
-  .ams-progress-bar__track,
+  .ams-progress-bar,
   .ams-progress-bar__fill {
     -webkit-print-color-adjust: exact;
   }

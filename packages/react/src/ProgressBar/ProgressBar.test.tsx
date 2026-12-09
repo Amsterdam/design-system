@@ -11,7 +11,6 @@ import { ProgressBar } from './ProgressBar'
 
 const defaultProps = {
   max: 10,
-  text: '4 van de 10 stappen',
   value: 4,
 }
 
@@ -76,23 +75,6 @@ describe('ProgressBar', () => {
     expect(root).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('shows the text visually, above the bar', () => {
-    const { container } = render(<ProgressBar {...defaultProps} />)
-
-    const text = container.querySelector('.ams-progress-bar__text')
-
-    expect(text).toHaveTextContent(defaultProps.text)
-    expect(text).toBeVisible()
-  })
-
-  it('hides the visible text from assistive technology, so it is not announced twice', () => {
-    const { container } = render(<ProgressBar {...defaultProps} />)
-
-    const text = container.querySelector('.ams-progress-bar__text')
-
-    expect(text).toHaveAttribute('aria-hidden', 'true')
-  })
-
   it('renders a native progress element carrying the value and max', () => {
     render(<ProgressBar {...defaultProps} />)
 
@@ -102,22 +84,23 @@ describe('ProgressBar', () => {
     expect(progress.max).toBe(defaultProps.max)
   })
 
-  it('labels the native progress element with the text, so that is announced instead of a percentage', () => {
-    render(<ProgressBar {...defaultProps} />)
-
-    expect(screen.getByRole('progressbar')).toHaveAccessibleName(defaultProps.text)
-  })
-
-  it('labels each of several progress elements with its own text', () => {
+  it('names the native progress element after the element that `aria-labelledby` refers to', () => {
     render(
       <>
-        <ProgressBar {...defaultProps} />
-        <ProgressBar max={3} text="1 van de 3 bestanden" value={1} />
+        <p id="text">12 van de 30 meldingen afgehandeld</p>
+        <ProgressBar {...defaultProps} aria-labelledby="text" />
       </>,
     )
 
-    expect(screen.getByRole('progressbar', { name: defaultProps.text })).toBeInTheDocument()
-    expect(screen.getByRole('progressbar', { name: '1 van de 3 bestanden' })).toBeInTheDocument()
+    expect(screen.getByRole('progressbar')).toHaveAccessibleName('12 van de 30 meldingen afgehandeld')
+  })
+
+  it('does not render `aria-labelledby` on the root element', () => {
+    const { container } = render(<ProgressBar {...defaultProps} aria-labelledby="text" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).not.toHaveAttribute('aria-labelledby')
   })
 
   it('hides the visual fill from assistive technology', () => {
@@ -129,7 +112,7 @@ describe('ProgressBar', () => {
   })
 
   it('scales the visual fill to match value and max', () => {
-    const { container } = render(<ProgressBar max={4} text="1 van de 4 stappen" value={1} />)
+    const { container } = render(<ProgressBar max={4} value={1} />)
 
     const fill = container.querySelector('.ams-progress-bar__fill')
 
@@ -137,7 +120,7 @@ describe('ProgressBar', () => {
   })
 
   it('scales the visual fill to empty when value is 0', () => {
-    const { container } = render(<ProgressBar max={4} text="0 van de 4 stappen" value={0} />)
+    const { container } = render(<ProgressBar max={4} value={0} />)
 
     const fill = container.querySelector('.ams-progress-bar__fill')
 
@@ -145,7 +128,7 @@ describe('ProgressBar', () => {
   })
 
   it('scales the visual fill to full width when value equals max', () => {
-    const { container } = render(<ProgressBar max={4} text="4 van de 4 stappen" value={4} />)
+    const { container } = render(<ProgressBar max={4} value={4} />)
 
     const fill = container.querySelector('.ams-progress-bar__fill')
 

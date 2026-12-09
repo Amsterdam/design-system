@@ -5,16 +5,15 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Column, Grid, Spotlight } from '@amsterdam/design-system-react'
+import { Column, Grid, Paragraph, Spotlight } from '@amsterdam/design-system-react'
 import { ProgressBar } from '@amsterdam/design-system-react/src'
 
 const meta = {
   title: 'Components/Feedback/Progress Bar',
   component: ProgressBar,
   args: {
-    max: 10,
-    text: '4 van de 10 stappen',
-    value: 4,
+    max: 30,
+    value: 12,
   },
   tags: ['!autodocs', '!manifest'],
 } satisfies Meta<typeof ProgressBar>
@@ -32,21 +31,32 @@ export const TemporaryColours: Story = {
   },
   render: (args) => (
     <Column>
-      <ProgressBar {...args} />
+      <Column gap="x-small">
+        <Paragraph id="colours-default">12 van de 30 meldingen afgehandeld</Paragraph>
+        <ProgressBar {...args} aria-labelledby="colours-default" />
+      </Column>
       {contrastBackgrounds.map((background) => (
         <Spotlight color={background} key={background}>
           <Grid paddingVertical="large">
             <Grid.Cell span="all">
-              <ProgressBar {...args} color="contrast" text={`Contrast op ${background}: ${args.text}`} />
+              <Column gap="x-small">
+                <Paragraph id={`colours-${background}`}>Contrast op {background}</Paragraph>
+                <ProgressBar {...args} aria-labelledby={`colours-${background}`} color="contrast" />
+              </Column>
             </Grid.Cell>
           </Grid>
         </Spotlight>
       ))}
       {inverseBackgrounds.map((background) => (
-        <Spotlight color={background} key={background ?? 'default'}>
+        <Spotlight color={background} key={background ?? 'purple'}>
           <Grid paddingVertical="large">
             <Grid.Cell span="all">
-              <ProgressBar {...args} color="inverse" text={`Inverse op ${background ?? 'purple'}: ${args.text}`} />
+              <Column gap="x-small">
+                <Paragraph color="inverse" id={`colours-${background ?? 'purple'}`}>
+                  Inverse op {background ?? 'purple'}
+                </Paragraph>
+                <ProgressBar {...args} aria-labelledby={`colours-${background ?? 'purple'}`} color="inverse" />
+              </Column>
             </Grid.Cell>
           </Grid>
         </Spotlight>
