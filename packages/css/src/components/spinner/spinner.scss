@@ -15,7 +15,7 @@
 
   &::before {
     aspect-ratio: 1;
-    /* stylelint-disable-next-line plugin/use-baseline, defensive-css/no-fixed-sizes -- The pixel increment is required for rounding. */
+    /* stylelint-disable-next-line defensive-css/no-fixed-sizes -- The pixel increment is required for rounding. */
     block-size: round(var(--ams-spinner-block-size), 2px);
     border-block-end-color: var(--ams-spinner-border-color);
     border-block-start-color: transparent; // Leaves a gap in the ring, which makes the rotation visible
