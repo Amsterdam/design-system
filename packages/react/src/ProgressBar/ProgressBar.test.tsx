@@ -75,6 +75,12 @@ describe('ProgressBar', () => {
     expect(root).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders a design system BEM class name on the native progress element', () => {
+    render(<ProgressBar {...defaultProps} />)
+
+    expect(screen.getByRole('progressbar')).toHaveClass('ams-progress-bar__progress')
+  })
+
   it('renders a native progress element carrying the value and max', () => {
     render(<ProgressBar {...defaultProps} />)
 
@@ -125,63 +131,5 @@ describe('ProgressBar', () => {
     const component = container.querySelector(':only-child')
 
     expect(component).not.toHaveAttribute('aria-labelledby')
-  })
-
-  it('hides the visual fill from assistive technology', () => {
-    const { container } = render(<ProgressBar {...defaultProps} />)
-
-    const fill = container.querySelector('.ams-progress-bar__fill')
-
-    expect(fill).toHaveAttribute('aria-hidden', 'true')
-  })
-
-  it('scales the visual fill to match value and max', () => {
-    const { container } = render(<ProgressBar max={4} value={1} />)
-
-    const fill = container.querySelector('.ams-progress-bar__fill')
-
-    expect(fill).toHaveStyle({ transform: 'scaleX(0.25)' })
-  })
-
-  it('scales the visual fill to empty when value is 0', () => {
-    const { container } = render(<ProgressBar max={4} value={0} />)
-
-    const fill = container.querySelector('.ams-progress-bar__fill')
-
-    expect(fill).toHaveStyle({ transform: 'scaleX(0)' })
-  })
-
-  it('scales the visual fill to full width when value equals max', () => {
-    const { container } = render(<ProgressBar max={4} value={4} />)
-
-    const fill = container.querySelector('.ams-progress-bar__fill')
-
-    expect(fill).toHaveStyle({ transform: 'scaleX(1)' })
-  })
-
-  it('scales the visual fill to full width when value exceeds max', () => {
-    const { container } = render(<ProgressBar max={4} value={5} />)
-
-    const fill = container.querySelector('.ams-progress-bar__fill')
-
-    expect(fill).toHaveStyle({ transform: 'scaleX(1)' })
-  })
-
-  it('scales the visual fill to empty when value is negative', () => {
-    const { container } = render(<ProgressBar max={4} value={-1} />)
-
-    const fill = container.querySelector('.ams-progress-bar__fill')
-
-    expect(fill).toHaveStyle({ transform: 'scaleX(0)' })
-  })
-
-  it('scales the visual fill against a maximum of 1 when max is 0 or less, as the progress element does', () => {
-    const { container } = render(<ProgressBar max={0} value={0.5} />)
-
-    const fill = container.querySelector('.ams-progress-bar__fill')
-    const progress = screen.getByRole('progressbar') as HTMLProgressElement
-
-    expect(fill).toHaveStyle({ transform: 'scaleX(0.5)' })
-    expect(progress.position).toBe(0.5)
   })
 })

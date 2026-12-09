@@ -33,8 +33,6 @@ export const ProgressBar = forwardRef(
     { accessibleName, 'aria-labelledby': ariaLabelledBy, className, color, max, value, ...restProps }: ProgressBarProps,
     ref: ForwardedRef<HTMLDivElement>,
   ) => {
-    // The progress element falls back to a maximum of 1 when `max` is 0 or less, so the fill does too.
-    const fraction = Math.min(Math.max(value / (max > 0 ? max : 1), 0), 1)
     const accessibleNameId = useId()
     const rendersAccessibleName = Boolean(accessibleName) || !ariaLabelledBy
 
@@ -51,11 +49,10 @@ export const ProgressBar = forwardRef(
         )}
         <progress
           aria-labelledby={rendersAccessibleName ? accessibleNameId : ariaLabelledBy}
-          className="ams-visually-hidden"
+          className="ams-progress-bar__progress"
           max={max}
           value={value}
         />
-        <div aria-hidden className="ams-progress-bar__fill" style={{ transform: `scaleX(${fraction})` }} />
       </div>
     )
   },

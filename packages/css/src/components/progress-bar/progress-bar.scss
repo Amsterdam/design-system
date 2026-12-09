@@ -5,52 +5,76 @@
 
 @use "animation";
 
-.ams-progress-bar {
+// Browsers name the parts of a progress element differently, and drop a rule that lists a name
+// they do not know. Each part therefore gets a rule of its own. In Firefox, the element itself
+// is the track.
+
+.ams-progress-bar__progress {
+  appearance: none;
   background-color: var(--ams-progress-bar-background-color);
   block-size: var(--ams-progress-bar-block-size);
+  border-style: none;
+  display: block;
   inline-size: 100%;
-  overflow: hidden;
-  position: relative;
 }
 
-.ams-progress-bar__fill {
+.ams-progress-bar__progress::-webkit-progress-bar {
+  background-color: var(--ams-progress-bar-background-color);
+}
+
+.ams-progress-bar__progress::-webkit-progress-value {
   background-color: var(--ams-progress-bar-fill-background-color);
-  block-size: 100%;
-  inline-size: 100%;
-  transform-origin: left;
 }
 
-[dir="rtl"] .ams-progress-bar__fill {
-  transform-origin: right;
+.ams-progress-bar__progress::-moz-progress-bar {
+  background-color: var(--ams-progress-bar-fill-background-color);
 }
 
-.ams-progress-bar--contrast {
+.ams-progress-bar--contrast .ams-progress-bar__progress {
   background-color: var(--ams-progress-bar-contrast-background-color);
 }
 
-.ams-progress-bar--contrast .ams-progress-bar__fill {
+.ams-progress-bar--contrast .ams-progress-bar__progress::-webkit-progress-bar {
+  background-color: var(--ams-progress-bar-contrast-background-color);
+}
+
+.ams-progress-bar--contrast .ams-progress-bar__progress::-webkit-progress-value {
   background-color: var(--ams-progress-bar-contrast-fill-background-color);
 }
 
-.ams-progress-bar--inverse {
+.ams-progress-bar--contrast .ams-progress-bar__progress::-moz-progress-bar {
+  background-color: var(--ams-progress-bar-contrast-fill-background-color);
+}
+
+.ams-progress-bar--inverse .ams-progress-bar__progress {
+  background-color: var(--ams-progress-bar-inverse-background-color);
+}
+
+.ams-progress-bar--inverse .ams-progress-bar__progress::-webkit-progress-bar {
   background-color: var(--ams-progress-bar-inverse-background-color);
 }
 
 // Backgrounds set to system colours remain visible in forced-colors mode.
 @media (forced-colors: active) {
-  .ams-progress-bar {
+  .ams-progress-bar .ams-progress-bar__progress {
     background-color: GrayText;
   }
 
-  .ams-progress-bar__fill,
-  .ams-progress-bar--contrast .ams-progress-bar__fill {
+  .ams-progress-bar .ams-progress-bar__progress::-webkit-progress-bar {
+    background-color: GrayText;
+  }
+
+  .ams-progress-bar .ams-progress-bar__progress::-webkit-progress-value {
+    background-color: Highlight;
+  }
+
+  .ams-progress-bar .ams-progress-bar__progress::-moz-progress-bar {
     background-color: Highlight;
   }
 }
 
 @media print {
-  .ams-progress-bar,
-  .ams-progress-bar__fill {
+  .ams-progress-bar__progress {
     -webkit-print-color-adjust: exact;
   }
 }
