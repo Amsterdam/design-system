@@ -95,6 +95,30 @@ describe('ProgressBar', () => {
     expect(screen.getByRole('progressbar')).toHaveAccessibleName('12 van de 30 meldingen afgehandeld')
   })
 
+  it('names the native progress element ‘Voortgang’ by default', () => {
+    render(<ProgressBar {...defaultProps} />)
+
+    expect(screen.getByRole('progressbar')).toHaveAccessibleName('Voortgang')
+  })
+
+  it('names the native progress element with the accessible name', () => {
+    render(<ProgressBar {...defaultProps} accessibleName="12 van de 30 meldingen afgehandeld" />)
+
+    expect(screen.getByRole('progressbar')).toHaveAccessibleName('12 van de 30 meldingen afgehandeld')
+  })
+
+  it('names each of several progress elements with its own accessible name', () => {
+    render(
+      <>
+        <ProgressBar {...defaultProps} accessibleName="12 van de 30 meldingen afgehandeld" />
+        <ProgressBar {...defaultProps} accessibleName="7 van de 9 documenten ontvangen" />
+      </>,
+    )
+
+    expect(screen.getByRole('progressbar', { name: '12 van de 30 meldingen afgehandeld' })).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: '7 van de 9 documenten ontvangen' })).toBeInTheDocument()
+  })
+
   it('does not render `aria-labelledby` on the root element', () => {
     const { container } = render(<ProgressBar {...defaultProps} aria-labelledby="text" />)
 

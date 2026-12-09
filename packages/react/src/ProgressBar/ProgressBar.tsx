@@ -6,9 +6,15 @@
 import type { ForwardedRef, HTMLAttributes } from 'react'
 
 import { clsx } from 'clsx'
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 export type ProgressBarProps = {
+  /**
+   * The accessible name for the component.
+   * Use this when no visible text describes the progress.
+   * @default Voortgang
+   */
+  readonly accessibleName?: string
   /** Changes the colours for visibility on a light or dark background. */
   readonly color?: 'contrast' | 'inverse'
   /** The value that represents 100% progress. */
@@ -24,10 +30,12 @@ export type ProgressBarProps = {
  */
 export const ProgressBar = forwardRef(
   (
-    { 'aria-labelledby': ariaLabelledBy, className, color, max, value, ...restProps }: ProgressBarProps,
+    { accessibleName, 'aria-labelledby': ariaLabelledBy, className, color, max, value, ...restProps }: ProgressBarProps,
     ref: ForwardedRef<HTMLDivElement>,
   ) => {
     const fraction = max > 0 ? Math.min(Math.max(value / max, 0), 1) : 0
+    const accessibleNameId = useId()
+    const rendersAccessibleName = Boolean(accessibleName) || !ariaLabelledBy
 
     return (
       <div
@@ -35,7 +43,17 @@ export const ProgressBar = forwardRef(
         className={clsx('ams-progress-bar', color && `ams-progress-bar--${color}`, className)}
         ref={ref}
       >
-        <progress aria-labelledby={ariaLabelledBy} className="ams-visually-hidden" max={max} value={value} />
+        {rendersAccessibleName && (
+          <span className="ams-visually-hidden" id={accessibleNameId}>
+            {accessibleName || 'Voortgang'}
+          </span>
+        )}
+        <progress
+          aria-labelledby={rendersAccessibleName ? accessibleNameId : ariaLabelledBy}
+          className="ams-visually-hidden"
+          max={max}
+          value={value}
+        />
         <div aria-hidden className="ams-progress-bar__fill" style={{ transform: `scaleX(${fraction})` }} />
       </div>
     )

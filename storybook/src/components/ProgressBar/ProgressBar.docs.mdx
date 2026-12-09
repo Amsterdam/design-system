@@ -52,6 +52,10 @@ Screen readers then announce the text as the name of the bar.
 </Column>
 ```
 
+Where there is no room for a visible text, such as in a table cell, set `accessibleName` instead.
+The Progress Bar then carries that text for screen readers only.
+Without either, the bar is named ‘Voortgang’, which tells screen reader users little: always provide one of the two.
+
 Only show a total if it holds true for the entire process.
 
 A Progress Bar does not announce a change of its value.
@@ -91,7 +95,7 @@ This keeps the bar the same in every browser and lets the fill animate.
 ## Accessibility
 
 A visually hidden `<progress>` element carries the value and the maximum.
-It receives the `aria-labelledby` attribute, so it takes its accessible name from the text next to the bar.
+It takes its accessible name from the text that `aria-labelledby` refers to, or else from a visually hidden text, which `accessibleName` sets.
 The fill is hidden from assistive technologies.
 
 Users who prefer reduced motion see the fill move to its new value without animation.
