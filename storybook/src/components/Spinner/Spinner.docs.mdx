@@ -78,10 +78,8 @@ It does not show how much of the process is finished or what the content will lo
 A Spinner ring is 1rem in size, rounded to an even number of pixels to prevent wobbling, and stands on the text baseline.
 It reserves the same line height as body text, so it fits next to text without changing the height of the line.
 
-The ring uses two colours.
-A neutral track is always visible, while an accent colour moves around one part of the circle.
-
-This makes the animation easy to see without drawing too much attention to the loading state.
+The ring has one colour and a gap.
+The gap makes the rotation visible, and leaving out a second colour keeps the loading state from drawing too much attention.
 
 ## Accessibility
 
@@ -96,7 +94,7 @@ aria-busy can also help assistive technology wait with announcing updates until 
 This is allowed by the ARIA specification, but not every screen reader supports this in the same way.
 
 Users who prefer reduced motion see a slower rotation, so the ring does not look frozen.
-In forced colors mode, the ring remains visible, and the moving part stays distinguishable by using system colours.
+In forced colors mode, the ring takes a system colour and keeps its gap.
 
 ## See also
 

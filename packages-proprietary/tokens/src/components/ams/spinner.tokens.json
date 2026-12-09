@@ -11,22 +11,11 @@
           "$description": "The loading animation for users who prefer reduced motion."
         }
       },
-      "accent": {
-        "border-color": {
-          "$value": "{ams.color.progress.current}",
-          "$description": "The colour of the moving part of the ring.",
-          "$extensions": {
-            "nl.amsterdam.type": "color"
-          }
-        }
-      },
-      "track": {
-        "border-color": {
-          "$value": "#bababa",
-          "$description": "The colour of the ring's resting track.",
-          "$extensions": {
-            "nl.amsterdam.type": "color"
-          }
+      "border-color": {
+        "$value": "{ams.color.progress.current}",
+        "$description": "The colour of the ring.",
+        "$extensions": {
+          "nl.amsterdam.type": "color"
         }
       },
       "block-size": {
