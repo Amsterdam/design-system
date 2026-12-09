@@ -26,7 +26,7 @@
       },
       "font-size": {
         "$value": "{ams.typography.body-text.font-size}",
-        "$description": "The font size that the Spinner is sized from. It matches the size of body text.",
+        "$description": "Sets, with the line height, the height of the space a Spinner reserves. It matches the size of body text.",
         "$extensions": {
           "nl.amsterdam.type": "fontSize"
         }
