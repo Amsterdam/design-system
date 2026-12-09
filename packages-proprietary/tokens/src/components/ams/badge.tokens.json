@@ -136,6 +136,21 @@
           }
         }
       },
+      "steel": {
+        "background-color": {
+          "$value": "#767676",
+          "$description": "A neutral grey for a Badge that needs no colour of its own. Set as a literal because the brand layer has no matching grey yet.",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        },
+        "color": {
+          "$value": "{ams.color.text.inverse}",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
       "yellow": {
         "background-color": {
           "$value": "{ams.color.highlight.yellow}",
