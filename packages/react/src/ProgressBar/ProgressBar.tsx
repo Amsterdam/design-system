@@ -9,8 +9,8 @@ import { clsx } from 'clsx'
 import { forwardRef, useId } from 'react'
 
 export type ProgressBarProps = {
-  /** Changes the colours for visibility on a dark background. */
-  readonly color?: 'inverse'
+  /** Changes the colours for visibility on a light or dark background. */
+  readonly color?: 'contrast' | 'inverse'
   /**
    * The value that represents 100% progress.
    */

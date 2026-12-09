@@ -53,6 +53,25 @@
           }
         }
       },
+      "contrast": {
+        "fill": {
+          "background-color": {
+            "$value": "{ams.color.text.default}",
+            "$extensions": {
+              "nl.amsterdam.hint": "Uses a text colour: no brand colour represents a fill on a light coloured background.",
+              "nl.amsterdam.type": "color"
+            }
+          }
+        },
+        "track": {
+          "background-color": {
+            "$value": "{ams.color.background.default}",
+            "$extensions": {
+              "nl.amsterdam.type": "color"
+            }
+          }
+        }
+      },
       "inverse": {
         "text": {
           "color": {
