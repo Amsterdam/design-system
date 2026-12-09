@@ -1,0 +1,109 @@
+/**
+ * @license EUPL-1.2+
+ * Copyright Gemeente Amsterdam
+ */
+
+@use "../../common/print-exact" as *;
+
+// The ring and the value share a single grid cell, so the value sits in the middle of the ring.
+
+.ams-progress-circle {
+  block-size: var(--ams-progress-circle-inline-size);
+  color: var(--ams-progress-circle-color);
+  display: inline-grid;
+  font-family: var(--ams-progress-circle-font-family);
+  font-size: var(--ams-progress-circle-font-size);
+  font-weight: var(--ams-progress-circle-font-weight);
+  inline-size: var(--ams-progress-circle-inline-size);
+  line-height: var(--ams-progress-circle-line-height);
+  place-items: center;
+
+  @include print-exact;
+}
+
+.ams-progress-circle--small {
+  block-size: var(--ams-progress-circle-small-inline-size);
+  font-size: var(--ams-progress-circle-small-font-size);
+  inline-size: var(--ams-progress-circle-small-inline-size);
+  line-height: var(--ams-progress-circle-small-line-height);
+}
+
+.ams-progress-circle--large {
+  block-size: var(--ams-progress-circle-large-inline-size);
+  font-size: var(--ams-progress-circle-large-font-size);
+  inline-size: var(--ams-progress-circle-large-inline-size);
+  line-height: var(--ams-progress-circle-large-line-height);
+}
+
+.ams-progress-circle--inverse {
+  color: var(--ams-progress-circle-inverse-color);
+}
+
+// The ring starts at the top and runs clockwise, in right-to-left layouts too, like a clock.
+.ams-progress-circle__svg {
+  block-size: 100%;
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  rotate: -90deg;
+}
+
+// The radius leaves room for half the stroke, so the ring stays inside the element.
+.ams-progress-circle__track,
+.ams-progress-circle__fill {
+  cx: 50%;
+  cy: 50%;
+  fill: none;
+  r: calc(50% - var(--ams-progress-circle-stroke-width) / 2);
+  stroke-width: var(--ams-progress-circle-stroke-width);
+
+  .ams-progress-circle--small & {
+    r: calc(50% - var(--ams-progress-circle-small-stroke-width) / 2);
+    stroke-width: var(--ams-progress-circle-small-stroke-width);
+  }
+
+  .ams-progress-circle--large & {
+    r: calc(50% - var(--ams-progress-circle-large-stroke-width) / 2);
+    stroke-width: var(--ams-progress-circle-large-stroke-width);
+  }
+}
+
+.ams-progress-circle__track {
+  stroke: var(--ams-progress-circle-track-stroke);
+
+  .ams-progress-circle--contrast & {
+    stroke: var(--ams-progress-circle-contrast-track-stroke);
+  }
+
+  .ams-progress-circle--inverse & {
+    stroke: var(--ams-progress-circle-inverse-track-stroke);
+  }
+}
+
+.ams-progress-circle__fill {
+  stroke: var(--ams-progress-circle-fill-stroke);
+
+  // The fill grows toward its new value, and not on page load.
+  @media (prefers-reduced-motion: no-preference) {
+    transition: stroke-dasharray var(--ams-progress-circle-transition-duration)
+      var(--ams-progress-circle-transition-timing-function);
+  }
+
+  .ams-progress-circle--contrast & {
+    stroke: var(--ams-progress-circle-contrast-fill-stroke);
+  }
+}
+
+.ams-progress-circle__value {
+  grid-area: 1 / 1;
+}
+
+// Strokes keep their author colours in forced-colors mode, so they get system colours here.
+@media (forced-colors: active) {
+  .ams-progress-circle .ams-progress-circle__track {
+    stroke: GrayText;
+  }
+
+  .ams-progress-circle .ams-progress-circle__fill {
+    stroke: Highlight;
+  }
+}
