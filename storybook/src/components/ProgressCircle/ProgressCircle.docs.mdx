@@ -1,0 +1,129 @@
+{/* @license CC0-1.0 */}
+
+import { Canvas, Controls, Description, Meta, Primary, Title } from "@storybook/addon-docs/blocks";
+
+import { DesignTokensTable } from "#storybook/_components/DesignTokensTable/DesignTokensTable";
+import tokens from "#tokens/components/ams/progress-circle.tokens.json";
+
+import * as ProgressCircleStories from "./ProgressCircle.stories.tsx";
+
+<Meta of={ProgressCircleStories} />
+
+<Title />
+
+<Description of={ProgressCircleStories} />
+
+<Primary />
+
+<Controls />
+
+## Usage guidelines
+
+### When to use
+
+Use a Progress Circle to show how much of a process with a known total is completed, where a bar does not fit.
+Examples are a tile on a dashboard, a card, or a narrow column next to a text.
+
+### When not to use
+
+Use a [Progress Bar](/docs/components-feedback-progress-bar--docs) where there is room for one, such as in a form or a table.
+A bar is easier to compare and to read precisely.
+
+Do not use a Progress Circle when the amount of progress is unknown.
+Use a [Spinner](/docs/components-feedback-spinner--docs) instead.
+
+Do not use a Progress Circle to show the status of a multi-step process, such as the handling of a permit application.
+Use a [Progress List](/docs/components-containers-progress-list--docs) instead.
+
+Do not use a Progress Circle for a measurement against a limit, such as a budget that is spent or the places that are taken.
+That is not progress towards an end.
+
+### How to use
+
+The circle shows the current value, but not what is being counted or the total.
+Always put a text next to it that says both, as in ‘12 van de 30 meldingen afgehandeld’, for example in a [Paragraph](/docs/components-text-paragraph--docs) beside it in a [Row](/docs/components-layout-row--docs).
+
+Give that text an `id` and pass it to the Progress Circle through `aria-labelledby`.
+Screen readers then announce the text as the name of the circle.
+
+```tsx
+<Row alignVertical="center" gap="small">
+  <ProgressCircle aria-labelledby="report-count-label" max={30} value={12} />
+  <Paragraph id="report-count-label">12 van de 30 meldingen afgehandeld</Paragraph>
+</Row>
+```
+
+Where the text is not next to the circle, set `accessibleName` instead.
+The Progress Circle then carries that text for screen readers only.
+Without either, the circle is named ‘Voortgang’, which tells screen reader users little: always provide one of the two.
+
+Up to three digits fit inside the circle in every size.
+Choose another unit or a Progress Bar for larger numbers.
+
+Only show a total if it holds true for the entire process.
+
+A Progress Circle does not announce a change of its value.
+If screen reader users should hear the change, let the page announce it with a single status message.
+
+## Examples
+
+### Small size
+
+<Canvas of={ProgressCircleStories.SmallSize} />
+
+### Large size
+
+<Canvas of={ProgressCircleStories.LargeSize} />
+
+### Contrast colour
+
+Use the contrast colour on a lime, orange, or yellow background.
+It will make the track white and the fill black.
+
+<Canvas of={ProgressCircleStories.ContrastColour} />
+
+### Inverse colour
+
+Use the inverse colour on an azure, blue, green, magenta, or purple background.
+It will make the track and the value white.
+Set the inverse colour on the text as well.
+
+<Canvas of={ProgressCircleStories.InverseColour} />
+
+## Features
+
+The circle shows the value, formatted in Dutch and limited to the range from 0 to `max`.
+
+The fill animates when the value changes, which draws attention to the progress made.
+It does not animate when the page first shows.
+
+A Progress Circle adds no space around itself.
+
+## Design
+
+The circle is a green fill on a grey track, like the Progress Bar.
+The line has square ends, matching the square corners of the bar.
+
+The fill starts at the top and runs clockwise, also in a right-to-left layout, like the hands of a clock.
+
+Each size sets the diameter, the thickness of the line and the size of the value together, so the value keeps its room inside the ring.
+
+## Accessibility
+
+A visually hidden `<progress>` element carries the value and the maximum.
+It takes its accessible name from the text that `aria-labelledby` refers to, or else from a visually hidden text, which `accessibleName` sets.
+The ring and the visible value are hidden from screen readers, so the value is announced once.
+
+Users who prefer reduced motion see the fill move to its new value without animation.
+In forced colours mode, the track and the fill take system colours.
+The track and the fill keep their colours in print.
+
+## See also
+
+- [Progress Bar](/docs/components-feedback-progress-bar--docs) – for progress where there is room for a bar.
+- [Progress List](/docs/components-containers-progress-list--docs) – for the status of each step in a multi-step process.
+- [Spinner](/docs/components-feedback-spinner--docs) – for loading of which the progress is unknown.
+
+## Design tokens
+
+<DesignTokensTable tokens={tokens} />
