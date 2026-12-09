@@ -34,9 +34,13 @@ export const Test: Story = {
       </Table.Caption>,
       <Table.Header key="header">
         <Table.Row>
-          <Table.HeaderCell>Type</Table.HeaderCell>
+          <Table.HeaderCell alignVertical="center">Type</Table.HeaderCell>
           <Table.HeaderCell>Normale levertijd</Table.HeaderCell>
-          <Table.HeaderCell>Met spoed</Table.HeaderCell>
+          <Table.HeaderCell>
+            Met
+            <br />
+            spoed
+          </Table.HeaderCell>
         </Table.Row>
       </Table.Header>,
       <Table.Body key="body">
@@ -53,6 +57,17 @@ export const Test: Story = {
         <Table.Row>
           <Table.HeaderCell alignVertical="center" scope="row">
             Midden
+          </Table.HeaderCell>
+          <Table.Cell alignVertical="center">Midden</Table.Cell>
+          <Table.Cell>
+            Twee
+            <br />
+            regels
+          </Table.Cell>
+        </Table.Row>
+        <Table.Row>
+          <Table.HeaderCell alignVertical="end" scope="row">
+            Onder
           </Table.HeaderCell>
           <Table.Cell alignVertical="end">Onder</Table.Cell>
           <Table.Cell>
