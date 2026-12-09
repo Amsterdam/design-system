@@ -99,7 +99,15 @@ describe('ProgressCircle', () => {
     const fill = container.querySelector('.ams-progress-circle__fill')
 
     expect(fill).toHaveAttribute('pathLength', '10')
-    expect(fill).toHaveAttribute('stroke-dasharray', '4 10')
+    expect(fill).toHaveAttribute('stroke-dasharray', '4 6')
+  })
+
+  it('leaves no gap in the ring when the value reaches max', () => {
+    const { container } = render(<ProgressCircle max={10} value={10} />)
+
+    const fill = container.querySelector('.ams-progress-circle__fill')
+
+    expect(fill).toHaveAttribute('stroke-dasharray', '10 0')
   })
 
   it('renders an extra class name', () => {

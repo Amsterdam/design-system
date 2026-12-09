@@ -74,7 +74,11 @@ export const ProgressCircle = forwardRef(
         />
         <svg aria-hidden className="ams-progress-circle__svg" focusable="false">
           <circle className="ams-progress-circle__track" />
-          <circle className="ams-progress-circle__fill" pathLength={max} strokeDasharray={`${clampedValue} ${max}`} />
+          <circle
+            className="ams-progress-circle__fill"
+            pathLength={max}
+            strokeDasharray={`${clampedValue} ${max - clampedValue}`}
+          />
         </svg>
         <span aria-hidden className="ams-progress-circle__value">
           {numberFormat.format(clampedValue)}
