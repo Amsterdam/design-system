@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/95 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/95 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/95 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/336 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/336 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">133 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/95 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/95 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/95 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/337 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/337 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">133 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.9s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>4.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -32057,7 +32057,7 @@ The Article Page names its equivalent band after its heading, which is what turn
       <div class="badges">
         <label for="c-70-components-feedback-progress-bar-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-70-components-feedback-progress-bar-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-70-components-feedback-progress-bar-stories" class="badge ok as-toggle">4 stories</label>
         <label for="c-70-components-feedback-progress-bar-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -32119,7 +32119,7 @@ value: number</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Column, Paragraph } from '@amsterdam/design-system-react';
+                <pre><code>import { Column, Heading, Paragraph, Table } from '@amsterdam/design-system-react';
 import { ProgressBar } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
           
@@ -32187,6 +32187,52 @@ import { ProgressBar } from '@amsterdam/design-system-react/src';</code></pre>
 };</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In A Table</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InATable = ({ color }) =&gt; (
+  &lt;Table&gt;
+    &lt;Table.Caption&gt;
+      &lt;Heading level={3}&gt;Meldingen deze week&lt;/Heading&gt;
+    &lt;/Table.Caption&gt;
+    &lt;Table.Header&gt;
+      &lt;Table.Row&gt;
+        &lt;Table.HeaderCell&gt;Stadsdeel&lt;/Table.HeaderCell&gt;
+        &lt;Table.HeaderCell align=&quot;end&quot;&gt;Afgehandeld&lt;/Table.HeaderCell&gt;
+        &lt;Table.HeaderCell&gt;Voortgang&lt;/Table.HeaderCell&gt;
+      &lt;/Table.Row&gt;
+    &lt;/Table.Header&gt;
+    &lt;Table.Body&gt;
+      &lt;Table.Row&gt;
+        &lt;Table.HeaderCell scope=&quot;row&quot;&gt;Centrum&lt;/Table.HeaderCell&gt;
+        &lt;Table.Cell align=&quot;end&quot;&gt;12 van 30&lt;/Table.Cell&gt;
+        &lt;Table.Cell&gt;
+          &lt;ProgressBar accessibleName=&quot;12 van de 30 meldingen afgehandeld&quot; color={color} max={30} value={12} /&gt;
+        &lt;/Table.Cell&gt;
+      &lt;/Table.Row&gt;
+      &lt;Table.Row&gt;
+        &lt;Table.HeaderCell scope=&quot;row&quot;&gt;Noord&lt;/Table.HeaderCell&gt;
+        &lt;Table.Cell align=&quot;end&quot;&gt;41 van 48&lt;/Table.Cell&gt;
+        &lt;Table.Cell&gt;
+          &lt;ProgressBar accessibleName=&quot;41 van de 48 meldingen afgehandeld&quot; color={color} max={48} value={41} /&gt;
+        &lt;/Table.Cell&gt;
+      &lt;/Table.Row&gt;
+      &lt;Table.Row&gt;
+        &lt;Table.HeaderCell scope=&quot;row&quot;&gt;Zuidoost&lt;/Table.HeaderCell&gt;
+        &lt;Table.Cell align=&quot;end&quot;&gt;17 van 17&lt;/Table.Cell&gt;
+        &lt;Table.Cell&gt;
+          &lt;ProgressBar accessibleName=&quot;17 van de 17 meldingen afgehandeld&quot; color={color} max={17} value={17} /&gt;
+        &lt;/Table.Cell&gt;
+      &lt;/Table.Row&gt;
+    &lt;/Table.Body&gt;
+  &lt;/Table&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
         <div class="panel panel-docs">
@@ -32245,6 +32291,7 @@ Do not derive that text from `value` and `max` alone: say what is being counted,
 
 Give that text an `id` and pass it to the Progress Bar through `aria-labelledby`.
 Screen readers then announce the text as the name of the bar.
+The component passes the attribute on to its `&lt;progress&gt;` element.
 
 ```tsx
 &lt;Column gap=&quot;x-small&quot;&gt;
@@ -32253,7 +32300,7 @@ Screen readers then announce the text as the name of the bar.
 &lt;/Column&gt;
 ```
 
-Where there is no room for a visible text, such as in a table cell, set `accessibleName` instead.
+Where there is no room for a visible text next to the bar, such as in a [Table](/docs/components-containers-table--docs), set `accessibleName` instead.
 The Progress Bar then carries that text for screen readers only.
 Without either, the bar is named ‘Voortgang’, which tells screen reader users little: always provide one of the two.
 
@@ -32279,10 +32326,18 @@ Set the inverse colour on the text as well.
 
 &lt;Canvas of={ProgressBarStories.InverseColour} /&gt;
 
+### In a table
+
+A Progress Bar in a cell of its own shows the progress of each row at a glance.
+Each bar takes its name from `accessibleName`, because the cell holds no text.
+
+&lt;Canvas of={ProgressBarStories.InATable} /&gt;
+
 ## Features
 
 The fill animates when the value changes, which draws attention to the progress made.
-It does not animate when the page first shows, so a form with one question per page does not appear to restart from zero on every page.
+It does not animate when the page first shows.
+Firefox shows the new value without the animation.
 
 A Progress Bar takes the full width of its container and adds no space around itself.
 
@@ -32290,14 +32345,13 @@ A Progress Bar takes the full width of its container and adds no space around it
 
 The bar is a green fill on a grey track, without rounded corners.
 
-We draw the fill ourselves instead of styling the `&lt;progress&gt;` element of the browser.
-This keeps the bar the same in every browser and lets the fill animate.
+The bar is the `&lt;progress&gt;` element of the browser, restyled.
+We accept that its animation is missing in Firefox in return for markup that needs no extra elements.
 
 ## Accessibility
 
-A visually hidden `&lt;progress&gt;` element carries the value and the maximum.
+The `&lt;progress&gt;` element carries the value and the maximum.
 It takes its accessible name from the text that `aria-labelledby` refers to, or else from a visually hidden text, which `accessibleName` sets.
-The fill is hidden from assistive technologies.
 
 Users who prefer reduced motion see the fill move to its new value without animation.
 In forced colours mode, the track and the fill take system colours.
