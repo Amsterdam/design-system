@@ -74,21 +74,21 @@ export const InATable: Story = {
         <Table.Row>
           <Table.HeaderCell scope="row">Centrum</Table.HeaderCell>
           <Table.Cell align="end">12 van 30</Table.Cell>
-          <Table.Cell>
+          <Table.Cell alignVertical="center">
             <ProgressBar accessibleName="12 van de 30 meldingen afgehandeld" color={color} max={30} value={12} />
           </Table.Cell>
         </Table.Row>
         <Table.Row>
           <Table.HeaderCell scope="row">Noord</Table.HeaderCell>
           <Table.Cell align="end">41 van 48</Table.Cell>
-          <Table.Cell>
+          <Table.Cell alignVertical="center">
             <ProgressBar accessibleName="41 van de 48 meldingen afgehandeld" color={color} max={48} value={41} />
           </Table.Cell>
         </Table.Row>
         <Table.Row>
           <Table.HeaderCell scope="row">Zuidoost</Table.HeaderCell>
           <Table.Cell align="end">17 van 17</Table.Cell>
-          <Table.Cell>
+          <Table.Cell alignVertical="center">
             <ProgressBar accessibleName="17 van de 17 meldingen afgehandeld" color={color} max={17} value={17} />
           </Table.Cell>
         </Table.Row>
