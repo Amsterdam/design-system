@@ -158,4 +158,30 @@ describe('ProgressBar', () => {
 
     expect(fill).toHaveStyle({ transform: 'scaleX(1)' })
   })
+
+  it('scales the visual fill to full width when value exceeds max', () => {
+    const { container } = render(<ProgressBar max={4} value={5} />)
+
+    const fill = container.querySelector('.ams-progress-bar__fill')
+
+    expect(fill).toHaveStyle({ transform: 'scaleX(1)' })
+  })
+
+  it('scales the visual fill to empty when value is negative', () => {
+    const { container } = render(<ProgressBar max={4} value={-1} />)
+
+    const fill = container.querySelector('.ams-progress-bar__fill')
+
+    expect(fill).toHaveStyle({ transform: 'scaleX(0)' })
+  })
+
+  it('scales the visual fill against a maximum of 1 when max is 0 or less, as the progress element does', () => {
+    const { container } = render(<ProgressBar max={0} value={0.5} />)
+
+    const fill = container.querySelector('.ams-progress-bar__fill')
+    const progress = screen.getByRole('progressbar') as HTMLProgressElement
+
+    expect(fill).toHaveStyle({ transform: 'scaleX(0.5)' })
+    expect(progress.position).toBe(0.5)
+  })
 })
