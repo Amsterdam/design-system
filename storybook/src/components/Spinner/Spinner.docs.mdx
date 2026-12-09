@@ -52,7 +52,7 @@ A screen reader may hold back changes inside a busy region until loading is fini
 ```tsx
 <>
   <Paragraph role="status">
-    Zoekresultaten worden geladen <Spinner />
+    Zoekresultaten worden geladen <Spinner square />
   </Paragraph>
   <section aria-busy="true">…</section>
 </>
@@ -61,6 +61,14 @@ A screen reader may hold back changes inside a busy region until loading is fini
 When the content has loaded, remove the Spinner, set `aria-busy` to `false`, and change the status message, for example to ‘10 resultaten gevonden’.
 
 ## Examples
+
+### Square
+
+A Spinner sits in a container that has the line height of body text.
+Make that container square to give the ring room on both sides, such as next to text.
+Keep the default for a Spinner that stands alone or starts a line, so that it lines up with the content around it.
+
+<Canvas of={SpinnerStories.Square} />
 
 ### Contrast colour
 
@@ -79,6 +87,7 @@ It will make the Spinner white.
 ### With text
 
 A Spinner follows the text that describes what is loading.
+The square container keeps the two apart.
 
 <Canvas of={SpinnerStories.WithText} />
 

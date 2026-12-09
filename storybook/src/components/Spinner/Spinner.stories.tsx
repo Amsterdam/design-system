@@ -23,6 +23,12 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
+export const Square: Story = {
+  args: {
+    square: true,
+  },
+}
+
 export const ContrastColour: Story = {
   args: {
     color: 'contrast',
@@ -36,6 +42,9 @@ export const InverseColour: Story = {
 }
 
 export const WithText: Story = {
+  args: {
+    square: true,
+  },
   render: (args) => (
     <Paragraph color={args.color === 'inverse' ? 'inverse' : undefined}>
       Uw aanvraag wordt verwerkt <Spinner {...args} />

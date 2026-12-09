@@ -50,3 +50,8 @@
   border-inline-end-color: var(--ams-spinner-inverse-border-color);
   border-inline-start-color: var(--ams-spinner-inverse-border-color);
 }
+
+.ams-spinner--square {
+  inline-size: calc(1em * var(--ams-spinner-line-height));
+  justify-content: center;
+}
