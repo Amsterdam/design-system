@@ -207,40 +207,53 @@ export const WithoutLink: Story = {
     layout: 'fullscreen',
   },
   render: (args) => (
-    // The phases run in order, so the Grid is an ordered list and every Cell in it a list item.
-    <Grid as="ol" paddingVertical="x-large">
+    <Grid as="ul" paddingVertical="x-large">
       <Grid.Cell as="li" span={{ narrow: 4, medium: 4, wide: 4 }}>
         <Card {...args}>
           <Card.HeadingGroup>
-            <Card.Heading level={2}>Ontwerp</Card.Heading>
-            <Metadata size="small">2023-2025</Metadata>
+            <Card.Heading level={2}>Toetsenbordweg</Card.Heading>
+            <Metadata size="small">Noord</Metadata>
           </Card.HeadingGroup>
           <Paragraph>
-            Bewoners en ondernemers dachten mee over de inrichting van de straat. Eind 2025 stelde de gemeenteraad het
-            ontwerp vast.
+            Toetsenbordweg 41
+            <br />
+            1033 MZ Amsterdam
+            <br />
+            Maandag – zaterdag: 08.00 – 17.00 uur
+            <br />
+            Zondag: 10.00 – 16.00 uur
           </Paragraph>
         </Card>
       </Grid.Cell>
       <Grid.Cell as="li" span={{ narrow: 4, medium: 4, wide: 4 }}>
         <Card>
           <Card.HeadingGroup>
-            <Card.Heading level={2}>Voorbereiding</Card.Heading>
-            <Metadata size="small">2025-2027</Metadata>
+            <Card.Heading level={2}>Nijverheidslaan</Card.Heading>
+            <Metadata size="small">Weesp</Metadata>
           </Card.HeadingGroup>
           <Paragraph>
-            We verleggen kabels en leidingen en vragen de vergunningen aan. De straat blijft in deze periode bereikbaar.
+            Nijverheidslaan 1
+            <br />
+            1382 LE Weesp
+            <br />
+            Maandag – zaterdag: 08.00 – 17.00 uur
           </Paragraph>
         </Card>
       </Grid.Cell>
       <Grid.Cell as="li" span={{ narrow: 4, medium: 4, wide: 4 }}>
         <Card>
           <Card.HeadingGroup>
-            <Card.Heading level={2}>Uitvoering</Card.Heading>
-            <Metadata size="small">2027-2029</Metadata>
+            <Card.Heading level={2}>Meerkerkdreef</Card.Heading>
+            <Metadata size="small">Zuidoost</Metadata>
           </Card.HeadingGroup>
           <Paragraph>
-            De straat gaat open voor de nieuwe riolering en de herinrichting. We werken in vakken van ongeveer 100
-            meter.
+            Meerkerkdreef 31
+            <br />
+            1106 GZ Amsterdam
+            <br />
+            Maandag – zaterdag: 08.00 – 17.00 uur
+            <br />
+            Zondag: 10.00 – 16.00 uur
           </Paragraph>
         </Card>
       </Grid.Cell>

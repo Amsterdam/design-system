@@ -42,11 +42,15 @@ const NewsCard = ({ fit }: { readonly fit?: 'contain' }) => (
 const StaticCard = () => (
   <Card>
     <Card.HeadingGroup>
-      <Card.Heading level={3}>Ontwerp</Card.Heading>
-      <Metadata size="small">2023-2025</Metadata>
+      <Card.Heading level={3}>Toetsenbordweg</Card.Heading>
+      <Metadata size="small">Noord</Metadata>
     </Card.HeadingGroup>
     <div>
-      <p>Bewoners en ondernemers dachten mee over de inrichting van de straat.</p>
+      <p>
+        Toetsenbordweg 41
+        <br />
+        1033 MZ Amsterdam
+      </p>
     </div>
   </Card>
 )
