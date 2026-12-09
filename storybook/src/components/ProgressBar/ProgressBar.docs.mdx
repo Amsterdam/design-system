@@ -21,7 +21,8 @@ import * as ProgressBarStories from "./ProgressBar.stories.tsx";
 
 ### When to use
 
-Use a Progress Bar to show how far a process with a known total has come, such as the questions in a form or the upload of a file.
+Use a Progress Bar to show how much of a process with a known total is completed.
+Examples are the part of a work queue that is handled, the documents received for a case, a batch of letters being sent, or the upload of a file.
 
 ### When not to use
 
@@ -31,6 +32,9 @@ A Spinner stands in for a part of the interface that is still loading, while a P
 
 Do not use a Progress Bar to show the status of a multi-step process, such as the handling of a permit application.
 Use a Progress List instead, which shows which steps are completed, current, or upcoming.
+
+Do not use a Progress Bar for a measurement against a limit, such as a budget that is spent or the places that are taken.
+That is not progress towards an end.
 
 ### How to use
 
