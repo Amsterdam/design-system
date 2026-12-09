@@ -26,6 +26,7 @@
     border-width: var(--ams-spinner-border-width);
     box-sizing: border-box;
     content: "";
+    translate: 0 calc((round(var(--ams-spinner-block-size), 2px) - 1cap) / 2); // Centres the ring on capital letters
 
     // Forced colors mode draws transparent borders, which would close the gap.
     @media (forced-colors: active) {
