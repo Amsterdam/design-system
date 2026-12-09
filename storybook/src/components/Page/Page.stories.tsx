@@ -8,6 +8,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Grid, Heading, Menu, PageFooter, PageHeader, Paragraph, SkipLink } from '@amsterdam/design-system-react'
 import { SettingsFillIcon } from '@amsterdam/design-system-react-icons'
 import { Page } from '@amsterdam/design-system-react/src'
+import { useId, useState } from 'react'
 
 import { derivedArgType } from '#storybook/_common/argTypes'
 
@@ -69,31 +70,42 @@ export const WithMenu: Story = {
     // and its Lo-fi variant.
     themes: { options: ['Compact', 'Compact Lo-fi'] },
   },
-  render: ({ children, ...args }) => (
-    <Page {...args}>
-      <SkipLink className="ams-page__area--skip-link" href="#inhoud">
-        Direct naar inhoud
-      </SkipLink>
-      <PageHeader brandName="Page Header" className="ams-page__area--header" noMenuButtonOnWideWindow>
-        <Menu>
+  render: ({ children, ...args }) => {
+    const [menuOpen, setMenuOpen] = useState(false)
+    const menuId = useId()
+
+    return (
+      <Page {...args}>
+        <SkipLink className="ams-page__area--skip-link" href="#inhoud">
+          Direct naar inhoud
+        </SkipLink>
+        <PageHeader
+          brandName="Page Header"
+          className="ams-page__area--header"
+          menuItems={
+            <PageHeader.MenuButton
+              aria-controls={menuId}
+              aria-expanded={menuOpen}
+              hideOnWideWindow
+              onClick={() => setMenuOpen((open) => !open)}
+            />
+          }
+          navigationLabel="Menu"
+        />
+        <Menu className="ams-page__area--menu" id={menuId} inWideWindow open={menuOpen}>
           <Menu.Link href="#" icon={<SettingsFillIcon />}>
-            Menu item
+            Instellingen
           </Menu.Link>
         </Menu>
-      </PageHeader>
-      <Menu className="ams-page__area--menu" inWideWindow>
-        <Menu.Link href="#" icon={<SettingsFillIcon />}>
-          Menu item
-        </Menu.Link>
-      </Menu>
-      <main className="ams-page__area--body" id="inhoud">
-        {children}
-      </main>
-      <PageFooter className="ams-page__area--footer">
-        <PageFooter.Menu>
-          <PageFooter.MenuLink href="/">Page Footer Menu</PageFooter.MenuLink>
-        </PageFooter.Menu>
-      </PageFooter>
-    </Page>
-  ),
+        <main className="ams-page__area--body" id="inhoud">
+          {children}
+        </main>
+        <PageFooter className="ams-page__area--footer">
+          <PageFooter.Menu>
+            <PageFooter.MenuLink href="/">Page Footer Menu</PageFooter.MenuLink>
+          </PageFooter.Menu>
+        </PageFooter>
+      </Page>
+    )
+  },
 }

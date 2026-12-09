@@ -39,19 +39,38 @@ They should offer navigation using the Page Header only.
 ## An internal page
 
 ```tsx
-<Page withMenu>
-  <SkipLink className="ams-page__area--skip-link" href="#inhoud">
-    Direct naar inhoud
-  </SkipLink>
-  <PageHeader className="ams-page__area--header" noMenuButtonOnWideWindow>
-    <Menu />
-  </PageHeader>
-  <Menu className="ams-page__area--menu" inWideWindow />
-  <main className="ams-page__area--body" id="inhoud">
-    <Grid />
-  </main>
-  <PageFooter className="ams-page__area--footer" />
-</Page>
+import { Grid, Menu, Page, PageFooter, PageHeader, SkipLink } from "@amsterdam/design-system-react";
+import { useId, useState } from "react";
+
+const InternalPage = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
+
+  return (
+    <Page withMenu>
+      <SkipLink className="ams-page__area--skip-link" href="#inhoud">
+        Direct naar inhoud
+      </SkipLink>
+      <PageHeader
+        className="ams-page__area--header"
+        menuItems={
+          <PageHeader.MenuButton
+            aria-controls={menuId}
+            aria-expanded={menuOpen}
+            hideOnWideWindow
+            onClick={() => setMenuOpen((open) => !open)}
+          />
+        }
+        navigationLabel="Menu"
+      />
+      <Menu className="ams-page__area--menu" id={menuId} inWideWindow open={menuOpen} />
+      <main className="ams-page__area--body" id="inhoud">
+        <Grid />
+      </main>
+      <PageFooter className="ams-page__area--footer" />
+    </Page>
+  );
+};
 ```
 
 All children of `Page` have a class name starting with `ams-page__area--` to lay them out correctly on the underlying grid.
@@ -59,16 +78,12 @@ All children of `Page` have a class name starting with `ams-page__area--` to lay
 Internal websites may use a [Menu](/docs/components-navigation-menu--docs) to support navigation across major functional areas or modules.
 This pattern helps users move efficiently between different parts of the website while keeping the structure clear and predictable.
 
-The component must be rendered twice.
-
-1. One instance, for narrow and medium windows, sits in the Page Header.
-   The user can access it through the menu button.
-   Hide the menu button on wide windows: this instance hides itself there, so the button would open an empty menu.
-2. A second Menu goes between the Page Header and the main content.
-   This is for wide windows, where the menu is positioned to the side.
-   The `inWideWindow` prop ensures that only one of both components is present at all times.
-
-Make sure that both menus have the same items.
+Render the Menu once as a direct child of `Page`, outside the Page Header.
+Keep the open state in the layout and pass it to the Menu’s `open` and the Menu Button’s `aria-expanded` props.
+Connect the button to the Menu by passing the same generated id to `aria-controls` and `id`.
+At narrow and medium windows, the button toggles the Menu.
+At wide windows, `inWideWindow` keeps the Menu visible in the sidebar and `hideOnWideWindow` hides the button.
+Resizing the window does not reset the open state.
 
 ## Landmarks
 

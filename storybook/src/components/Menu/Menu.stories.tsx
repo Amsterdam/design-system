@@ -4,7 +4,6 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { ReactElement } from 'react'
 
 import { Grid } from '@amsterdam/design-system-react'
 import {
@@ -15,11 +14,7 @@ import {
   SettingsFillIcon,
 } from '@amsterdam/design-system-react-icons'
 import { Menu } from '@amsterdam/design-system-react/src'
-import { BREAKPOINTS } from '@amsterdam/design-system-react/src/common/useViewportHasMinWidth'
-import { useEffect, useState } from 'react'
-import { useArgs } from 'storybook/preview-api'
-
-import { derivedArgType } from '#storybook/_common/argTypes'
+import { useState } from 'react'
 
 const menuItems = [
   {
@@ -49,45 +44,22 @@ const menuItems = [
   },
 ]
 
-const withInWideWindowArg = (StoryFn: () => ReactElement) => {
-  const [, updateArgs] = useArgs()
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return undefined
-
-    const mq = window.matchMedia(`(min-width: ${BREAKPOINTS.wide})`)
-
-    // Initial set from media query
-    updateArgs({ inWideWindow: mq.matches })
-
-    // Listen for threshold crossings
-    const onChange = (e: MediaQueryListEvent) => updateArgs({ inWideWindow: e.matches })
-    mq.addEventListener('change', onChange)
-
-    return () => mq.removeEventListener('change', onChange)
-  }, [updateArgs])
-
-  return (
-    <Grid>
-      <Grid.Cell span="all">
-        <StoryFn />
-      </Grid.Cell>
-    </Grid>
-  )
-}
-
 const meta = {
   title: 'Components/Navigation/Menu',
   component: Menu,
   args: {
-    inWideWindow: false, // Initial value; will be overwritten when matchMedia runs.
+    inWideWindow: true,
+    open: true,
   },
-  argTypes: {
-    inWideWindow: derivedArgType(
-      `This prop gets automatically updated in Storybook. It is \`true\` when the viewport is wider than ${BREAKPOINTS.wide}.`,
+  decorators: [
+    (Story) => (
+      <Grid>
+        <Grid.Cell span="all">
+          <Story />
+        </Grid.Cell>
+      </Grid>
     ),
-  },
-  decorators: [withInWideWindowArg],
+  ],
   parameters: {
     themes: {
       options: ['Compact', 'Compact Lo-fi'],

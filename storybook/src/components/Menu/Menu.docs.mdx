@@ -43,8 +43,8 @@ Use the filled variant.
 
 ### When to use
 
-Include this component twice: one in the Page Header and one to the side of the Page.
-Set the `inWideWindow` prop to the latter to ensure only one of them is visible, and to get the correct appearance.
+Use this component for navigation between the main areas of an internal website.
+Render it once as a direct child of [Page](/docs/components-containers-page--docs), outside the Page Header.
 
 This component must only be used in [Compact Mode](/docs/docs-guidelines-modes--docs).
 
@@ -53,9 +53,20 @@ This component must only be used in [Compact Mode](/docs/docs-guidelines-modes--
 This component must not be used for public websites.
 They should offer navigation using the Page Header only.
 
-Do not use this component anywhere other than the Page Header and the side of the Page.
+Do not use this component for navigation within a page.
 
 ### How to use
+
+Set `withMenu` on Page and give the Menu `className="ams-page__area--menu"` and `inWideWindow`.
+Keep the open state in the layout and pass it to the Menu’s `open` and [Page Header Menu Button](/docs/components-containers-page-header--docs#menu-button)’s `aria-expanded` props.
+Place the button in the Page Header’s `menuItems` and toggle the shared state with `onClick`.
+Connect its `aria-controls` to the Menu’s `id`, generated with `useId`.
+Leave the Page Header’s children empty so it does not add a separate collapsible menu.
+
+Set `hideOnWideWindow` on the button.
+The Menu then stays visible as a sidebar in wide windows, while the button is hidden.
+In narrow and medium windows, `open` determines whether the Menu is visible.
+Keep the state when resizing: a Menu opened in a narrow window stays open when returning from a wide window.
 
 Use filled icons for the links.
 Mark the link to the current page with `aria-current="page"`.
@@ -63,7 +74,8 @@ Apply it to one link per Menu.
 
 ## Examples
 
-See the [Internal Home Page](/story/pages-internal-home-page--default) template for a full-page example.
+The primary example sets `open` so the links remain visible at every window size.
+See the [Page with Menu](/story/components-containers-page--with-menu) story for a controlled Menu, or the [Internal Home Page](/story/pages-internal-home-page--default) template for a full-page example.
 
 ## Design
 
@@ -74,12 +86,10 @@ In a narrow window, the menu occupies the full width.
 The icon and label of the link sit next to each other.
 
 In a wide window, the menu has a maximum width of 8rem.
-It adds whitespace at the top to align with the baseline of Page Header.
+
 The icon is larger and positioned above the label.
 
-In narrow and medium windows the Menu reaches both edges of the window by cancelling the horizontal padding of the Page Header with a negative margin of the same size.
-That ties the component to the one context it is used in, which is accepted here: it is the only way for a band of colour to span the window while the links stay aligned with the content around them.
-Where that padding grows to clear a display cutout, the margin grows with it, so the blue still runs to the physical edge of the screen while the links move in.
+As a direct child of Page, the Menu spans the full width in narrow and medium windows.
 
 Links stretch across the Menu in every layout, so their backgrounds and clickable areas reach its edges.
 In narrow and medium windows, each link has padding on both sides to keep its icon and label clear of display cutouts and aligned with the surrounding content.
@@ -89,15 +99,16 @@ In narrow and medium windows, each link has padding on both sides to keep its ic
 Screen readers announce the link marked with `aria-current="page"` as the current page.
 The bold label and the border mark it visually as well, so colour alone doesn’t carry the meaning.
 
-Without `inWideWindow` the Menu renders a `div`, because it then sits inside the `nav` element of the [Page Header](/docs/components-containers-page-header--docs).
-With the prop it renders a `nav` of its own, named by a visually hidden heading that `accessibleName` fills.
+With `inWideWindow`, the Menu renders a `nav` at every window size, named by a visually hidden heading that `accessibleName` fills.
+Without that prop it renders a `div`, for use inside an existing navigation landmark.
 
 That name defaults to ‘Hoofdmenu’, and so does the `navigationLabel` of the Page Header.
-A wide window shows both navigations, so give one of the two another name.
+Give one of the two another name so users can distinguish them when both are visible.
 
 ## See also
 
-- [Page Header](/docs/components-containers-page-header--docs) – contains one instance of the Menu.
+- [Page Header](/docs/components-containers-page-header--docs) – provides the button that controls the Menu.
+- [Page](/docs/components-containers-page--docs) – lays out the header, Menu, body, and footer.
 
 ## Design tokens
 

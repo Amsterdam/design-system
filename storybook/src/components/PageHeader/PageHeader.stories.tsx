@@ -75,6 +75,7 @@ const meta = {
     )
   },
   subcomponents: {
+    'PageHeader.MenuButton': PageHeader.MenuButton,
     'PageHeader.MenuLink': PageHeader.MenuLink,
   },
 } satisfies Meta<typeof PageHeader>
