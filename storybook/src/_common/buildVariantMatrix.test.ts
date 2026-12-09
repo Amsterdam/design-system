@@ -56,7 +56,7 @@ const propShapes = [
   booleanProp('disabled'),
   booleanProp('invalid'),
   enumProp('variant', ['primary', 'secondary', 'tertiary'], 'primary'),
-  enumProp('color', ['default', 'inverse']),
+  enumProp('color', ['contrast', 'inverse']),
   enumProp(SIZE_PROP_NAME, ['large', 'small']),
   argType({ name: 'accessibleName', type: { name: 'string' } }),
   argType({ name: 'icon', table: { defaultValue: { summary: 'CheckboxIcon' } } }),
