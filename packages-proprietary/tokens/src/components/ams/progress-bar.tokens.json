@@ -6,25 +6,21 @@
           "value": 1,
           "unit": "rem"
         },
-        "$type": "dimension",
-        "$description": "The block size of the ProgressBar's track."
+        "$type": "dimension"
       },
       "transition-duration": {
         "$value": "0.3s",
-        "$type": "duration",
-        "$description": "The duration of the transition."
+        "$type": "duration"
       },
       "transition-timing-function": {
         "$value": "ease",
         "$extensions": {
           "nl.amsterdam.type": "transitionTimingFunction"
-        },
-        "$description": "The timing function of the transition."
+        }
       },
       "fill": {
         "background-color": {
           "$value": "{ams.color.progress.completed}",
-          "$description": "The colour of the completed part of the ProgressBar.",
           "$extensions": {
             "nl.amsterdam.type": "color"
           }
@@ -33,19 +29,16 @@
       "text": {
         "color": {
           "$value": "{ams.color.text.default}",
-          "$description": "The text colour of the ProgressBar.",
           "$extensions": {
             "nl.amsterdam.type": "color"
           }
         },
         "font-family": {
           "$value": "{ams.typography.font-family}",
-          "$type": "fontFamily",
-          "$description": "The font family of the ProgressBar's text."
+          "$type": "fontFamily"
         },
         "font-size": {
           "$value": "{ams.typography.body-text.font-size}",
-          "$description": "The font size of the ProgressBar's text.",
           "$extensions": {
             "nl.amsterdam.type": "fontSize"
           }
