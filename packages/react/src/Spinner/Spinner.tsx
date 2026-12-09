@@ -9,8 +9,8 @@ import { clsx } from 'clsx'
 import { forwardRef } from 'react'
 
 export type SpinnerProps = {
-  /** Changes the ring colour for visibility on a dark background. */
-  readonly color?: 'inverse'
+  /** Changes the ring colour for visibility on a light or dark background. */
+  readonly color?: 'contrast' | 'inverse'
 } & Readonly<Omit<HTMLAttributes<HTMLSpanElement>, 'aria-hidden' | 'children'>>
 
 /**

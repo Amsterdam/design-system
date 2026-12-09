@@ -7,13 +7,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Paragraph, Spinner } from '@amsterdam/design-system-react/src'
 
-import { inverseColorArgType } from '#storybook/_common/argTypes'
+import { contrastInverseColorArgType } from '#storybook/_common/argTypes'
 
 const meta = {
   title: 'Components/Feedback/Spinner',
   component: Spinner,
   argTypes: {
-    color: inverseColorArgType,
+    color: contrastInverseColorArgType,
   },
 } satisfies Meta<typeof Spinner>
 
@@ -25,10 +25,16 @@ export const Default: Story = {}
 
 export const WithText: Story = {
   render: (args) => (
-    <Paragraph color={args.color}>
+    <Paragraph color={args.color === 'inverse' ? 'inverse' : undefined}>
       Uw aanvraag wordt verwerkt <Spinner {...args} />
     </Paragraph>
   ),
+}
+
+export const ContrastColour: Story = {
+  args: {
+    color: 'contrast',
+  },
 }
 
 export const InverseColour: Story = {

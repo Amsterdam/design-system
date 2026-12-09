@@ -27,6 +27,14 @@ describe('Spinner', () => {
     expect(component).toHaveClass('ams-spinner')
   })
 
+  it('renders the class name for contrast color', () => {
+    const { container } = render(<Spinner color="contrast" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-spinner--contrast')
+  })
+
   it('renders the class name for inverse color', () => {
     const { container } = render(<Spinner color="inverse" />)
 

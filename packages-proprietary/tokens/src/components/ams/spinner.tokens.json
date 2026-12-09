@@ -41,10 +41,19 @@
           "nl.amsterdam.type": "fontSize"
         }
       },
+      "contrast": {
+        "border-color": {
+          "$value": "{ams.color.text.default}",
+          "$description": "The colour of the ring on a light coloured background.",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
       "inverse": {
         "border-color": {
           "$value": "{ams.color.text.inverse}",
-          "$description": "The colour of the ring on a dark background.",
+          "$description": "The colour of the ring on a dark coloured background.",
           "$extensions": {
             "nl.amsterdam.type": "color"
           }
