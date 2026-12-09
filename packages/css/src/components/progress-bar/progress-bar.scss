@@ -16,11 +16,7 @@
 .ams-progress-bar__track {
   background-color: var(--ams-progress-bar-track-background-color);
   block-size: var(--ams-progress-bar-block-size);
-  border-color: var(--ams-progress-bar-track-border-color);
   border-radius: calc(var(--ams-progress-bar-block-size) / 2);
-  border-style: solid;
-  border-width: var(--ams-progress-bar-track-border-width);
-  box-sizing: border-box;
   inline-size: 100%;
   overflow: hidden;
   position: relative;
@@ -37,9 +33,10 @@
   transform-origin: right;
 }
 
+// Backgrounds set to system colours remain visible in forced-colors mode.
 @media (forced-colors: active) {
   .ams-progress-bar__track {
-    border-color: CanvasText;
+    background-color: GrayText;
   }
 
   .ams-progress-bar__fill {

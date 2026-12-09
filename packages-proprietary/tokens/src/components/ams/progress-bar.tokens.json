@@ -45,26 +45,11 @@
       },
       "track": {
         "background-color": {
-          "$value": "{ams.color.background.default}",
-          "$description": "The background colour of the ProgressBar's track.",
+          "$value": "#d1d1d1",
+          "$description": "A neutral grey for the part that is not completed yet. No brand colour represents this use.",
           "$extensions": {
             "nl.amsterdam.type": "color"
           }
-        },
-        "border-color": {
-          "$value": "{ams.color.progress.upcoming}",
-          "$description": "The border colour of the ProgressBar's track.",
-          "$extensions": {
-            "nl.amsterdam.type": "color"
-          }
-        },
-        "border-width": {
-          "$value": {
-            "value": 0.0625,
-            "unit": "rem"
-          },
-          "$type": "dimension",
-          "$description": "The border width of the ProgressBar's track."
         }
       },
       "fill": {
