@@ -16,7 +16,6 @@
 .ams-progress-bar__track {
   background-color: var(--ams-progress-bar-track-background-color);
   block-size: var(--ams-progress-bar-block-size);
-  border-radius: calc(var(--ams-progress-bar-block-size) / 2);
   inline-size: 100%;
   overflow: hidden;
   position: relative;
