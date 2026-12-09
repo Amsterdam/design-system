@@ -37,3 +37,9 @@
     content: "\00200B"; // This zero width space enables baseline alignment.
   }
 }
+
+.ams-spinner--inverse::before {
+  border-block-end-color: var(--ams-spinner-inverse-border-color);
+  border-inline-end-color: var(--ams-spinner-inverse-border-color);
+  border-inline-start-color: var(--ams-spinner-inverse-border-color);
+}

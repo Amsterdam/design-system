@@ -41,6 +41,15 @@
           "nl.amsterdam.type": "fontSize"
         }
       },
+      "inverse": {
+        "border-color": {
+          "$value": "{ams.color.text.inverse}",
+          "$description": "The colour of the ring on a dark background.",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
       "line-height": {
         "$value": "{ams.typography.body-text.line-height}",
         "$description": "The height of the space a Spinner reserves. It matches the line height of body text.",
