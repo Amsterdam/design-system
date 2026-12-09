@@ -5,19 +5,6 @@
         "$value": "ams-spinner-rotate 0.8s linear infinite",
         "$description": "The loading animation."
       },
-      "reduced-motion": {
-        "animation": {
-          "$value": "ams-spinner-rotate 2.4s linear infinite",
-          "$description": "The loading animation for users who prefer reduced motion."
-        }
-      },
-      "border-color": {
-        "$value": "{ams.color.progress.current}",
-        "$description": "The colour of the ring.",
-        "$extensions": {
-          "nl.amsterdam.type": "color"
-        }
-      },
       "block-size": {
         "$value": {
           "value": 1,
@@ -25,6 +12,13 @@
         },
         "$type": "dimension",
         "$description": "The size of the Spinner ring."
+      },
+      "border-color": {
+        "$value": "{ams.color.progress.current}",
+        "$description": "The colour of the ring.",
+        "$extensions": {
+          "nl.amsterdam.type": "color"
+        }
       },
       "border-width": {
         "$value": {
@@ -39,6 +33,14 @@
         "$description": "The font size that the Spinner is sized from. It matches the size of body text.",
         "$extensions": {
           "nl.amsterdam.type": "fontSize"
+        }
+      },
+      "line-height": {
+        "$value": "{ams.typography.body-text.line-height}",
+        "$description": "The height of the space a Spinner reserves. It matches the line height of body text.",
+        "$extensions": {
+          "nl.amsterdam.subtype": "lineHeight",
+          "nl.amsterdam.type": "number"
         }
       },
       "contrast": {
@@ -59,12 +61,10 @@
           }
         }
       },
-      "line-height": {
-        "$value": "{ams.typography.body-text.line-height}",
-        "$description": "The height of the space a Spinner reserves. It matches the line height of body text.",
-        "$extensions": {
-          "nl.amsterdam.subtype": "lineHeight",
-          "nl.amsterdam.type": "number"
+      "reduced-motion": {
+        "animation": {
+          "$value": "ams-spinner-rotate 2.4s linear infinite",
+          "$description": "The loading animation for users who prefer reduced motion."
         }
       }
     }
