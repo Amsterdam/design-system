@@ -32,9 +32,18 @@
   transform-origin: right;
 }
 
+.ams-progress-bar--inverse .ams-progress-bar__text {
+  color: var(--ams-progress-bar-inverse-text-color);
+}
+
+.ams-progress-bar--inverse .ams-progress-bar__track {
+  background-color: var(--ams-progress-bar-inverse-track-background-color);
+}
+
 // Backgrounds set to system colours remain visible in forced-colors mode.
 @media (forced-colors: active) {
-  .ams-progress-bar__track {
+  .ams-progress-bar__track,
+  .ams-progress-bar--inverse .ams-progress-bar__track {
     background-color: GrayText;
   }
 

@@ -33,6 +33,14 @@ describe('ProgressBar', () => {
     expect(component).toHaveClass('ams-progress-bar')
   })
 
+  it('renders the class name for inverse colour', () => {
+    const { container } = render(<ProgressBar {...defaultProps} color="inverse" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-progress-bar--inverse')
+  })
+
   it('renders an extra class name', () => {
     const { container } = render(<ProgressBar {...defaultProps} className="extra" />)
 

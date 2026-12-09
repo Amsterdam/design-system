@@ -52,6 +52,24 @@
             "nl.amsterdam.type": "color"
           }
         }
+      },
+      "inverse": {
+        "text": {
+          "color": {
+            "$value": "{ams.color.text.inverse}",
+            "$extensions": {
+              "nl.amsterdam.type": "color"
+            }
+          }
+        },
+        "track": {
+          "background-color": {
+            "$value": "{ams.color.background.default}",
+            "$extensions": {
+              "nl.amsterdam.type": "color"
+            }
+          }
+        }
       }
     }
   }

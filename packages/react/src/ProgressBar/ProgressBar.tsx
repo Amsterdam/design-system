@@ -9,6 +9,8 @@ import { clsx } from 'clsx'
 import { forwardRef, useId } from 'react'
 
 export type ProgressBarProps = {
+  /** Changes the colours for visibility on a dark background. */
+  readonly color?: 'inverse'
   /**
    * The value that represents 100% progress.
    */
@@ -30,12 +32,16 @@ export type ProgressBarProps = {
  * @see {@link https://designsystem.amsterdam/?path=/docs/components-feedback-progress-bar--docs ProgressBar docs at Amsterdam Design System}
  */
 export const ProgressBar = forwardRef(
-  ({ className, max, text, value, ...restProps }: ProgressBarProps, ref: ForwardedRef<HTMLDivElement>) => {
+  ({ className, color, max, text, value, ...restProps }: ProgressBarProps, ref: ForwardedRef<HTMLDivElement>) => {
     const fraction = max > 0 ? Math.min(Math.max(value / max, 0), 1) : 0
     const textId = useId()
 
     return (
-      <div {...restProps} className={clsx('ams-progress-bar', className)} ref={ref}>
+      <div
+        {...restProps}
+        className={clsx('ams-progress-bar', color && `ams-progress-bar--${color}`, className)}
+        ref={ref}
+      >
         <p aria-hidden className="ams-progress-bar__text" id={textId}>
           {text}
         </p>
