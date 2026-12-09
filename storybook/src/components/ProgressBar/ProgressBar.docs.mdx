@@ -53,7 +53,7 @@ The component passes the attribute on to its `<progress>` element.
 </Column>
 ```
 
-Where there is no room for a visible text, such as in a table cell, set `accessibleName` instead.
+Where there is no room for a visible text next to the bar, such as in a [Table](/docs/components-containers-table--docs), set `accessibleName` instead.
 The Progress Bar then carries that text for screen readers only.
 Without either, the bar is named ‘Voortgang’, which tells screen reader users little: always provide one of the two.
 
@@ -78,6 +78,13 @@ It will make the track white.
 Set the inverse colour on the text as well.
 
 <Canvas of={ProgressBarStories.InverseColour} />
+
+### In a table
+
+A Progress Bar in a cell of its own shows the progress of each row at a glance.
+Each bar takes its name from `accessibleName`, because the cell holds no text.
+
+<Canvas of={ProgressBarStories.InATable} />
 
 ## Features
 
