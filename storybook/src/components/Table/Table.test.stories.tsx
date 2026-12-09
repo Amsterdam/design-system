@@ -50,6 +50,17 @@ export const Test: Story = {
           <Table.Cell>€ 70,35</Table.Cell>
           <Table.Cell>€ 123,30</Table.Cell>
         </Table.Row>
+        <Table.Row>
+          <Table.HeaderCell alignVertical="center" scope="row">
+            Midden
+          </Table.HeaderCell>
+          <Table.Cell alignVertical="end">Onder</Table.Cell>
+          <Table.Cell>
+            Twee
+            <br />
+            regels
+          </Table.Cell>
+        </Table.Row>
       </Table.Body>,
     ],
   },

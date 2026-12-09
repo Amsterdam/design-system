@@ -30,6 +30,9 @@ Holds a single value within a row.
 Use the `align` prop to align the content to the centre or end of the cell.
 Apply the same value to all cells in the column and the matching `Table.HeaderCell`.
 
+Use the `alignVertical` prop to align the content to the centre or end of the row.
+This suits a cell that holds something other than text, such as a bar or an icon, next to cells with text.
+
 <Canvas of={TableCellStories.Cell} />
 
 <Controls of={TableCellStories.Cell} />
@@ -38,6 +41,7 @@ Apply the same value to all cells in the column and the matching `Table.HeaderCe
 
 Labels the column of values below it.
 Use the `align` prop to match the alignment of the column’s cells.
+Use the `alignVertical` prop for a row header in a row whose cells are aligned vertically.
 
 <Canvas of={TableHeaderCellStories.HeaderCell} />
 
