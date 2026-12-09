@@ -19,11 +19,10 @@
         }
       },
       "border-width": {
-        "$value": {
-          "value": 0.125,
-          "unit": "rem"
-        },
-        "$type": "dimension"
+        "$value": "{ams.border.width.m}",
+        "$extensions": {
+          "nl.amsterdam.type": "borderWidth"
+        }
       },
       "font-size": {
         "$value": "{ams.typography.body-text.font-size}",
