@@ -2,8 +2,7 @@
   "ams": {
     "spinner": {
       "animation": {
-        "$value": "ams-spinner-rotate 0.8s linear infinite",
-        "$description": "The loading animation."
+        "$value": "ams-spinner-rotate 0.8s linear infinite"
       },
       "block-size": {
         "$value": {
@@ -15,7 +14,6 @@
       },
       "border-color": {
         "$value": "{ams.color.progress.current}",
-        "$description": "The colour of the ring.",
         "$extensions": {
           "nl.amsterdam.type": "color"
         }
@@ -25,8 +23,7 @@
           "value": 0.125,
           "unit": "rem"
         },
-        "$type": "dimension",
-        "$description": "The border width of a Spinner."
+        "$type": "dimension"
       },
       "font-size": {
         "$value": "{ams.typography.body-text.font-size}",
@@ -46,7 +43,6 @@
       "contrast": {
         "border-color": {
           "$value": "{ams.color.text.default}",
-          "$description": "The colour of the ring on a light coloured background.",
           "$extensions": {
             "nl.amsterdam.type": "color"
           }
@@ -55,7 +51,6 @@
       "inverse": {
         "border-color": {
           "$value": "{ams.color.text.inverse}",
-          "$description": "The colour of the ring on a dark coloured background.",
           "$extensions": {
             "nl.amsterdam.type": "color"
           }
@@ -63,8 +58,7 @@
       },
       "reduced-motion": {
         "animation": {
-          "$value": "ams-spinner-rotate 2.4s linear infinite",
-          "$description": "The loading animation for users who prefer reduced motion."
+          "$value": "ams-spinner-rotate 2.4s linear infinite"
         }
       }
     }
