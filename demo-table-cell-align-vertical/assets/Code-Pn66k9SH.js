@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t}from"./iframe-D_IlksH9.js";var n,r;function i(){return(i=e((()=>{n=t(),r=({children:e})=>(0,n.jsx)(`code`,{className:`_ams-code sb-unstyled`,children:e})})))()}export{i as n,r as t};
