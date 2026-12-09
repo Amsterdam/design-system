@@ -26,7 +26,7 @@ const meta = {
     return (
       <Column gap="x-small">
         <Paragraph color={args.color === 'inverse' ? 'inverse' : undefined} id={labelId}>
-          12 van de 30 meldingen afgehandeld
+          {`${args.value} van de ${args.max} meldingen afgehandeld`}
         </Paragraph>
         <ProgressBar {...args} aria-labelledby={labelId} />
       </Column>
