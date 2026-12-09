@@ -107,4 +107,22 @@ describe('TableCell', () => {
     expect(endCell).toHaveClass('ams-table__cell--align-end')
     expect(centerCell).toHaveClass('ams-table__cell--align-center')
   })
+
+  it('renders a vertical alignment modifier class when alignVertical is set', () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableCell alignVertical="end">Data</TableCell>
+            <TableCell alignVertical="center">Data</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    )
+
+    const [endCell, centerCell] = screen.getAllByRole('cell')
+
+    expect(endCell).toHaveClass('ams-table__cell--align-vertical-end')
+    expect(centerCell).toHaveClass('ams-table__cell--align-vertical-center')
+  })
 })

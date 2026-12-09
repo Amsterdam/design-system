@@ -54,3 +54,13 @@
 .ams-table__header-cell--align-end {
   text-align: end;
 }
+
+.ams-table__cell--align-vertical-center,
+.ams-table__header-cell.ams-table__header-cell--align-vertical-center {
+  vertical-align: middle;
+}
+
+.ams-table__cell--align-vertical-end,
+.ams-table__header-cell.ams-table__header-cell--align-vertical-end {
+  vertical-align: bottom;
+}

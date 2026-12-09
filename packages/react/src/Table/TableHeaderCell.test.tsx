@@ -124,4 +124,22 @@ describe('TableHeaderCell', () => {
     expect(endCell).toHaveClass('ams-table__header-cell--align-end')
     expect(centerCell).toHaveClass('ams-table__header-cell--align-center')
   })
+
+  it('renders a vertical alignment modifier class when alignVertical is set', () => {
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHeaderCell alignVertical="end">Data</TableHeaderCell>
+            <TableHeaderCell alignVertical="center">Data</TableHeaderCell>
+          </TableRow>
+        </TableHeader>
+      </Table>,
+    )
+
+    const [endCell, centerCell] = screen.getAllByRole('columnheader')
+
+    expect(endCell).toHaveClass('ams-table__header-cell--align-vertical-end')
+    expect(centerCell).toHaveClass('ams-table__header-cell--align-vertical-center')
+  })
 })
