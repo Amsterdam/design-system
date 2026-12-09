@@ -6,7 +6,7 @@
 import type { ForwardedRef, HTMLAttributes } from 'react'
 
 import { clsx } from 'clsx'
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 export type ProgressBarProps = {
   /**
@@ -32,15 +32,16 @@ export type ProgressBarProps = {
 export const ProgressBar = forwardRef(
   ({ className, max, text, value, ...restProps }: ProgressBarProps, ref: ForwardedRef<HTMLDivElement>) => {
     const fraction = max > 0 ? Math.min(Math.max(value / max, 0), 1) : 0
+    const textId = useId()
 
     return (
       <div {...restProps} className={clsx('ams-progress-bar', className)} ref={ref}>
-        <p aria-hidden className="ams-progress-bar__text" id="progress-label-text">
+        <p aria-hidden className="ams-progress-bar__text" id={textId}>
           {text}
         </p>
         <div className="ams-progress-bar__track">
           <progress
-            aria-labelledby="progress-label-text"
+            aria-labelledby={textId}
             className={clsx('ams-progress-bar-progress', 'ams-visually-hidden')}
             max={max}
             value={value}

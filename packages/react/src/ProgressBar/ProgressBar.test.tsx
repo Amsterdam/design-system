@@ -92,6 +92,18 @@ describe('ProgressBar', () => {
     expect(screen.getByRole('progressbar')).toHaveAccessibleName(defaultProps.text)
   })
 
+  it('labels each of several progress elements with its own text', () => {
+    render(
+      <>
+        <ProgressBar {...defaultProps} />
+        <ProgressBar max={3} text="1 van de 3 bestanden" value={1} />
+      </>,
+    )
+
+    expect(screen.getByRole('progressbar', { name: defaultProps.text })).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: '1 van de 3 bestanden' })).toBeInTheDocument()
+  })
+
   it('hides the visual fill from assistive technology', () => {
     const { container } = render(<ProgressBar {...defaultProps} />)
 
