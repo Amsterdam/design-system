@@ -8,9 +8,9 @@ import type { AnchorHTMLAttributes, ElementType, ForwardedRef, PropsWithChildren
 import { clsx } from 'clsx'
 import { forwardRef } from 'react'
 
-import type { IconProps } from '../Icon'
+import type { IconProps } from '../Icon/Icon'
 
-import { Icon } from '../Icon'
+import { Icon } from '../Icon/Icon'
 
 export type MenuLinkProps = {
   /** The icon to display for the menu icon. Use the filled variant. */
@@ -39,7 +39,12 @@ export const MenuLink = forwardRef(
           {...((!linkComponent || linkComponent === 'a') && { ref })}
         >
           <Icon className="ams-menu__icon" svg={icon} />
-          {children}
+          <span className="ams-menu__link-label-wrapper">
+            <span aria-hidden="true" className="ams-menu__link-label-hidden" hidden>
+              {children}
+            </span>
+            <span className="ams-menu__link-label">{children}</span>
+          </span>
         </Tag>
       </li>
     )

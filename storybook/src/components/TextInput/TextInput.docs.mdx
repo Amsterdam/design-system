@@ -125,7 +125,7 @@ It has built-in validation to check for a valid format.
 However, do not rely only on the browser’s validation.
 
 The `tel` input field looks like a standard text input.
-On mobile devices, it may display a numeric keypad or a keyboard optimized for entering phone numbers.
+On mobile devices, it may display a numeric keypad or a keyboard optimised for entering phone numbers.
 
 Guidelines:
 
@@ -198,13 +198,13 @@ Check [the Field docs](/docs/components-forms-field--docs) for more information 
 
 <Canvas of={TextInputStories.InAField} />
 
-### In a Field with validation
+### With validation
 
 If the Text Input can become invalid, add an Error Message and its `id` to the `aria-describedby` attribute of the Text Input.
 
 Check [the Field docs](/docs/components-forms-field--docs) for more information on configuring it.
 
-<Canvas of={TextInputStories.InAFieldWithValidation} />
+<Canvas of={TextInputStories.WithValidation} />
 
 ## Design
 
@@ -237,6 +237,7 @@ Placeholder text is styled but not recommended, and it is not a label: it disapp
 - [Text Area](/docs/components-forms-text-area--docs) – for multi-line text input.
 - [Password Input](/docs/components-forms-password-input--docs) – for sensitive single-line text.
 - [Date Input](/docs/components-forms-date-input--docs) – for entering a date.
+- [Known Date Input](/docs/components-forms-known-date-input--docs) – for a date the user knows by heart, in a Text Input per part.
 - [Time Input](/docs/components-forms-time-input--docs) – for entering a time.
 - [Search Field](/docs/components-forms-search-field--docs) – for searching the content of the site.
 - [Field](/docs/components-forms-field--docs) – wraps a Text Input with its Label, description, and Error Message.

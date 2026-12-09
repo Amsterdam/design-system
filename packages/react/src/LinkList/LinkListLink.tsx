@@ -9,9 +9,9 @@ import { ChevronForwardIcon } from '@amsterdam/design-system-react-icons'
 import { clsx } from 'clsx'
 import { forwardRef } from 'react'
 
-import type { IconProps } from '../Icon'
+import type { IconProps } from '../Icon/Icon'
 
-import { Icon } from '../Icon'
+import { Icon } from '../Icon/Icon'
 
 export const linkListLinkColors = ['contrast', 'inverse'] as const
 type LinkListLinkColor = (typeof linkListLinkColors)[number]
@@ -46,7 +46,7 @@ export const LinkListLink = forwardRef(
     const Tag = linkComponent || 'a'
 
     return (
-      <li>
+      <li className="ams-link-list__item">
         <Tag
           {...restProps}
           className={clsx(

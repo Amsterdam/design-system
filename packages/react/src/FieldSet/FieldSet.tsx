@@ -8,9 +8,9 @@ import type { FieldsetHTMLAttributes, ForwardedRef, PropsWithChildren } from 're
 import { clsx } from 'clsx'
 import { forwardRef } from 'react'
 
-import type { HintProps } from '../Hint'
+import type { HintProps } from '../Hint/Hint'
 
-import { Hint } from '../Hint'
+import { Hint } from '../Hint/Hint'
 
 export type FieldSetProps = {
   /**
@@ -18,7 +18,10 @@ export type FieldSetProps = {
    * This will show the legend in a lighter style.
    */
   readonly inFieldSet?: boolean
-  /** Whether the field set has an input with a validation error. */
+  /**
+   * Whether the question the field set asks has a validation error.
+   * Use this for a field set that asks one question, such as a list of checkboxes or radios.
+   */
   readonly invalid?: boolean
   /** The text for the caption. */
   readonly legend: string
