@@ -34,13 +34,16 @@ Use a Progress List instead, which shows which steps are completed, current, or 
 
 ### How to use
 
-Always provide `max`, `text` and `value`. All three are required.
+The `max`, `text`, and `value` props are required.
 
-`text` is not calculated from `value` and `max`. Provide it yourself, for example ‘4 van de 10 stappen’. This is necessary because a text like ‘nog maximaal 8 vragen’ cannot be derived from those two numbers, and it means the text can never be forgotten.
+The text is not calculated from `value` and `max`, because a text like ‘nog maximaal 8 vragen’ cannot be derived from those two numbers.
+Provide it yourself, for example ‘4 van de 10 stappen’.
 
-Only show a total if it holds true for the entire process. If you are not sure the total will stay accurate, use a text such as ‘nog maximaal 8 vragen’ instead of a fixed total.
+Only show a total if it holds true for the entire process.
+If the total may change, use a text such as ‘nog maximaal 8 vragen’.
 
-A Progress Bar does not announce changes to its value itself. If a change should be announced to screen reader users, let the page announce it with a single status message. Describe in your own documentation when and how that message changes.
+A Progress Bar does not announce a change of its value.
+If screen reader users should hear the change, let the page announce it with a single status message.
 
 ## Examples
 
@@ -60,47 +63,32 @@ It will make the track and the text white.
 
 ## Features
 
-A Progress Bar shows a known amount of progress as a filled portion of a bar, together with a `text` that is always shown alongside it.
+The fill animates when the value changes, which draws attention to the progress made.
+It does not animate when the page first shows, so a form with one question per page does not appear to restart from zero on every page.
 
-The bar animates when its value changes, drawing attention to the increase in progress. It does not animate when the page is first shown, so a form with one question per page does not look like it restarts from zero on every page.
+A Progress Bar takes the full width of its container and adds no space around itself.
 
 ## Design
 
-The `text` is shown centred above the bar.
+The text is centred above the bar and has the size of body text.
+The bar is a green fill on a grey track, without rounded corners.
 
-Below the text is the track. It has a rounded border and a background. The border radius is the same as the height of the track, which gives it fully rounded ends.
-
-Inside the track is the `fill`. The fill shows how much of the progress is completed. Its width is controlled with CSS using `transform: scaleX()`, based on `value / max`.
-
-We use our own fill instead of the browser's default `<progress>` styling. This gives us full control over how the Progress Bar looks and keeps it consistent across browsers.
-
-The Progress Bar and its track are always 100% wide. They do not add extra space around themselves.
-
-### Animation
-
-The fill uses CSS `transform` instead of the browser's default `<progress>` styling. This allows the animation to be handled entirely with CSS.
-
-The fill only animates when value changes. It does not animate when the Progress Bar first appears.
-
-The animation is only enabled when the user has not enabled reduced motion. Users who prefer reduced motion see the fill move directly to its new value without an animation.
+We draw the fill ourselves instead of styling the `<progress>` element of the browser.
+This keeps the bar the same in every browser and lets the fill animate.
 
 ## Accessibility
 
-The Progress Bar uses the native `<progress>` element so screen readers can understand the current progress. The `value` and `max` props are passed to the element.
+A visually hidden `<progress>` element carries the value and the maximum, and takes the text as its accessible name.
+The visible text and the fill are hidden from assistive technologies, so screen readers announce the text once.
 
-The `<progress>` element is visually hidden. The visible `text` and fill use `aria-hidden`, while `aria-labelledby="progress-label-text"` makes sure the text is read once by screen readers.
-
-The Progress Bar does not announce value changes itself. If a change needs to be announced, the containing page should provide a separate status message.
-
-In forced colors mode, the border and fill use system colours to remain visible.
-
-In right to left (`dir="rtl"`) layouts, the fill grows from right to left.
-
-The track and fill keep their colours when printed.
+Users who prefer reduced motion see the fill move to its new value without animation.
+In forced colours mode, the track and the fill take system colours.
+In a right-to-left layout, the fill grows from the right.
+The track and the fill keep their colours in print.
 
 ## See also
 
-- [Progress List](/docs/components-containers-progress-list--docs) – for showing the status of a multi-step process, rather than progress within a single step.
+- [Progress List](/docs/components-containers-progress-list--docs) – for the status of each step in a multi-step process.
 - [Spinner](/docs/components-feedback-spinner--docs) – for loading of which the progress is unknown.
 
 ## Design tokens
