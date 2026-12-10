@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.3s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -12899,7 +12899,7 @@ import { FormPageLayout, PageLayout } from '@amsterdam/storybook';</code></pre>
               
               <pre><code>const LandingPage = (args) =&gt; (
   // The Skip Link in the Page Layout targets this id, so the next Tab press lands in the main content.
-  (&lt;main id=&quot;inhoud&quot;&gt;
+  &lt;main id=&quot;inhoud&quot;&gt;
     {/* The Content Header takes a Grid of its own, so the space below it is a padding rather than a row gap. */}
     {/* This page opens with the Content Header rather than a Breadcrumb, so that Grid takes the paddingTop of large. */}
     {/* Both this Grid and the one below it have the default background colour, so this Grid takes a paddingBottom of 2x-large. */}
@@ -12947,7 +12947,7 @@ import { FormPageLayout, PageLayout } from '@amsterdam/storybook';</code></pre>
         &lt;CallToActionLink href=&quot;#&quot;&gt;Start het formulier&lt;/CallToActionLink&gt;
       &lt;/Grid.Cell&gt;
     &lt;/Grid&gt;
-  &lt;/main&gt;)
+  &lt;/main&gt;
 );</code></pre>
               
             </div>
@@ -14606,7 +14606,7 @@ export const Default: StoryObj = {
         &lt;/main&gt;
       &lt;/Grid.Cell&gt;
     &lt;/Grid&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -15354,7 +15354,7 @@ export const Default: StoryObj = {
               
               <pre><code>const Default = (args: unknown) =&gt; (
   // The Skip Link in the Page Layout targets this id, so the next Tab press lands in the main content.
-  (&lt;main id=&quot;inhoud&quot;&gt;
+  &lt;main id=&quot;inhoud&quot;&gt;
     {/*
      * The homepage’s visible headings start at the section level, so give the page one visually hidden
      * h1. Screen readers still announce a page title and the heading outline keeps a single top level.
@@ -15453,7 +15453,7 @@ export const Default: StoryObj = {
         ))}
       &lt;/Grid.Subgrid&gt;
     &lt;/Grid&gt;
-  &lt;/main&gt;)
+  &lt;/main&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -19838,6 +19838,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -19900,7 +19901,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -19970,6 +19971,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -20032,7 +20034,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -20102,6 +20104,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -20164,7 +20167,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23230,7 +23233,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const Default = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23277,7 +23280,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23290,7 +23293,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithTopTasks = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23348,7 +23351,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23361,7 +23364,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithInteractiveElement = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23448,7 +23451,7 @@ export const SubnavigationPage: StoryObj = {
       {/* This image carries no information the text does not, so it takes an empty alt. */}
       &lt;Image alt=&quot;&quot; aspectRatio=&quot;16:9&quot; className=&quot;ams-mb-2xl&quot; src=&quot;https://picsum.photos/id/133/1440/810&quot; /&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23656,7 +23659,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithSideNavigation = (args) =&gt; (
   // currentShop is the shop on screen: it titles the section and marks that entry in the navigation.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23755,7 +23758,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid.Subgrid&gt;
     &lt;/Grid&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23768,7 +23771,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const SubnavigationPage = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23900,7 +23903,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -38887,7 +38890,7 @@ import { Table } from '@amsterdam/design-system-react/src';</code></pre>
               
               <pre><code>const WithHeadingAndDescription = () =&gt; (
   // ams-prose sets the vertical rhythm between the heading, the description and the table.
-  (&lt;div className=&quot;ams-prose&quot;&gt;
+  &lt;div className=&quot;ams-prose&quot;&gt;
     {/* Move the Heading outside the Table to have content between them. */}
     &lt;Heading level={3}&gt;Kosten voor de aanvraag&lt;/Heading&gt;
     &lt;Paragraph size=&quot;small&quot;&gt;
@@ -38916,7 +38919,7 @@ import { Table } from '@amsterdam/design-system-react/src';</code></pre>
         &lt;/Table.Row&gt;
       &lt;/Table.Body&gt;
     &lt;/Table&gt;
-  &lt;/div&gt;)
+  &lt;/div&gt;
 );</code></pre>
               
             </div>
@@ -45177,7 +45180,7 @@ import { FormPageLayout, PageLayout } from '@amsterdam/storybook';</code></pre>
               
               <pre><code>const LandingPage = (args) =&gt; (
   // The Skip Link in the Page Layout targets this id, so the next Tab press lands in the main content.
-  (&lt;main id=&quot;inhoud&quot;&gt;
+  &lt;main id=&quot;inhoud&quot;&gt;
     {/* The Content Header takes a Grid of its own, so the space below it is a padding rather than a row gap. */}
     {/* This page opens with the Content Header rather than a Breadcrumb, so that Grid takes the paddingTop of large. */}
     {/* Both this Grid and the one below it have the default background colour, so this Grid takes a paddingBottom of 2x-large. */}
@@ -45225,7 +45228,7 @@ import { FormPageLayout, PageLayout } from '@amsterdam/storybook';</code></pre>
         &lt;CallToActionLink href=&quot;#&quot;&gt;Start het formulier&lt;/CallToActionLink&gt;
       &lt;/Grid.Cell&gt;
     &lt;/Grid&gt;
-  &lt;/main&gt;)
+  &lt;/main&gt;
 );</code></pre>
               
             </div>
@@ -46114,7 +46117,7 @@ export const Default: StoryObj = {
         &lt;/main&gt;
       &lt;/Grid.Cell&gt;
     &lt;/Grid&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -46521,7 +46524,7 @@ export const Default: StoryObj = {
               
               <pre><code>const Default = (args: unknown) =&gt; (
   // The Skip Link in the Page Layout targets this id, so the next Tab press lands in the main content.
-  (&lt;main id=&quot;inhoud&quot;&gt;
+  &lt;main id=&quot;inhoud&quot;&gt;
     {/*
      * The homepage’s visible headings start at the section level, so give the page one visually hidden
      * h1. Screen readers still announce a page title and the heading outline keeps a single top level.
@@ -46620,7 +46623,7 @@ export const Default: StoryObj = {
         ))}
       &lt;/Grid.Subgrid&gt;
     &lt;/Grid&gt;
-  &lt;/main&gt;)
+  &lt;/main&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -48498,6 +48501,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -48560,7 +48564,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -48630,6 +48634,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -48692,7 +48697,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -48762,6 +48767,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -48824,7 +48830,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50325,7 +50331,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const Default = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50372,7 +50378,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50385,7 +50391,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithTopTasks = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50443,7 +50449,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50456,7 +50462,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithInteractiveElement = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50543,7 +50549,7 @@ export const SubnavigationPage: StoryObj = {
       {/* This image carries no information the text does not, so it takes an empty alt. */}
       &lt;Image alt=&quot;&quot; aspectRatio=&quot;16:9&quot; className=&quot;ams-mb-2xl&quot; src=&quot;https://picsum.photos/id/133/1440/810&quot; /&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50751,7 +50757,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithSideNavigation = (args) =&gt; (
   // currentShop is the shop on screen: it titles the section and marks that entry in the navigation.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50850,7 +50856,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid.Subgrid&gt;
     &lt;/Grid&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50863,7 +50869,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const SubnavigationPage = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50995,7 +51001,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
