@@ -80,6 +80,15 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
+.ams-image-slider__thumbnail {
+  @include reset-button;
+
+  cursor: var(--ams-image-slider-thumbnails-thumbnail-cursor);
+  display: block;
+  inline-size: 100%;
+  outline-offset: var(--ams-image-slider-thumbnails-thumbnail-outline-offset);
+}
+
 .ams-image-slider__thumbnail-image {
   aspect-ratio: var(--ams-image-aspect-ratio);
   background-color: var(--ams-image-slider-thumbnails-thumbnail-background-color);
@@ -99,15 +108,6 @@
 
 .ams-image-slider__thumbnail--in-view .ams-image-slider__thumbnail-image {
   opacity: var(--ams-image-slider-thumbnails-thumbnail-in-view-opacity);
-}
-
-.ams-image-slider__thumbnail {
-  @include reset-button;
-
-  cursor: var(--ams-image-slider-thumbnails-thumbnail-cursor);
-  display: block;
-  inline-size: 100%;
-  outline-offset: var(--ams-image-slider-thumbnails-thumbnail-outline-offset);
 }
 
 .ams-image-slider__figure {
