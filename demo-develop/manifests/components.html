@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/95 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/95 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/95 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/338 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/338 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">133 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/95 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/95 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/95 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/339 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/339 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">133 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.7s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>4.4s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -4398,14 +4398,14 @@ That is the distinction the underline makes visually and the element makes for e
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-14-components-navigation-card-stories" class="badge err as-toggle">1/5 story errors</label>
+        <label for="c-14-components-navigation-card-stories" class="badge err as-toggle">1/6 story errors</label>
         <label for="c-14-components-navigation-card-docs" class="badge ok as-toggle">1 doc</label>
         <label for="c-14-components-navigation-card-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Card/Card.stories.tsx">components-navigation-card · ./src/components/Card/Card.stories.tsx</div>
     
-    <div class="hint">A brief section of a heading, some text, and optionally an image, that leads to a related page.</div>
+    <div class="hint">A brief section of a heading, some text, and optionally an image, usually leading to a related page.</div>
     <div class="kv"><span class="chip">see: {@link https://designsystem.amsterdam/?path=/docs/components-navigation-card--docs Card docs at Amsterdam Design System}</span></div>
   </div>
 
@@ -4584,6 +4584,55 @@ The first keeps all of the image in view; the second uses the default fit and cr
 &lt;/Grid&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutLink = () =&gt; &lt;Grid as=&quot;ul&quot; paddingVertical=&quot;x-large&quot;&gt;
+    &lt;Grid.Cell as=&quot;li&quot; span={{ narrow: 4, medium: 4, wide: 4 }}&gt;
+        &lt;Card&gt;
+            &lt;Card.HeadingGroup&gt;
+                &lt;Card.Heading level={2}&gt;Toetsenbordweg&lt;/Card.Heading&gt;
+                &lt;Metadata size=&quot;small&quot;&gt;Noord&lt;/Metadata&gt;
+            &lt;/Card.HeadingGroup&gt;
+            &lt;Paragraph&gt;Toetsenbordweg 41
+                            &lt;br /&gt;1033 MZ Amsterdam
+                            &lt;br /&gt;Maandag – zaterdag: 08.00 – 17.00 uur
+                            &lt;br /&gt;Zondag: 10.00 – 16.00 uur
+                          &lt;/Paragraph&gt;
+        &lt;/Card&gt;
+    &lt;/Grid.Cell&gt;
+    &lt;Grid.Cell as=&quot;li&quot; span={{ narrow: 4, medium: 4, wide: 4 }}&gt;
+        &lt;Card&gt;
+            &lt;Card.HeadingGroup&gt;
+                &lt;Card.Heading level={2}&gt;Nijverheidslaan&lt;/Card.Heading&gt;
+                &lt;Metadata size=&quot;small&quot;&gt;Weesp&lt;/Metadata&gt;
+            &lt;/Card.HeadingGroup&gt;
+            &lt;Paragraph&gt;Nijverheidslaan 1
+                            &lt;br /&gt;1382 LE Weesp
+                            &lt;br /&gt;Maandag – zaterdag: 08.00 – 17.00 uur
+                          &lt;/Paragraph&gt;
+        &lt;/Card&gt;
+    &lt;/Grid.Cell&gt;
+    &lt;Grid.Cell as=&quot;li&quot; span={{ narrow: 4, medium: 4, wide: 4 }}&gt;
+        &lt;Card&gt;
+            &lt;Card.HeadingGroup&gt;
+                &lt;Card.Heading level={2}&gt;Meerkerkdreef&lt;/Card.Heading&gt;
+                &lt;Metadata size=&quot;small&quot;&gt;Zuidoost&lt;/Metadata&gt;
+            &lt;/Card.HeadingGroup&gt;
+            &lt;Paragraph&gt;Meerkerkdreef 31
+                            &lt;br /&gt;1106 GZ Amsterdam
+                            &lt;br /&gt;Maandag – zaterdag: 08.00 – 17.00 uur
+                            &lt;br /&gt;Zondag: 10.00 – 16.00 uur
+                          &lt;/Paragraph&gt;
+        &lt;/Card&gt;
+    &lt;/Grid.Cell&gt;
+&lt;/Grid&gt;;</code></pre>
+              
+            </div>
         </div>
     
         <div class="panel panel-docs">
@@ -4644,7 +4693,7 @@ The heading provides screen reader users with enough context.
 
 ### Heading
 
-Contains the name and link of the Card.
+Contains the name of the Card, often wrapped in a link.
 Accepts all props of a regular [Heading](/docs/components-text-heading--docs).
 Set its `level` to fit the document outline.
 
@@ -4683,18 +4732,26 @@ Set `linkComponent` to integrate with a routing library.
 A Card needs more content than just a title.
 Add a short text and optionally an image and metadata.
 
+A Card does not need a link.
+Leave the link out for a set of blocks that carry the same kind of content and line up in a row, where each names something that has no page of its own.
+
 ### When not to use
 
-This component is not the best option if the target content does not represent an article-like page.
+This component is not the best option for a link to content that does not represent an article-like page.
 In that case, use a Heading, a Paragraph and a [Standalone Link](/docs/components-navigation-standalone-link--docs) instead.
+
+Do not use a Card for a block of a heading and a set of links, such as the ones a [Navigation Page](/docs/pages-public-navigation-page--docs) is built from.
+[Prose](/docs/utilities-css-prose--docs) spaces the parts of such a block, and the `article` element of a Card would announce it as a composition of its own.
 
 ### How to use
 
 Card Heading requires a `level`, because there is no sensible default.
 The guidelines for regular [links](/docs/components-navigation-link--docs) and [headings](/docs/components-text-heading--docs) apply.
 
-Give a Card one link and no more.
+Give a Card that leads to a page one link and no more.
 The Card Link covers the whole Card to make it clickable, so a second link inside it would sit underneath and be impossible to click.
+
+Don’t give a Card without a link a hover effect or anything else that suggests it can be clicked.
 
 ### How to write
 
@@ -4740,10 +4797,16 @@ For a group of links without a description, use a [Link List](/docs/components-n
 
 &lt;Canvas of={CardStories.TopTasks} /&gt;
 
+### Without a link
+
+A Card can present something that has no page of its own, such as the recycling points where residents bring their waste.
+
+&lt;Canvas of={CardStories.WithoutLink} /&gt;
+
 ## Features
 
-The mandatory title of a Card is a link within a Heading.
-The link is made active across the entire area of the Card.
+The title of a Card is mandatory and takes a Heading.
+Where the Card leads to a page, that link sits within the Heading and is made active across the entire area of the Card.
 
 A Card that pairs an image with a Content lays out horizontally once its container is wide enough, and vertically below that.
 
@@ -4752,10 +4815,10 @@ A Card that pairs an image with a Content lays out horizontally once its contain
 A Card has no border, no background, and no padding.
 It is a stack of parts with white space between them, so a row of Cards reads as a set of articles rather than as a row of boxes.
 
-The whole Card is made clickable by stretching an invisible layer from the link across it.
+Where a Card has a link, the whole Card is made clickable by stretching an invisible layer from the link across it.
 Only the title is the link, and everything else stays plain content, so the target grows without the accessible name growing with it.
 
-The focus ring is drawn around the entire Card instead of around the title alone, and the link’s own ring is switched off.
+In that case the focus ring is drawn around the entire Card instead of around the title alone, and the link’s own ring is switched off.
 Browsers that cannot express that condition get neither rule, so they still show the ordinary ring on the title rather than nothing at all.
 
 In a Heading Group the Metadata is written after the heading and displayed above it.
@@ -4776,7 +4839,7 @@ Stretching the image instead would crop each one differently, according to how f
 ## Accessibility
 
 Visually, Card Heading has the size of a level 3 Heading by default.
-Screen reader users can navigate by heading or by link; a Card supports both because its title is a heading that contains a link.
+Screen reader users can navigate by heading or by link; a Card with a link supports both, because its title is a heading that contains one.
 A screen reader reads the title first, then the rest of the content.
 
 The layer that makes the Card clickable is empty and carries no text, so it adds nothing to the name of the link and is not announced.
@@ -4809,7 +4872,7 @@ A description there would be read when browsing the page but skipped when moving
       </div>
       <div class="hint">/home/runner/work/design-system/design-system/packages/react/src/index.ts</div>
       
-      <div class="hint">The heading within a Card, containing the link to the associated page.</div>
+      <div class="hint">The heading within a Card, containing the link to the associated page if the Card has one.</div>
       <div class="kv"><span class="chip">see: {@link https://designsystem.amsterdam/?path=/docs/components-navigation-card--docs Card docs at Amsterdam Design System}</span></div>
       <pre><code>import { Card } from &#39;@amsterdam/design-system-react/src&#39;;</code></pre>
       
