@@ -1,5 +1,0 @@
-import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{N as n}from"./iframe-Ds1Asz_2.js";import{n as r,t as i}from"./SearchField-BOB3qTiR.js";import{f as a,r as o}from"./argTypes-wd7-Lkhj.js";var s=t({Button:()=>u,__namedExportsOrder:()=>d,default:()=>l}),c,l,u,d;function f(){return(f=e((()=>{r(),a(),c=n(),l={title:`Components/Forms/Search Field`,component:i.Button,argTypes:{children:o(`The accessible name of the button.`)},decorators:[e=>(0,c.jsxs)(i,{children:[(0,c.jsx)(i.Input,{}),(0,c.jsx)(e,{})]})],render:({children:e,...t})=>(0,c.jsx)(i.Button,{...t,children:e}),tags:[`!manifest`]},u={args:{children:`Zoeken`}},d=[`Button`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
-  args: {
-    children: 'Zoeken'
-  }
-}`,...u.parameters?.docs?.source}}}})))()}export{s as n,f as r,u as t};
