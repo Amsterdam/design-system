@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.7s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>3.8s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -3832,7 +3832,7 @@ The icon can also appear before the label.
 
 A Button can consist of just an icon, but only one of our [functional icons](/docs/brand-assets-icons--docs#functional-icons).
 You must still provide a label for screen reader users.
-An icon-only Button is as tall as a Button with a label and as an input, so it lines up with both.
+An icon-only Button is as tall as an input element or a Button with text, so it lines up well.
 If it must align with a line of text instead, use an [Icon Button](/docs/components-buttons-icon-button--docs), which is only as tall as that line.
 
 &lt;Canvas of={ButtonStories.WithIconOnly} /&gt;
@@ -16284,8 +16284,7 @@ Match the size of the Icon Button to that text.
 Only [functional icons](/docs/brand-assets-icons--docs#functional-icons) belong in an Icon Button.
 For other icons, use a [Button](/docs/components-buttons-button--docs) so that the user can read its label.
 
-An action that stands on its own, or sits beside inputs and other Buttons, needs an [icon-only Button](/docs/components-buttons-button--docs#with-icon-only).
-That one is as tall as they are.
+An action that stands on its own, or sits beside inputs and other Buttons, needs an [icon-only Button](/docs/components-buttons-button--docs#with-icon-only), which is as tall as they are.
 
 Do not use an Icon Button to submit a form; that is a [Button](/docs/components-buttons-button--docs)’s job.
 Even the one icon-only submit in the system — the search button — is a Button, not an Icon Button.
