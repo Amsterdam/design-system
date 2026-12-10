@@ -44,7 +44,9 @@ This prevents the Spinner from briefly appearing when loading finishes almost im
 
 A Spinner is decorative and hidden from screen readers, so it does not announce anything itself.
 Make the text next to it a status message, so that screen readers announce the loading state ([WCAG 4.1.3](https://www.w3.org/TR/WCAG22/#status-messages)).
-Keep that message available, and change it from a loading message to the result when loading is finished.
+Render the element for that message before loading starts, empty or with an earlier message, and only change its text.
+Screen readers announce a status message reliably only if its element already exists when the text changes.
+Keep the message available, and change it from a loading message to the result when loading is finished.
 
 Set `aria-busy="true"` on the region that is loading, and keep the status message outside it.
 A screen reader may hold back changes inside a busy region until loading is finished.
