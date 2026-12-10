@@ -46,7 +46,7 @@ The heading provides screen reader users with enough context.
 
 ### Heading
 
-Contains the name of the Card, and its link where the Card has one.
+Contains the name of the Card, often wrapped in a link.
 Accepts all props of a regular [Heading](/docs/components-text-heading--docs).
 Set its `level` to fit the document outline.
 
@@ -104,8 +104,7 @@ The guidelines for regular [links](/docs/components-navigation-link--docs) and [
 Give a Card that leads to a page one link and no more.
 The Card Link covers the whole Card to make it clickable, so a second link inside it would sit underneath and be impossible to click.
 
-Leave a Card without a link plain.
-Nothing about it should suggest that it can be clicked: no hover effect, no pointer cursor, and no arrow beside its title.
+Don’t give a Card without a link a hover effect or anything else that suggests it can be clicked.
 
 ### How to write
 
@@ -154,7 +153,6 @@ For a group of links without a description, use a [Link List](/docs/components-n
 ### Without a link
 
 A Card can present something that has no page of its own, such as the recycling points where residents bring their waste.
-Leave the Card Link out; nothing in the Card is then interactive, and the Heading Group still places the Metadata above the heading.
 
 <Canvas of={CardStories.WithoutLink} />
 
@@ -175,7 +173,6 @@ Only the title is the link, and everything else stays plain content, so the targ
 
 In that case the focus ring is drawn around the entire Card instead of around the title alone, and the link’s own ring is switched off.
 Browsers that cannot express that condition get neither rule, so they still show the ordinary ring on the title rather than nothing at all.
-A Card without any interactive element has neither: no invisible layer, and no focus ring, because nothing inside it can receive focus.
 
 In a Heading Group the Metadata is written after the heading and displayed above it.
 The reading order and the visual order differ on purpose, which is what lets the metadata sit on top while the heading is still what gets read first.
