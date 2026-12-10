@@ -20,7 +20,7 @@ Valid categories (use exactly these):
 
 - `Buttons` — Button, Icon Button
 - `Containers` — Accordion, Data List, Dialog, Modal Dialog, Page, Page Footer, Page Header, Progress List, Spotlight, Table, Tabs
-- `Feedback` — Alert, Avatar, Badge, Skeleton
+- `Feedback` — Alert, Avatar, Badge, Skeleton, Spinner
 - `Forms` — all form-related components (Checkbox, Field, Label, Select, Text Input, etc.)
 - `Layout` — Action Group, Breakout, Column, Grid, Overlap, Row
 - `Media` — Figure, Icon, Image, Image Slider, Logo
