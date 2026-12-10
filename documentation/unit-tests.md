@@ -145,6 +145,9 @@ Then run the tests, and read the changed file from top to bottom to check that t
 
 ## How to write a test
 
+- Check the exact result the title names, such as a class name, an attribute, a text or a call.
+  A test that only finds the element still passes when the component sets the wrong class name.
+- Use `toBeInTheDocument` on its own only when the title is about whether something is there, such as `renders` or `renders nothing without <prop>`.
 - Query by role, label or text: `getByRole`, `getByLabelText` and `getByText`.
 - Use `container.querySelector(':only-child')` only to reach a root element without a role, such as a `div` or `span`.
 - Never use `getByTestId` or `data-testid`.

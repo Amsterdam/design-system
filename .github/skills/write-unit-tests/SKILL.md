@@ -22,6 +22,8 @@ This file adds only what an agent gets wrong.
 - A test of a subcomponent lives in the file of that subcomponent, and renders it through its parent.
 - Do not add a test that only raises coverage.
   Each test checks a behaviour that a consumer can see.
+- Assert the exact result the title names, such as `toHaveClass('ams-paragraph--inverse')`.
+  Do not settle for `toBeInTheDocument` outside the tests about whether something is there.
 - Do not commit `it.skip`.
   Write `it.todo` with a comment that says why.
 - Finish by running `pnpm --filter @amsterdam/design-system-react test`, and read the new file from top to bottom.
