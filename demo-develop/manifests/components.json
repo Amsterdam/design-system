@@ -3138,7 +3138,7 @@
             "required": false,
             "type": {
               "name": "enum",
-              "raw": "\"azure\" | \"lime\" | \"magenta\" | \"orange\" | \"yellow\" | \"purple\" | \"red\"",
+              "raw": "\"azure\" | \"lime\" | \"magenta\" | \"orange\" | \"yellow\" | \"purple\" | \"red\" | \"steel\"",
               "value": [
                 {
                   "value": "\"azure\""
@@ -3160,6 +3160,9 @@
                 },
                 {
                   "value": "\"red\""
+                },
+                {
+                  "value": "\"steel\""
                 }
               ]
             },
@@ -3239,7 +3242,7 @@
           "name": "Docs",
           "path": "./src/components/Badge/Badge.docs.mdx",
           "title": "Components/Feedback/Badge",
-          "content": "{/* @license CC0-1.0 */}\n\nimport { Canvas, Controls, Description, Meta, Primary, Title } from \"@storybook/addon-docs/blocks\";\n\nimport { DesignTokensTable } from \"#storybook/_components/DesignTokensTable/DesignTokensTable\";\nimport tokens from \"#tokens/components/ams/badge.tokens.json\";\n\nimport * as BadgeStories from \"./Badge.stories.tsx\";\n\n<Meta of={BadgeStories} />\n\n<Title />\n\n<Description of={BadgeStories} />\n\n<Primary />\n\n<Controls />\n\n## Usage guidelines\n\n### How to write\n\nLet the Badge contain a short text or a number.\n\nWrite a label that stands on its own without the colour behind it.\nNothing but the label reaches a screen reader, and a colour is not a message anyone should have to read, which is what [WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color) asks of you.\n\n## Examples\n\n### With icon\n\nInclude an icon when it provides meaning that isn’t obvious from the text alone, or when it helps with quick recognition.\nThis may be helpful for statuses, alerts, or categories that users look over instead of reading.\n\n<Canvas of={BadgeStories.WithIcon} />\n\n## Design\n\nUse any of the feedback or highlight [colours](/docs/brand-design-tokens-colour--docs) for the background.\nThe default is green.\nRed, orange and green are especially useful for showing an error, warning, or success.\nHowever, they can also be combined with the other colours without carrying these meanings.\n\nA Badge is set in bold at the size and line height of body text, and it is padded on the left and right but not above and below.\nIts coloured block is therefore exactly as tall as one line of text, so a Badge placed in a sentence or a table cell does not push the lines around it apart.\n\nThe corners are square and there is no border.\nThe colour fills the block, which is what makes a Badge read as a label applied to something rather than as a control to press.\n\nIn print, a Badge keeps its background colour instead of being flattened to save ink.\n\n## Accessibility\n\nA Badge renders a `span` with no role of its own, so its text is read as part of the sentence or the cell it sits in rather than announced separately.\n\nNeither the background colour nor an icon reaches a screen reader; the label carries the whole message on its own.\n‘How to write’ covers what that asks of the wording.\n\n## Design tokens\n\n<DesignTokensTable tokens={tokens} />\n",
+          "content": "{/* @license CC0-1.0 */}\n\nimport { Canvas, Controls, Description, Meta, Primary, Title } from \"@storybook/addon-docs/blocks\";\n\nimport { DesignTokensTable } from \"#storybook/_components/DesignTokensTable/DesignTokensTable\";\nimport tokens from \"#tokens/components/ams/badge.tokens.json\";\n\nimport * as BadgeStories from \"./Badge.stories.tsx\";\n\n<Meta of={BadgeStories} />\n\n<Title />\n\n<Description of={BadgeStories} />\n\n<Primary />\n\n<Controls />\n\n## Usage guidelines\n\n### How to write\n\nLet the Badge contain a short text or a number.\n\nWrite a label that stands on its own without the colour behind it.\nNothing but the label reaches a screen reader, and a colour is not a message anyone should have to read, which is what [WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color) asks of you.\n\n## Examples\n\n### With icon\n\nInclude an icon when it provides meaning that isn’t obvious from the text alone, or when it helps with quick recognition.\nThis may be helpful for statuses, alerts, or categories that users look over instead of reading.\n\n<Canvas of={BadgeStories.WithIcon} />\n\n## Design\n\nUse any of the feedback or highlight [colours](/docs/brand-design-tokens-colour--docs) for the background, or steel, a neutral grey.\nThe default is green.\nRed, orange and green are especially useful for showing an error, warning, or success.\nHowever, they can also be combined with the other colours without carrying these meanings.\n\nA Badge is set in bold at the size and line height of body text, and it is padded on the left and right but not above and below.\nIts coloured block is therefore exactly as tall as one line of text, so a Badge placed in a sentence or a table cell does not push the lines around it apart.\n\nThe corners are square and there is no border.\nThe colour fills the block, which is what makes a Badge read as a label applied to something rather than as a control to press.\n\nIn print, a Badge keeps its background colour instead of being flattened to save ink.\n\n## Accessibility\n\nA Badge renders a `span` with no role of its own, so its text is read as part of the sentence or the cell it sits in rather than announced separately.\n\nNeither the background colour nor an icon reaches a screen reader; the label carries the whole message on its own.\n‘How to write’ covers what that asks of the wording.\n\n## Design tokens\n\n<DesignTokensTable tokens={tokens} />\n",
           "summary": "## Usage guidelines ### How to write Let the Badge contain a short text or a number. Write..."
         }
       }
@@ -13291,6 +13294,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5153
+    "durationMs": 4691
   }
 }
