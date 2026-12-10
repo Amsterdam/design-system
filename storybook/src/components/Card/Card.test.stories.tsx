@@ -38,7 +38,7 @@ const NewsCard = ({ fit }: { readonly fit?: 'contain' }) => (
   </Card>
 )
 
-// Without a Card Link there is no ::after overlay and no suppressed focus ring, which is its own visual variant.
+// Without a Card Link the heading keeps its own colour instead of the link colour, and never underlines.
 const StaticCard = () => (
   <Card>
     <Card.HeadingGroup>
