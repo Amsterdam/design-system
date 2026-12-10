@@ -85,12 +85,12 @@ describe('ImageSliderSlide', () => {
     expect(screen.getByRole('tabpanel', { hidden: true })).toHaveAttribute('tabindex', '-1')
   })
 
-  it('passes additional props', () => {
-    render(<ImageSliderSlide {...defaultProps} data-test="data-test" id="id" />)
+  it('passes additional props to the image', () => {
+    const { container } = render(<ImageSliderSlide {...defaultProps} data-test="data-test" loading="lazy" />)
 
-    const slide = screen.getByRole('tabpanel')
+    const image = container.querySelector('img')
 
-    expect(slide).toHaveAttribute('id', 'id')
-    expect(slide).toHaveAttribute('data-test', 'data-test')
+    expect(image).toHaveAttribute('data-test', 'data-test')
+    expect(image).toHaveAttribute('loading', 'lazy')
   })
 })

@@ -56,8 +56,8 @@ export const ImageSliderSlide = ({
       <Figure.Caption className="ams-image-slider__caption">{caption}</Figure.Caption>
     </Figure>
   ) : (
-    <div {...restProps} {...slideProps}>
-      <Image {...imageProps} />
+    <div {...slideProps}>
+      <Image {...restProps} {...imageProps} />
     </div>
   )
 }
