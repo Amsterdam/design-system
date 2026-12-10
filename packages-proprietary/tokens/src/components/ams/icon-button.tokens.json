@@ -93,7 +93,7 @@
         },
         "hover": {
           "background-color": {
-            "$value": "rgb(32 32 32 / 12.5%)",
+            "$value": "{ams.icon-button.contrast.hover.background-color}",
             "$type": "color"
           },
           "color": {
