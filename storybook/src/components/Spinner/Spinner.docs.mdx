@@ -54,13 +54,13 @@ A screen reader may hold back changes inside a busy region until loading is fini
 ```tsx
 <>
   <Paragraph role="status">
-    Zoekresultaten worden geladen <Spinner square />
+    Adres wordt opgezocht <Spinner square />
   </Paragraph>
-  <section aria-busy="true">…</section>
+  <div aria-busy="true">…</div>
 </>
 ```
 
-When the content has loaded, remove the Spinner, set `aria-busy` to `false`, and change the status message, for example to ‘10 resultaten gevonden’.
+When the content has loaded, remove the Spinner, set `aria-busy` to `false`, and change the status message, for example to ‘Adres gevonden’.
 
 ## Examples
 
