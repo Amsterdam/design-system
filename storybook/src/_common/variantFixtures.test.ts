@@ -37,20 +37,21 @@ describe('fixtureValuesFor', () => {
     })
   })
 
-  it('merges the color enum with the default sentinel', () => {
-    const result = fixtureValuesFor(argType({ name: 'color', type: { name: 'enum', value: ['inverse', 'contrast'] } }))
-    expect(result).toEqual({ hasIcon: null, values: ['contrast', 'default', 'inverse'] })
+  it('merges an enum with the fixture of its prop name', () => {
+    const result = fixtureValuesFor(argType({ name: 'heading', type: { name: 'enum', value: ['b', 'a'] } }))
+    expect(result).toEqual({ hasIcon: null, values: [HEADING_SAMPLE, 'a', 'b'] })
   })
 
-  it('merges a nullable color enum with the default sentinel, dropping null', () => {
-    const result = fixtureValuesFor(
-      argType({ name: 'color', type: { name: 'enum', value: ['inverse', null, 'contrast'] } }),
-    )
-    expect(result).toEqual({ hasIcon: null, values: ['contrast', 'default', 'inverse'] })
+  it('merges a nullable enum with the fixture of its prop name, dropping null', () => {
+    const result = fixtureValuesFor(argType({ name: 'heading', type: { name: 'enum', value: ['b', null, 'a'] } }))
+    expect(result).toEqual({ hasIcon: null, values: [HEADING_SAMPLE, 'a', 'b'] })
   })
 
-  it('returns just the default sentinel for a non-enum color prop', () => {
-    expect(fixtureValuesFor(argType({ name: 'color' }))).toEqual({ hasIcon: null, values: ['default'] })
+  it('has no fixture for a color prop, whose default the baseline already shows', () => {
+    expect(fixtureValuesFor(argType({ name: 'color' }))).toBeUndefined()
+    expect(
+      fixtureValuesFor(argType({ name: 'color', type: { name: 'enum', value: ['inverse', 'contrast'] } })),
+    ).toBeUndefined()
   })
 
   it('returns the number sample for a number-typed prop without a name match', () => {
