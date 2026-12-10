@@ -14,6 +14,10 @@
 .ams-image-slider__slide {
   scroll-snap-align: center;
   scroll-snap-stop: always;
+
+  &:focus-visible {
+    outline-offset: var(--ams-image-slider-slide-outline-offset);
+  }
 }
 
 .ams-image-slider__scroller {

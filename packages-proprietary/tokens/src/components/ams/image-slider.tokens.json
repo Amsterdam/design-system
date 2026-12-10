@@ -8,6 +8,19 @@
           "nl.amsterdam.type": "dimension"
         }
       },
+      "slide": {
+        "outline-offset": {
+          "$value": {
+            "value": -0.25,
+            "unit": "rem"
+          },
+          "$description": "Negative, so the focus outline is drawn inside the slide, where the scroller does not clip it.",
+          "$extensions": {
+            "nl.amsterdam.subtype": "space",
+            "nl.amsterdam.type": "dimension"
+          }
+        }
+      },
       "scroller": {
         "gap": {
           "$value": "{ams.space.xs}",
