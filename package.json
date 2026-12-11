@@ -31,6 +31,7 @@
     "lint": "pnpm run --aggregate-output '/^lint:.+$/' && pnpm -r --no-bail run lint",
     "lint:css": "stylelint --allow-empty-input --report-needless-disables '**/*.{css,scss}'",
     "lint:js": "eslint .",
+    "lint:node-version": "node -e \"const v=require('fs').readFileSync('.nvmrc','utf8').trim(),e=require('./package.json').engines.node;if(e!=='^'+v)throw new Error('engines.node is '+e+' but .nvmrc is '+v)\"",
     "lint:package-json": "npmPkgJsonLint **/package.json",
     "lint:package-lock": "pnpm ls --recursive",
     "lint-fix": "pnpm run --aggregate-output '/^lint-fix:.+$/' && pnpm run prettier",
