@@ -20,7 +20,7 @@ Three companion files carry the detail:
 Two Storybook pages settle the layout, and both are worth reading at the start rather than after a draft exists:
 
 - [storybook/src/pages/public/Introduction.docs.mdx](../storybook/src/pages/public/Introduction.docs.mdx) gives the `Page`, `PageHeader`, `Grid` and `PageFooter` skeleton, the Grid padding rules per structural position, and the `span` and `start` per section role.
-- [storybook/src/docs/designer-guide/vertical-space.docs.mdx](../storybook/src/docs/designer-guide/vertical-space.docs.mdx) gives the space between any two components.
+- [storybook/src/docs/guidelines/vertical-space.docs.mdx](../storybook/src/docs/guidelines/vertical-space.docs.mdx) gives the space between any two components.
   Read it as column for the component above, row for the component below.
 
 Copying a neighbouring template instead propagates stale spacing.

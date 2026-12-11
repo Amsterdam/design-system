@@ -3,7 +3,7 @@
 # Page layout and spacing
 
 Laying out a page template is a lookup rather than a judgement call.
-The authority is [storybook/src/pages/public/Introduction.docs.mdx](../storybook/src/pages/public/Introduction.docs.mdx) for the grid, and [storybook/src/docs/designer-guide/vertical-space.docs.mdx](../storybook/src/docs/designer-guide/vertical-space.docs.mdx) for the space between components.
+The authority is [storybook/src/pages/public/Introduction.docs.mdx](../storybook/src/pages/public/Introduction.docs.mdx) for the grid, and [storybook/src/docs/guidelines/vertical-space.docs.mdx](../storybook/src/docs/guidelines/vertical-space.docs.mdx) for the space between components.
 This is the working summary, plus the component facts that decide spacing and are written in neither.
 
 ## Grid Cell sizes per section role
