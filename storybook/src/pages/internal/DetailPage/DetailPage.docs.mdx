@@ -1,0 +1,87 @@
+{/* @license CC0-1.0 */}
+
+import { Description, Meta, Title } from "@storybook/addon-docs/blocks";
+
+import { PageAnatomy } from "#storybook/_components/PageAnatomy/PageAnatomy";
+
+import { anatomyLabels } from "./anatomyLabels.ts";
+import * as DetailStories from "./DetailPage.stories.tsx";
+
+<Meta of={DetailStories} />
+
+<Title />
+
+<Description of={DetailStories} />
+
+## Anatomy
+
+This schematic shows the default sections for this page type and how the grids and vertical space work.
+
+<PageAnatomy labels={anatomyLabels} menu mode="compact" of={DetailStories} />
+
+## Usage guidelines
+
+### When to use
+
+Use this page to show one object, case, or person from a larger set, with the details a user needs to check or change it.
+
+### When not to use
+
+Use the [Table Page](/docs/pages-internal-table-page--docs) to work through many records at once.
+Link each row of that table to a page like this one.
+
+## Structure
+
+### Put the actions beside the title
+
+Place the actions that apply to the whole record in an [Action Group](/docs/components-layout-action-group--docs) beside the page title.
+Put both in a [Row](/docs/components-layout-row--docs) with `wrap`, so the actions move below the title when the window is too narrow for both.
+
+### Give each kind of information a section
+
+Start a section with a level 2 heading for each kind of information, such as the details, the history and the location.
+
+On a long page, you can link those headings from a [Table of Contents](/docs/components-navigation-table-of-contents--docs) in the side column, so a user can jump to the one they need.
+It is optional.
+
+Show the details as a [Data List](/docs/components-containers-data-list--docs), which pairs each term with its value.
+Show events over time in a [Table](/docs/components-containers-table--docs), with the date as the header of each row.
+
+### Keep the two columns apart
+
+Give the content and the side column a [Grid Subgrid](/docs/components-layout-grid--docs#subgrid) each, so a tall section in one does not push the other down.
+Put the side column first in the source, so it sits above the content on narrow screens.
+Then give the content a `rowStart` of 2 on medium and wide screens, to move it up beside the side column.
+
+### Add a map
+
+Where the location matters, you can add a map.
+It is optional.
+
+The design system has no map of its own.
+This example is based on the [map documentation of the City](https://maps.developers.amsterdam/), and uses [Leaflet](https://leafletjs.com/) with the topographic tiles of the City.
+Switch off zooming with the scroll wheel, so scrolling the page does not zoom the map, and add buttons to zoom in and out instead.
+
+## Layout and spacing
+
+The content takes 5 of 8 columns on medium screens and 8 of 12 on wide ones, and the side column takes the rest.
+Give a Table a cell wider than a column of reading text, as the content column does here.
+
+## Accessibility
+
+Give the headings in the side column level 2, so none of them nests under another.
+Give them the size of a level 3, as a Table of Contents does with its own level 2 heading.
+
+A Table takes its accessible name from its Caption, so keep the Caption even where a heading above already names the section.
+Mark the first cell of each row with `scope="row"`, so screen readers treat it as the header of the other cells in that row.
+
+If you add a map, give its region an accessible name, because a region without one is not listed as a landmark.
+Name it after the heading above it, with `aria-labelledby`.
+The zoom buttons show only an icon, and their text stays available to screen readers as their accessible name.
+
+## See also
+
+- [Table Page](/docs/pages-internal-table-page--docs) – lists many records and links to a page like this one for each.
+- [Data List](/docs/components-containers-data-list--docs) – pairs each term with its value.
+- [Table of Contents](/docs/components-navigation-table-of-contents--docs) – links to the sections of a long page.
+- [Grid](/docs/components-layout-grid--docs) – places the two columns and keeps them apart.
