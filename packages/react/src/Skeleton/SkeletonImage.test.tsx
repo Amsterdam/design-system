@@ -47,6 +47,15 @@ describe('Skeleton.Image', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<SkeletonImage data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   aspectRatioOptions.forEach((aspectRatio) => {
     it(`renders the class name for aspectRatio ‘${aspectRatio}’`, () => {
       const { container } = render(<SkeletonImage aspectRatio={aspectRatio} />)

@@ -65,6 +65,14 @@ describe('Badge', () => {
     expect(component).toHaveTextContent('1')
   })
 
+  it('renders no color class name by default', () => {
+    const { container } = render(<Badge label="test" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('class', 'ams-badge')
+  })
+
   badgeColors.map((color) =>
     it(`renders the class name for color ‘${color}’`, () => {
       const { container } = render(<Badge color={color} label="test" />)
@@ -83,5 +91,13 @@ describe('Badge', () => {
 
     expect(iconWrapper).toBeInTheDocument()
     expect(icon).toBeInTheDocument()
+  })
+
+  it('renders no icon by default', () => {
+    const { container } = render(<Badge label="test" />)
+
+    const iconWrapper = container.querySelector('.ams-icon')
+
+    expect(iconWrapper).not.toBeInTheDocument()
   })
 })

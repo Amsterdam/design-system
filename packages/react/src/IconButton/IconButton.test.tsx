@@ -3,6 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
+import { StarIcon } from '@amsterdam/design-system-react-icons'
 import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
@@ -63,6 +64,14 @@ describe('IconButton', () => {
     expect(component).toBeInTheDocument()
   })
 
+  it('renders no color class name by default', () => {
+    render(<IconButton label="Test" />)
+
+    const component = screen.getByRole('button')
+
+    expect(component).toHaveAttribute('class', 'ams-icon-button')
+  })
+
   it('renders the class name for color ‘contrast’', () => {
     render(<IconButton color="contrast" label="Test" />)
 
@@ -77,5 +86,56 @@ describe('IconButton', () => {
     const component = screen.getByRole('button')
 
     expect(component).toHaveClass('ams-icon-button--inverse')
+  })
+
+  it('renders the icon class name for size ‘large’', () => {
+    render(<IconButton label="Test" size="large" />)
+
+    const component = screen.getByRole('button')
+    const icon = component.querySelector('.ams-icon')
+
+    expect(icon).toHaveClass('ams-icon--large')
+  })
+
+  it('sets type ‘button’ by default', () => {
+    render(<IconButton label="Test" />)
+
+    const component = screen.getByRole('button')
+
+    expect(component).toHaveAttribute('type', 'button')
+  })
+
+  it('renders label as visually hidden text', () => {
+    render(<IconButton label="Test" />)
+
+    const text = screen.getByText('Test')
+
+    expect(text).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders an icon', () => {
+    render(<IconButton label="Test" />)
+
+    const component = screen.getByRole('button')
+    const icon = component.querySelector('.ams-icon > svg')
+
+    expect(icon).toBeInTheDocument()
+  })
+
+  it('renders a custom icon', () => {
+    render(<IconButton label="Test" svg={<StarIcon className="test-class" />} />)
+
+    const component = screen.getByRole('button')
+    const icon = component.querySelector('.test-class')
+
+    expect(icon).toBeInTheDocument()
+  })
+
+  it('sets a custom type', () => {
+    render(<IconButton label="Test" type="submit" />)
+
+    const component = screen.getByRole('button')
+
+    expect(component).toHaveAttribute('type', 'submit')
   })
 })

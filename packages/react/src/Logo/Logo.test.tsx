@@ -63,6 +63,21 @@ describe('Logo', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders a custom logo from a brand object', () => {
+    const testLogo: LogoBrandConfig = {
+      label: 'Test logo',
+      svg: TestLogo,
+    }
+
+    const { container } = render(<Logo brand={testLogo} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveClass('ams-logo')
+    expect(component).toHaveAttribute('aria-label', 'Test logo')
+  })
+
   it('renders the logo for brand ‘amsterdam-english’', () => {
     render(<Logo brand="amsterdam-english" />)
 
@@ -71,8 +86,8 @@ describe('Logo', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the logo for brand ‘ggd-amsterdam-inspectie’', () => {
-    render(<Logo brand="ggd-amsterdam-inspectie" />)
+  it('renders the logo for brand ‘ggd-amsterdam’', () => {
+    render(<Logo brand="ggd-amsterdam" />)
 
     const component = screen.getByRole('img')
 
@@ -103,6 +118,14 @@ describe('Logo', () => {
     expect(component).toBeInTheDocument()
   })
 
+  it('renders the logo for brand ‘ggd-amsterdam-inspectie’', () => {
+    render(<Logo brand="ggd-amsterdam-inspectie" />)
+
+    const component = screen.getByRole('img')
+
+    expect(component).toBeInTheDocument()
+  })
+
   it('renders the logo for brand ‘vga-verzekeringen’', () => {
     render(<Logo brand="vga-verzekeringen" />)
 
@@ -111,18 +134,19 @@ describe('Logo', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders a custom logo from a brand object', () => {
-    const testLogo: LogoBrandConfig = {
-      label: 'Test logo',
-      svg: TestLogo,
-    }
+  it('sets aria-label ‘Gemeente Amsterdam logo’ by default', () => {
+    render(<Logo />)
 
-    const { container } = render(<Logo brand={testLogo} />)
-
-    const component = container.querySelector(':only-child')
+    const component = screen.getByRole('img', { name: 'Gemeente Amsterdam logo' })
 
     expect(component).toBeInTheDocument()
-    expect(component).toHaveClass('ams-logo')
-    expect(component).toHaveAttribute('aria-label', 'Test logo')
+  })
+
+  it('uses a custom aria-label', () => {
+    render(<Logo aria-label="Eigen label" />)
+
+    const component = screen.getByRole('img', { name: 'Eigen label' })
+
+    expect(component).toBeInTheDocument()
   })
 })

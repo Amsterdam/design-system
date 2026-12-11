@@ -3,7 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { act, render } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -141,10 +141,66 @@ describe('ImageSlider', () => {
     expect(previousButton).toBeInTheDocument()
   })
 
+  it('renders a custom imageLabel', () => {
+    render(<ImageSlider imageLabel="Image" images={images} />)
+
+    const thumbnail = screen.getByRole('tab', { name: 'Image 1: One' })
+
+    expect(thumbnail).toBeInTheDocument()
+  })
+
   it('renders thumbnails', () => {
     const { container } = render(<ImageSlider images={images} />)
 
     expect(container.querySelector('.ams-image-slider__thumbnails')).toBeInTheDocument()
+  })
+
+  it('renders a default imageLabel', () => {
+    render(<ImageSlider images={images} />)
+
+    const thumbnail = screen.getByRole('tab', { name: 'Afbeelding 1: One' })
+
+    expect(thumbnail).toBeInTheDocument()
+  })
+
+  it('renders a default nextLabel', () => {
+    render(<ImageSlider controls images={images} />)
+
+    const button = screen.getByRole('button', { name: 'Volgende' })
+
+    expect(button).toBeInTheDocument()
+  })
+
+  it('renders a default previousLabel', () => {
+    render(<ImageSlider controls images={images} />)
+
+    const button = screen.getByRole('button', { name: 'Vorige' })
+
+    expect(button).toBeInTheDocument()
+  })
+
+  it('sets aria-roledescription ‘carousel’', () => {
+    const { container } = render(<ImageSlider images={images} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-roledescription', 'carousel')
+  })
+
+  it('sets aria-live ‘polite’ on the group of images', () => {
+    render(<ImageSlider images={images} />)
+
+    const group = screen.getByRole('group')
+
+    expect(group).toHaveAttribute('aria-live', 'polite')
+  })
+
+  it('sets tabindex ‘0’ on the group of images', () => {
+    render(<ImageSlider images={images} />)
+
+    const group = screen.getByRole('group')
+
+    expect(group).toHaveAttribute('tabindex', '0')
   })
 
   it('scrolls to the current slide when the window is resized', () => {

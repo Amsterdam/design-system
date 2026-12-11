@@ -45,15 +45,30 @@ describe('Skeleton.Paragraph', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders three lines by default', () => {
-    const { container } = render(<SkeletonParagraph />)
+  it('passes additional props', () => {
+    const { container } = render(<SkeletonParagraph data-test="data-test" id="id" />)
 
-    expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(3)
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders the number of lines in lines', () => {
     const { container } = render(<SkeletonParagraph lines={5} />)
 
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(5)
+  })
+
+  it('renders no lines when lines is 0', () => {
+    const { container } = render(<SkeletonParagraph lines={0} />)
+
+    expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(0)
+  })
+
+  it('renders three lines by default', () => {
+    const { container } = render(<SkeletonParagraph />)
+
+    expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(3)
   })
 })

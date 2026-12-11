@@ -45,6 +45,29 @@ describe('Skeleton.Table', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<SkeletonTable data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders three rows by default', () => {
+    const { container } = render(<SkeletonTable />)
+
+    expect(container.querySelectorAll('.ams-skeleton__table-row')).toHaveLength(3)
+  })
+
+  it('renders three columns by default', () => {
+    const { container } = render(<SkeletonTable />)
+
+    const [firstRow] = container.querySelectorAll('.ams-skeleton__table-row')
+
+    expect(firstRow.querySelectorAll('.ams-skeleton__table-cell')).toHaveLength(3)
+  })
+
   it('renders the number of rows and columns in rows and columns', () => {
     const { container } = render(<SkeletonTable columns={4} rows={2} />)
 

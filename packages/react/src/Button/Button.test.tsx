@@ -105,6 +105,26 @@ describe('Button', () => {
     expect(buttonTertiary).toHaveClass('ams-button--tertiary')
   })
 
+  it('renders no iconOnly class name by default', () => {
+    render(<Button icon={CloseIcon}>Sluiten</Button>)
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button).not.toHaveClass('ams-button--icon-only')
+  })
+
+  it('renders the class name when iconOnly', () => {
+    render(
+      <Button icon={CloseIcon} iconOnly>
+        Sluiten
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button).toHaveClass('ams-button--icon-only')
+  })
+
   it('is disabled when disabled, for each variant', () => {
     render(
       <>
@@ -188,5 +208,30 @@ describe('Button', () => {
     expect(button).toBeInTheDocument()
     expect(icon).toBeInTheDocument()
     expect(label).toBeInTheDocument()
+  })
+
+  it('renders no icon by default', () => {
+    render(<Button>Sluiten</Button>)
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+    const icon = button.querySelector('.ams-icon')
+
+    expect(icon).not.toBeInTheDocument()
+  })
+
+  it('sets type ‘button’ by default', () => {
+    render(<Button>Verzenden</Button>)
+
+    const button = screen.getByRole('button', { name: 'Verzenden' })
+
+    expect(button).toHaveAttribute('type', 'button')
+  })
+
+  it('sets a custom type', () => {
+    render(<Button type="submit">Verzenden</Button>)
+
+    const button = screen.getByRole('button', { name: 'Verzenden' })
+
+    expect(button).toHaveAttribute('type', 'submit')
   })
 })

@@ -55,6 +55,14 @@ describe('Card.Heading', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders the class name for size ‘level-3’ by default', () => {
+    render(<CardHeading level={2}>Default size</CardHeading>)
+
+    const component = screen.getByRole('heading')
+
+    expect(component).toHaveClass('ams-heading--3')
+  })
+
   it('renders the class name for size ‘level-1’', () => {
     render(
       <CardHeading level={3} size="level-1">
