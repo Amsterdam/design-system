@@ -79,7 +79,11 @@ export const Default: StoryObj = {
       </TableOfContents>
     </Grid.Cell>
     <Grid.Cell span="all">
-      <Heading className="ams-mb-s" level={3}>Bronnen</Heading>
+      {/*
+       * A level 2 heading, so it does not nest under the heading of the Table of Contents, which is a level 2 too.
+       * Both take the size of a level 3.
+       */}
+      <Heading className="ams-mb-s" level={2} size="level-3">Bronnen</Heading>
       <LinkList>
         {detailPageData.links.map(({ label, url }) => (
           <LinkList.Link href={url} icon={LinkExternalIcon} key={url}>
@@ -182,7 +186,11 @@ export const Default: StoryObj = {
           </TableOfContents>
         </Grid.Cell>
         <Grid.Cell span="all">
-          <Heading className="ams-mb-s" level={3}>
+          {/*
+           * A level 2 heading, so it does not nest under the heading of the Table of Contents, which is a level 2 too.
+           * Both take the size of a level 3.
+           */}
+          <Heading className="ams-mb-s" level={2} size="level-3">
             Bronnen
           </Heading>
           <LinkList>
