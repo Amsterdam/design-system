@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.4s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>3.9s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -7803,13 +7803,13 @@ The component leaves the native elements alone rather than adding `term` and `de
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  29 | const geoJson = detailPageData.geoJson as FeatureCollection
-  30 |
-&gt; 31 | const meta = {
+  31 | const geoJson = detailPageData.geoJson as FeatureCollection
+  32 |
+&gt; 33 | const meta = {
      | ^
-  32 |   ...commonMeta,
-  33 |   title: &#39;Pages/Internal/Detail Page&#39;,
-  34 |   parameters: pageParameters(
+  34 |   ...commonMeta,
+  35 |   title: &#39;Pages/Internal/Detail Page&#39;,
+  36 |   decorators: [
 
 ./src/pages/internal/DetailPage/DetailPage.stories.tsx:
 /**
@@ -7836,7 +7836,9 @@ import {
 import { LinkExternalIcon, PencilIcon, PlusIcon } from &#39;@amsterdam/design-system-react-icons&#39;
 
 import { commonMeta, pageParameters } from &#39;../common/commonMeta&#39;
+import { PageLayout } from &#39;../common/PageLayout&#39;
 import detailPageData from &#39;./detailPageData.json&#39;
+import { DetailPageMenu } from &#39;./DetailPageMenu&#39;
 import { ObjectInformationMap } from &#39;./ObjectInformationMap&#39;
 
 // A JSON import widens the literal type names GeoJSON relies on to string.
@@ -7845,9 +7847,16 @@ const geoJson = detailPageData.geoJson as FeatureCollection
 const meta = {
   ...commonMeta,
   title: &#39;Pages/Internal/Detail Page&#39;,
+  decorators: [
+    // This page has a Menu of its own, with the section its record belongs to in place of Projecten.
+    (Story) =&gt; (
+      &lt;PageLayout menu={DetailPageMenu}&gt;
+        &lt;Story /&gt;
+      &lt;/PageLayout&gt;
+    ),
+  ],
   parameters: pageParameters(
-    &#39;Shows everything known about a single record, such as a place, a permit or a case: &#39; +
-      &#39;its details, its history and where it is, with the actions a user can take on it.&#39;,
+    &#39;Shows the details of a single object, a case, or a person, with the actions a user can take on it.&#39;,
   ),
 } satisfies Meta
 
@@ -7888,7 +7897,7 @@ export const Default: StoryObj = {
         &lt;TableOfContents.List&gt;
           &lt;TableOfContents.Link href=&quot;#algemene-informatie&quot; label=&quot;Algemene informatie&quot; /&gt;
           &lt;TableOfContents.Link href=&quot;#geschiedenis&quot; label=&quot;Geschiedenis&quot; /&gt;
-          &lt;TableOfContents.Link href=&quot;#kaart&quot; label=&quot;Kaart&quot; /&gt;
+          &lt;TableOfContents.Link href=&quot;#locatie&quot; label=&quot;Locatie&quot; /&gt;
         &lt;/TableOfContents.List&gt;
       &lt;/TableOfContents&gt;
     &lt;/Grid.Cell&gt;
@@ -7935,7 +7944,9 @@ export const Default: StoryObj = {
         &lt;/Table.Caption&gt;
         &lt;Table.Header&gt;
           &lt;Table.Row&gt;
-            &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Jaar&lt;/Table.HeaderCell&gt;
+            &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;col&quot;&gt;
+              Jaar
+            &lt;/Table.HeaderCell&gt;
             &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Gebeurtenis&lt;/Table.HeaderCell&gt;
             &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Toelichting&lt;/Table.HeaderCell&gt;
           &lt;/Table.Row&gt;
@@ -7943,7 +7954,9 @@ export const Default: StoryObj = {
         &lt;Table.Body&gt;
           {detailPageData.history.map(({ details, event, year }) =&gt; (
             &lt;Table.Row key={year}&gt;
-              &lt;Table.HeaderCell scope=&quot;row&quot;&gt;{year}&lt;/Table.HeaderCell&gt;
+              &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;row&quot;&gt;
+                {year}
+              &lt;/Table.HeaderCell&gt;
               &lt;Table.Cell&gt;{event}&lt;/Table.Cell&gt;
               &lt;Table.Cell&gt;{details}&lt;/Table.Cell&gt;
             &lt;/Table.Row&gt;
@@ -7953,10 +7966,10 @@ export const Default: StoryObj = {
     &lt;/Grid.Cell&gt;
     &lt;Grid.Cell span=&quot;all&quot;&gt;
       {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
-      &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;kaart&quot; level={2}&gt;Kaart&lt;/Heading&gt;
+      &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;locatie&quot; level={2}&gt;Locatie&lt;/Heading&gt;
       {/*
        * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
-       * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;kaart&quot;.
+       * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;locatie&quot;.
        */}
       &lt;ObjectInformationMap geoJson={geoJson} /&gt;
     &lt;/Grid.Cell&gt;
@@ -7995,7 +8008,7 @@ export const Default: StoryObj = {
             &lt;TableOfContents.List&gt;
               &lt;TableOfContents.Link href=&quot;#algemene-informatie&quot; label=&quot;Algemene informatie&quot; /&gt;
               &lt;TableOfContents.Link href=&quot;#geschiedenis&quot; label=&quot;Geschiedenis&quot; /&gt;
-              &lt;TableOfContents.Link href=&quot;#kaart&quot; label=&quot;Kaart&quot; /&gt;
+              &lt;TableOfContents.Link href=&quot;#locatie&quot; label=&quot;Locatie&quot; /&gt;
             &lt;/TableOfContents.List&gt;
           &lt;/TableOfContents&gt;
         &lt;/Grid.Cell&gt;
@@ -8048,7 +8061,9 @@ export const Default: StoryObj = {
             &lt;/Table.Caption&gt;
             &lt;Table.Header&gt;
               &lt;Table.Row&gt;
-                &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Jaar&lt;/Table.HeaderCell&gt;
+                &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;col&quot;&gt;
+                  Jaar
+                &lt;/Table.HeaderCell&gt;
                 &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Gebeurtenis&lt;/Table.HeaderCell&gt;
                 &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Toelichting&lt;/Table.HeaderCell&gt;
               &lt;/Table.Row&gt;
@@ -8056,7 +8071,9 @@ export const Default: StoryObj = {
             &lt;Table.Body&gt;
               {detailPageData.history.map(({ details, event, year }) =&gt; (
                 &lt;Table.Row key={year}&gt;
-                  &lt;Table.HeaderCell scope=&quot;row&quot;&gt;{year}&lt;/Table.HeaderCell&gt;
+                  &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;row&quot;&gt;
+                    {year}
+                  &lt;/Table.HeaderCell&gt;
                   &lt;Table.Cell&gt;{event}&lt;/Table.Cell&gt;
                   &lt;Table.Cell&gt;{details}&lt;/Table.Cell&gt;
                 &lt;/Table.Row&gt;
@@ -8066,12 +8083,12 @@ export const Default: StoryObj = {
         &lt;/Grid.Cell&gt;
         &lt;Grid.Cell span=&quot;all&quot;&gt;
           {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
-          &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;kaart&quot; level={2}&gt;
-            Kaart
+          &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;locatie&quot; level={2}&gt;
+            Locatie
           &lt;/Heading&gt;
           {/*
            * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
-           * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;kaart&quot;.
+           * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;locatie&quot;.
            */}
           &lt;ObjectInformationMap geoJson={geoJson} /&gt;
         &lt;/Grid.Cell&gt;
@@ -8113,7 +8130,7 @@ export const Default: StoryObj = {
   Table,
   TableOfContents,
 } from '@amsterdam/design-system-react';
-import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
+import { ObjectInformationMap, PageLayout } from '@amsterdam/storybook';</code></pre>
               </div>
           
           
@@ -8153,7 +8170,7 @@ import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
           &lt;TableOfContents.List&gt;
             &lt;TableOfContents.Link href=&quot;#algemene-informatie&quot; label=&quot;Algemene informatie&quot; /&gt;
             &lt;TableOfContents.Link href=&quot;#geschiedenis&quot; label=&quot;Geschiedenis&quot; /&gt;
-            &lt;TableOfContents.Link href=&quot;#kaart&quot; label=&quot;Kaart&quot; /&gt;
+            &lt;TableOfContents.Link href=&quot;#locatie&quot; label=&quot;Locatie&quot; /&gt;
           &lt;/TableOfContents.List&gt;
         &lt;/TableOfContents&gt;
       &lt;/Grid.Cell&gt;
@@ -8206,7 +8223,9 @@ import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
           &lt;/Table.Caption&gt;
           &lt;Table.Header&gt;
             &lt;Table.Row&gt;
-              &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Jaar&lt;/Table.HeaderCell&gt;
+              &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;col&quot;&gt;
+                Jaar
+              &lt;/Table.HeaderCell&gt;
               &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Gebeurtenis&lt;/Table.HeaderCell&gt;
               &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Toelichting&lt;/Table.HeaderCell&gt;
             &lt;/Table.Row&gt;
@@ -8214,7 +8233,9 @@ import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
           &lt;Table.Body&gt;
             {detailPageData.history.map(({ details, event, year }) =&gt; (
               &lt;Table.Row key={year}&gt;
-                &lt;Table.HeaderCell scope=&quot;row&quot;&gt;{year}&lt;/Table.HeaderCell&gt;
+                &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;row&quot;&gt;
+                  {year}
+                &lt;/Table.HeaderCell&gt;
                 &lt;Table.Cell&gt;{event}&lt;/Table.Cell&gt;
                 &lt;Table.Cell&gt;{details}&lt;/Table.Cell&gt;
               &lt;/Table.Row&gt;
@@ -8224,12 +8245,12 @@ import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
       &lt;/Grid.Cell&gt;
       &lt;Grid.Cell span=&quot;all&quot;&gt;
         {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
-        &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;kaart&quot; level={2}&gt;
-          Kaart
+        &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;locatie&quot; level={2}&gt;
+          Locatie
         &lt;/Heading&gt;
         {/*
          * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
-         * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;kaart&quot;.
+         * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;locatie&quot;.
          */}
         &lt;ObjectInformationMap geoJson={geoJson} /&gt;
       &lt;/Grid.Cell&gt;
@@ -8275,7 +8296,7 @@ This schematic shows the default sections for this page type and how the grids a
 
 ### When to use
 
-Use this page to show one record from a larger set, with everything a user needs to check it or change it.
+Use this page to show one object, case, or person from a larger set, with the details a user needs to check or change it.
 
 ### When not to use
 
@@ -8292,7 +8313,9 @@ Put both in a [Row](/docs/components-layout-row--docs) with `wrap`, so the actio
 ### Give each kind of information a section
 
 Start a section with a level 2 heading for each kind of information, such as the details, the history and the location.
-Link those headings from a [Table of Contents](/docs/components-navigation-table-of-contents--docs) in the side column, so a user can jump to the one they need.
+
+On a long page, you can link those headings from a [Table of Contents](/docs/components-navigation-table-of-contents--docs) in the side column, so a user can jump to the one they need.
+It is optional.
 
 Show the details as a [Data List](/docs/components-containers-data-list--docs), which pairs each term with its value.
 Show events over time in a [Table](/docs/components-containers-table--docs), with the date as the header of each row.
@@ -8305,33 +8328,29 @@ Then give the content a `rowStart` of 2 on medium and wide screens, to move it u
 
 ### Add a map
 
-The design system has no map.
-This example uses [Leaflet](https://leafletjs.com/) with the topographic tiles of the City.
+Where the location matters, you can add a map.
+It is optional.
+
+The design system has no map of its own.
+This example is based on the [map documentation of the City](https://maps.developers.amsterdam/), and uses [Leaflet](https://leafletjs.com/) with the topographic tiles of the City.
 Switch off zooming with the scroll wheel, so scrolling the page does not zoom the map, and add buttons to zoom in and out instead.
 
 ## Layout and spacing
 
-The page follows the [Layout and spacing](/docs/pages-guidelines-layout-and-spacing--docs) guidelines for internal pages.
-
-Those guidelines have no sizes for a side column.
-Here the content takes 5 of 8 columns on medium screens and 8 of 12 on wide ones, and the side column takes the rest.
-That is wider than the Content Body of a public page.
+The content takes 5 of 8 columns on medium screens and 8 of 12 on wide ones, and the side column takes the rest.
 Give a Table a cell wider than a column of reading text, as the content column does here.
 
 ## Accessibility
 
-The Table of Contents has a level 2 heading.
-Give the other headings in the side column level 2 as well, so they do not nest under it.
-Give them the size of a level 3, as the Table of Contents does with its own.
+Give the headings in the side column level 2, so none of them nests under another.
+Give them the size of a level 3, as a Table of Contents does with its own level 2 heading.
 
 A Table takes its accessible name from its Caption, so keep the Caption even where a heading above already names the section.
 Mark the first cell of each row with `scope=&quot;row&quot;`, so screen readers treat it as the header of the other cells in that row.
 
-A region needs an accessible name to be listed as a landmark.
-Name the map region after the heading above it, with `aria-labelledby`.
-
-The zoom buttons show only an icon.
-Their text stays available to screen readers as their accessible name.
+If you add a map, give its region an accessible name, because a region without one is not listed as a landmark.
+Name it after the heading above it, with `aria-labelledby`.
+The zoom buttons show only an icon, and their text stays available to screen readers as their accessible name.
 
 ## See also
 
@@ -43684,13 +43703,13 @@ The hero Image and the Card images take an empty `alt`, because the text beside 
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  29 | const geoJson = detailPageData.geoJson as FeatureCollection
-  30 |
-&gt; 31 | const meta = {
+  31 | const geoJson = detailPageData.geoJson as FeatureCollection
+  32 |
+&gt; 33 | const meta = {
      | ^
-  32 |   ...commonMeta,
-  33 |   title: &#39;Pages/Internal/Detail Page&#39;,
-  34 |   parameters: pageParameters(
+  34 |   ...commonMeta,
+  35 |   title: &#39;Pages/Internal/Detail Page&#39;,
+  36 |   decorators: [
 
 ./src/pages/internal/DetailPage/DetailPage.stories.tsx:
 /**
@@ -43717,7 +43736,9 @@ import {
 import { LinkExternalIcon, PencilIcon, PlusIcon } from &#39;@amsterdam/design-system-react-icons&#39;
 
 import { commonMeta, pageParameters } from &#39;../common/commonMeta&#39;
+import { PageLayout } from &#39;../common/PageLayout&#39;
 import detailPageData from &#39;./detailPageData.json&#39;
+import { DetailPageMenu } from &#39;./DetailPageMenu&#39;
 import { ObjectInformationMap } from &#39;./ObjectInformationMap&#39;
 
 // A JSON import widens the literal type names GeoJSON relies on to string.
@@ -43726,9 +43747,16 @@ const geoJson = detailPageData.geoJson as FeatureCollection
 const meta = {
   ...commonMeta,
   title: &#39;Pages/Internal/Detail Page&#39;,
+  decorators: [
+    // This page has a Menu of its own, with the section its record belongs to in place of Projecten.
+    (Story) =&gt; (
+      &lt;PageLayout menu={DetailPageMenu}&gt;
+        &lt;Story /&gt;
+      &lt;/PageLayout&gt;
+    ),
+  ],
   parameters: pageParameters(
-    &#39;Shows everything known about a single record, such as a place, a permit or a case: &#39; +
-      &#39;its details, its history and where it is, with the actions a user can take on it.&#39;,
+    &#39;Shows the details of a single object, a case, or a person, with the actions a user can take on it.&#39;,
   ),
 } satisfies Meta
 
@@ -43769,7 +43797,7 @@ export const Default: StoryObj = {
         &lt;TableOfContents.List&gt;
           &lt;TableOfContents.Link href=&quot;#algemene-informatie&quot; label=&quot;Algemene informatie&quot; /&gt;
           &lt;TableOfContents.Link href=&quot;#geschiedenis&quot; label=&quot;Geschiedenis&quot; /&gt;
-          &lt;TableOfContents.Link href=&quot;#kaart&quot; label=&quot;Kaart&quot; /&gt;
+          &lt;TableOfContents.Link href=&quot;#locatie&quot; label=&quot;Locatie&quot; /&gt;
         &lt;/TableOfContents.List&gt;
       &lt;/TableOfContents&gt;
     &lt;/Grid.Cell&gt;
@@ -43816,7 +43844,9 @@ export const Default: StoryObj = {
         &lt;/Table.Caption&gt;
         &lt;Table.Header&gt;
           &lt;Table.Row&gt;
-            &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Jaar&lt;/Table.HeaderCell&gt;
+            &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;col&quot;&gt;
+              Jaar
+            &lt;/Table.HeaderCell&gt;
             &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Gebeurtenis&lt;/Table.HeaderCell&gt;
             &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Toelichting&lt;/Table.HeaderCell&gt;
           &lt;/Table.Row&gt;
@@ -43824,7 +43854,9 @@ export const Default: StoryObj = {
         &lt;Table.Body&gt;
           {detailPageData.history.map(({ details, event, year }) =&gt; (
             &lt;Table.Row key={year}&gt;
-              &lt;Table.HeaderCell scope=&quot;row&quot;&gt;{year}&lt;/Table.HeaderCell&gt;
+              &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;row&quot;&gt;
+                {year}
+              &lt;/Table.HeaderCell&gt;
               &lt;Table.Cell&gt;{event}&lt;/Table.Cell&gt;
               &lt;Table.Cell&gt;{details}&lt;/Table.Cell&gt;
             &lt;/Table.Row&gt;
@@ -43834,10 +43866,10 @@ export const Default: StoryObj = {
     &lt;/Grid.Cell&gt;
     &lt;Grid.Cell span=&quot;all&quot;&gt;
       {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
-      &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;kaart&quot; level={2}&gt;Kaart&lt;/Heading&gt;
+      &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;locatie&quot; level={2}&gt;Locatie&lt;/Heading&gt;
       {/*
        * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
-       * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;kaart&quot;.
+       * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;locatie&quot;.
        */}
       &lt;ObjectInformationMap geoJson={geoJson} /&gt;
     &lt;/Grid.Cell&gt;
@@ -43876,7 +43908,7 @@ export const Default: StoryObj = {
             &lt;TableOfContents.List&gt;
               &lt;TableOfContents.Link href=&quot;#algemene-informatie&quot; label=&quot;Algemene informatie&quot; /&gt;
               &lt;TableOfContents.Link href=&quot;#geschiedenis&quot; label=&quot;Geschiedenis&quot; /&gt;
-              &lt;TableOfContents.Link href=&quot;#kaart&quot; label=&quot;Kaart&quot; /&gt;
+              &lt;TableOfContents.Link href=&quot;#locatie&quot; label=&quot;Locatie&quot; /&gt;
             &lt;/TableOfContents.List&gt;
           &lt;/TableOfContents&gt;
         &lt;/Grid.Cell&gt;
@@ -43929,7 +43961,9 @@ export const Default: StoryObj = {
             &lt;/Table.Caption&gt;
             &lt;Table.Header&gt;
               &lt;Table.Row&gt;
-                &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Jaar&lt;/Table.HeaderCell&gt;
+                &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;col&quot;&gt;
+                  Jaar
+                &lt;/Table.HeaderCell&gt;
                 &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Gebeurtenis&lt;/Table.HeaderCell&gt;
                 &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Toelichting&lt;/Table.HeaderCell&gt;
               &lt;/Table.Row&gt;
@@ -43937,7 +43971,9 @@ export const Default: StoryObj = {
             &lt;Table.Body&gt;
               {detailPageData.history.map(({ details, event, year }) =&gt; (
                 &lt;Table.Row key={year}&gt;
-                  &lt;Table.HeaderCell scope=&quot;row&quot;&gt;{year}&lt;/Table.HeaderCell&gt;
+                  &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;row&quot;&gt;
+                    {year}
+                  &lt;/Table.HeaderCell&gt;
                   &lt;Table.Cell&gt;{event}&lt;/Table.Cell&gt;
                   &lt;Table.Cell&gt;{details}&lt;/Table.Cell&gt;
                 &lt;/Table.Row&gt;
@@ -43947,12 +43983,12 @@ export const Default: StoryObj = {
         &lt;/Grid.Cell&gt;
         &lt;Grid.Cell span=&quot;all&quot;&gt;
           {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
-          &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;kaart&quot; level={2}&gt;
-            Kaart
+          &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;locatie&quot; level={2}&gt;
+            Locatie
           &lt;/Heading&gt;
           {/*
            * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
-           * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;kaart&quot;.
+           * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;locatie&quot;.
            */}
           &lt;ObjectInformationMap geoJson={geoJson} /&gt;
         &lt;/Grid.Cell&gt;
@@ -43994,7 +44030,7 @@ export const Default: StoryObj = {
   Table,
   TableOfContents,
 } from '@amsterdam/design-system-react';
-import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
+import { ObjectInformationMap, PageLayout } from '@amsterdam/storybook';</code></pre>
               </div>
           
           
@@ -44034,7 +44070,7 @@ import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
           &lt;TableOfContents.List&gt;
             &lt;TableOfContents.Link href=&quot;#algemene-informatie&quot; label=&quot;Algemene informatie&quot; /&gt;
             &lt;TableOfContents.Link href=&quot;#geschiedenis&quot; label=&quot;Geschiedenis&quot; /&gt;
-            &lt;TableOfContents.Link href=&quot;#kaart&quot; label=&quot;Kaart&quot; /&gt;
+            &lt;TableOfContents.Link href=&quot;#locatie&quot; label=&quot;Locatie&quot; /&gt;
           &lt;/TableOfContents.List&gt;
         &lt;/TableOfContents&gt;
       &lt;/Grid.Cell&gt;
@@ -44087,7 +44123,9 @@ import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
           &lt;/Table.Caption&gt;
           &lt;Table.Header&gt;
             &lt;Table.Row&gt;
-              &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Jaar&lt;/Table.HeaderCell&gt;
+              &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;col&quot;&gt;
+                Jaar
+              &lt;/Table.HeaderCell&gt;
               &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Gebeurtenis&lt;/Table.HeaderCell&gt;
               &lt;Table.HeaderCell scope=&quot;col&quot;&gt;Toelichting&lt;/Table.HeaderCell&gt;
             &lt;/Table.Row&gt;
@@ -44095,7 +44133,9 @@ import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
           &lt;Table.Body&gt;
             {detailPageData.history.map(({ details, event, year }) =&gt; (
               &lt;Table.Row key={year}&gt;
-                &lt;Table.HeaderCell scope=&quot;row&quot;&gt;{year}&lt;/Table.HeaderCell&gt;
+                &lt;Table.HeaderCell align=&quot;end&quot; scope=&quot;row&quot;&gt;
+                  {year}
+                &lt;/Table.HeaderCell&gt;
                 &lt;Table.Cell&gt;{event}&lt;/Table.Cell&gt;
                 &lt;Table.Cell&gt;{details}&lt;/Table.Cell&gt;
               &lt;/Table.Row&gt;
@@ -44105,12 +44145,12 @@ import { ObjectInformationMap } from '@amsterdam/storybook';</code></pre>
       &lt;/Grid.Cell&gt;
       &lt;Grid.Cell span=&quot;all&quot;&gt;
         {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
-        &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;kaart&quot; level={2}&gt;
-          Kaart
+        &lt;Heading className=&quot;ams-mb-s&quot; id=&quot;locatie&quot; level={2}&gt;
+          Locatie
         &lt;/Heading&gt;
         {/*
          * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
-         * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;kaart&quot;.
+         * Its region takes its accessible name from the heading above, through aria-labelledby=&quot;locatie&quot;.
          */}
         &lt;ObjectInformationMap geoJson={geoJson} /&gt;
       &lt;/Grid.Cell&gt;
@@ -44156,7 +44196,7 @@ This schematic shows the default sections for this page type and how the grids a
 
 ### When to use
 
-Use this page to show one record from a larger set, with everything a user needs to check it or change it.
+Use this page to show one object, case, or person from a larger set, with the details a user needs to check or change it.
 
 ### When not to use
 
@@ -44173,7 +44213,9 @@ Put both in a [Row](/docs/components-layout-row--docs) with `wrap`, so the actio
 ### Give each kind of information a section
 
 Start a section with a level 2 heading for each kind of information, such as the details, the history and the location.
-Link those headings from a [Table of Contents](/docs/components-navigation-table-of-contents--docs) in the side column, so a user can jump to the one they need.
+
+On a long page, you can link those headings from a [Table of Contents](/docs/components-navigation-table-of-contents--docs) in the side column, so a user can jump to the one they need.
+It is optional.
 
 Show the details as a [Data List](/docs/components-containers-data-list--docs), which pairs each term with its value.
 Show events over time in a [Table](/docs/components-containers-table--docs), with the date as the header of each row.
@@ -44186,33 +44228,29 @@ Then give the content a `rowStart` of 2 on medium and wide screens, to move it u
 
 ### Add a map
 
-The design system has no map.
-This example uses [Leaflet](https://leafletjs.com/) with the topographic tiles of the City.
+Where the location matters, you can add a map.
+It is optional.
+
+The design system has no map of its own.
+This example is based on the [map documentation of the City](https://maps.developers.amsterdam/), and uses [Leaflet](https://leafletjs.com/) with the topographic tiles of the City.
 Switch off zooming with the scroll wheel, so scrolling the page does not zoom the map, and add buttons to zoom in and out instead.
 
 ## Layout and spacing
 
-The page follows the [Layout and spacing](/docs/pages-guidelines-layout-and-spacing--docs) guidelines for internal pages.
-
-Those guidelines have no sizes for a side column.
-Here the content takes 5 of 8 columns on medium screens and 8 of 12 on wide ones, and the side column takes the rest.
-That is wider than the Content Body of a public page.
+The content takes 5 of 8 columns on medium screens and 8 of 12 on wide ones, and the side column takes the rest.
 Give a Table a cell wider than a column of reading text, as the content column does here.
 
 ## Accessibility
 
-The Table of Contents has a level 2 heading.
-Give the other headings in the side column level 2 as well, so they do not nest under it.
-Give them the size of a level 3, as the Table of Contents does with its own.
+Give the headings in the side column level 2, so none of them nests under another.
+Give them the size of a level 3, as a Table of Contents does with its own level 2 heading.
 
 A Table takes its accessible name from its Caption, so keep the Caption even where a heading above already names the section.
 Mark the first cell of each row with `scope=&quot;row&quot;`, so screen readers treat it as the header of the other cells in that row.
 
-A region needs an accessible name to be listed as a landmark.
-Name the map region after the heading above it, with `aria-labelledby`.
-
-The zoom buttons show only an icon.
-Their text stays available to screen readers as their accessible name.
+If you add a map, give its region an accessible name, because a region without one is not listed as a landmark.
+Name it after the heading above it, with `aria-labelledby`.
+The zoom buttons show only an icon, and their text stays available to screen readers as their accessible name.
 
 ## See also
 
@@ -64779,7 +64817,7 @@ The [Form Flow](/docs/pages-public-form-flow--docs) guides the user through a ta
 ## Internal pages
 
 The [Home Page](/docs/pages-internal-home-page--docs) is the entry point of an internal website, such as a backoffice system.
-The [Detail Page](/docs/pages-internal-detail-page--docs) shows everything known about a single record, such as a place, a permit or a case.
+The [Detail Page](/docs/pages-internal-detail-page--docs) shows the details of a single object, a case, or a person.
 The [Navigation Page](/docs/pages-internal-navigation-page--docs) suits websites whose content is organised into a handful of main sections that each have their own subsections.
 The [Table Page](/docs/pages-internal-table-page--docs) helps users work through large sets of data, with the sorting, filtering, and paging state kept in the URL.
 
