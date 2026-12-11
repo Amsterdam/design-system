@@ -36,7 +36,7 @@ describe('Columns', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Columns ref={ref} />)
@@ -46,7 +46,7 @@ describe('Columns', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Columns />)
 
     const component = container.querySelector(':only-child')
