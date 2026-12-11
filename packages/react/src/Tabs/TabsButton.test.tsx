@@ -44,7 +44,7 @@ describe('Tabs.Button', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('derives its id from tab', () => {
+  it('derives its id from aria-controls', () => {
     const { container } = render(<TabsButton aria-controls="one" />)
 
     const component = container.querySelector('#button-one')
