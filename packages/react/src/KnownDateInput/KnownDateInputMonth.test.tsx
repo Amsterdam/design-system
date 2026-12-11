@@ -68,7 +68,7 @@ describe('KnownDateInput.Month', () => {
     expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'bday-month')
   })
 
-  it('sets autocomplete ‘cc-exp-month’ for autoComplete ‘cc-exp’', () => {
+  it('sets autocomplete ‘cc-exp-month’ for autoComplete ‘credit-card-expiry-date’', () => {
     render(
       <KnownDateInput autoComplete="credit-card-expiry-date">
         <KnownDateInputMonth />
