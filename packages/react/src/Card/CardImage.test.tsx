@@ -59,7 +59,7 @@ describe('Card.Image', () => {
     expect(component).toHaveClass('ams-image--contain')
   })
 
-  it('renders the class name for fit ‘cover’ by default', () => {
+  it('renders no fit class name by default', () => {
     render(<CardImage alt="" />)
 
     const component = screen.getByRole('presentation')

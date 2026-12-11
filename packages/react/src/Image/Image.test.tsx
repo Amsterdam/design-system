@@ -56,7 +56,7 @@ describe('Image', () => {
     expect(component).toHaveClass('ams-image--contain')
   })
 
-  it('renders the class name for fit ‘cover’ by default', () => {
+  it('renders no fit class name by default', () => {
     render(<Image alt="" />)
 
     const component = screen.getByRole('presentation')
