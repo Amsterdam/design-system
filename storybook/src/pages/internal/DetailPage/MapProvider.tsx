@@ -40,15 +40,7 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
     }
 
     const map = new L.Map(containerRef.current, {
-      center: L.latLng([52.370216, 4.895168]),
       crs: getCrsRd(L),
-      layers: [
-        L.tileLayer('https://{s}.data.amsterdam.nl/topo_rd/{z}/{x}/{y}.png', {
-          attribution: '',
-          subdomains: ['t1', 't2', 't3', 't4'],
-          tms: true,
-        }),
-      ],
       maxBounds: [
         [52.25168, 4.64034],
         [52.50536, 5.10737],
@@ -56,7 +48,6 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
       maxZoom: 16,
       minZoom: 7,
       scrollWheelZoom: initialScrollWheelZoomRef.current,
-      zoom: 12,
       zoomControl: false,
       zoomSnap: 0.25,
     })
@@ -84,13 +75,22 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
       }),
     })
 
-    layer.addTo(map)
-
     const bounds = layer.getBounds()
 
+    // Set the view before adding the tiles, so the map loads only the tiles it shows.
     if (bounds.isValid()) {
       map.fitBounds(bounds.pad(0.1))
+    } else {
+      map.setView(L.latLng([52.370216, 4.895168]), 12)
     }
+
+    layer.addTo(map)
+
+    L.tileLayer('https://{s}.data.amsterdam.nl/topo_rd/{z}/{x}/{y}.png', {
+      attribution: '',
+      subdomains: ['t1', 't2', 't3', 't4'],
+      tms: true,
+    }).addTo(map)
 
     setMapInstance(map)
 
