@@ -14,9 +14,9 @@ export const anatomyLabels: AnatomyLabels = [
   [
     { height: 'title', label: 'Breadcrumb and title' },
     { height: 'panel', label: 'Table of contents' },
-    { height: 'card', label: 'Downloads' },
-    { height: 'body', label: 'Object information' },
-    { height: 'body', label: 'Object information table' },
-    { height: 'body', label: 'Kaart' },
+    { height: 'card', label: 'Sources' },
+    { height: 'body', label: 'Details' },
+    { height: 'body', label: 'Table' },
+    { height: 'panel', label: 'Map' },
   ],
 ]
