@@ -58,6 +58,7 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
       scrollWheelZoom: initialScrollWheelZoomRef.current,
       zoom: 12,
       zoomControl: false,
+      zoomSnap: 0.25,
     })
 
     map.attributionControl.setPrefix(false)
@@ -88,7 +89,7 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
     const bounds = layer.getBounds()
 
     if (bounds.isValid()) {
-      map.fitBounds(bounds.pad(0.2))
+      map.fitBounds(bounds.pad(0.1))
     }
 
     setMapInstance(map)
