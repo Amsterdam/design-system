@@ -3,7 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { DatePickerHeader } from './DatePickerHeader'
@@ -144,18 +144,19 @@ describe('DatePickerHeader', () => {
     render(
       <DatePickerHeader
         {...defaultProps}
-        nextMonthButtonIcon={<svg data-testid="next-month" />}
-        nextYearButtonIcon={<svg data-testid="next-year" />}
-        previousMonthButtonIcon={<svg data-testid="previous-month" />}
-        previousYearButtonIcon={<svg data-testid="previous-year" />}
+        nextMonthButtonIcon={<svg className="next-month" />}
+        nextYearButtonIcon={<svg className="next-year" />}
+        previousMonthButtonIcon={<svg className="previous-month" />}
+        previousYearButtonIcon={<svg className="previous-year" />}
       />,
     )
 
-    expect(within(screen.getByRole('button', { name: 'Vorig jaar' })).getByTestId('previous-year')).toBeInTheDocument()
-    expect(
-      within(screen.getByRole('button', { name: 'Vorige maand' })).getByTestId('previous-month'),
-    ).toBeInTheDocument()
-    expect(within(screen.getByRole('button', { name: 'Volgende maand' })).getByTestId('next-month')).toBeInTheDocument()
-    expect(within(screen.getByRole('button', { name: 'Volgend jaar' })).getByTestId('next-year')).toBeInTheDocument()
+    const buttonIcon = (name: string, className: string) =>
+      screen.getByRole('button', { name }).querySelector(`.${className}`)
+
+    expect(buttonIcon('Vorig jaar', 'previous-year')).toBeInTheDocument()
+    expect(buttonIcon('Vorige maand', 'previous-month')).toBeInTheDocument()
+    expect(buttonIcon('Volgende maand', 'next-month')).toBeInTheDocument()
+    expect(buttonIcon('Volgend jaar', 'next-year')).toBeInTheDocument()
   })
 })

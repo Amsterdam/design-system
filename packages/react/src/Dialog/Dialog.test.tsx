@@ -6,6 +6,7 @@
 import type { MouseEvent } from 'react'
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -84,14 +85,23 @@ describe('Dialog', () => {
     expect(closeButton).toBeInTheDocument()
   })
 
-  it.skip('closes when the close button is clicked', () => {
-    // We currently can't test this because dialog isn't properly supported in jsdom
-    // https://github.com/jsdom/jsdom/issues/3294
+  it('closes when the close button is clicked', async () => {
+    const user = userEvent.setup()
+    const close = vi.fn()
+    render(<Dialog heading="Test heading" open />)
+
+    screen.getByRole<HTMLDialogElement>('dialog').close = close
+    await user.click(screen.getByRole('button', { name: 'Sluiten' }))
+
+    expect(close).toHaveBeenCalledOnce()
   })
 
-  it.skip('hides its content from assistive technologies when closed', () => {
-    // We currently can't test this because dialog isn't properly supported in jsdom
-    // https://github.com/jsdom/jsdom/issues/3294
+  it('hides its content from assistive technologies when closed', () => {
+    render(<Dialog heading="Test heading">Test content</Dialog>)
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Test heading' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Sluiten' })).not.toBeInTheDocument()
   })
 
   it('renders its children', () => {
