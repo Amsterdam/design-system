@@ -118,4 +118,36 @@ describe('Tabs.Panel', () => {
 
     expect(component).toHaveAttribute('aria-labelledby', 'button-one')
   })
+
+  it('sets tabindex ‘0’', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one" />
+        </Tabs.List>
+        <Tabs.Panel id="one" />
+      </Tabs>,
+    )
+
+    const component = screen.getByRole('tabpanel')
+
+    expect(component).toHaveAttribute('tabindex', '0')
+  })
+
+  it('renders nothing when its tab is not active', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one" />
+          <Tabs.Button aria-controls="two" />
+        </Tabs.List>
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+        <Tabs.Panel id="two">Content 2</Tabs.Panel>
+      </Tabs>,
+    )
+
+    const component = screen.queryByText('Content 2')
+
+    expect(component).not.toBeInTheDocument()
+  })
 })

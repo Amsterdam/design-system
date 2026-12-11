@@ -93,4 +93,20 @@ describe('SkipLink', () => {
 
     expect(ref.current).toBeNull()
   })
+
+  it('renders its children as visually hidden text', () => {
+    render(<SkipLink href="/">Skip to content</SkipLink>)
+
+    const component = screen.getByRole('link', { name: 'Skip to content' })
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders the href', () => {
+    render(<SkipLink href="#main" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '#main')
+  })
 })

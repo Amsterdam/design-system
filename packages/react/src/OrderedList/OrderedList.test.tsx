@@ -54,6 +54,22 @@ describe('OrderedList', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders no markers class name by default', () => {
+    render(<OrderedList />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).not.toHaveClass('ams-ordered-list--no-markers')
+  })
+
+  it('renders the class name when markers is false', () => {
+    render(<OrderedList markers={false} />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveClass('ams-ordered-list--no-markers')
+  })
+
   it('renders the class name for color ‘inverse’', () => {
     render(<OrderedList color="inverse" />)
 
@@ -68,14 +84,6 @@ describe('OrderedList', () => {
     const component = screen.getByRole('list')
 
     expect(component).toHaveClass('ams-ordered-list--small')
-  })
-
-  it('renders the class name when markers is false', () => {
-    render(<OrderedList markers={false} />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveClass('ams-ordered-list--no-markers')
   })
 
   it('renders its subcomponents', () => {

@@ -125,4 +125,12 @@ describe('Menu.Link', () => {
     expect(hiddenLabel).toHaveAttribute('aria-hidden', 'true')
     expect(hiddenLabel).toHaveAttribute('hidden')
   })
+
+  it('renders the href', () => {
+    render(<Menu.Link href="/test" icon={DocumentIcon} />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '/test')
+  })
 })

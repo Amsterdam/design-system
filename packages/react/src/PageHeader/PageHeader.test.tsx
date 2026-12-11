@@ -241,6 +241,54 @@ describe('PageHeader', () => {
     expect(menuButtons[1]).toHaveAttribute('aria-controls', megaMenus[1].id)
   })
 
+  it('renders the default logoLinkTitle as visually hidden text', () => {
+    render(<PageHeader />)
+
+    const component = screen.getByText('Ga naar de homepage')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders the default logoLinkTitle with brandName as visually hidden text', () => {
+    render(<PageHeader brandName="Application name" />)
+
+    const component = screen.getByText('Ga naar de homepage van Application name')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders a custom logoLinkTitle as visually hidden text', () => {
+    render(<PageHeader logoLinkTitle="Go to homepage" />)
+
+    const component = screen.getByText('Go to homepage')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders navigationLabel as visually hidden text', () => {
+    render(<PageHeader>Test</PageHeader>)
+
+    const component = screen.getByText('Hoofdmenu')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders menuButtonTextForShow as visually hidden text', () => {
+    render(<PageHeader>Test</PageHeader>)
+
+    const component = screen.getByText('Laat navigatiemenu zien')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders menuButtonTextForHide as visually hidden text when defaultOpen', () => {
+    render(<PageHeader defaultOpen>Test</PageHeader>)
+
+    const component = screen.getByText('Verberg navigatiemenu')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
   it('switches the hidden menu button text when the menu opens and closes', async () => {
     const user = userEvent.setup()
 

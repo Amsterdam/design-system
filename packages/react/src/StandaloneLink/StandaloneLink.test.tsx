@@ -5,6 +5,7 @@
 
 import type { AnchorHTMLAttributes, SVGProps } from 'react'
 
+import { ChevronForwardIcon } from '@amsterdam/design-system-react-icons'
 import { render, screen } from '@testing-library/react'
 import { createRef, forwardRef } from 'react'
 import { describe, expect, it } from 'vitest'
@@ -14,6 +15,15 @@ import { StandaloneLink } from './StandaloneLink'
 const TestIcon = (props: SVGProps<SVGSVGElement>) => <svg {...props} className="test-class" />
 
 describe('StandaloneLink', () => {
+  it('renders', () => {
+    render(<StandaloneLink href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toBeVisible()
+  })
+
   it('renders the design system class name', () => {
     render(<StandaloneLink href="#" />)
 
@@ -101,6 +111,17 @@ describe('StandaloneLink', () => {
     render(<StandaloneLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders a default icon', () => {
+    const { container } = render(<StandaloneLink href="#" />)
+    const { container: chevronContainer } = render(<ChevronForwardIcon />)
+
+    const icon = container.querySelector('svg')
+    const chevron = chevronContainer.querySelector('svg')
+
+    expect(icon).toBeInTheDocument()
+    expect(icon?.outerHTML).toBe(chevron?.outerHTML)
   })
 
   it('renders a custom icon', () => {

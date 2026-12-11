@@ -546,6 +546,22 @@ describe('TableOfContents', () => {
     })
   })
 
+  it('renders the heading at level 2 by default', () => {
+    render(<TableOfContents heading="Test heading" />)
+
+    const heading = screen.getByRole('heading', { level: 2 })
+
+    expect(heading).toHaveTextContent('Test heading')
+  })
+
+  it('renders the heading at the level of headingLevel', () => {
+    render(<TableOfContents heading="Test heading" headingLevel={4} />)
+
+    const heading = screen.getByRole('heading', { level: 4 })
+
+    expect(heading).toHaveTextContent('Test heading')
+  })
+
   it('renders the heading', () => {
     render(<TableOfContents heading="Test heading" />)
 
@@ -593,5 +609,13 @@ describe('TableOfContents', () => {
     )
 
     expect(screen.getByRole('navigation')).toHaveAccessibleName('Op deze pagina')
+  })
+
+  it('does not render the heading without heading', () => {
+    render(<TableOfContents />)
+
+    const heading = screen.queryByRole('heading')
+
+    expect(heading).not.toBeInTheDocument()
   })
 })

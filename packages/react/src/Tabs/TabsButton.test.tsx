@@ -55,6 +55,26 @@ describe('Tabs.Button', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('is not selected by default', () => {
+    render(<TabsButton aria-controls="one" />)
+
+    const component = screen.getByRole('tab')
+
+    expect(component).toHaveAttribute('aria-selected', 'false')
+  })
+
+  it('is selected when activeTabId is its aria-controls', () => {
+    render(
+      <TabsContext.Provider value={{ activeTabId: 'one', updateTab: vi.fn() }}>
+        <TabsButton aria-controls="one" />
+      </TabsContext.Provider>,
+    )
+
+    const component = screen.getByRole('tab')
+
+    expect(component).toHaveAttribute('aria-selected', 'true')
+  })
+
   it('renders its label', () => {
     render(<TabsButton aria-controls="one">Label</TabsButton>)
 
@@ -79,6 +99,58 @@ describe('Tabs.Button', () => {
     expect(component).toHaveAttribute('aria-controls', 'one')
   })
 
+  it('calls onClick when clicked', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+
+    render(
+      <TabsButton aria-controls="one" onClick={onClick}>
+        Label
+      </TabsButton>,
+    )
+
+    const button = screen.getByRole('tab', { name: 'Label' })
+    await user.click(button)
+
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('calls updateTab with its aria-controls when clicked', async () => {
+    const user = userEvent.setup()
+    const mockUpdateTab = vi.fn()
+
+    render(
+      <TabsContext.Provider value={{ updateTab: mockUpdateTab }}>
+        <TabsButton aria-controls="one">Label</TabsButton>
+      </TabsContext.Provider>,
+    )
+
+    const button = screen.getByRole('tab', { name: 'Label' })
+    await user.click(button)
+
+    expect(mockUpdateTab).toHaveBeenCalledWith('one')
+  })
+
+  it('sets tabindex ‘0’ when selected', () => {
+    render(
+      <TabsContext.Provider value={{ activeTabId: 'one', updateTab: vi.fn() }}>
+        <TabsButton aria-controls="one" />
+      </TabsContext.Provider>,
+    )
+
+    const component = screen.getByRole('tab')
+
+    expect(component).toHaveAttribute('tabindex', '0')
+  })
+
+  it('sets tabindex ‘-1’ when not selected', () => {
+    render(<TabsButton aria-controls="one" />)
+
+    const component = screen.getByRole('tab')
+
+    expect(component).toHaveAttribute('tabindex', '-1')
+  })
+
   it('does not select its tab when onClick calls preventDefault', async () => {
     const user = userEvent.setup()
     const mockUpdateTab = vi.fn()
@@ -95,5 +167,13 @@ describe('Tabs.Button', () => {
     await user.click(button)
 
     expect(mockUpdateTab).not.toHaveBeenCalled()
+  })
+
+  it('sets type ‘button’', () => {
+    render(<TabsButton aria-controls="one" />)
+
+    const component = screen.getByRole('tab')
+
+    expect(component).toHaveAttribute('type', 'button')
   })
 })

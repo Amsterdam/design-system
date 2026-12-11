@@ -215,6 +215,63 @@ describe('Tabs', () => {
     expect(firstButton).toHaveFocus()
   })
 
+  it('warns when activeTab does not exist', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    warn.mockClear()
+
+    render(
+      <Tabs activeTab="unknown">
+        <Tabs.List>
+          <Tabs.Button aria-controls="one">Tab 1</Tabs.Button>
+          <Tabs.Button aria-controls="two">Tab 2</Tabs.Button>
+        </Tabs.List>
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+        <Tabs.Panel id="two">Content 2</Tabs.Panel>
+      </Tabs>,
+    )
+
+    expect(warn).toHaveBeenCalledWith('The active tab "unknown" does not exist. Falling back to the first tab.')
+
+    warn.mockRestore()
+  })
+
+  it('does not warn when activeTab exists', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    warn.mockClear()
+
+    render(
+      <Tabs activeTab="two">
+        <Tabs.List>
+          <Tabs.Button aria-controls="one">Tab 1</Tabs.Button>
+          <Tabs.Button aria-controls="two">Tab 2</Tabs.Button>
+        </Tabs.List>
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+        <Tabs.Panel id="two">Content 2</Tabs.Panel>
+      </Tabs>,
+    )
+
+    expect(warn).not.toHaveBeenCalled()
+
+    warn.mockRestore()
+  })
+
+  it('selects the only tab when Tabs.List has a single tab', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one">Tab 1</Tabs.Button>
+        </Tabs.List>
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+      </Tabs>,
+    )
+
+    const tab = screen.getByRole('tab', { name: 'Tab 1' })
+
+    expect(tab).toHaveAttribute('aria-selected', 'true')
+    expect(tab).toHaveAttribute('tabindex', '0')
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 1')
+  })
+
   it('does not throw for non-button children in Tabs.List', () => {
     const { container } = render(
       <Tabs>
