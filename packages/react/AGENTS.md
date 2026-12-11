@@ -88,7 +88,7 @@ describe('ComponentName', () => {
 
 Use semantic queries: `getByRole`, `getByLabelText`, `getByText`.
 Use `container.querySelector(':only-child')` only for a root element without a role.
-Never use `getByTestId`.
+Never use `getByTestId` or `data-testid`.
 
 Run from the repository root:
 
