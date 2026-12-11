@@ -3,6 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
+import { StarIcon } from '@amsterdam/design-system-react-icons'
 import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
@@ -89,9 +90,11 @@ describe('ErrorMessage', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  // TODO: we can't currently test this, because we can't pass a class or anything to the SVG
-  // We plan on changing this, so we can test this in the future
-  it.skip('renders a custom icon', () => {})
+  it('renders a custom icon', () => {
+    const { container } = render(<ErrorMessage icon={<StarIcon className="test-class" />} />)
+
+    expect(container.querySelector('svg')).toHaveClass('test-class')
+  })
 
   it('does not render the prefix when prefix is empty', () => {
     const { container } = render(<ErrorMessage prefix="" />)
