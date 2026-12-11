@@ -6,7 +6,8 @@ This guide says which unit tests a React component needs, how to write them, and
 Follow it for a new component, for a new prop or behaviour on an existing one, and whenever you change a test.
 For the other kinds of tests, see [tests.md](tests.md).
 
-Unit tests live next to the component, in `packages/react/src/<Name>/<Name>.test.tsx`.
+Unit tests live next to their source: `packages/react/src/<Name>/<Name>.test.tsx` for a component, and `<name>.test.ts` or `<name>.test.tsx` for a hook or a helper.
+The baseline and the characteristics apply to components only; the title rules apply to every test.
 Each subcomponent has its own test file, such as `AccordionSection.test.tsx`.
 Do not split the tests of one component over several files.
 If a file grows long, check whether some of its tests belong to a subcomponent and move them there.
