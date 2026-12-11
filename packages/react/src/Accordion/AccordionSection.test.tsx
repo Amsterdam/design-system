@@ -23,6 +23,14 @@ describe('Accordion.Section', () => {
     expect(accordionSection).toBeVisible()
   })
 
+  it('renders the design system class name', () => {
+    const { container } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-accordion__section')
+  })
+
   it('renders an extra class name', () => {
     const { container } = render(
       <Accordion.Section className="test" label={testLabel}>
