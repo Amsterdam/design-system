@@ -46,6 +46,16 @@ describe('Tabs', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<Tabs aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders its children', () => {
     render(
       <Tabs>
@@ -226,15 +236,5 @@ describe('Tabs', () => {
     const button = screen.getByRole('tab')
 
     await expect(user.click(button)).resolves.toBeUndefined()
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Tabs aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

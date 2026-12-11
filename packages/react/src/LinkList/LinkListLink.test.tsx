@@ -45,30 +45,6 @@ describe('LinkList.Link', () => {
     expect(component).toHaveClass('ams-link-list__link extra')
   })
 
-  it('renders the class name for size ‘small’', () => {
-    render(<LinkList.Link href="#" size="small" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link-list__link--small')
-  })
-
-  it('renders the class name for color ‘contrast’', () => {
-    render(<LinkList.Link color="contrast" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link-list__link--contrast')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    render(<LinkList.Link color="inverse" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link-list__link--inverse')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
@@ -87,6 +63,30 @@ describe('LinkList.Link', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘contrast’', () => {
+    render(<LinkList.Link color="contrast" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--contrast')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<LinkList.Link color="inverse" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--inverse')
+  })
+
+  it('renders the class name for size ‘small’', () => {
+    render(<LinkList.Link href="#" size="small" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--small')
   })
 
   it('renders a custom link component', () => {

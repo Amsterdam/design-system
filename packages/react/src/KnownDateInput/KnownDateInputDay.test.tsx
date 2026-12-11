@@ -42,10 +42,17 @@ describe('KnownDateInput.Day', () => {
     expect(ref.current).toBe(screen.getByRole('textbox'))
   })
 
-  it('generates an id ending in ‘day’', () => {
+  it('passes additional props to the input', () => {
+    render(<KnownDateInputDay invalid name="dag" />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'dag')
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
+  })
+
+  it('does not set autocomplete outside KnownDateInput', () => {
     render(<KnownDateInputDay />)
 
-    expect(screen.getByRole('textbox').id).toMatch(/-day$/)
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('autocomplete')
   })
 
   it('renders a custom label', () => {
@@ -67,17 +74,10 @@ describe('KnownDateInput.Day', () => {
     expect(screen.getByRole('textbox')).toHaveAttribute('size', '2')
   })
 
-  it('passes additional props to the input', () => {
-    render(<KnownDateInputDay invalid name="dag" />)
-
-    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'dag')
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
-  })
-
-  it('does not set autocomplete outside KnownDateInput', () => {
+  it('generates an id ending in ‘day’', () => {
     render(<KnownDateInputDay />)
 
-    expect(screen.getByRole('textbox')).not.toHaveAttribute('autocomplete')
+    expect(screen.getByRole('textbox').id).toMatch(/-day$/)
   })
 
   it('sets autocomplete ‘bday-day’ for autoComplete ‘birth-date’', () => {

@@ -36,6 +36,26 @@ describe('SearchField.Input', () => {
     expect(component).toHaveClass('ams-search-field__input extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    render(<SearchFieldInput ref={ref} />)
+
+    const component = screen.getByRole('searchbox', { name: 'Zoeken' })
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<SearchFieldInput aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('searchbox', { name: 'Zoeken' })
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders a custom label', () => {
     render(<SearchFieldInput label="Test label" />)
 
@@ -68,16 +88,6 @@ describe('SearchField.Input', () => {
     expect(newComponentText).toBeInTheDocument()
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
-
-    render(<SearchFieldInput ref={ref} />)
-
-    const component = screen.getByRole('searchbox', { name: 'Zoeken' })
-
-    expect(ref.current).toBe(component)
-  })
-
   it('sets dir ‘auto’ by default', () => {
     render(<SearchFieldInput />)
 
@@ -92,15 +102,5 @@ describe('SearchField.Input', () => {
     const component = screen.getByRole('searchbox', { name: 'Zoeken' })
 
     expect(component).toHaveAttribute('dir', 'ltr')
-  })
-
-  it('passes additional props', () => {
-    render(<SearchFieldInput aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('searchbox', { name: 'Zoeken' })
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

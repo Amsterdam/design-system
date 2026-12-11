@@ -19,14 +19,6 @@ describe('PageHeader.GridCellNarrowWindowOnly', () => {
     expect(component).not.toBeVisible() // The component is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders the Grid.Cell class name', () => {
-    const { container } = render(<PageHeaderGridCellNarrowWindowOnly />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-grid__cell')
-  })
-
   it('renders the design system class name', () => {
     const { container } = render(<PageHeaderGridCellNarrowWindowOnly />)
 
@@ -62,5 +54,13 @@ describe('PageHeader.GridCellNarrowWindowOnly', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the Grid.Cell class name', () => {
+    const { container } = render(<PageHeaderGridCellNarrowWindowOnly />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-grid__cell')
   })
 })

@@ -47,14 +47,6 @@ describe('ModalDialog', () => {
     expect(component).toBeVisible()
   })
 
-  it('is not visible without open', () => {
-    render(<ModalDialog />)
-
-    const component = screen.getByRole('dialog', { hidden: true })
-
-    expect(component).not.toBeVisible()
-  })
-
   it('renders the design system class name', () => {
     render(<ModalDialog open />)
 
@@ -90,15 +82,12 @@ describe('ModalDialog', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders its children without a wrapper', () => {
-    const { container } = render(
-      <ModalDialog open>
-        <p>Content</p>
-      </ModalDialog>,
-    )
+  it('is not visible without open', () => {
+    render(<ModalDialog />)
 
-    expect(screen.getByText('Content')).toBeInTheDocument()
-    expect(container.querySelector('.ams-modal-dialog__body')).not.toBeInTheDocument()
+    const component = screen.getByRole('dialog', { hidden: true })
+
+    expect(component).not.toBeVisible()
   })
 
   describe('open', () => {
@@ -141,6 +130,48 @@ describe('ModalDialog', () => {
     })
   })
 
+  it('renders its children without a wrapper', () => {
+    const { container } = render(
+      <ModalDialog open>
+        <p>Content</p>
+      </ModalDialog>,
+    )
+
+    expect(screen.getByText('Content')).toBeInTheDocument()
+    expect(container.querySelector('.ams-modal-dialog__body')).not.toBeInTheDocument()
+  })
+
+  it('opens the dialog matching the selector', () => {
+    render(<ModalDialog id="modal-dialog-id" />)
+
+    ModalDialog.open('#modal-dialog-id')
+
+    expect(showModalMock).toHaveBeenCalledOnce()
+  })
+
+  it('does not throw when the selector matches nothing', () => {
+    expect(() => ModalDialog.open('#does-not-exist')).not.toThrow()
+  })
+
+  it('closes the dialog containing the button', async () => {
+    render(
+      <ModalDialog open>
+        <button onClick={ModalDialog.close}>Stoppen</button>
+      </ModalDialog>,
+    )
+
+    screen.getByRole('button', { name: 'Stoppen' }).click()
+
+    expect(closeMock).toHaveBeenCalledOnce()
+  })
+
+  it('does not throw outside a dialog', () => {
+    render(<button onClick={ModalDialog.close}>Stoppen</button>)
+
+    expect(() => screen.getByRole('button', { name: 'Stoppen' }).click()).not.toThrow()
+    expect(closeMock).not.toHaveBeenCalled()
+  })
+
   describe('accessible name', () => {
     it('warns when no accessible name is provided', () => {
       const warnSpy = vi.spyOn(console, 'warn')
@@ -164,39 +195,6 @@ describe('ModalDialog', () => {
       render(<ModalDialog aria-labelledby="heading-id" />)
 
       expect(warnSpy).not.toHaveBeenCalled()
-    })
-  })
-
-  describe('static methods', () => {
-    it('opens the dialog matching the selector', () => {
-      render(<ModalDialog id="modal-dialog-id" />)
-
-      ModalDialog.open('#modal-dialog-id')
-
-      expect(showModalMock).toHaveBeenCalledOnce()
-    })
-
-    it('does not throw when the selector matches nothing', () => {
-      expect(() => ModalDialog.open('#does-not-exist')).not.toThrow()
-    })
-
-    it('closes the dialog containing the button', async () => {
-      render(
-        <ModalDialog open>
-          <button onClick={ModalDialog.close}>Stoppen</button>
-        </ModalDialog>,
-      )
-
-      screen.getByRole('button', { name: 'Stoppen' }).click()
-
-      expect(closeMock).toHaveBeenCalledOnce()
-    })
-
-    it('does not throw outside a dialog', () => {
-      render(<button onClick={ModalDialog.close}>Stoppen</button>)
-
-      expect(() => screen.getByRole('button', { name: 'Stoppen' }).click()).not.toThrow()
-      expect(closeMock).not.toHaveBeenCalled()
     })
   })
 })

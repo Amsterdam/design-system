@@ -35,6 +35,26 @@ describe('Metadata', () => {
     expect(component).toHaveClass('ams-metadata extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLParagraphElement>()
+
+    render(<Metadata ref={ref} />)
+
+    const component = screen.getByRole('paragraph')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<Metadata aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('paragraph')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(component).toHaveAttribute('id', 'id')
+  })
+
   it('renders no size or color class name by default', () => {
     render(<Metadata />)
 
@@ -42,14 +62,6 @@ describe('Metadata', () => {
 
     expect(component).not.toHaveClass('ams-metadata--small')
     expect(component).not.toHaveClass('ams-metadata--inverse')
-  })
-
-  it('renders the class name for size ‘small’', () => {
-    render(<Metadata size="small" />)
-
-    const component = screen.getByRole('paragraph')
-
-    expect(component).toHaveClass('ams-metadata--small')
   })
 
   it('renders the class name for color ‘inverse’', () => {
@@ -88,23 +100,11 @@ describe('Metadata', () => {
     expect(component.textContent).toBe('29 juli 2025')
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLParagraphElement>()
-
-    render(<Metadata ref={ref} />)
+  it('renders the class name for size ‘small’', () => {
+    render(<Metadata size="small" />)
 
     const component = screen.getByRole('paragraph')
 
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<Metadata aria-hidden={false} data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('paragraph')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('data-test', 'data-test')
-    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveClass('ams-metadata--small')
   })
 })

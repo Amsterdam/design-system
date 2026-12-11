@@ -35,10 +35,55 @@ describe('FormFieldStatus.CharacterCount', () => {
     expect(component).toHaveClass('ams-form-field-status__character-count extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    const { container } = render(<FormFieldStatusCharacterCount length={7} maxLength={10} ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(
+      <FormFieldStatusCharacterCount data-test="data-test" id="id" length={7} maxLength={10} />,
+    )
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders no live region of its own', () => {
     render(<FormFieldStatusCharacterCount length={7} maxLength={10} />)
 
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('renders a custom text from formatText', () => {
+    const { container } = render(
+      <FormFieldStatusCharacterCount
+        formatText={(length, maxLength) => `${length} of ${maxLength} characters`}
+        length={7}
+        maxLength={10}
+      />,
+    )
+
+    expect(container).toHaveTextContent('7 of 10 characters')
+  })
+
+  it('renders a custom text from formatOverLimitText', () => {
+    const { container } = render(
+      <FormFieldStatusCharacterCount
+        formatOverLimitText={(charactersOverLimit) => `${charactersOverLimit} characters too many`}
+        length={15}
+        maxLength={10}
+      />,
+    )
+
+    expect(container.querySelector('.ams-form-field-status__error')).toHaveTextContent('5 characters too many')
   })
 
   it('renders the Dutch count text by default', () => {
@@ -77,50 +122,5 @@ describe('FormFieldStatus.CharacterCount', () => {
     const { container } = render(<FormFieldStatusCharacterCount length={15} maxLength={10} />)
 
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
-  })
-
-  it('renders a custom text from formatText', () => {
-    const { container } = render(
-      <FormFieldStatusCharacterCount
-        formatText={(length, maxLength) => `${length} of ${maxLength} characters`}
-        length={7}
-        maxLength={10}
-      />,
-    )
-
-    expect(container).toHaveTextContent('7 of 10 characters')
-  })
-
-  it('renders a custom text from formatOverLimitText', () => {
-    const { container } = render(
-      <FormFieldStatusCharacterCount
-        formatOverLimitText={(charactersOverLimit) => `${charactersOverLimit} characters too many`}
-        length={15}
-        maxLength={10}
-      />,
-    )
-
-    expect(container.querySelector('.ams-form-field-status__error')).toHaveTextContent('5 characters too many')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
-
-    const { container } = render(<FormFieldStatusCharacterCount length={7} maxLength={10} ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(
-      <FormFieldStatusCharacterCount data-test="data-test" id="id" length={7} maxLength={10} />,
-    )
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

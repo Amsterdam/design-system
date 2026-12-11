@@ -35,6 +35,34 @@ describe('FieldSet', () => {
     expect(component).toHaveClass('ams-field-set extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLFieldSetElement>()
+
+    render(<FieldSet legend="Test" ref={ref} />)
+
+    const component = screen.getByRole('group', { name: 'Test' })
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<FieldSet aria-hidden="false" data-test="data-test" id="id" legend="Test" />)
+
+    const component = screen.getByRole('group', { name: 'Test' })
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders hint after the legend', () => {
+    render(<FieldSet hint="hint text" legend="Legend" />)
+
+    const component = screen.getByRole('group', { name: 'Legend (hint text)' })
+
+    expect(component).toBeInTheDocument()
+  })
+
   it('renders the design system class name on the legend', () => {
     const { container } = render(<FieldSet legend="Test" />)
 
@@ -64,22 +92,14 @@ describe('FieldSet', () => {
     expect(screen.getByRole('textbox')).toBeDisabled()
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLFieldSetElement>()
+  it('renders the class names when inFieldSet', () => {
+    const { container } = render(<FieldSet inFieldSet legend="Test" optional />)
 
-    render(<FieldSet legend="Test" ref={ref} />)
+    const legend = container.querySelector('legend')
+    const hint = legend?.querySelector('.ams-hint')
 
-    const component = screen.getByRole('group', { name: 'Test' })
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('renders hint after the legend', () => {
-    render(<FieldSet hint="hint text" legend="Legend" />)
-
-    const component = screen.getByRole('group', { name: 'Legend (hint text)' })
-
-    expect(component).toBeInTheDocument()
+    expect(legend).toHaveClass('ams-field-set__legend--in-fieldset')
+    expect(hint).toHaveClass('ams-hint--in-fieldset')
   })
 
   it('renders a default hint after the legend', () => {
@@ -114,25 +134,5 @@ describe('FieldSet', () => {
     })
 
     expect(heading).toBeInTheDocument()
-  })
-
-  it('renders the class names when inFieldSet', () => {
-    const { container } = render(<FieldSet inFieldSet legend="Test" optional />)
-
-    const legend = container.querySelector('legend')
-    const hint = legend?.querySelector('.ams-hint')
-
-    expect(legend).toHaveClass('ams-field-set__legend--in-fieldset')
-    expect(hint).toHaveClass('ams-hint--in-fieldset')
-  })
-
-  it('passes additional props', () => {
-    render(<FieldSet aria-hidden="false" data-test="data-test" id="id" legend="Test" />)
-
-    const component = screen.getByRole('group', { name: 'Test' })
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

@@ -37,6 +37,16 @@ describe('PasswordInput', () => {
     expect(component).toHaveClass('ams-password-input extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    const { container } = render(<PasswordInput ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
   it('sets autocorrect ‘off’ and spellcheck ‘false’', () => {
     const { container } = render(<PasswordInput />)
 
@@ -44,6 +54,33 @@ describe('PasswordInput', () => {
 
     expect(component).toHaveAttribute('autocorrect', 'off')
     expect(component).toHaveAttribute('spellcheck', 'false')
+  })
+
+  describe('invalid', () => {
+    it('is not invalid by default', () => {
+      const { container } = render(<PasswordInput />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).not.toBeInvalid()
+    })
+
+    it('is invalid when invalid', () => {
+      const { container } = render(<PasswordInput invalid />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveAttribute('aria-invalid')
+      expect(component).toBeInvalid()
+    })
+
+    it('omits aria-invalid when invalid is false', () => {
+      const { container } = render(<PasswordInput invalid={false} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).not.toHaveAttribute('aria-invalid')
+    })
   })
 
   it('updates its value when controlled', async () => {
@@ -78,43 +115,6 @@ describe('PasswordInput', () => {
     }
 
     expect(component).toHaveValue('Hello')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
-
-    const { container } = render(<PasswordInput ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  describe('invalid', () => {
-    it('is not invalid by default', () => {
-      const { container } = render(<PasswordInput />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).not.toBeInvalid()
-    })
-
-    it('is invalid when invalid', () => {
-      const { container } = render(<PasswordInput invalid />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveAttribute('aria-invalid')
-      expect(component).toBeInvalid()
-    })
-
-    it('omits aria-invalid when invalid is false', () => {
-      const { container } = render(<PasswordInput invalid={false} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).not.toHaveAttribute('aria-invalid')
-    })
   })
 
   describe('type', () => {

@@ -39,6 +39,26 @@ describe('Pagination', () => {
     expect(component).toHaveClass('ams-pagination extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    render(<Pagination linkTemplate={linkTemplate} ref={ref} totalPages={10} />)
+
+    const component = screen.getByRole('navigation', { name: 'Paginering' })
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<Pagination aria-hidden="false" data-test="data-test" id="id" linkTemplate={linkTemplate} totalPages={10} />)
+
+    const component = screen.getByRole('navigation', { name: 'Paginering' })
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders every page when totalPages is at most maxVisiblePages', () => {
     render(<Pagination linkTemplate={linkTemplate} maxVisiblePages={6} totalPages={6} />)
 
@@ -95,32 +115,46 @@ describe('Pagination', () => {
     expect(ellipsis).toHaveClass('ams-pagination__ellipsis')
   })
 
-  it('sets aria-current on the current page', () => {
+  it('renders the design system class name on the previous and next links', () => {
     render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
 
-    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
+    const previousLink = screen.getByRole('link', { name: 'Vorige pagina' })
+    const nextLink = screen.getByRole('link', { name: 'Volgende pagina' })
 
-    expect(currentPageLink).toHaveAttribute('aria-current', 'page')
+    expect(previousLink).toHaveClass('ams-pagination__relative-link')
+    expect(nextLink).toHaveClass('ams-pagination__relative-link')
   })
 
-  it('sets the href of each link from linkTemplate', () => {
-    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+  it('renders a custom previousLabel and nextLabel', () => {
+    render(
+      <Pagination linkTemplate={linkTemplate} nextLabel="next" page={4} previousLabel="previous" totalPages={10} />,
+    )
 
-    const previousPageLink = screen.getByRole('link', { name: 'Vorige pagina' })
-    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
-    const nextPageLink = screen.getByRole('link', { name: 'Volgende pagina' })
+    const previousLink = screen.getByRole('link', { name: 'Vorige pagina' })
+    const nextLink = screen.getByRole('link', { name: 'Volgende pagina' })
 
-    expect(previousPageLink).toHaveAttribute('href', '#?pagina=3')
-    expect(currentPageLink).toHaveAttribute('href', '#?pagina=4')
-    expect(nextPageLink).toHaveAttribute('href', '#?pagina=5')
+    expect(previousLink).toHaveTextContent('previous')
+    expect(previousLink).toHaveAttribute('rel', 'prev')
+    expect(nextLink).toHaveTextContent('next')
+    expect(nextLink).toHaveAttribute('rel', 'next')
   })
 
-  it('uses a custom accessibleNameId for the accessible name', () => {
-    render(<Pagination accessibleNameId="custom-id" linkTemplate={linkTemplate} totalPages={10} />)
+  it('renders a custom pageAccessibleName and currentPageAccessibleName', () => {
+    render(
+      <Pagination
+        currentPageAccessibleName="Page"
+        linkTemplate={linkTemplate}
+        page={4}
+        pageAccessibleName="Go to page"
+        totalPages={10}
+      />,
+    )
 
-    const component = screen.getByRole('navigation', { name: 'Paginering' })
+    const currentPageLink = screen.getByRole('link', { name: 'Page 4' })
+    const otherPageLink = screen.getByRole('link', { name: 'Go to page 5' })
 
-    expect(component).toHaveAttribute('aria-labelledby', 'custom-id')
+    expect(currentPageLink).toBeInTheDocument()
+    expect(otherPageLink).toBeInTheDocument()
   })
 
   it('generates a unique id for the accessible name by default', () => {
@@ -138,46 +172,12 @@ describe('Pagination', () => {
     expect(first.getAttribute('aria-labelledby')).not.toBe(second.getAttribute('aria-labelledby'))
   })
 
-  it('renders nothing when totalPages is 1 or less', () => {
-    render(<Pagination linkTemplate={linkTemplate} totalPages={1} />)
-
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
-  })
-
-  it('does not render the previous link on the first page', () => {
-    render(<Pagination linkTemplate={linkTemplate} page={1} totalPages={10} />)
-
-    expect(screen.queryByRole('link', { name: 'Vorige pagina' })).not.toBeInTheDocument()
-  })
-
-  it('does not render the next link on the last page', () => {
-    render(<Pagination linkTemplate={linkTemplate} page={10} totalPages={10} />)
-
-    expect(screen.queryByRole('link', { name: 'Volgende pagina' })).not.toBeInTheDocument()
-  })
-
-  it('renders a custom previousLabel and nextLabel', () => {
-    render(
-      <Pagination linkTemplate={linkTemplate} nextLabel="next" page={4} previousLabel="previous" totalPages={10} />,
-    )
-
-    const previousLink = screen.getByRole('link', { name: 'Vorige pagina' })
-    const nextLink = screen.getByRole('link', { name: 'Volgende pagina' })
-
-    expect(previousLink).toHaveTextContent('previous')
-    expect(previousLink).toHaveAttribute('rel', 'prev')
-    expect(nextLink).toHaveTextContent('next')
-    expect(nextLink).toHaveAttribute('rel', 'next')
-  })
-
-  it('renders the design system class name on the previous and next links', () => {
+  it('sets aria-current on the current page', () => {
     render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
 
-    const previousLink = screen.getByRole('link', { name: 'Vorige pagina' })
-    const nextLink = screen.getByRole('link', { name: 'Volgende pagina' })
+    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
 
-    expect(previousLink).toHaveClass('ams-pagination__relative-link')
-    expect(nextLink).toHaveClass('ams-pagination__relative-link')
+    expect(currentPageLink).toHaveAttribute('aria-current', 'page')
   })
 
   it('labels the navigation with a custom accessibleName', () => {
@@ -216,24 +216,6 @@ describe('Pagination', () => {
     expect(otherPageLink).toBeInTheDocument()
   })
 
-  it('renders a custom pageAccessibleName and currentPageAccessibleName', () => {
-    render(
-      <Pagination
-        currentPageAccessibleName="Page"
-        linkTemplate={linkTemplate}
-        page={4}
-        pageAccessibleName="Go to page"
-        totalPages={10}
-      />,
-    )
-
-    const currentPageLink = screen.getByRole('link', { name: 'Page 4' })
-    const otherPageLink = screen.getByRole('link', { name: 'Go to page 5' })
-
-    expect(currentPageLink).toBeInTheDocument()
-    expect(otherPageLink).toBeInTheDocument()
-  })
-
   it('renders a custom link component', () => {
     const CustomLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a data-test {...props} />
 
@@ -244,23 +226,41 @@ describe('Pagination', () => {
     expect(customLink).toHaveAttribute('data-test')
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
+  it('renders nothing when totalPages is 1 or less', () => {
+    render(<Pagination linkTemplate={linkTemplate} totalPages={1} />)
 
-    render(<Pagination linkTemplate={linkTemplate} ref={ref} totalPages={10} />)
-
-    const component = screen.getByRole('navigation', { name: 'Paginering' })
-
-    expect(ref.current).toBe(component)
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
   })
 
-  it('passes additional props', () => {
-    render(<Pagination aria-hidden="false" data-test="data-test" id="id" linkTemplate={linkTemplate} totalPages={10} />)
+  it('does not render the previous link on the first page', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={1} totalPages={10} />)
+
+    expect(screen.queryByRole('link', { name: 'Vorige pagina' })).not.toBeInTheDocument()
+  })
+
+  it('does not render the next link on the last page', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={10} totalPages={10} />)
+
+    expect(screen.queryByRole('link', { name: 'Volgende pagina' })).not.toBeInTheDocument()
+  })
+
+  it('sets the href of each link from linkTemplate', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    const previousPageLink = screen.getByRole('link', { name: 'Vorige pagina' })
+    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
+    const nextPageLink = screen.getByRole('link', { name: 'Volgende pagina' })
+
+    expect(previousPageLink).toHaveAttribute('href', '#?pagina=3')
+    expect(currentPageLink).toHaveAttribute('href', '#?pagina=4')
+    expect(nextPageLink).toHaveAttribute('href', '#?pagina=5')
+  })
+
+  it('uses a custom accessibleNameId for the accessible name', () => {
+    render(<Pagination accessibleNameId="custom-id" linkTemplate={linkTemplate} totalPages={10} />)
 
     const component = screen.getByRole('navigation', { name: 'Paginering' })
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(component).toHaveAttribute('aria-labelledby', 'custom-id')
   })
 })

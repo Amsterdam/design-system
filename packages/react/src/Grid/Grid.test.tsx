@@ -36,6 +36,36 @@ describe('Grid', () => {
     expect(component).toHaveClass('ams-grid extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    const { container } = render(<Grid ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Grid aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  gridTags.forEach((tag) => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
+      const { container } = render(<Grid aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
+
+      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
+
+      expect(component).toBeInTheDocument()
+    })
+  })
+
   gridGaps.forEach((size) => {
     it(`renders the class name for gapVertical ‘${size}’`, () => {
       const { container } = render(<Grid gapVertical={size} />)
@@ -74,35 +104,5 @@ describe('Grid', () => {
 
       expect(component).toHaveClass(`ams-grid--padding-vertical--${size}`)
     })
-  })
-
-  gridTags.forEach((tag) => {
-    it(`renders a ${tag} element for as ‘${tag}’`, () => {
-      const { container } = render(<Grid aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
-
-      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
-
-      expect(component).toBeInTheDocument()
-    })
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(<Grid ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Grid aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

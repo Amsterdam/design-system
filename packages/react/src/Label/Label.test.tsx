@@ -19,58 +19,12 @@ describe('Label', () => {
     expect(label).toBeVisible()
   })
 
-  it('sets for from htmlFor', () => {
-    const { container } = render(<Label htmlFor="form-control" />)
-
-    const label = container.querySelector('label[for="form-control"]:only-child')
-
-    expect(label).toBeInTheDocument()
-  })
-
   it('renders the design system class name', () => {
     const { container } = render(<Label htmlFor="form-control" />)
 
     const label = container.querySelector(':only-child')
 
     expect(label).toHaveClass('ams-label')
-  })
-
-  it('renders inline markup in its children', () => {
-    const { container } = render(
-      <Label htmlFor="form-control">
-        <strong>Current</strong> password
-      </Label>,
-    )
-
-    const label = container.querySelector(':only-child')
-
-    const richText = label?.querySelector('strong')
-
-    expect(richText).toBeInTheDocument()
-  })
-
-  it('labels the control named in htmlFor', () => {
-    render(
-      <>
-        <Label htmlFor="email">Email</Label>
-        <input id="email" type="email" />
-      </>,
-    )
-
-    const textbox = screen.getByRole('textbox', {
-      name: 'Email',
-    })
-
-    expect(textbox).toBeInTheDocument()
-    expect(textbox).toBeVisible()
-  })
-
-  it('is not visible when hidden', () => {
-    const { container } = render(<Label hidden htmlFor="form-control" />)
-
-    const label = container.querySelector(':only-child')
-
-    expect(label).not.toBeVisible()
   })
 
   it('renders an extra class name', () => {
@@ -91,6 +45,39 @@ describe('Label', () => {
     expect(ref.current).toBe(div)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(
+      <Label aria-hidden="false" data-test="data-test" htmlFor="form-control" id="id" optional />,
+    )
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('sets for from htmlFor', () => {
+    const { container } = render(<Label htmlFor="form-control" />)
+
+    const label = container.querySelector('label[for="form-control"]:only-child')
+
+    expect(label).toBeInTheDocument()
+  })
+
+  it('renders inline markup in its children', () => {
+    const { container } = render(
+      <Label htmlFor="form-control">
+        <strong>Current</strong> password
+      </Label>,
+    )
+
+    const label = container.querySelector(':only-child')
+
+    const richText = label?.querySelector('strong')
+
+    expect(richText).toBeInTheDocument()
+  })
+
   it('renders hint after the label', () => {
     const { container } = render(
       <Label hint="hint text" htmlFor="form-control">
@@ -101,6 +88,28 @@ describe('Label', () => {
     const label = container.querySelector('label:only-child')
 
     expect(label).toHaveTextContent('Label (hint text)')
+  })
+
+  it('renders the class names when inFieldSet', () => {
+    const { container } = render(
+      <Label inFieldSet optional>
+        Label
+      </Label>,
+    )
+
+    const label = container.querySelector('label:only-child')
+    const hint = label?.querySelector('.ams-hint')
+
+    expect(label).toHaveClass('ams-label--in-fieldset')
+    expect(hint).toHaveClass('ams-hint--in-fieldset')
+  })
+
+  it('is not visible when hidden', () => {
+    const { container } = render(<Label hidden htmlFor="form-control" />)
+
+    const label = container.querySelector(':only-child')
+
+    expect(label).not.toBeVisible()
   })
 
   it('renders a default hint after the label', () => {
@@ -147,28 +156,19 @@ describe('Label', () => {
     expect(heading).toBeInTheDocument()
   })
 
-  it('renders the class names when inFieldSet', () => {
-    const { container } = render(
-      <Label inFieldSet optional>
-        Label
-      </Label>,
+  it('labels the control named in htmlFor', () => {
+    render(
+      <>
+        <Label htmlFor="email">Email</Label>
+        <input id="email" type="email" />
+      </>,
     )
 
-    const label = container.querySelector('label:only-child')
-    const hint = label?.querySelector('.ams-hint')
+    const textbox = screen.getByRole('textbox', {
+      name: 'Email',
+    })
 
-    expect(label).toHaveClass('ams-label--in-fieldset')
-    expect(hint).toHaveClass('ams-hint--in-fieldset')
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(
-      <Label aria-hidden="false" data-test="data-test" htmlFor="form-control" id="id" optional />,
-    )
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(textbox).toBeInTheDocument()
+    expect(textbox).toBeVisible()
   })
 })

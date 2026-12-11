@@ -40,16 +40,16 @@ describe('KnownDateInput.Month', () => {
     expect(ref.current).toBe(screen.getByRole('textbox'))
   })
 
-  it('generates an id ending in ‘month’', () => {
-    render(<KnownDateInputMonth />)
-
-    expect(screen.getByRole('textbox').id).toMatch(/-month$/)
-  })
-
   it('renders a custom label', () => {
     render(<KnownDateInputMonth label="Month" />)
 
     expect(screen.getByLabelText('Month')).toBeInTheDocument()
+  })
+
+  it('generates an id ending in ‘month’', () => {
+    render(<KnownDateInputMonth />)
+
+    expect(screen.getByRole('textbox').id).toMatch(/-month$/)
   })
 
   it('sets size ‘2’', () => {

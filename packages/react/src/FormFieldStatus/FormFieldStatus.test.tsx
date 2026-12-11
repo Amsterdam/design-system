@@ -35,6 +35,26 @@ describe('FormFieldStatus', () => {
     expect(component).toHaveClass('ams-form-field-status extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    render(<FormFieldStatus ref={ref} />)
+
+    const component = screen.getByRole('status')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<FormFieldStatus data-test="data-test" id="id" lang="nl" />)
+
+    const component = screen.getByRole('status')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('lang', 'nl')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders its children as a status', () => {
     render(<FormFieldStatus>Je wachtwoord is sterk genoeg.</FormFieldStatus>)
 
@@ -54,25 +74,5 @@ describe('FormFieldStatus', () => {
 
     expect(components).toHaveLength(1)
     expect(components[0]).toHaveTextContent('7 van 10 tekens')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
-
-    render(<FormFieldStatus ref={ref} />)
-
-    const component = screen.getByRole('status')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<FormFieldStatus data-test="data-test" id="id" lang="nl" />)
-
-    const component = screen.getByRole('status')
-
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('lang', 'nl')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

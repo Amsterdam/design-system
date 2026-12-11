@@ -30,23 +30,6 @@ describe('Table.HeaderCell', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a rowheader for scope ‘row’', () => {
-    render(
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHeaderCell scope="row">Data</TableHeaderCell>
-          </TableRow>
-        </TableHeader>
-      </Table>,
-    )
-
-    const component = screen.getByRole('rowheader')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toBeVisible()
-  })
-
   it('renders the design system class name', () => {
     render(
       <Table>
@@ -105,6 +88,23 @@ describe('Table.HeaderCell', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders a rowheader for scope ‘row’', () => {
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHeaderCell scope="row">Data</TableHeaderCell>
+          </TableRow>
+        </TableHeader>
+      </Table>,
+    )
+
+    const component = screen.getByRole('rowheader')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toBeVisible()
   })
 
   it('renders the class name for align', () => {

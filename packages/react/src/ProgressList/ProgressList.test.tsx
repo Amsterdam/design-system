@@ -29,6 +29,34 @@ describe('ProgressList', () => {
     expect(list).toHaveClass('ams-progress-list')
   })
 
+  it('renders an extra class name', () => {
+    render(<ProgressList className="extra" headingLevel={3} />)
+
+    const list = screen.getByRole('list')
+
+    expect(list).toHaveClass('ams-progress-list extra')
+  })
+
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLOListElement>()
+
+    render(<ProgressList headingLevel={3} ref={ref} />)
+
+    const list = screen.getByRole('list')
+
+    expect(ref.current).toBe(list)
+  })
+
+  it('passes additional props', () => {
+    render(<ProgressList aria-hidden="false" data-test="data-test" headingLevel={2} id="id" />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   progressListHeadingLevels.forEach((level) => {
     it(`renders the class name for headingLevel ${level}`, () => {
       render(<ProgressList headingLevel={level} />)
@@ -51,22 +79,15 @@ describe('ProgressList', () => {
     })
   })
 
-  it('renders an extra class name', () => {
-    render(<ProgressList className="extra" headingLevel={3} />)
+  it('renders no buttons by default', () => {
+    render(
+      <ProgressList headingLevel={3}>
+        <ProgressList.Step heading="one">Content</ProgressList.Step>
+        <ProgressList.Step heading="two">Content</ProgressList.Step>
+      </ProgressList>,
+    )
 
-    const list = screen.getByRole('list')
-
-    expect(list).toHaveClass('ams-progress-list extra')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLOListElement>()
-
-    render(<ProgressList headingLevel={3} ref={ref} />)
-
-    const list = screen.getByRole('list')
-
-    expect(ref.current).toBe(list)
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
   it('renders its subcomponents', () => {
@@ -96,17 +117,6 @@ describe('ProgressList', () => {
     expect(subStep).toHaveClass('ams-progress-list-substeps__step')
   })
 
-  it('renders no buttons by default', () => {
-    render(
-      <ProgressList headingLevel={3}>
-        <ProgressList.Step heading="one">Content</ProgressList.Step>
-        <ProgressList.Step heading="two">Content</ProgressList.Step>
-      </ProgressList>,
-    )
-
-    expect(screen.queryByRole('button')).not.toBeInTheDocument()
-  })
-
   it('ignores arrow keys by default', () => {
     render(
       <ProgressList headingLevel={3}>
@@ -130,16 +140,6 @@ describe('ProgressList', () => {
     for (const call of onKeyDown.mock.calls) {
       expect(call[0].defaultPrevented).toBe(false)
     }
-  })
-
-  it('passes additional props', () => {
-    render(<ProgressList aria-hidden="false" data-test="data-test" headingLevel={2} id="id" />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   describe('when collapsible', () => {

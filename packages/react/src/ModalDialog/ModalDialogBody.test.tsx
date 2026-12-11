@@ -35,16 +35,6 @@ describe('ModalDialog.Body', () => {
     expect(component).toHaveClass('ams-modal-dialog__body extra')
   })
 
-  it('renders its children', () => {
-    render(
-      <ModalDialogBody>
-        <p>Inside body</p>
-      </ModalDialogBody>,
-    )
-
-    expect(screen.getByText('Inside body')).toBeInTheDocument()
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
@@ -60,6 +50,16 @@ describe('ModalDialog.Body', () => {
 
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders its children', () => {
+    render(
+      <ModalDialogBody>
+        <p>Inside body</p>
+      </ModalDialogBody>,
+    )
+
+    expect(screen.getByText('Inside body')).toBeInTheDocument()
   })
 
   describe('keyboard focusability', () => {

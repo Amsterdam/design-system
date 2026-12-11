@@ -12,15 +12,6 @@ import { describe, expect, it } from 'vitest'
 import { CallToActionLink } from './CallToActionLink'
 
 describe('CallToActionLink', () => {
-  it('renders the href', () => {
-    render(<CallToActionLink href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveAttribute('href', '#')
-  })
-
   it('renders the design system class name', () => {
     render(<CallToActionLink href="#" />)
 
@@ -92,5 +83,14 @@ describe('CallToActionLink', () => {
     render(<CallToActionLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders the href', () => {
+    render(<CallToActionLink href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('href', '#')
   })
 })

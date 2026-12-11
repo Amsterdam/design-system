@@ -47,6 +47,16 @@ describe('Dialog', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    render(<Dialog aria-hidden="false" data-test="data-test" heading="Test heading" id="id" open />)
+
+    const component = screen.getByRole('dialog')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('is not visible without open', () => {
     render(<Dialog heading="Test heading" />)
 
@@ -66,54 +76,6 @@ describe('Dialog', () => {
     expect(heading).toBeInTheDocument()
   })
 
-  it('renders its children', () => {
-    const { getByText } = render(<Dialog heading="Test heading">Test content</Dialog>)
-
-    expect(getByText('Test content')).toBeInTheDocument()
-  })
-
-  it('wraps the body in a focusable group for scrolling', () => {
-    render(
-      <Dialog heading="Test heading" open>
-        Long content
-      </Dialog>,
-    )
-
-    const group = screen.getByRole('group')
-
-    expect(group).toHaveClass('ams-dialog__body')
-    expect(group).toHaveAttribute('tabindex', '0')
-    expect(group).toHaveTextContent('Long content')
-  })
-
-  it('renders the footer', () => {
-    render(<Dialog footer={<button>Click Me</button>} heading="Test heading" open />)
-
-    const footer = screen.getByRole('contentinfo')
-    const button = screen.getByRole('button', {
-      name: 'Click Me',
-    })
-
-    expect(footer).toBeInTheDocument()
-    expect(button).toBeInTheDocument()
-  })
-
-  it('does not render a footer without footer', () => {
-    const { container } = render(<Dialog heading="Test heading" />)
-
-    const component = container.querySelector('footer')
-
-    expect(component).not.toBeInTheDocument()
-  })
-
-  it('renders a close button', () => {
-    render(<Dialog heading="Test heading" open />)
-
-    const closeButton = screen.getByRole('button', { name: 'Sluiten' })
-
-    expect(closeButton).toBeInTheDocument()
-  })
-
   it('renders a custom closeButtonLabel', () => {
     render(<Dialog closeButtonLabel="Close" heading="Test heading" open />)
 
@@ -130,6 +92,24 @@ describe('Dialog', () => {
   it.skip('hides its content from assistive technologies when closed', () => {
     // We currently can't test this because dialog isn't properly supported in jsdom
     // https://github.com/jsdom/jsdom/issues/3294
+  })
+
+  it('renders its children', () => {
+    const { getByText } = render(<Dialog heading="Test heading">Test content</Dialog>)
+
+    expect(getByText('Test content')).toBeInTheDocument()
+  })
+
+  it('renders the footer', () => {
+    render(<Dialog footer={<button>Click Me</button>} heading="Test heading" open />)
+
+    const footer = screen.getByRole('contentinfo')
+    const button = screen.getByRole('button', {
+      name: 'Click Me',
+    })
+
+    expect(footer).toBeInTheDocument()
+    expect(button).toBeInTheDocument()
   })
 
   it('calls close on the closest dialog element', () => {
@@ -173,13 +153,33 @@ describe('Dialog', () => {
     expect(() => Dialog.open('#nonexistent-dialog')).not.toThrow()
   })
 
-  it('passes additional props', () => {
-    render(<Dialog aria-hidden="false" data-test="data-test" heading="Test heading" id="id" open />)
+  it('wraps the body in a focusable group for scrolling', () => {
+    render(
+      <Dialog heading="Test heading" open>
+        Long content
+      </Dialog>,
+    )
 
-    const component = screen.getByRole('dialog')
+    const group = screen.getByRole('group')
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(group).toHaveClass('ams-dialog__body')
+    expect(group).toHaveAttribute('tabindex', '0')
+    expect(group).toHaveTextContent('Long content')
+  })
+
+  it('does not render a footer without footer', () => {
+    const { container } = render(<Dialog heading="Test heading" />)
+
+    const component = container.querySelector('footer')
+
+    expect(component).not.toBeInTheDocument()
+  })
+
+  it('renders a close button', () => {
+    render(<Dialog heading="Test heading" open />)
+
+    const closeButton = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(closeButton).toBeInTheDocument()
   })
 })

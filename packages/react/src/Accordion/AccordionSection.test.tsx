@@ -22,116 +22,42 @@ describe('Accordion.Section', () => {
     expect(accordionSection).toBeVisible()
   })
 
-  it('renders the design system class names for the button and the panel', () => {
-    const { container } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
-
-    const button = screen.getByRole('button', {
-      name: testLabel,
-    })
-    const section = container.querySelector('.ams-accordion__panel')
-
-    expect(button).toHaveClass('ams-accordion__button')
-    expect(section).toBeInTheDocument()
-  })
-
-  it('toggles the expanded class name when the button is clicked', () => {
-    const { getByText } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
-
-    const button = screen.getByRole('button', {
-      name: testLabel,
-    })
-    const sectionContent = getByText(testContent)
-
-    expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
-
-    fireEvent.click(button)
-
-    expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
-
-    fireEvent.click(button)
-
-    expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
-  })
-
-  it('calls onToggle with the new state when the button is clicked', () => {
-    const onToggle = vi.fn()
-
-    render(
-      <Accordion.Section label={testLabel} onToggle={onToggle}>
+  it('renders an extra class name', () => {
+    const { container } = render(
+      <Accordion.Section className="test" label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const button = screen.getByRole('button', { name: testLabel })
+    const accordionSection = container.querySelector('.ams-accordion__section')
 
-    fireEvent.click(button)
-
-    expect(onToggle).toHaveBeenCalledTimes(1)
-    expect(onToggle).toHaveBeenCalledWith(true)
-
-    fireEvent.click(button)
-
-    expect(onToggle).toHaveBeenLastCalledWith(false)
+    expect(accordionSection).toHaveClass('test')
   })
 
-  it('does not throw without onToggle', () => {
-    render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
 
-    const button = screen.getByRole('button', { name: testLabel })
-
-    expect(() => fireEvent.click(button)).not.toThrow()
-  })
-
-  it('renders the expanded class name when defaultExpanded', () => {
-    const { getByText } = render(
-      <Accordion.Section defaultExpanded label={testLabel}>
+    const { container } = render(
+      <Accordion.Section label={testLabel} ref={ref}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const sectionContent = getByText(testContent)
+    const accordionSection = container.querySelector('.ams-accordion__section')
 
-    expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
+    expect(ref.current).toBe(accordionSection)
   })
 
-  it('supports the deprecated expanded prop', () => {
-    const { getByText } = render(
-      <Accordion.Section expanded label={testLabel}>
-        {testContent}
-      </Accordion.Section>,
+  it('passes additional props', () => {
+    const { container } = render(
+      <Accordion.Section aria-hidden={false} data-test="data-test" id="id" label={testLabel} />,
     )
 
-    const sectionContent = getByText(testContent)
+    const component = container.querySelector(':only-child')
 
-    expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
-  })
-
-  it('prefers defaultExpanded over expanded', () => {
-    const { getByText } = render(
-      <Accordion.Section defaultExpanded={false} expanded label={testLabel}>
-        {testContent}
-      </Accordion.Section>,
-    )
-
-    const sectionContent = getByText(testContent)
-
-    expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
-  })
-
-  it('warns when the deprecated expanded prop is used', () => {
-    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-
-    render(
-      <Accordion.Section expanded label={testLabel}>
-        {testContent}
-      </Accordion.Section>,
-    )
-
-    expect(spy).toHaveBeenCalledWith(
-      '@deprecated The `expanded` prop of Accordion Section has been renamed. Use `defaultExpanded` instead.',
-    )
-
-    spy.mockRestore()
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders a section element by default', () => {
@@ -200,6 +126,78 @@ describe('Accordion.Section', () => {
     expect(headingLevel4).toBeInTheDocument()
   })
 
+  it('renders the design system class names for the button and the panel', () => {
+    const { container } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
+
+    const button = screen.getByRole('button', {
+      name: testLabel,
+    })
+    const section = container.querySelector('.ams-accordion__panel')
+
+    expect(button).toHaveClass('ams-accordion__button')
+    expect(section).toBeInTheDocument()
+  })
+
+  it('toggles the expanded class name when the button is clicked', () => {
+    const { getByText } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
+
+    const button = screen.getByRole('button', {
+      name: testLabel,
+    })
+    const sectionContent = getByText(testContent)
+
+    expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
+
+    fireEvent.click(button)
+
+    expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
+
+    fireEvent.click(button)
+
+    expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
+  })
+
+  it('renders the expanded class name when defaultExpanded', () => {
+    const { getByText } = render(
+      <Accordion.Section defaultExpanded label={testLabel}>
+        {testContent}
+      </Accordion.Section>,
+    )
+
+    const sectionContent = getByText(testContent)
+
+    expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
+  })
+
+  it('calls onToggle with the new state when the button is clicked', () => {
+    const onToggle = vi.fn()
+
+    render(
+      <Accordion.Section label={testLabel} onToggle={onToggle}>
+        {testContent}
+      </Accordion.Section>,
+    )
+
+    const button = screen.getByRole('button', { name: testLabel })
+
+    fireEvent.click(button)
+
+    expect(onToggle).toHaveBeenCalledTimes(1)
+    expect(onToggle).toHaveBeenCalledWith(true)
+
+    fireEvent.click(button)
+
+    expect(onToggle).toHaveBeenLastCalledWith(false)
+  })
+
+  it('does not throw without onToggle', () => {
+    render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
+
+    const button = screen.getByRole('button', { name: testLabel })
+
+    expect(() => fireEvent.click(button)).not.toThrow()
+  })
+
   it('renders a chevron icon in the button', () => {
     render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
@@ -211,41 +209,43 @@ describe('Accordion.Section', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders an extra class name', () => {
-    const { container } = render(
-      <Accordion.Section className="test" label={testLabel}>
+  it('supports the deprecated expanded prop', () => {
+    const { getByText } = render(
+      <Accordion.Section expanded label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const accordionSection = container.querySelector('.ams-accordion__section')
+    const sectionContent = getByText(testContent)
 
-    expect(accordionSection).toHaveClass('test')
+    expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
-
-    const { container } = render(
-      <Accordion.Section label={testLabel} ref={ref}>
+  it('prefers defaultExpanded over expanded', () => {
+    const { getByText } = render(
+      <Accordion.Section defaultExpanded={false} expanded label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const accordionSection = container.querySelector('.ams-accordion__section')
+    const sectionContent = getByText(testContent)
 
-    expect(ref.current).toBe(accordionSection)
+    expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
   })
 
-  it('passes additional props', () => {
-    const { container } = render(
-      <Accordion.Section aria-hidden={false} data-test="data-test" id="id" label={testLabel} />,
+  it('warns when the deprecated expanded prop is used', () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    render(
+      <Accordion.Section expanded label={testLabel}>
+        {testContent}
+      </Accordion.Section>,
     )
 
-    const component = container.querySelector(':only-child')
+    expect(spy).toHaveBeenCalledWith(
+      '@deprecated The `expanded` prop of Accordion Section has been renamed. Use `defaultExpanded` instead.',
+    )
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    spy.mockRestore()
   })
 })

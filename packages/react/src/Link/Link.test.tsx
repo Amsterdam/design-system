@@ -12,15 +12,6 @@ import { describe, expect, it } from 'vitest'
 import { Link } from './Link'
 
 describe('Link', () => {
-  it('renders the href', () => {
-    render(<Link href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveAttribute('href', '#')
-  })
-
   it('renders the design system class name', () => {
     render(<Link href="#" />)
 
@@ -35,22 +26,6 @@ describe('Link', () => {
     const component = screen.getByRole('link')
 
     expect(component).toHaveClass('ams-link extra')
-  })
-
-  it('renders the class name for color ‘contrast’', () => {
-    render(<Link color="contrast" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link ams-link--contrast')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    render(<Link color="inverse" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link ams-link--inverse')
   })
 
   it('forwards the ref', () => {
@@ -71,6 +46,22 @@ describe('Link', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘contrast’', () => {
+    render(<Link color="contrast" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link ams-link--contrast')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<Link color="inverse" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link ams-link--inverse')
   })
 
   it('renders a custom link component', () => {
@@ -108,5 +99,14 @@ describe('Link', () => {
     render(<Link href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders the href', () => {
+    render(<Link href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('href', '#')
   })
 })

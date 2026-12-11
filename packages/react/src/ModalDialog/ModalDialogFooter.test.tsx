@@ -35,16 +35,6 @@ describe('ModalDialog.Footer', () => {
     expect(component).toHaveClass('ams-modal-dialog__footer extra')
   })
 
-  it('renders its children', () => {
-    render(
-      <ModalDialogFooter>
-        <button>Click Me</button>
-      </ModalDialogFooter>,
-    )
-
-    expect(screen.getByRole('button', { name: 'Click Me' })).toBeInTheDocument()
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
@@ -60,5 +50,15 @@ describe('ModalDialog.Footer', () => {
 
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders its children', () => {
+    render(
+      <ModalDialogFooter>
+        <button>Click Me</button>
+      </ModalDialogFooter>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Click Me' })).toBeInTheDocument()
   })
 })

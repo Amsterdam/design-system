@@ -35,18 +35,6 @@ describe('Card.Heading', () => {
     expect(component).toHaveClass('ams-card__heading extra')
   })
 
-  it('renders the class name for size ‘level-1’', () => {
-    render(
-      <CardHeading level={3} size="level-1">
-        Size level 1
-      </CardHeading>,
-    )
-
-    const component = screen.getByRole('heading')
-
-    expect(component).toHaveClass('ams-heading--1')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLHeadingElement>()
 
@@ -65,5 +53,17 @@ describe('Card.Heading', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for size ‘level-1’', () => {
+    render(
+      <CardHeading level={3} size="level-1">
+        Size level 1
+      </CardHeading>,
+    )
+
+    const component = screen.getByRole('heading')
+
+    expect(component).toHaveClass('ams-heading--1')
   })
 })

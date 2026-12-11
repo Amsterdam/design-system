@@ -40,16 +40,16 @@ describe('KnownDateInput.Year', () => {
     expect(ref.current).toBe(screen.getByRole('textbox'))
   })
 
-  it('generates an id ending in ‘year’', () => {
-    render(<KnownDateInputYear />)
-
-    expect(screen.getByRole('textbox').id).toMatch(/-year$/)
-  })
-
   it('renders a custom label', () => {
     render(<KnownDateInputYear label="Year" />)
 
     expect(screen.getByLabelText('Year')).toBeInTheDocument()
+  })
+
+  it('generates an id ending in ‘year’', () => {
+    render(<KnownDateInputYear />)
+
+    expect(screen.getByRole('textbox').id).toMatch(/-year$/)
   })
 
   it('sets size ‘4’', () => {

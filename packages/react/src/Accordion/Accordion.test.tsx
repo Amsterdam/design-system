@@ -28,6 +28,26 @@ describe('Accordion', () => {
     expect(accordion).toHaveClass('test')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    const { container } = render(<Accordion headingLevel={2} ref={ref} />)
+
+    const accordion = container.querySelector('.ams-accordion')
+
+    expect(ref.current).toBe(accordion)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Accordion aria-hidden={false} data-test="data-test" headingLevel={2} id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('moves focus between the section buttons with the arrow keys', async () => {
     const user = userEvent.setup()
 
@@ -56,25 +76,5 @@ describe('Accordion', () => {
     await user.keyboard('{ArrowDown}')
 
     expect(firstButton).toHaveFocus()
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
-
-    const { container } = render(<Accordion headingLevel={2} ref={ref} />)
-
-    const accordion = container.querySelector('.ams-accordion')
-
-    expect(ref.current).toBe(accordion)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Accordion aria-hidden={false} data-test="data-test" headingLevel={2} id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

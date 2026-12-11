@@ -25,54 +25,12 @@ describe('UnorderedList', () => {
     expect(component).toHaveClass('ams-unordered-list')
   })
 
-  it('renders the class name when markers is false', () => {
-    render(<UnorderedList markers={false} />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveClass('ams-unordered-list--no-markers')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    render(<UnorderedList color="inverse" />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveClass('ams-unordered-list--inverse')
-  })
-
   it('renders an extra class name', () => {
     render(<UnorderedList className="extra" />)
 
     const component = screen.getByRole('list')
 
     expect(component).toHaveClass('ams-unordered-list extra')
-  })
-
-  it('renders its subcomponents', () => {
-    const listItems = ['Item 1', 'Item 2', 'Item 3']
-
-    const { container } = render(
-      <UnorderedList>
-        {listItems.map((item) => (
-          <UnorderedList.Item key={item}>{item}</UnorderedList.Item>
-        ))}
-      </UnorderedList>,
-    )
-
-    const list = screen.getByRole('list')
-    const items = container.querySelectorAll('.ams-unordered-list__item')
-
-    expect(list).toBeInTheDocument()
-    expect(items.length).toBe(3)
-  })
-
-  it('renders the class name for size ‘small’', () => {
-    render(<UnorderedList size="small" />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveClass('ams-unordered-list--small')
   })
 
   it('forwards the ref', () => {
@@ -93,5 +51,47 @@ describe('UnorderedList', () => {
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
     expect(component).toHaveAttribute('aria-hidden', 'false')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<UnorderedList color="inverse" />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveClass('ams-unordered-list--inverse')
+  })
+
+  it('renders the class name for size ‘small’', () => {
+    render(<UnorderedList size="small" />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveClass('ams-unordered-list--small')
+  })
+
+  it('renders the class name when markers is false', () => {
+    render(<UnorderedList markers={false} />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveClass('ams-unordered-list--no-markers')
+  })
+
+  it('renders its subcomponents', () => {
+    const listItems = ['Item 1', 'Item 2', 'Item 3']
+
+    const { container } = render(
+      <UnorderedList>
+        {listItems.map((item) => (
+          <UnorderedList.Item key={item}>{item}</UnorderedList.Item>
+        ))}
+      </UnorderedList>,
+    )
+
+    const list = screen.getByRole('list')
+    const items = container.querySelectorAll('.ams-unordered-list__item')
+
+    expect(list).toBeInTheDocument()
+    expect(items.length).toBe(3)
   })
 })

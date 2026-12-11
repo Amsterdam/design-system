@@ -45,36 +45,6 @@ describe('CharacterCount', () => {
     expect(component).toHaveClass('ams-character-count extra')
   })
 
-  it('renders the Dutch count text by default', () => {
-    render(<CharacterCount length={7} maxLength={10} />)
-
-    const component = screen.getByRole('status')
-
-    expect(component).toHaveTextContent('7 van 10 tekens')
-  })
-
-  it('renders a custom text from formatText', () => {
-    render(
-      <CharacterCount
-        formatText={(length, maxLength) => `${length} of ${maxLength} characters`}
-        length={7}
-        maxLength={10}
-      />,
-    )
-
-    const component = screen.getByRole('status')
-
-    expect(component).toHaveTextContent('7 of 10 characters')
-  })
-
-  it('renders the error class name when length exceeds maxLength', () => {
-    render(<CharacterCount length={101} maxLength={100} />)
-
-    const component = screen.getByRole('status')
-
-    expect(component).toHaveClass('ams-character-count--error')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
@@ -93,6 +63,36 @@ describe('CharacterCount', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the error class name when length exceeds maxLength', () => {
+    render(<CharacterCount length={101} maxLength={100} />)
+
+    const component = screen.getByRole('status')
+
+    expect(component).toHaveClass('ams-character-count--error')
+  })
+
+  it('renders a custom text from formatText', () => {
+    render(
+      <CharacterCount
+        formatText={(length, maxLength) => `${length} of ${maxLength} characters`}
+        length={7}
+        maxLength={10}
+      />,
+    )
+
+    const component = screen.getByRole('status')
+
+    expect(component).toHaveTextContent('7 of 10 characters')
+  })
+
+  it('renders the Dutch count text by default', () => {
+    render(<CharacterCount length={7} maxLength={10} />)
+
+    const component = screen.getByRole('status')
+
+    expect(component).toHaveTextContent('7 van 10 tekens')
   })
 
   it('warns that Character Count is deprecated', () => {

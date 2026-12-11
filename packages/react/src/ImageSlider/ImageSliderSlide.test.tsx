@@ -34,6 +34,15 @@ describe('ImageSliderSlide', () => {
     expect(image).toHaveClass('ams-image-slider__slide')
   })
 
+  it('passes additional props', () => {
+    render(<ImageSliderSlide data-test="data-test" id="id" {...defaultProps} />)
+
+    const image = screen.getByRole('presentation')
+
+    expect(image).toHaveAttribute('id', 'id')
+    expect(image).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders a figure element with caption', () => {
     render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} />)
 
@@ -65,14 +74,5 @@ describe('ImageSliderSlide', () => {
     const figure = screen.getByRole('figure')
 
     expect(figure).not.toHaveAttribute('aria-hidden')
-  })
-
-  it('passes additional props', () => {
-    render(<ImageSliderSlide data-test="data-test" id="id" {...defaultProps} />)
-
-    const image = screen.getByRole('presentation')
-
-    expect(image).toHaveAttribute('id', 'id')
-    expect(image).toHaveAttribute('data-test', 'data-test')
   })
 })

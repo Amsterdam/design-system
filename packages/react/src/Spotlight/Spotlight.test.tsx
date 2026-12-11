@@ -36,6 +36,26 @@ describe('Spotlight', () => {
     expect(component).toHaveClass('ams-spotlight extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    const { container } = render(<Spotlight ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Spotlight aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   spotlightTags.forEach((tag) => {
     it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(
@@ -48,16 +68,6 @@ describe('Spotlight', () => {
     })
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
-
-    const { container } = render(<Spotlight ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
   spotlightColors.map((color) =>
     it(`renders the class name for color ‘${color}’`, () => {
       const { container } = render(<Spotlight color={color} />)
@@ -67,14 +77,4 @@ describe('Spotlight', () => {
       expect(component).toHaveClass(`ams-spotlight--${color}`)
     }),
   )
-
-  it('passes additional props', () => {
-    const { container } = render(<Spotlight aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
-  })
 })

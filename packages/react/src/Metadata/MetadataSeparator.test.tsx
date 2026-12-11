@@ -35,15 +35,6 @@ describe('Metadata.Separator', () => {
     expect(component).toHaveClass('ams-metadata__separator extra')
   })
 
-  it('renders an en dash between two spaces', () => {
-    const { container } = render(<MetadataSeparator />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveTextContent('–')
-    expect(component?.textContent).toBe(' – ')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLSpanElement>()
 
@@ -52,5 +43,14 @@ describe('Metadata.Separator', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
+  })
+
+  it('renders an en dash between two spaces', () => {
+    const { container } = render(<MetadataSeparator />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveTextContent('–')
+    expect(component?.textContent).toBe(' – ')
   })
 })

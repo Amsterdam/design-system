@@ -45,6 +45,16 @@ describe('DateInput', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<DateInput aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   describe('invalid', () => {
     it('is not invalid by default', () => {
       const { container } = render(<DateInput />)
@@ -82,15 +92,5 @@ describe('DateInput', () => {
         expect(component).toHaveAttribute('type', type)
       }),
     )
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<DateInput aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

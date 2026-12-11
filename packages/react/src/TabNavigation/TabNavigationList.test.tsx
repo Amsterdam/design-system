@@ -35,12 +35,6 @@ describe('TabNavigation.List', () => {
     expect(component).toHaveClass('ams-tab-navigation__list extra')
   })
 
-  it('does not have a tablist role', () => {
-    render(<TabNavigationList />)
-
-    expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
@@ -59,5 +53,11 @@ describe('TabNavigation.List', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('does not have a tablist role', () => {
+    render(<TabNavigationList />)
+
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
   })
 })

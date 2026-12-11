@@ -35,6 +35,30 @@ describe('Breadcrumb', () => {
     expect(component).toHaveClass('ams-breadcrumb extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    const { container } = render(
+      <Breadcrumb ref={ref}>
+        <Breadcrumb.Link href="/link-1">Valid Link</Breadcrumb.Link>
+      </Breadcrumb>,
+    )
+
+    const breadcrumb = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(breadcrumb)
+  })
+
+  it('passes additional props', () => {
+    render(<Breadcrumb aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('navigation')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders its links', () => {
     const breadcrumbLinks = [
       { href: '/link-1', label: 'Link 1' },
@@ -81,29 +105,5 @@ describe('Breadcrumb', () => {
     const component = screen.getByRole('navigation', { name: 'Kruimelpad' })
 
     expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(
-      <Breadcrumb ref={ref}>
-        <Breadcrumb.Link href="/link-1">Valid Link</Breadcrumb.Link>
-      </Breadcrumb>,
-    )
-
-    const breadcrumb = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(breadcrumb)
-  })
-
-  it('passes additional props', () => {
-    render(<Breadcrumb aria-hidden={false} data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('navigation')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

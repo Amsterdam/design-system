@@ -38,6 +38,36 @@ describe('Breakout', () => {
     expect(component).toHaveClass('ams-breakout extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    const { container } = render(<Breakout ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Breakout aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  breakoutTags.forEach((tag) => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
+      const { container } = render(<Breakout aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
+
+      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
+
+      expect(component).toBeInTheDocument()
+    })
+  })
+
   gridGaps.forEach((size) => {
     it(`renders the class name for gapVertical ‘${size}’`, () => {
       const { container } = render(<Breakout gapVertical={size} />)
@@ -76,35 +106,5 @@ describe('Breakout', () => {
 
       expect(component).toHaveClass(`ams-breakout--padding-vertical--${size}`)
     })
-  })
-
-  breakoutTags.forEach((tag) => {
-    it(`renders a ${tag} element for as ‘${tag}’`, () => {
-      const { container } = render(<Breakout aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
-
-      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
-
-      expect(component).toBeInTheDocument()
-    })
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(<Breakout ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Breakout aria-hidden={false} data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

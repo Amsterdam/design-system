@@ -43,12 +43,24 @@ describe('TabNavigation.Link', () => {
     expect(component).toHaveClass('ams-tab-navigation__link extra')
   })
 
-  it('renders the href', () => {
-    render(<TabNavigationLink href="/test" />)
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLAnchorElement>()
+
+    render(<TabNavigationLink href="/" ref={ref} />)
 
     const component = screen.getByRole('link')
 
-    expect(component).toHaveAttribute('href', '/test')
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<TabNavigationLink aria-hidden={false} data-test="data-test" href="/" id="id" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('passes aria-current', () => {
@@ -74,42 +86,6 @@ describe('TabNavigation.Link', () => {
     expect(component).toHaveAttribute('href', '/test')
   })
 
-  it('renders an icon', () => {
-    render(<TabNavigationLink href="/" icon={TestIcon} />)
-
-    const icon = screen.getByTestId('test-icon')
-
-    expect(icon).toBeInTheDocument()
-  })
-
-  it('renders no icon by default', () => {
-    const { container } = render(<TabNavigationLink href="/" />)
-
-    const icon = container.querySelector('.ams-icon')
-
-    expect(icon).not.toBeInTheDocument()
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLAnchorElement>()
-
-    render(<TabNavigationLink href="/" ref={ref} />)
-
-    const component = screen.getByRole('link')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<TabNavigationLink aria-hidden={false} data-test="data-test" href="/" id="id" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
-  })
-
   it('forwards the ref to an intrinsic link component', () => {
     const ref = createRef<HTMLAnchorElement>()
 
@@ -129,5 +105,29 @@ describe('TabNavigation.Link', () => {
     render(<TabNavigationLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders no icon by default', () => {
+    const { container } = render(<TabNavigationLink href="/" />)
+
+    const icon = container.querySelector('.ams-icon')
+
+    expect(icon).not.toBeInTheDocument()
+  })
+
+  it('renders an icon', () => {
+    render(<TabNavigationLink href="/" icon={TestIcon} />)
+
+    const icon = screen.getByTestId('test-icon')
+
+    expect(icon).toBeInTheDocument()
+  })
+
+  it('renders the href', () => {
+    render(<TabNavigationLink href="/test" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '/test')
   })
 })

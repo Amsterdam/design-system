@@ -37,6 +37,26 @@ describe('Menu', () => {
     expect(component).toHaveClass('ams-menu extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    const { container } = render(<Menu ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Menu aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders a nav element when inWideWindow', () => {
     render(<Menu inWideWindow />)
 
@@ -51,16 +71,6 @@ describe('Menu', () => {
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass('ams-menu--in-wide-window')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(<Menu ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
   })
 
   it('labels the navigation with a default accessibleName', () => {
@@ -85,15 +95,5 @@ describe('Menu', () => {
     const component = screen.queryByRole('navigation', { name: 'Custom accessible name' })
 
     expect(component).not.toBeInTheDocument()
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Menu aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

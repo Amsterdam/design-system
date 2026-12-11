@@ -41,14 +41,6 @@ describe('Breadcrumb.Link', () => {
     expect(component).toHaveClass('ams-breadcrumb__link extra')
   })
 
-  it('renders the href', () => {
-    render(<BreadcrumbLink href="/" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveAttribute('href', '/')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
@@ -104,5 +96,13 @@ describe('Breadcrumb.Link', () => {
     render(<BreadcrumbLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders the href', () => {
+    render(<BreadcrumbLink href="/" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '/')
   })
 })

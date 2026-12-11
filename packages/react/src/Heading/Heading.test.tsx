@@ -37,6 +37,26 @@ describe('Heading', () => {
     expect(heading).toHaveClass('ams-heading extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLHeadingElement>()
+
+    render(<Heading level={1} ref={ref} />)
+
+    const heading = screen.getByRole('heading')
+
+    expect(ref.current).toBe(heading)
+  })
+
+  it('passes additional props', () => {
+    render(<Heading aria-hidden={false} data-test="data-test" id="id" level={1} />)
+
+    const heading = screen.getByRole('heading')
+
+    expect(heading).toHaveAttribute('aria-hidden', 'false')
+    expect(heading).toHaveAttribute('id', 'id')
+    expect(heading).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders an h1 to h4 element for level 1 to 4', () => {
     render(
       <>
@@ -56,6 +76,31 @@ describe('Heading', () => {
     expect(h2).toBeInTheDocument()
     expect(h3).toBeInTheDocument()
     expect(h4).toBeInTheDocument()
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(
+      <Heading color="inverse" level={1}>
+        Heading
+      </Heading>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Heading' })
+
+    expect(heading).toHaveClass('ams-heading--inverse')
+  })
+
+  it('renders inline markup in its children', () => {
+    render(
+      <Heading level={1}>
+        <strong>Breaking</strong> news
+      </Heading>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Breaking news' })
+    const inlineMarkup = heading.querySelector('strong')
+
+    expect(inlineMarkup).toBeInTheDocument()
   })
 
   it('renders the class name for size', () => {
@@ -90,50 +135,5 @@ describe('Heading', () => {
     expect(sizeLevel3).toHaveClass('ams-heading--3')
     expect(sizeLevel4).toHaveClass('ams-heading--4')
     expect(sizeLevel5).toHaveClass('ams-heading--5')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    render(
-      <Heading color="inverse" level={1}>
-        Heading
-      </Heading>,
-    )
-
-    const heading = screen.getByRole('heading', { name: 'Heading' })
-
-    expect(heading).toHaveClass('ams-heading--inverse')
-  })
-
-  it('renders inline markup in its children', () => {
-    render(
-      <Heading level={1}>
-        <strong>Breaking</strong> news
-      </Heading>,
-    )
-
-    const heading = screen.getByRole('heading', { name: 'Breaking news' })
-    const inlineMarkup = heading.querySelector('strong')
-
-    expect(inlineMarkup).toBeInTheDocument()
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLHeadingElement>()
-
-    render(<Heading level={1} ref={ref} />)
-
-    const heading = screen.getByRole('heading')
-
-    expect(ref.current).toBe(heading)
-  })
-
-  it('passes additional props', () => {
-    render(<Heading aria-hidden={false} data-test="data-test" id="id" level={1} />)
-
-    const heading = screen.getByRole('heading')
-
-    expect(heading).toHaveAttribute('aria-hidden', 'false')
-    expect(heading).toHaveAttribute('id', 'id')
-    expect(heading).toHaveAttribute('data-test', 'data-test')
   })
 })

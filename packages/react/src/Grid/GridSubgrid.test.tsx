@@ -37,6 +37,38 @@ describe('Grid.Subgrid', () => {
     expect(component).toHaveClass('ams-grid__subgrid extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    const { container } = render(<Grid.Subgrid ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Grid.Subgrid aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  gridSubgridTags.forEach((tag) => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
+      const { container } = render(
+        <Grid.Subgrid aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />,
+      )
+
+      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
+
+      expect(component).toBeInTheDocument()
+    })
+  })
+
   it('renders no column or row class names by default', () => {
     const { container } = render(<Grid.Subgrid />)
 
@@ -44,6 +76,14 @@ describe('Grid.Subgrid', () => {
     expect(container.querySelector('[class*="ams-grid__subgrid--start"]')).not.toBeInTheDocument()
     expect(container.querySelector('[class*="ams-grid__subgrid--row-span"]')).not.toBeInTheDocument()
     expect(container.querySelector('[class*="ams-grid__subgrid--row-start"]')).not.toBeInTheDocument()
+  })
+
+  it('renders the class name for span ‘all’', () => {
+    const { container } = render(<Grid.Subgrid span="all" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-grid__subgrid--span-all')
   })
 
   it('renders the class names for a number span and start', () => {
@@ -64,14 +104,6 @@ describe('Grid.Subgrid', () => {
     expect(component).toHaveClass(
       'ams-grid__subgrid--span-4 ams-grid__subgrid--span-6-medium ams-grid__subgrid--span-9-wide ams-grid__subgrid--start-1 ams-grid__subgrid--start-3-medium ams-grid__subgrid--start-4-wide',
     )
-  })
-
-  it('renders the class name for span ‘all’', () => {
-    const { container } = render(<Grid.Subgrid span="all" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-grid__subgrid--span-all')
   })
 
   it('renders the class name for a number rowSpan', () => {
@@ -102,43 +134,13 @@ describe('Grid.Subgrid', () => {
     )
   })
 
-  it.each(gridGaps)('renders a class name for the %s vertical gap', (gap) => {
-    const { container } = render(<Grid.Subgrid gapVertical={gap} />)
+  gridGaps.forEach((gap) => {
+    it(`renders the class name for gapVertical ‘${gap}’`, () => {
+      const { container } = render(<Grid.Subgrid gapVertical={gap} />)
 
-    const component = container.querySelector(':only-child')
+      const component = container.querySelector(':only-child')
 
-    expect(component).toHaveClass(`ams-grid__subgrid--gap-vertical--${gap}`)
-  })
-
-  gridSubgridTags.forEach((tag) => {
-    it(`renders a ${tag} element for as ‘${tag}’`, () => {
-      const { container } = render(
-        <Grid.Subgrid aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />,
-      )
-
-      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
-
-      expect(component).toBeInTheDocument()
+      expect(component).toHaveClass(`ams-grid__subgrid--gap-vertical--${gap}`)
     })
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(<Grid.Subgrid ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Grid.Subgrid aria-hidden={false} data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

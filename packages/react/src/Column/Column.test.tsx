@@ -29,22 +29,32 @@ describe('Column', () => {
     expect(component).toHaveClass('ams-column')
   })
 
-  columnGapSizes.map((gap) =>
-    it(`renders the class name for gap ‘${gap}’`, () => {
-      const { container } = render(<Column gap={gap} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-column--gap-${gap}`)
-    }),
-  )
-
   it('renders an extra class name', () => {
     const { container } = render(<Column className="extra" />)
 
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass('ams-column extra')
+  })
+
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    const { container } = render(<Column ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Column aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   columnTags.forEach((tag) => {
@@ -57,15 +67,15 @@ describe('Column', () => {
     })
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
+  columnGapSizes.map((gap) =>
+    it(`renders the class name for gap ‘${gap}’`, () => {
+      const { container } = render(<Column gap={gap} />)
 
-    const { container } = render(<Column ref={ref} />)
+      const component = container.querySelector(':only-child')
 
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
+      expect(component).toHaveClass(`ams-column--gap-${gap}`)
+    }),
+  )
 
   describe('align and alignHorizontal', () => {
     mainAlignOptions.map((align) =>
@@ -87,15 +97,5 @@ describe('Column', () => {
         expect(component).toHaveClass(`ams-column--align-horizontal-${align}`)
       }),
     )
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Column aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

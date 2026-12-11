@@ -19,7 +19,7 @@ describe('Columns', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Columns />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Columns', () => {
     expect(component).toHaveClass('ams-columns extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Columns ref={ref} />)
@@ -43,6 +43,15 @@ describe('Columns', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Columns data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders its content', () => {
@@ -59,14 +68,6 @@ describe('Columns', () => {
 
     expect(list.parentElement).toHaveClass('ams-columns')
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
-  })
-
-  it('renders no count class by default', () => {
-    const { container } = render(<Columns />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component?.className).toBe('ams-columns')
   })
 
   columnsCounts.forEach((count) => {
@@ -88,12 +89,11 @@ describe('Columns', () => {
     expect(component).toHaveClass('ams-columns--count-1 ams-columns--count-2-medium ams-columns--count-3-wide')
   })
 
-  it('passes additional props', () => {
-    const { container } = render(<Columns data-test="data-test" id="id" />)
+  it('renders no count class by default', () => {
+    const { container } = render(<Columns />)
 
     const component = container.querySelector(':only-child')
 
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(component?.className).toBe('ams-columns')
   })
 })

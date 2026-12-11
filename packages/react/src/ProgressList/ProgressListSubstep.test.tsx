@@ -27,60 +27,12 @@ describe('ProgressList.Substep', () => {
     expect(substep).toHaveClass('ams-progress-list-substeps__step')
   })
 
-  it('renders the marker', () => {
-    const { container } = render(<ProgressList.Substep>Content</ProgressList.Substep>)
-
-    const marker = container.querySelector('.ams-progress-list-substeps__marker')
-
-    expect(marker).toBeInTheDocument()
-  })
-
-  it('renders the connector', () => {
-    const { container } = render(<ProgressList.Substep>Content</ProgressList.Substep>)
-
-    const connector = container.querySelector('.ams-progress-list-substeps__connector')
-
-    expect(connector).toBeInTheDocument()
-  })
-
   it('renders an extra class name', () => {
     render(<ProgressList.Substep className="extra">Content</ProgressList.Substep>)
 
     const substep = screen.getByRole('listitem')
 
     expect(substep).toHaveClass('ams-progress-list-substeps__step extra')
-  })
-
-  it('renders the class name for status ‘current’', () => {
-    render(<ProgressList.Substep status="current">Content</ProgressList.Substep>)
-
-    const substep = screen.getByRole('listitem')
-
-    expect(substep).toHaveClass('ams-progress-list-substeps__step--current')
-  })
-
-  it('renders the class name for status ‘completed’', () => {
-    render(<ProgressList.Substep status="completed">Content</ProgressList.Substep>)
-
-    const substep = screen.getByRole('listitem')
-
-    expect(substep).toHaveClass('ams-progress-list-substeps__step--completed')
-  })
-
-  it('sets aria-current for status ‘current’', () => {
-    render(<ProgressList.Substep status="current">Content</ProgressList.Substep>)
-
-    const substep = screen.getByRole('listitem')
-
-    expect(substep).toHaveAttribute('aria-current', 'step')
-  })
-
-  it('does not set aria-current for status ‘completed’', () => {
-    render(<ProgressList.Substep status="completed">Content</ProgressList.Substep>)
-
-    const substep = screen.getByRole('listitem')
-
-    expect(substep).not.toHaveAttribute('aria-current')
   })
 
   it('forwards the ref', () => {
@@ -101,5 +53,53 @@ describe('ProgressList.Substep', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for status ‘current’', () => {
+    render(<ProgressList.Substep status="current">Content</ProgressList.Substep>)
+
+    const substep = screen.getByRole('listitem')
+
+    expect(substep).toHaveClass('ams-progress-list-substeps__step--current')
+  })
+
+  it('renders the class name for status ‘completed’', () => {
+    render(<ProgressList.Substep status="completed">Content</ProgressList.Substep>)
+
+    const substep = screen.getByRole('listitem')
+
+    expect(substep).toHaveClass('ams-progress-list-substeps__step--completed')
+  })
+
+  it('renders the marker', () => {
+    const { container } = render(<ProgressList.Substep>Content</ProgressList.Substep>)
+
+    const marker = container.querySelector('.ams-progress-list-substeps__marker')
+
+    expect(marker).toBeInTheDocument()
+  })
+
+  it('renders the connector', () => {
+    const { container } = render(<ProgressList.Substep>Content</ProgressList.Substep>)
+
+    const connector = container.querySelector('.ams-progress-list-substeps__connector')
+
+    expect(connector).toBeInTheDocument()
+  })
+
+  it('sets aria-current for status ‘current’', () => {
+    render(<ProgressList.Substep status="current">Content</ProgressList.Substep>)
+
+    const substep = screen.getByRole('listitem')
+
+    expect(substep).toHaveAttribute('aria-current', 'step')
+  })
+
+  it('does not set aria-current for status ‘completed’', () => {
+    render(<ProgressList.Substep status="completed">Content</ProgressList.Substep>)
+
+    const substep = screen.getByRole('listitem')
+
+    expect(substep).not.toHaveAttribute('aria-current')
   })
 })

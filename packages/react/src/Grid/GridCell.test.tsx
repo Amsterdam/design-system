@@ -39,13 +39,36 @@ describe('Grid.Cell', () => {
     expect(component).toHaveClass('ams-grid__cell extra')
   })
 
-  gridCellAppearances.forEach((appearance: GridCellAppearance) => {
-    it(`renders the class name for appearance ‘${appearance}’`, () => {
-      const { container } = render(<Grid.Cell appearance={appearance} />)
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
 
-      const component = container.querySelector(':only-child')
+    const { container } = render(<Grid.Cell ref={ref} />)
 
-      expect(component).toHaveClass(`ams-grid__cell--${appearance}`)
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Grid.Cell aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  gridCellTags.forEach((tag) => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
+      const cell = <Grid.Cell aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />
+
+      // A list item only takes its role inside a list.
+      const { container } = render(tag === 'li' ? <ul>{cell}</ul> : cell)
+
+      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
+
+      expect(component).toBeInTheDocument()
     })
   })
 
@@ -57,6 +80,40 @@ describe('Grid.Cell', () => {
 
     expect(elementWithSpanClass).not.toBeInTheDocument()
     expect(elementWithStartClass).not.toBeInTheDocument()
+  })
+
+  it('renders no rowSpan class name by default', () => {
+    const { container } = render(<Grid.Cell />)
+
+    const elementWithRowSpanClass = container.querySelector('[class*="ams-grid__cell--row-span"]')
+
+    expect(elementWithRowSpanClass).not.toBeInTheDocument()
+  })
+
+  it('renders no rowStart class name by default', () => {
+    const { container } = render(<Grid.Cell />)
+
+    const elementWithRowStartClass = container.querySelector('[class*="ams-grid__cell--row-start"]')
+
+    expect(elementWithRowStartClass).not.toBeInTheDocument()
+  })
+
+  it('renders the class name for span ‘all’', () => {
+    const { container } = render(<Grid.Cell span="all" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-grid__cell--span-all')
+  })
+
+  gridCellAppearances.forEach((appearance: GridCellAppearance) => {
+    it(`renders the class name for appearance ‘${appearance}’`, () => {
+      const { container } = render(<Grid.Cell appearance={appearance} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-grid__cell--${appearance}`)
+    })
   })
 
   it('renders the class names for a number start and span', () => {
@@ -115,14 +172,6 @@ describe('Grid.Cell', () => {
     )
   })
 
-  it('renders no rowSpan class name by default', () => {
-    const { container } = render(<Grid.Cell />)
-
-    const elementWithRowSpanClass = container.querySelector('[class*="ams-grid__cell--row-span"]')
-
-    expect(elementWithRowSpanClass).not.toBeInTheDocument()
-  })
-
   it('renders the class name for a number rowSpan', () => {
     const { container } = render(<Grid.Cell rowSpan={2} />)
 
@@ -141,14 +190,6 @@ describe('Grid.Cell', () => {
     )
   })
 
-  it('renders no rowStart class name by default', () => {
-    const { container } = render(<Grid.Cell />)
-
-    const elementWithRowStartClass = container.querySelector('[class*="ams-grid__cell--row-start"]')
-
-    expect(elementWithRowStartClass).not.toBeInTheDocument()
-  })
-
   it('renders the class name for a number rowStart', () => {
     const { container } = render(<Grid.Cell rowStart={2} />)
 
@@ -165,46 +206,5 @@ describe('Grid.Cell', () => {
     expect(component).toHaveClass(
       'ams-grid__cell--row-start-1 ams-grid__cell--row-start-3-medium ams-grid__cell--row-start-4-wide',
     )
-  })
-
-  it('renders the class name for span ‘all’', () => {
-    const { container } = render(<Grid.Cell span="all" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-grid__cell--span-all')
-  })
-
-  gridCellTags.forEach((tag) => {
-    it(`renders a ${tag} element for as ‘${tag}’`, () => {
-      const cell = <Grid.Cell aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />
-
-      // A list item only takes its role inside a list.
-      const { container } = render(tag === 'li' ? <ul>{cell}</ul> : cell)
-
-      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
-
-      expect(component).toBeInTheDocument()
-    })
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(<Grid.Cell ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Grid.Cell aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

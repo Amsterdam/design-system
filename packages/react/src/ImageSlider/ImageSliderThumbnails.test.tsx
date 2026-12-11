@@ -29,20 +29,31 @@ describe('ImageSliderThumbnails', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders thumbnails', () => {
-    const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
-
-    const thumbs = container.querySelectorAll('.ams-image-slider__thumbnail')
-
-    expect(thumbs).toHaveLength(thumbnails.length)
-  })
-
   it('renders the design system class name', () => {
     const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
 
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass('ams-image-slider__thumbnails')
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(
+      <ImageSliderThumbnails aria-hidden="false" data-test="data-test" id="id" {...defaultProps} />,
+    )
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders thumbnails', () => {
+    const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
+
+    const thumbs = container.querySelectorAll('.ams-image-slider__thumbnail')
+
+    expect(thumbs).toHaveLength(thumbnails.length)
   })
 
   it('calls scrollToSlide on ArrowRight', async () => {
@@ -133,16 +144,5 @@ describe('ImageSliderThumbnails', () => {
     await user.click(secondThumbnail)
 
     expect(scrollToSlide).toHaveBeenCalledWith(1)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(
-      <ImageSliderThumbnails aria-hidden="false" data-test="data-test" id="id" {...defaultProps} />,
-    )
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

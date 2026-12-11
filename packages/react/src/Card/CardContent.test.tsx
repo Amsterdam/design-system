@@ -35,12 +35,6 @@ describe('Card.Content', () => {
     expect(component).toHaveClass('ams-card__content extra')
   })
 
-  it('renders its children', () => {
-    const { getByText } = render(<CardContent>content</CardContent>)
-
-    expect(getByText('content')).toBeInTheDocument()
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
@@ -59,5 +53,11 @@ describe('Card.Content', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders its children', () => {
+    const { getByText } = render(<CardContent>content</CardContent>)
+
+    expect(getByText('content')).toBeInTheDocument()
   })
 })
