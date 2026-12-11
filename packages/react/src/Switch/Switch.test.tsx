@@ -105,16 +105,14 @@ describe('Switch', () => {
     const MockImpl = () => {
       return (
         <>
-          <label data-testid="switch-label" htmlFor="switch-label">
-            Label
-          </label>
+          <label htmlFor="switch-label">Label</label>
           <Switch id="switch-label" onChange={handleChange} />
         </>
       )
     }
 
     render(<MockImpl />)
-    const label = screen.getByTestId('switch-label')
+    const label = screen.getByText('Label')
 
     label.click()
 
