@@ -167,36 +167,34 @@ describe('ModalDialog', () => {
     })
   })
 
-  describe('static methods', () => {
-    it('opens the dialog matching the selector', () => {
-      render(<ModalDialog id="modal-dialog-id" />)
+  it('opens the dialog matching the selector', () => {
+    render(<ModalDialog id="modal-dialog-id" />)
 
-      ModalDialog.open('#modal-dialog-id')
+    ModalDialog.open('#modal-dialog-id')
 
-      expect(showModalMock).toHaveBeenCalledOnce()
-    })
+    expect(showModalMock).toHaveBeenCalledOnce()
+  })
 
-    it('does not throw when the selector matches nothing', () => {
-      expect(() => ModalDialog.open('#does-not-exist')).not.toThrow()
-    })
+  it('does not throw when the selector matches nothing', () => {
+    expect(() => ModalDialog.open('#does-not-exist')).not.toThrow()
+  })
 
-    it('closes the dialog containing the button', async () => {
-      render(
-        <ModalDialog open>
-          <button onClick={ModalDialog.close}>Stoppen</button>
-        </ModalDialog>,
-      )
+  it('closes the dialog containing the button', async () => {
+    render(
+      <ModalDialog open>
+        <button onClick={ModalDialog.close}>Stoppen</button>
+      </ModalDialog>,
+    )
 
-      screen.getByRole('button', { name: 'Stoppen' }).click()
+    screen.getByRole('button', { name: 'Stoppen' }).click()
 
-      expect(closeMock).toHaveBeenCalledOnce()
-    })
+    expect(closeMock).toHaveBeenCalledOnce()
+  })
 
-    it('does not throw outside a dialog', () => {
-      render(<button onClick={ModalDialog.close}>Stoppen</button>)
+  it('does not throw outside a dialog', () => {
+    render(<button onClick={ModalDialog.close}>Stoppen</button>)
 
-      expect(() => screen.getByRole('button', { name: 'Stoppen' }).click()).not.toThrow()
-      expect(closeMock).not.toHaveBeenCalled()
-    })
+    expect(() => screen.getByRole('button', { name: 'Stoppen' }).click()).not.toThrow()
+    expect(closeMock).not.toHaveBeenCalled()
   })
 })
