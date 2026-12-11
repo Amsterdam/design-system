@@ -42,6 +42,7 @@
     "@storybook/addon-mcp": "10.6.9",
     "@storybook/mdx2-csf": "1.1.0",
     "@storybook/react-vite": "10.6.5",
+    "@types/leaflet": "1.9.23",
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "6.3.1",
