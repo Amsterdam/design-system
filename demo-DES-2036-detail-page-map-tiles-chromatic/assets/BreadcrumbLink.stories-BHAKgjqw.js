@@ -1,6 +1,0 @@
-import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{N as n}from"./iframe-Ww1ScJJ0.js";import{n as r,t as i}from"./Breadcrumb-BzSy6kHV.js";import{f as a,m as o,r as s,u as c}from"./argTypes-wd7-Lkhj.js";var l=t({Link:()=>f,__namedExportsOrder:()=>p,default:()=>d}),u,d,f,p;function m(){return(m=e((()=>{r(),a(),u=n(),d={title:`Components/Navigation/Breadcrumb`,component:i.Link,argTypes:{children:s(`The link text.`),href:c,linkComponent:o},decorators:[e=>(0,u.jsx)(i,{children:(0,u.jsx)(e,{})})],tags:[`!manifest`]},f={args:{children:`Home`,href:`#`}},p=[`Link`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
-  args: {
-    children: 'Home',
-    href: '#'
-  }
-}`,...f.parameters?.docs?.source}}}})))()}export{f as n,m as r,l as t};
