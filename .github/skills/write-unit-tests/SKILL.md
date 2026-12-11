@@ -12,8 +12,9 @@ Our guide is [documentation/unit-tests.md](../../../documentation/unit-tests.md)
 Read it in full, then follow [How to set up the tests of a new component](../../../documentation/unit-tests.md#how-to-set-up-the-tests-of-a-new-component).
 This file adds only what an agent gets wrong.
 
-- Start from `pnpm run plop` and its five baseline tests.
-  Never write the test file by hand, and never delete one of the five.
+- For a new component, start from `pnpm run plop` and its five baseline tests.
+  For a subcomponent or an existing component without a test file, copy the five baseline tests from `plop-templates/react.test.tsx.hbs`, and do not rerun the generator.
+  Never delete one of the five.
 - Read the source before you write any test.
   Decide which characteristics apply from the source, not from the props table in Storybook or from the tests of another component.
 - Write the characteristics in the order of the guide, even when the source declares the props in another order.

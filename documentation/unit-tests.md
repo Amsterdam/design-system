@@ -109,9 +109,10 @@ The 100% coverage rule catches an untested branch, but not an untested prop, so 
 
 ## How to set up the tests of a new component
 
-1. Run `pnpm run plop`.
+1. For a new component, run `pnpm run plop`.
    It writes the test file with the five baseline tests.
-   Give the subcomponents their own test file, each with the five baseline tests.
+   For a subcomponent, or for an existing component without a test file, copy the five baseline tests from `plop-templates/react.test.tsx.hbs` into a new file.
+   Do not rerun the generator: it also writes the tokens, the CSS, the stories and the exports.
 2. Go through the list in [What to look for in the source](#what-to-look-for-in-the-source) and write down the characteristics that apply.
 3. Write the tests after the baseline, one characteristic at a time, in the order of the list.
    Start each characteristic with the default, then the options in the order the source declares them, then the edge cases.
