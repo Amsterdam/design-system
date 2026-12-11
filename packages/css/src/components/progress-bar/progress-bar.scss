@@ -7,6 +7,8 @@
 // they do not know. Each part therefore gets a rule of its own. In Firefox, the element itself
 // is the track.
 
+@use "../../common/print-exact" as *;
+
 .ams-progress-bar__progress {
   appearance: none;
   background-color: var(--ams-progress-bar-background-color);
@@ -34,9 +36,7 @@
     background-color: var(--ams-progress-bar-fill-background-color);
   }
 
-  @media print {
-    -webkit-print-color-adjust: exact;
-  }
+  @include print-exact;
 }
 
 .ams-progress-bar--contrast .ams-progress-bar__progress {
