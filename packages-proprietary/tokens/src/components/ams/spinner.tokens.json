@@ -2,7 +2,10 @@
   "ams": {
     "spinner": {
       "animation": {
-        "$value": "ams-spinner-rotate 0.8s linear infinite"
+        "$value": "ams-spinner-rotate 0.8s linear infinite",
+        "$extensions": {
+          "nl.amsterdam.type": "animation"
+        }
       },
       "block-size": {
         "$value": {
@@ -59,7 +62,10 @@
       },
       "reduced-motion": {
         "animation": {
-          "$value": "ams-spinner-rotate 2.4s linear infinite"
+          "$value": "ams-spinner-rotate 2.4s linear infinite",
+          "$extensions": {
+            "nl.amsterdam.type": "animation"
+          }
         }
       }
     }
