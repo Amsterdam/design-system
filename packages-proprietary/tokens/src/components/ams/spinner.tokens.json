@@ -1,0 +1,67 @@
+{
+  "ams": {
+    "spinner": {
+      "animation": {
+        "$value": "ams-spinner-rotate 0.8s linear infinite"
+      },
+      "block-size": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "The size of the Spinner ring."
+      },
+      "border-color": {
+        "$value": "{ams.color.progress.current}",
+        "$extensions": {
+          "nl.amsterdam.type": "color"
+        }
+      },
+      "border-width": {
+        "$value": "{ams.border.width.m}",
+        "$extensions": {
+          "nl.amsterdam.type": "borderWidth"
+        }
+      },
+      "font-size": {
+        "$value": "{ams.typography.body-text.font-size}",
+        "$description": "Sets, with the line height, the height of the space a Spinner reserves. It matches the size of body text.",
+        "$extensions": {
+          "nl.amsterdam.type": "fontSize"
+        }
+      },
+      "line-height": {
+        "$value": "{ams.typography.body-text.line-height}",
+        "$description": "The height of the space a Spinner reserves. It matches the line height of body text.",
+        "$extensions": {
+          "nl.amsterdam.subtype": "lineHeight",
+          "nl.amsterdam.type": "number"
+        }
+      },
+      "contrast": {
+        "border-color": {
+          "$value": "{ams.color.text.default}",
+          "$extensions": {
+            "nl.amsterdam.hint": "Uses a text colour: we consider icons and spinners special kinds of text for now.",
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
+      "inverse": {
+        "border-color": {
+          "$value": "{ams.color.text.inverse}",
+          "$extensions": {
+            "nl.amsterdam.hint": "Uses a text colour: we consider icons and spinners special kinds of text for now.",
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
+      "reduced-motion": {
+        "animation": {
+          "$value": "ams-spinner-rotate 2.4s linear infinite"
+        }
+      }
+    }
+  }
+}
