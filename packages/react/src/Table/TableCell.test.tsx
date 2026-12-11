@@ -108,7 +108,7 @@ describe('Table.Cell', () => {
     expect(centerCell).toHaveClass('ams-table__cell--align-center')
   })
 
-  it('renders a vertical alignment modifier class when alignVertical is set', () => {
+  it('renders the class name for alignVertical', () => {
     render(
       <Table>
         <TableBody>
