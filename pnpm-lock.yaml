@@ -445,9 +445,6 @@ importers:
 
   storybook:
     dependencies:
-      '@types/geojson':
-        specifier: 7946.0.16
-        version: 7946.0.16
       clsx:
         specifier: 2.1.1
         version: 2.1.1
@@ -497,6 +494,9 @@ importers:
       '@storybook/react-vite':
         specifier: 10.6.5
         version: 10.6.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.70.0)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.2)(react@18.3.1))(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.108.2)(yaml@2.9.1))
+      '@types/geojson':
+        specifier: 7946.0.16
+        version: 7946.0.16
       '@types/leaflet':
         specifier: 1.9.23
         version: 1.9.23
