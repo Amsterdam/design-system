@@ -92,7 +92,8 @@ The icon can also appear before the label.
 
 A Button can consist of just an icon, but only one of our [functional icons](/docs/brand-assets-icons--docs#functional-icons).
 You must still provide a label for screen reader users.
-If the icon-only Button must align with surrounding text, use an [Icon Button](/docs/components-buttons-icon-button--docs) instead.
+An icon-only Button is as tall as an input element or a Button with text, so it lines up well.
+If it must align with a line of text instead, use an [Icon Button](/docs/components-buttons-icon-button--docs), which is only as tall as that line.
 
 <Canvas of={ButtonStories.WithIconOnly} />
 
@@ -114,6 +115,9 @@ This lets a screen present one clear focal action without ranking every other Bu
 
 A label is set at the same size and weight as body text, with a tighter line height of 1.4 against the 1.6 of running text.
 Nothing about the type marks a Button as important; its colour and its filled shape do that.
+
+A Button shares its line height, padding, and border width with the form inputs.
+That makes the two equally tall, so a Button lines up with an input next to it.
 
 All three variants carry a border of the same width, and the corners are square.
 A tertiary Button keeps that border transparent until the pointer is over it, and a secondary Button thickens its outline with an inset shadow rather than a wider border.
