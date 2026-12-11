@@ -92,12 +92,19 @@ If the same kind of test turns up in several components, add it to this list.
 Read the source of the component and of its subcomponents, and go through the list above from top to bottom.
 These signs tell you that a characteristic applies:
 
+- **Polymorphic element:** an `as` or `level` prop typed as a union of tags or levels, such as `RowTag` or `HeadingLevel`.
+- **Heading level:** a `headingLevel` prop.
 - **Variants and state:** a prop typed as a union of strings or as an `as const` array, or a boolean that adds a modifier class name through `clsx`.
+- **Text and other content:** a prop typed as `ReactNode` or `string` that the component renders.
 - **Default values:** a destructured prop with a default, such as `closeButtonAccessibleName = 'Sluiten'`.
 - **Ids and ARIA:** `useId`, `aria-…` attributes or a `role` that the component sets itself.
 - **Visually hidden text:** the class name `ams-visually-hidden` in the source.
+- **Custom link component:** a `linkComponent` prop.
 - **Controlled and uncontrolled:** a `value` or `open` prop next to a `defaultValue` or `defaultOpen` prop.
+- **Event callbacks:** a prop whose name starts with `on`.
+- **Icons:** a prop typed as `IconProps['svg']`.
 - **Subcomponents and static methods:** `Object.assign` at the end of the file, with components or with functions.
+- **Language and direction:** a `locale`, `lang` or `dir` prop.
 - **Context:** `createContext` or `useContext`.
 - **Keyboard and focus:** `onKeyDown`, or a call to `.focus()`.
 - **Viewport:** `useViewportHasMinWidth` or `matchMedia`.
@@ -116,7 +123,7 @@ The 100% coverage rule catches an untested branch, but not an untested prop, so 
    It writes the test file with the five baseline tests.
    For a subcomponent, or for an existing component without a test file, copy the five baseline tests from `plop-templates/react.test.tsx.hbs` into a new file.
    Do not rerun the generator: it also writes the tokens, the CSS, the stories and the exports.
-2. Go through the list in [What to look for in the source](#what-to-look-for-in-the-source) and write down the characteristics that apply.
+2. Go through [Tests per characteristic](#tests-per-characteristic) from top to bottom and write down the characteristics that apply, using [What to look for in the source](#what-to-look-for-in-the-source) where it gives a signal.
 3. Write the tests after the baseline, one characteristic at a time, in the order of the list.
    Start each characteristic with the default, then the options in the order the source declares them, then the edge cases.
 4. Title each test with the canonical title of its characteristic where there is one.
