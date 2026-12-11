@@ -71,7 +71,7 @@ The titles are patterns: replace the parts in angle brackets.
 - **Language and direction:** the component handles `locale`, `lang` or `dir`.
   Test the default and a custom value: `sets dir ‘auto’ by default`, `sets a custom dir`, `formats <content> for the locale`.
 - **Context:** a root prop reaches its subcomponents through React context.
-  Test it in the root’s file: `uses <prop> from <Parent>`.
+  Test it in the root’s file: `passes <prop> to its subcomponents`.
 - **Keyboard and focus:** the component handles keys or moves focus itself.
   Test each key: `moves focus between <parts> with the arrow keys`, `moves focus to <target> with <Key>`.
 - **Viewport:** the component reacts to the window width.
@@ -174,7 +174,7 @@ Then run the tests, and read the changed file from top to bottom to check that t
 
 ## How to title a test
 
-Vitest prints a test as its `describe` path followed by its `it` title, so together they read as one sentence: “Checkbox › invalid › is invalid when invalid”.
+Vitest prints a test as its `describe` path followed by its `it` title, so together they read as one sentence: “Checkbox › is invalid when invalid”.
 
 ### `describe` titles
 
