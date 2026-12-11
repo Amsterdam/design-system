@@ -157,6 +157,38 @@ describe('Pagination', () => {
     expect(otherPageLink).toBeInTheDocument()
   })
 
+  it('renders a default previousLabel', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    expect(screen.getByRole('link', { name: 'Vorige pagina' })).toHaveTextContent('vorige')
+  })
+
+  it('renders a default nextLabel', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    expect(screen.getByRole('link', { name: 'Volgende pagina' })).toHaveTextContent('volgende')
+  })
+
+  it('sets aria-current on page 1 by default', () => {
+    render(<Pagination linkTemplate={linkTemplate} totalPages={10} />)
+
+    expect(screen.getByRole('link', { name: 'Pagina 1' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('renders seven items by default', () => {
+    render(<Pagination linkTemplate={linkTemplate} totalPages={20} />)
+
+    expect(screen.getAllByRole('listitem', { hidden: true })).toHaveLength(7)
+  })
+
+  it('sets aria-current on the current page', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
+
+    expect(currentPageLink).toHaveAttribute('aria-current', 'page')
+  })
+
   it('generates a unique id for the accessible name by default', () => {
     render(
       <>
@@ -170,14 +202,6 @@ describe('Pagination', () => {
     expect(first).toHaveAttribute('aria-labelledby')
     expect(second).toHaveAttribute('aria-labelledby')
     expect(first.getAttribute('aria-labelledby')).not.toBe(second.getAttribute('aria-labelledby'))
-  })
-
-  it('sets aria-current on the current page', () => {
-    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
-
-    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
-
-    expect(currentPageLink).toHaveAttribute('aria-current', 'page')
   })
 
   it('labels the navigation with a custom accessibleName', () => {
@@ -214,6 +238,37 @@ describe('Pagination', () => {
 
     expect(currentPageLink).toBeInTheDocument()
     expect(otherPageLink).toBeInTheDocument()
+  })
+
+  it('renders Paginering as visually hidden text', () => {
+    render(<Pagination linkTemplate={linkTemplate} totalPages={10} />)
+
+    expect(screen.getByText('Paginering')).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders accessibleName as visually hidden text', () => {
+    render(<Pagination accessibleName="Pagination" linkTemplate={linkTemplate} totalPages={10} />)
+
+    expect(screen.getByText('Pagination')).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders Vorige pagina as visually hidden text', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    expect(screen.getByText('Vorige pagina')).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders Volgende pagina as visually hidden text', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    expect(screen.getByText('Volgende pagina')).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders the page link names as visually hidden text', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    expect(screen.getByText('Pagina')).toHaveClass('ams-visually-hidden')
+    expect(screen.getAllByText('Ga naar pagina')[0]).toHaveClass('ams-visually-hidden')
   })
 
   it('renders a custom link component', () => {

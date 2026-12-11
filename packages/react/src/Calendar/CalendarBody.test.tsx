@@ -3,6 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
+import type { AnchorHTMLAttributes } from 'react'
+
 import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -14,6 +16,35 @@ const june2026 = new Date(2026, 5, 1)
 describe('CalendarBody', () => {
   afterEach(() => {
     vi.useRealTimers()
+  })
+
+  it('renders the design system class name', () => {
+    const { container } = render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={june2026} />)
+
+    expect(container.querySelector(':only-child')).toHaveClass('ams-calendar__body')
+  })
+
+  it('sets aria-hidden on the weekday names', () => {
+    render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={june2026} />)
+
+    expect(screen.getByText('ma')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('renders a custom link component', () => {
+    const CustomLink = (linkProps: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...linkProps} data-custom />
+
+    render(
+      <CalendarBody
+        linkComponent={CustomLink}
+        linkTemplate={(date) => `/day/${date.getDate()}`}
+        locale="nl-NL"
+        month={june2026}
+      />,
+    )
+
+    screen.getAllByRole('link').forEach((link) => {
+      expect(link).toHaveAttribute('data-custom')
+    })
   })
 
   it('renders a link for each day in the month', () => {
@@ -48,6 +79,26 @@ describe('CalendarBody', () => {
     )
 
     expect(screen.queryByRole('link', { current: 'date' })).not.toBeInTheDocument()
+  })
+
+  it('renders seven weekday names starting on Monday', () => {
+    const { container } = render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={june2026} />)
+
+    const weekdays = Array.from(container.querySelectorAll('.ams-calendar__weekday'))
+
+    expect(weekdays.map((weekday) => weekday.textContent)).toEqual(['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'])
+  })
+
+  it('renders the design system class name on the weekday names', () => {
+    render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={june2026} />)
+
+    expect(screen.getByText('ma')).toHaveClass('ams-calendar__weekday')
+  })
+
+  it('leaves the days before the first of the month empty', () => {
+    const { container } = render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={may2026} />)
+
+    expect(container.querySelectorAll('.ams-calendar__body > span:not([class])')).toHaveLength(4)
   })
 
   it('uses narrow weekday names for Arabic', () => {

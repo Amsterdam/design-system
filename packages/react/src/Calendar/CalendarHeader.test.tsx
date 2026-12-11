@@ -13,6 +13,36 @@ const june2026 = new Date(2026, 5, 1)
 const noop = () => {}
 
 describe('CalendarHeader', () => {
+  it('renders the design system class name', () => {
+    const { container } = render(
+      <CalendarHeader
+        goToNextMonth={noop}
+        goToNextYear={noop}
+        goToPreviousMonth={noop}
+        goToPreviousYear={noop}
+        locale="nl-NL"
+        month={june2026}
+      />,
+    )
+
+    expect(container.querySelector(':only-child')).toHaveClass('ams-calendar__header')
+  })
+
+  it('renders the design system class name on the caption', () => {
+    render(
+      <CalendarHeader
+        goToNextMonth={noop}
+        goToNextYear={noop}
+        goToPreviousMonth={noop}
+        goToPreviousYear={noop}
+        locale="nl-NL"
+        month={june2026}
+      />,
+    )
+
+    expect(screen.getByText('juni 2026')).toHaveClass('ams-calendar__caption')
+  })
+
   it('renders the month and year in the locale', () => {
     render(
       <CalendarHeader
@@ -54,6 +84,26 @@ describe('CalendarHeader', () => {
     expect(goToPreviousMonth).toHaveBeenCalledOnce()
     expect(goToNextMonth).toHaveBeenCalledOnce()
     expect(goToNextYear).toHaveBeenCalledOnce()
+  })
+
+  it('renders default navigation button labels', () => {
+    render(
+      <CalendarHeader
+        goToNextMonth={noop}
+        goToNextYear={noop}
+        goToPreviousMonth={noop}
+        goToPreviousYear={noop}
+        locale="nl-NL"
+        month={june2026}
+      />,
+    )
+
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'Vorig jaar',
+      'Vorige maand',
+      'Volgende maand',
+      'Volgend jaar',
+    ])
   })
 
   it('renders custom navigation button labels', () => {
