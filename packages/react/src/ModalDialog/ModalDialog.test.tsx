@@ -4,6 +4,7 @@
  */
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -154,13 +155,15 @@ describe('ModalDialog', () => {
   })
 
   it('closes the dialog containing the button', async () => {
+    const user = userEvent.setup()
+
     render(
       <ModalDialog open>
         <button onClick={ModalDialog.close}>Stoppen</button>
       </ModalDialog>,
     )
 
-    screen.getByRole('button', { name: 'Stoppen' }).click()
+    await user.click(screen.getByRole('button', { name: 'Stoppen' }))
 
     expect(closeMock).toHaveBeenCalledOnce()
   })

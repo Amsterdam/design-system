@@ -5,6 +5,7 @@
 
 import { StarIcon } from '@amsterdam/design-system-react-icons'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -159,54 +160,62 @@ describe('Checkbox', () => {
     })
   })
 
-  it('calls onChange when clicked', () => {
+  it('calls onChange when clicked', async () => {
+    const user = userEvent.setup()
+
     const handleChange = vi.fn()
 
     render(<Checkbox onChange={handleChange} />)
 
     const input = screen.getByRole('checkbox')
 
-    input?.click()
+    await user.click(input)
 
     expect(handleChange).toHaveBeenCalled()
   })
 
-  it('does not call onChange when disabled', () => {
+  it('does not call onChange when disabled', async () => {
+    const user = userEvent.setup()
+
     const handleChange = vi.fn()
 
     render(<Checkbox disabled onChange={handleChange} />)
 
     const input = screen.getByRole('checkbox')
 
-    input?.click()
+    await user.click(input)
 
     expect(handleChange).not.toHaveBeenCalled()
   })
 
-  it('calls onChange when its label is clicked', () => {
+  it('calls onChange when its label is clicked', async () => {
+    const user = userEvent.setup()
+
     const handleChange = vi.fn()
 
-    const { container } = render(<Checkbox onChange={handleChange} />)
+    render(<Checkbox onChange={handleChange}>Label</Checkbox>)
 
-    const label = container.querySelector('label')
-
-    label?.click()
+    await user.click(screen.getByText('Label'))
 
     expect(handleChange).toHaveBeenCalled()
   })
 
-  it('uses a custom id', () => {
+  it('uses a custom id', async () => {
+    const user = userEvent.setup()
+
     const handleChange = vi.fn()
 
-    const { container } = render(<Checkbox id="test-id" onChange={handleChange} />)
+    render(
+      <Checkbox id="test-id" onChange={handleChange}>
+        Label
+      </Checkbox>,
+    )
 
     const input = screen.getByRole('checkbox')
 
     expect(input).toHaveAttribute('id', 'test-id')
 
-    const label = container.querySelector('label')
-
-    label?.click()
+    await user.click(screen.getByText('Label'))
 
     expect(handleChange).toHaveBeenCalled()
   })

@@ -4,6 +4,7 @@
  */
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 import { CalendarHeader } from './CalendarHeader'
@@ -99,7 +100,9 @@ describe('CalendarHeader', () => {
     expect(screen.getByText('juni 2026')).toBeInTheDocument()
   })
 
-  it('calls the matching callback for each navigation button', () => {
+  it('calls the matching callback for each navigation button', async () => {
+    const user = userEvent.setup()
+
     const goToNextMonth = vi.fn()
     const goToNextYear = vi.fn()
     const goToPreviousMonth = vi.fn()
@@ -116,10 +119,10 @@ describe('CalendarHeader', () => {
       />,
     )
 
-    screen.getByRole('button', { name: 'Vorig jaar' }).click()
-    screen.getByRole('button', { name: 'Vorige maand' }).click()
-    screen.getByRole('button', { name: 'Volgende maand' }).click()
-    screen.getByRole('button', { name: 'Volgend jaar' }).click()
+    await user.click(screen.getByRole('button', { name: 'Vorig jaar' }))
+    await user.click(screen.getByRole('button', { name: 'Vorige maand' }))
+    await user.click(screen.getByRole('button', { name: 'Volgende maand' }))
+    await user.click(screen.getByRole('button', { name: 'Volgend jaar' }))
 
     expect(goToPreviousYear).toHaveBeenCalledOnce()
     expect(goToPreviousMonth).toHaveBeenCalledOnce()

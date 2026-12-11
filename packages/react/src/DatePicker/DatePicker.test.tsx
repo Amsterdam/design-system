@@ -4,6 +4,7 @@
  */
 
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -127,21 +128,25 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button', { name: 'Next year' })).toBeInTheDocument()
   })
 
-  it('selects a date when clicked', () => {
+  it('selects a date when clicked', async () => {
+    const user = userEvent.setup()
+
     const onChange = vi.fn()
 
     render(<DatePicker defaultMonth={march2026} onChange={onChange} value={null} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'zaterdag 14 maart 2026' }))
+    await user.click(screen.getByRole('button', { name: 'zaterdag 14 maart 2026' }))
 
     expect(onChange).toHaveBeenCalledWith(new Date(2026, 2, 14))
   })
 
-  it('moves the tab stop to a clicked date', () => {
+  it('moves the tab stop to a clicked date', async () => {
+    const user = userEvent.setup()
+
     render(<DatePicker defaultMonth={march2026} onChange={noop} value={null} />)
 
     const day = screen.getByRole('button', { name: 'zaterdag 14 maart 2026' })
-    fireEvent.click(day)
+    await user.click(day)
 
     expect(day).toHaveFocus()
     expect(day).toHaveAttribute('tabindex', '0')
@@ -159,12 +164,14 @@ describe('DatePicker', () => {
     expect(selected[0]).toHaveTextContent('14')
   })
 
-  it('selects a range from two clicks in range mode', () => {
+  it('selects a range from two clicks in range mode', async () => {
+    const user = userEvent.setup()
+
     const onChange = vi.fn()
 
     render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={{ start: null, end: null }} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'dinsdag 10 maart 2026' }))
+    await user.click(screen.getByRole('button', { name: 'dinsdag 10 maart 2026' }))
 
     expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 10), end: null })
   })
@@ -198,24 +205,28 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button', { name: 'dinsdag 10 maart 2026, startdatum, einddatum' })).toBeInTheDocument()
   })
 
-  it('calls onChange with the range when the second date is clicked', () => {
+  it('calls onChange with the range when the second date is clicked', async () => {
+    const user = userEvent.setup()
+
     const onChange = vi.fn()
     const value: DateRange = { start: new Date(2026, 2, 10), end: null }
 
     render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'donderdag 12 maart 2026' }))
+    await user.click(screen.getByRole('button', { name: 'donderdag 12 maart 2026' }))
 
     expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 10), end: new Date(2026, 2, 12) })
   })
 
-  it('restarts the range when the second click is before the start', () => {
+  it('restarts the range when the second click is before the start', async () => {
+    const user = userEvent.setup()
+
     const onChange = vi.fn()
     const value: DateRange = { start: new Date(2026, 2, 10), end: null }
 
     render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'donderdag 5 maart 2026' }))
+    await user.click(screen.getByRole('button', { name: 'donderdag 5 maart 2026' }))
 
     expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 5), end: null })
   })
@@ -285,7 +296,9 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button', { name: /14 March 2026/ })).toBeInTheDocument()
   })
 
-  it('does not select a disabled date', () => {
+  it('does not select a disabled date', async () => {
+    const user = userEvent.setup()
+
     const onChange = vi.fn()
 
     render(
@@ -301,32 +314,36 @@ describe('DatePicker', () => {
 
     expect(day).toHaveAttribute('aria-disabled', 'true')
 
-    fireEvent.click(day)
+    await user.click(day)
 
     expect(onChange).not.toHaveBeenCalled()
   })
 
-  it('does not select a date before minDate', () => {
+  it('does not select a date before minDate', async () => {
+    const user = userEvent.setup()
+
     const onChange = vi.fn()
 
     render(<DatePicker defaultMonth={march2026} minDate={new Date(2026, 2, 10)} onChange={onChange} value={null} />)
 
     const day = screen.getByRole('button', { name: 'maandag 9 maart 2026' })
 
-    fireEvent.click(day)
+    await user.click(day)
 
     expect(day).toHaveAttribute('aria-disabled', 'true')
     expect(onChange).not.toHaveBeenCalled()
   })
 
-  it('does not select a date after maxDate', () => {
+  it('does not select a date after maxDate', async () => {
+    const user = userEvent.setup()
+
     const onChange = vi.fn()
 
     render(<DatePicker defaultMonth={march2026} maxDate={new Date(2026, 2, 10)} onChange={onChange} value={null} />)
 
     const day = screen.getByRole('button', { name: 'woensdag 11 maart 2026' })
 
-    fireEvent.click(day)
+    await user.click(day)
 
     expect(day).toHaveAttribute('aria-disabled', 'true')
     expect(onChange).not.toHaveBeenCalled()
@@ -503,13 +520,17 @@ describe('DatePicker', () => {
     expect(today).toHaveAttribute('aria-current', 'date')
   })
 
-  it('keeps the tab stop on a valid day after navigating by month', () => {
+  it('keeps the tab stop on a valid day after navigating by month', async () => {
+    const user = userEvent.setup()
+
     render(<DatePicker defaultMonth={march2026} onChange={noop} value={new Date(2026, 2, 31)} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Volgende maand' }))
+    const nextMonthButton = screen.getByRole('button', { name: 'Volgende maand' })
+
+    await user.click(nextMonthButton)
 
     expect(screen.getByText('april 2026')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'donderdag 30 april 2026' })).toHaveAttribute('tabindex', '0')
-    expect(document.body).toHaveFocus()
+    expect(nextMonthButton).toHaveFocus()
   })
 })

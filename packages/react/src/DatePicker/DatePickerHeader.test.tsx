@@ -3,7 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 import { DatePickerHeader } from './DatePickerHeader'
@@ -64,35 +65,41 @@ describe('DatePickerHeader', () => {
     expect(screen.getByRole('button', { name: 'Volgend jaar' })).toBeInTheDocument()
   })
 
-  it('calls the matching callback for each navigation button', () => {
+  it('calls the matching callback for each navigation button', async () => {
+    const user = userEvent.setup()
+
     const goToNextMonth = vi.fn()
     const goToPreviousYear = vi.fn()
 
     render(<DatePickerHeader {...defaultProps} goToNextMonth={goToNextMonth} goToPreviousYear={goToPreviousYear} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Volgende maand' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Vorig jaar' }))
+    await user.click(screen.getByRole('button', { name: 'Volgende maand' }))
+    await user.click(screen.getByRole('button', { name: 'Vorig jaar' }))
 
     expect(goToNextMonth).toHaveBeenCalledTimes(1)
     expect(goToPreviousYear).toHaveBeenCalledTimes(1)
   })
 
-  it('calls goToNextYear when the next year button is clicked', () => {
+  it('calls goToNextYear when the next year button is clicked', async () => {
+    const user = userEvent.setup()
+
     const goToNextYear = vi.fn()
 
     render(<DatePickerHeader {...defaultProps} goToNextYear={goToNextYear} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Volgend jaar' }))
+    await user.click(screen.getByRole('button', { name: 'Volgend jaar' }))
 
     expect(goToNextYear).toHaveBeenCalledTimes(1)
   })
 
-  it('calls goToPreviousMonth when the previous month button is clicked', () => {
+  it('calls goToPreviousMonth when the previous month button is clicked', async () => {
+    const user = userEvent.setup()
+
     const goToPreviousMonth = vi.fn()
 
     render(<DatePickerHeader {...defaultProps} goToPreviousMonth={goToPreviousMonth} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Vorige maand' }))
+    await user.click(screen.getByRole('button', { name: 'Vorige maand' }))
 
     expect(goToPreviousMonth).toHaveBeenCalledTimes(1)
   })

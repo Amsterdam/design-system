@@ -4,6 +4,7 @@
  */
 
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -144,12 +145,14 @@ describe('DatePickerBody', () => {
     expect(headers[6]).toHaveTextContent('zo')
   })
 
-  it('calls onSelectDate with the date when a day is clicked', () => {
+  it('calls onSelectDate with the date when a day is clicked', async () => {
+    const user = userEvent.setup()
+
     const onSelectDate = vi.fn()
 
     renderBody('nl-NL', { onSelectDate })
 
-    fireEvent.click(screen.getByRole('button', { name: 'dinsdag 10 maart 2026' }))
+    await user.click(screen.getByRole('button', { name: 'dinsdag 10 maart 2026' }))
 
     expect(onSelectDate).toHaveBeenCalledWith(new Date(2026, 2, 10))
   })
