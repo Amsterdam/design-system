@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { DescriptionList } from './DescriptionList'
 
-describe('DescriptionListSection', () => {
+describe('DescriptionList.Section', () => {
   let warn: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
@@ -29,7 +29,7 @@ describe('DescriptionListSection', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<DescriptionList.Section>Test</DescriptionList.Section>)
 
     const component = container.querySelector(':only-child')
@@ -45,7 +45,7 @@ describe('DescriptionListSection', () => {
     expect(component).toHaveClass('ams-description-list__section extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<DescriptionList.Section ref={ref}>Test</DescriptionList.Section>)
@@ -69,7 +69,7 @@ describe('DescriptionListSection', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('warns that Description List Section has been renamed', () => {
+  it('warns that Description List Section is deprecated', () => {
     render(<DescriptionList.Section>Test</DescriptionList.Section>)
 
     expect(warn).toHaveBeenCalledTimes(1)
@@ -77,7 +77,7 @@ describe('DescriptionListSection', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Use `DescriptionList.Item` instead.'))
   })
 
-  it('does not warn again on rerender', () => {
+  it('warns only once across rerenders', () => {
     const { rerender } = render(<DescriptionList.Section>Test</DescriptionList.Section>)
 
     warn.mockClear()

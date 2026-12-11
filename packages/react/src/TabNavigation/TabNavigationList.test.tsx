@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { TabNavigationList } from './TabNavigationList'
 
-describe('TabNavigationList', () => {
+describe('TabNavigation.List', () => {
   it('renders', () => {
     render(<TabNavigationList />)
 
@@ -19,7 +19,7 @@ describe('TabNavigationList', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabNavigationList />)
 
     const component = screen.getByRole('list')
@@ -41,7 +41,7 @@ describe('TabNavigationList', () => {
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
     render(<TabNavigationList ref={ref} />)

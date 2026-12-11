@@ -20,7 +20,7 @@ describe('setCurrentSlideIdToVisibleSlide', () => {
     expect(setCurrentSlideId).toHaveBeenCalledWith(1)
   })
 
-  it('does not call setCurrentSlideId if no element is intersecting', () => {
+  it('does not call setCurrentSlideId when no element is intersecting', () => {
     const setCurrentSlideId = vi.fn()
     const element1 = {} as HTMLElement
     const element2 = {} as HTMLElement
@@ -35,7 +35,7 @@ describe('setCurrentSlideIdToVisibleSlide', () => {
     expect(setCurrentSlideId).not.toHaveBeenCalled()
   })
 
-  it('returns undefined for empty children array', () => {
+  it('returns undefined for an empty children array', () => {
     const setCurrentSlideId = vi.fn()
     const ref = { current: { children: [] } } as unknown as RefObject<HTMLDivElement>
     const observations = [{ isIntersecting: true, target: {} } as IntersectionObserverEntry]
@@ -45,7 +45,7 @@ describe('setCurrentSlideIdToVisibleSlide', () => {
     expect(result).toBeUndefined()
   })
 
-  it('returns undefined if ref.current is null', () => {
+  it('returns undefined when ref.current is null', () => {
     const setCurrentSlideId = vi.fn()
     const ref = { current: null } as unknown as RefObject<HTMLDivElement>
     const observations = [{ isIntersecting: true, target: {} } as IntersectionObserverEntry]

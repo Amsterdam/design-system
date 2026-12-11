@@ -19,7 +19,7 @@ describe('Card', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Card />)
 
     const component = screen.getByRole('article')
@@ -35,7 +35,7 @@ describe('Card', () => {
     expect(component).toHaveClass('ams-card extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<Card ref={ref} />)

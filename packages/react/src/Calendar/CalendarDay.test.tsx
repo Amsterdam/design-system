@@ -26,7 +26,7 @@ describe('CalendarDay', () => {
     expect(screen.getByRole('link', { name: 'maandag 15 juni 2026' })).toHaveAttribute('href', '/day/15')
   })
 
-  it('gives the link an accessible name with the weekday and date', () => {
+  it('names the link with the weekday and the date', () => {
     render(<CalendarDay date={monday15June2026} isCurrent={false} linkTemplate={() => '/day'} locale="nl-NL" />)
 
     expect(screen.getByRole('link', { name: 'maandag 15 juni 2026' })).toBeInTheDocument()
@@ -39,20 +39,20 @@ describe('CalendarDay', () => {
     expect(screen.getByText('15')).toBeInTheDocument()
   })
 
-  it('renders plain text when no linkTemplate is given', () => {
+  it('renders plain text without linkTemplate', () => {
     render(<CalendarDay date={monday15June2026} isCurrent={false} locale="nl-NL" />)
 
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
     expect(screen.getByText('15')).toBeInTheDocument()
   })
 
-  it('gives a plain-text date the same accessible weekday and date as a link', () => {
+  it('names a plain-text date with the weekday and the date', () => {
     render(<CalendarDay date={monday15June2026} isCurrent={false} locale="nl-NL" />)
 
     expect(screen.getByText('maandag 15 juni 2026')).toBeInTheDocument()
   })
 
-  it('renders with a custom link component', () => {
+  it('renders a custom link component', () => {
     const CustomLink = (linkProps: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...linkProps} data-custom />
 
     render(
@@ -68,7 +68,7 @@ describe('CalendarDay', () => {
     expect(screen.getByRole('link', { name: 'maandag 15 juni 2026' })).toHaveAttribute('data-custom')
   })
 
-  it('localises the visible day number so it matches the announced date', () => {
+  it('formats the visible day number for the locale', () => {
     render(<CalendarDay date={monday15June2026} isCurrent={false} locale="ar-EG" />)
 
     // ar-EG uses Arabic-Indic digits, so the visible number and the accessible label agree.
@@ -76,13 +76,13 @@ describe('CalendarDay', () => {
     expect(screen.getByText('الاثنين، ١٥ يونيو ٢٠٢٦')).toBeInTheDocument()
   })
 
-  it('marks the date as current when isCurrent is true', () => {
+  it('marks the date as current when isCurrent', () => {
     render(<CalendarDay date={monday15June2026} isCurrent linkTemplate={() => '/day'} locale="nl-NL" />)
 
     expect(screen.getByRole('link', { current: 'date' })).toHaveClass('ams-calendar__day-link--current')
   })
 
-  it('marks a plain-text date as current when isCurrent is true', () => {
+  it('marks a plain-text date as current when isCurrent', () => {
     const { container } = render(<CalendarDay date={monday15June2026} isCurrent locale="nl-NL" />)
 
     const day = container.querySelector(':only-child')

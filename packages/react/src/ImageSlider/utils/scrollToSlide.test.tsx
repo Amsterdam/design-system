@@ -18,7 +18,7 @@ describe('scrollToSlide', () => {
     expect(scrollIntoViewMock).toHaveBeenCalledWith({ block: 'nearest', inline: 'center' })
   })
 
-  it('returns undefined if there is no scroller', () => {
+  it('returns undefined without a scroller', () => {
     const ref = { current: null } as RefObject<HTMLDivElement>
 
     const result = scrollToSlide(0, ref)
@@ -26,7 +26,7 @@ describe('scrollToSlide', () => {
     expect(result).toBeUndefined()
   })
 
-  it('returns undefined if there is no element', () => {
+  it('returns undefined without an element', () => {
     const ref = {
       current: { children: [] },
     } as unknown as RefObject<HTMLDivElement>

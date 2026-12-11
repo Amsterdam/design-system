@@ -19,7 +19,7 @@ describe('Metadata.Separator', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<MetadataSeparator />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Metadata.Separator', () => {
     expect(component).toHaveClass('ams-metadata__separator extra')
   })
 
-  it('renders an en dash with a space on either side', () => {
+  it('renders an en dash between two spaces', () => {
     const { container } = render(<MetadataSeparator />)
 
     const component = container.querySelector(':only-child')
@@ -44,7 +44,7 @@ describe('Metadata.Separator', () => {
     expect(component?.textContent).toBe(' – ')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLSpanElement>()
 
     const { container } = render(<MetadataSeparator ref={ref} />)

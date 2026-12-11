@@ -20,7 +20,7 @@ describe('Spotlight', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Spotlight />)
 
     const component = container.querySelector(':only-child')
@@ -37,7 +37,7 @@ describe('Spotlight', () => {
   })
 
   spotlightTags.forEach((tag) => {
-    it(`renders with a custom ${tag} tag`, () => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(
         <Spotlight aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />,
       )
@@ -48,7 +48,7 @@ describe('Spotlight', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Spotlight ref={ref} />)
@@ -59,7 +59,7 @@ describe('Spotlight', () => {
   })
 
   spotlightColors.map((color) =>
-    it(`renders with ${color} color`, () => {
+    it(`renders the class name for color ‘${color}’`, () => {
       const { container } = render(<Spotlight color={color} />)
 
       const component = container.querySelector(':only-child')

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CardContent } from './CardContent'
 
-describe('CardContent', () => {
+describe('Card.Content', () => {
   it('renders', () => {
     const { container } = render(<CardContent />)
 
@@ -19,7 +19,7 @@ describe('CardContent', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<CardContent />)
 
     const component = container.querySelector(':only-child')
@@ -41,7 +41,7 @@ describe('CardContent', () => {
     expect(getByText('content')).toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<CardContent ref={ref} />)

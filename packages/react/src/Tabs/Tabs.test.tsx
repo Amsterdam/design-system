@@ -20,7 +20,7 @@ describe('Tabs', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Tabs />)
 
     const component = container.querySelector(':only-child')
@@ -36,7 +36,7 @@ describe('Tabs', () => {
     expect(component).toHaveClass('ams-tabs extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Tabs ref={ref} />)
@@ -46,7 +46,7 @@ describe('Tabs', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('supports children', () => {
+  it('renders its children', () => {
     render(
       <Tabs>
         <Tabs.List>
@@ -63,7 +63,7 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toBeInTheDocument()
   })
 
-  it('should select a tab when clicked', async () => {
+  it('selects a tab when it is clicked', async () => {
     const user = userEvent.setup()
 
     render(
@@ -115,7 +115,7 @@ describe('Tabs', () => {
     expect(onTabChange).toHaveBeenCalledWith('one')
   })
 
-  it('should be able to set the initially active tab', () => {
+  it('selects activeTab initially', () => {
     render(
       <Tabs activeTab="three">
         <Tabs.List>
@@ -141,7 +141,7 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 3')
   })
 
-  it('should set the first tab as the initially active tab when the supplied active tab does not exist', async () => {
+  it('selects the first tab when activeTab does not exist', async () => {
     // Disable console.warn for this test, to prevent it from cluttering the test output
     vi.spyOn(console, 'warn').mockImplementation(() => {})
 
@@ -170,7 +170,7 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 1')
   })
 
-  it('sets focus on Tabs buttons when using arrow keys', async () => {
+  it('moves focus between the tab buttons with the arrow keys', async () => {
     const user = userEvent.setup()
 
     render(
@@ -205,7 +205,7 @@ describe('Tabs', () => {
     expect(firstButton).toHaveFocus()
   })
 
-  it('handles TabsList with non-Button children without throwing', () => {
+  it('does not throw for non-button children in Tabs.List', () => {
     const { container } = render(
       <Tabs>
         <Tabs.List>text content</Tabs.List>
@@ -218,7 +218,7 @@ describe('Tabs', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('does not throw when Tabs.Button is rendered outside a Tabs provider', async () => {
+  it('does not throw for a Tabs.Button outside Tabs', async () => {
     const user = userEvent.setup()
 
     render(<Tabs.Button aria-controls="test">Tab</Tabs.Button>)

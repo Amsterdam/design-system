@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { PageFooter } from './PageFooter'
 
 describe('PageFooter', () => {
-  it('renders an HTML footer element', () => {
+  it('renders', () => {
     render(<PageFooter />)
 
     const component = screen.getByRole('contentinfo')
@@ -19,7 +19,7 @@ describe('PageFooter', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<PageFooter />)
 
     const component = screen.getByRole('contentinfo')
@@ -35,7 +35,7 @@ describe('PageFooter', () => {
     expect(component).toHaveClass('ams-page-footer extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<PageFooter ref={ref} />)

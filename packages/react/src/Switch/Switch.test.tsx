@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { Switch } from './Switch'
 
 describe('Switch', () => {
-  it('renders an element with role switch', () => {
+  it('renders', () => {
     render(<Switch />)
 
     const switchElement = screen.getByRole('switch')
@@ -27,7 +27,7 @@ describe('Switch', () => {
     expect(switchElement).not.toBeDisabled()
   })
 
-  it('can trigger a change event', () => {
+  it('calls onChange when clicked', () => {
     const handleChange = vi.fn()
 
     render(<Switch onChange={handleChange} />)
@@ -39,7 +39,7 @@ describe('Switch', () => {
     expect(handleChange).toHaveBeenCalled()
   })
 
-  it('does not trigger a change event when disabled', () => {
+  it('does not call onChange when disabled', () => {
     const handleChange = vi.fn()
 
     render(<Switch disabled onChange={handleChange} />)
@@ -51,7 +51,7 @@ describe('Switch', () => {
     expect(handleChange).not.toHaveBeenCalled()
   })
 
-  it('does trigger a change event when clicking on associate label', () => {
+  it('calls onChange when its label is clicked', () => {
     const handleChange = vi.fn()
 
     const MockImpl = () => {
@@ -73,7 +73,7 @@ describe('Switch', () => {
     expect(handleChange).toHaveBeenCalled()
   })
 
-  it('sets the checked state when switch is clicked', () => {
+  it('is checked when clicked', () => {
     render(<Switch />)
 
     const switchElement = screen.getByRole('switch')
@@ -85,7 +85,7 @@ describe('Switch', () => {
     expect(switchElement).toBeChecked()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Switch />)
 
     const component = container.querySelector(':only-child')
@@ -101,7 +101,7 @@ describe('Switch', () => {
     expect(component).toHaveClass('ams-switch extra')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<Switch ref={ref} />)

@@ -21,7 +21,7 @@ describe('Skeleton.Image', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<SkeletonImage />)
 
     const component = container.querySelector(':only-child')
@@ -37,7 +37,7 @@ describe('Skeleton.Image', () => {
     expect(component).toHaveClass('ams-skeleton__image extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<SkeletonImage ref={ref} />)
@@ -48,7 +48,7 @@ describe('Skeleton.Image', () => {
   })
 
   aspectRatioOptions.forEach((aspectRatio) => {
-    it(`renders the class name for the ${aspectRatio} aspect ratio`, () => {
+    it(`renders the class name for aspectRatio ‘${aspectRatio}’`, () => {
       const { container } = render(<SkeletonImage aspectRatio={aspectRatio} />)
 
       const component = container.querySelector(':only-child')

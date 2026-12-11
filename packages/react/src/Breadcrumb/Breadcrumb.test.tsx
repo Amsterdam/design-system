@@ -19,7 +19,7 @@ describe('Breadcrumb', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Breadcrumb />)
 
     const component = screen.getByRole('navigation')
@@ -35,7 +35,7 @@ describe('Breadcrumb', () => {
     expect(component).toHaveClass('ams-breadcrumb extra')
   })
 
-  it('renders Breadcrumb component with children', () => {
+  it('renders its links', () => {
     const breadcrumbLinks = [
       { href: '/link-1', label: 'Link 1' },
       { href: '/link-2', label: 'Link 2' },
@@ -59,7 +59,7 @@ describe('Breadcrumb', () => {
     expect(breadcrumbs.length).toBe(3)
   })
 
-  it('renders the default accessible name for the navigation', () => {
+  it('labels the navigation with a default accessibleName', () => {
     render(<Breadcrumb />)
 
     const component = screen.getByRole('navigation', { name: 'Kruimelpad' })
@@ -67,7 +67,7 @@ describe('Breadcrumb', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders an accessible name for the navigation', () => {
+  it('labels the navigation with a custom accessibleName', () => {
     render(<Breadcrumb accessibleName="Test accessible name" />)
 
     const component = screen.getByRole('navigation', { name: 'Test accessible name' })
@@ -75,7 +75,7 @@ describe('Breadcrumb', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('sets a custom id for the accessible name', () => {
+  it('uses a custom accessibleNameId for the accessible name', () => {
     render(<Breadcrumb accessibleNameId="test-accessible-name-id" />)
 
     const component = screen.getByRole('navigation', { name: 'Kruimelpad' })
@@ -83,7 +83,7 @@ describe('Breadcrumb', () => {
     expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(

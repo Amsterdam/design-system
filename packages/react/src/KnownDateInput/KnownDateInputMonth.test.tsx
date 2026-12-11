@@ -11,7 +11,7 @@ import { KnownDateInput } from './KnownDateInput'
 import { KnownDateInputMonth } from './KnownDateInputMonth'
 
 describe('KnownDateInput.Month', () => {
-  it('renders a labelled input', () => {
+  it('renders', () => {
     render(<KnownDateInputMonth />)
 
     const component = screen.getByLabelText('Maand')
@@ -20,7 +20,7 @@ describe('KnownDateInput.Month', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders design system BEM class names', () => {
+  it('renders the design system class names', () => {
     render(<KnownDateInputMonth />)
 
     expect(screen.getByRole('textbox')).not.toHaveClass('ams-known-date-input__input--year')
@@ -32,7 +32,7 @@ describe('KnownDateInput.Month', () => {
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<KnownDateInputMonth ref={ref} />)
@@ -40,7 +40,7 @@ describe('KnownDateInput.Month', () => {
     expect(ref.current).toBe(screen.getByRole('textbox'))
   })
 
-  it('generates an id that contains the English word for its part', () => {
+  it('generates an id ending in ‘month’', () => {
     render(<KnownDateInputMonth />)
 
     expect(screen.getByRole('textbox').id).toMatch(/-month$/)
@@ -52,13 +52,13 @@ describe('KnownDateInput.Month', () => {
     expect(screen.getByLabelText('Month')).toBeInTheDocument()
   })
 
-  it('sizes the field for 2 digits', () => {
+  it('sets size ‘2’', () => {
     render(<KnownDateInputMonth />)
 
     expect(screen.getByRole('textbox')).toHaveAttribute('size', '2')
   })
 
-  it('renders the autocomplete value for a date of birth', () => {
+  it('sets autocomplete ‘bday-month’ for autoComplete ‘birth-date’', () => {
     render(
       <KnownDateInput autoComplete="birth-date">
         <KnownDateInputMonth />
@@ -68,7 +68,7 @@ describe('KnownDateInput.Month', () => {
     expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'bday-month')
   })
 
-  it('renders the autocomplete value for a payment card', () => {
+  it('sets autocomplete ‘cc-exp-month’ for autoComplete ‘credit-card-expiry-date’', () => {
     render(
       <KnownDateInput autoComplete="credit-card-expiry-date">
         <KnownDateInputMonth />

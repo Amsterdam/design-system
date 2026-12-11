@@ -20,7 +20,7 @@ describe('TextArea', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TextArea />)
 
     const component = screen.getByRole('textbox')
@@ -36,7 +36,7 @@ describe('TextArea', () => {
     expect(component).toHaveClass('ams-text-area extra')
   })
 
-  it('renders a textarea with horizontal resize', () => {
+  it('renders the class name for resize ‘horizontal’', () => {
     render(<TextArea resize="horizontal" />)
 
     const component = screen.getByRole('textbox')
@@ -44,7 +44,7 @@ describe('TextArea', () => {
     expect(component).toHaveClass('ams-text-area ams-text-area--resize-horizontal')
   })
 
-  it('renders a textarea with vertical resize', () => {
+  it('renders the class name for resize ‘vertical’', () => {
     render(<TextArea resize="vertical" />)
 
     const component = screen.getByRole('textbox')
@@ -52,7 +52,7 @@ describe('TextArea', () => {
     expect(component).toHaveClass('ams-text-area ams-text-area--resize-vertical')
   })
 
-  it('renders a textarea with no resize', () => {
+  it('renders the class name for resize ‘none’', () => {
     render(<TextArea resize="none" />)
 
     const component = screen.getByRole('textbox')
@@ -60,7 +60,7 @@ describe('TextArea', () => {
     expect(component).toHaveClass('ams-text-area ams-text-area--resize-none')
   })
 
-  it('renders a textarea with cols class when cols prop is provided', () => {
+  it('renders the class name when cols is set', () => {
     render(<TextArea cols={10} />)
 
     const component = screen.getByRole('textbox')
@@ -68,7 +68,7 @@ describe('TextArea', () => {
     expect(component).toHaveClass('ams-text-area ams-text-area--cols')
   })
 
-  it('can be controlled', async () => {
+  it('updates its value when controlled', async () => {
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
@@ -91,7 +91,7 @@ describe('TextArea', () => {
     expect(newComponentText).toBeInTheDocument()
   })
 
-  it('should not update the value when disabled', async () => {
+  it('does not change its value when disabled', async () => {
     render(<TextArea defaultValue="Hello" disabled />)
 
     const component = screen.getByRole('textbox')
@@ -102,7 +102,7 @@ describe('TextArea', () => {
     expect(component).toHaveValue('Hello')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTextAreaElement>()
 
     render(<TextArea ref={ref} />)
@@ -112,7 +112,7 @@ describe('TextArea', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders bidirectional by default using `dir="auto"`', () => {
+  it('sets dir ‘auto’ by default', () => {
     render(<TextArea />)
 
     const component = screen.getByRole('textbox')
@@ -120,7 +120,7 @@ describe('TextArea', () => {
     expect(component).toHaveAttribute('dir', 'auto')
   })
 
-  it('renders left-to-right by using `dir="ltr"`', () => {
+  it('sets a custom dir', () => {
     render(<TextArea dir="ltr" />)
 
     const component = screen.getByRole('textbox')
@@ -128,7 +128,7 @@ describe('TextArea', () => {
     expect(component).toHaveAttribute('dir', 'ltr')
   })
 
-  describe('Invalid state', () => {
+  describe('invalid', () => {
     it('is not invalid by default', () => {
       render(<TextArea />)
 
@@ -137,7 +137,7 @@ describe('TextArea', () => {
       expect(component).not.toBeInvalid()
     })
 
-    it('can have an invalid state', () => {
+    it('is invalid when invalid', () => {
       render(<TextArea invalid />)
 
       const component = screen.getByRole('textbox')
@@ -147,7 +147,7 @@ describe('TextArea', () => {
       expect(component).toBeInvalid()
     })
 
-    it('omits non-essential invalid attributes when not invalid', () => {
+    it('omits aria-invalid when invalid is false', () => {
       render(<TextArea invalid={false} />)
 
       const component = screen.getByRole('textbox')

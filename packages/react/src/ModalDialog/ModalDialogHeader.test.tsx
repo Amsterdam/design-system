@@ -11,7 +11,7 @@ import { ModalDialogHeader } from './ModalDialogHeader'
 
 const originalClose = HTMLDialogElement.prototype.close
 
-describe('ModalDialogHeader', () => {
+describe('ModalDialog.Header', () => {
   afterEach(() => {
     HTMLDialogElement.prototype.close = originalClose
   })
@@ -25,7 +25,7 @@ describe('ModalDialogHeader', () => {
     expect(component).toHaveTextContent('Header content')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ModalDialogHeader />)
 
     const component = screen.getByRole('banner')
@@ -41,7 +41,7 @@ describe('ModalDialogHeader', () => {
     expect(component).toHaveClass('ams-modal-dialog__header extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<ModalDialogHeader ref={ref} />)
@@ -59,49 +59,49 @@ describe('ModalDialogHeader', () => {
   })
 
   describe('close button', () => {
-    it('renders a close button with the default accessible name', () => {
+    it('renders a default accessible name', () => {
       render(<ModalDialogHeader />)
 
       expect(screen.getByRole('button', { name: 'Sluiten' })).toBeInTheDocument()
     })
 
-    it('renders a custom accessible name', () => {
+    it('renders a custom closeButtonAccessibleName', () => {
       render(<ModalDialogHeader closeButtonAccessibleName="Close" />)
 
       expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
     })
 
-    it('renders design system BEM class names', () => {
+    it('renders the design system class names', () => {
       render(<ModalDialogHeader />)
 
       expect(screen.getByRole('button')).toHaveClass('ams-icon-button ams-modal-dialog__close-button')
     })
 
-    it('uses type button', () => {
+    it('sets type ‘button’', () => {
       render(<ModalDialogHeader />)
 
       expect(screen.getByRole('button')).toHaveAttribute('type', 'button')
     })
 
-    it('renders a custom icon', () => {
+    it('renders a custom closeButtonIcon', () => {
       const { container } = render(<ModalDialogHeader closeButtonIcon={<svg className="custom-icon" />} />)
 
       expect(container.querySelector('.custom-icon')).toBeInTheDocument()
     })
 
-    it('renders the default size', () => {
+    it('renders the class name for closeButtonSize ‘heading-2’ by default', () => {
       const { container } = render(<ModalDialogHeader />)
 
       expect(container.querySelector('.ams-icon')).toHaveClass('ams-icon--heading-2')
     })
 
-    it('renders a custom size', () => {
+    it('renders the class name for a custom closeButtonSize', () => {
       const { container } = render(<ModalDialogHeader closeButtonSize="heading-5" />)
 
       expect(container.querySelector('.ams-icon')).toHaveClass('ams-icon--heading-5')
     })
 
-    it('renders after the content', () => {
+    it('comes after the header content', () => {
       render(
         <ModalDialogHeader>
           <h1>Titel</h1>
@@ -113,7 +113,7 @@ describe('ModalDialogHeader', () => {
       expect(header.lastElementChild).toBe(screen.getByRole('button', { name: 'Sluiten' }))
     })
 
-    it('closes the dialog containing the header on click', () => {
+    it('closes the enclosing dialog when clicked', () => {
       const closeMock = vi.fn()
       HTMLDialogElement.prototype.close = closeMock
 
@@ -128,7 +128,7 @@ describe('ModalDialogHeader', () => {
       expect(closeMock).toHaveBeenCalledOnce()
     })
 
-    it('renders closeButtonComponent="button" with an accessible name', () => {
+    it('renders a button element for closeButtonComponent ‘button’', () => {
       render(<ModalDialogHeader closeButtonAccessibleName="Close" closeButtonComponent="button" />)
 
       const button = screen.getByRole('button', { name: 'Close' })
@@ -137,7 +137,7 @@ describe('ModalDialogHeader', () => {
       expect(button).toHaveAttribute('type', 'button')
     })
 
-    it('closes the dialog containing the header with closeButtonComponent="button"', () => {
+    it('closes the enclosing dialog when clicked for closeButtonComponent ‘button’', () => {
       const closeMock = vi.fn()
       HTMLDialogElement.prototype.close = closeMock
 
@@ -152,7 +152,7 @@ describe('ModalDialogHeader', () => {
       expect(closeMock).toHaveBeenCalledOnce()
     })
 
-    it('closes the dialog when a custom close button calls onClick without an event', () => {
+    it('closes the dialog when a custom button calls onClick without an event', () => {
       const closeMock = vi.fn()
       HTMLDialogElement.prototype.close = closeMock
       const CloseButton = ({ onClick }: { readonly onClick: () => void }) => (
@@ -172,7 +172,7 @@ describe('ModalDialogHeader', () => {
       expect(closeMock).toHaveBeenCalledOnce()
     })
 
-    it('passes only the className, onClick, type and accessible name to a custom close button', () => {
+    it('passes only children, className, onClick and type to a custom button', () => {
       const CloseButton = vi.fn(({ children }: { children: string }) => <button>{children}</button>)
 
       render(

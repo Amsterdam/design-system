@@ -25,32 +25,32 @@ Object.defineProperty(window, 'matchMedia', {
   writable: true,
 })
 
-describe('useIsAfterBreakpoint', () => {
-  it('returns false when the window width is less than the medium breakpoint', () => {
+describe('useViewportHasMinWidth', () => {
+  it('returns false below the medium breakpoint', () => {
     window.innerWidth = convertMediaQueryToPx(BREAKPOINTS.medium) - 1
     const { result } = renderHook(() => useViewportHasMinWidth('medium'))
     expect(result.current).toBe(false)
   })
 
-  it('returns true when the window width is greater than the medium breakpoint', () => {
+  it('returns true above the medium breakpoint', () => {
     window.innerWidth = convertMediaQueryToPx(BREAKPOINTS.medium) + 1
     const { result } = renderHook(() => useViewportHasMinWidth('medium'))
     expect(result.current).toBe(true)
   })
 
-  it('returns false when the window width is less than the wide breakpoint', () => {
+  it('returns false below the wide breakpoint', () => {
     window.innerWidth = convertMediaQueryToPx(BREAKPOINTS.wide) - 1
     const { result } = renderHook(() => useViewportHasMinWidth('wide'))
     expect(result.current).toBe(false)
   })
 
-  it('returns true when the window width is greater than the wide breakpoint', () => {
+  it('returns true above the wide breakpoint', () => {
     window.innerWidth = convertMediaQueryToPx(BREAKPOINTS.wide) + 1
     const { result } = renderHook(() => useViewportHasMinWidth('wide'))
     expect(result.current).toBe(true)
   })
 
-  it('removes the event listener when the hook unmounts', () => {
+  it('removes its event listener on unmount', () => {
     const removeEventListener = vi.fn()
 
     vi.mocked(window.matchMedia).mockImplementation(

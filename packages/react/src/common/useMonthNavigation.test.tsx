@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 import { useMonthNavigation } from './useMonthNavigation'
 
 describe('useMonthNavigation', () => {
-  it('starts at the given default month', () => {
+  it('starts at the given month', () => {
     const { result } = renderHook(() => useMonthNavigation(new Date(2026, 2, 1)))
 
     expect(result.current.month).toEqual(new Date(2026, 2, 1))
@@ -35,14 +35,14 @@ describe('useMonthNavigation', () => {
     expect(result.current.month).toEqual(new Date(2026, 2, 1))
   })
 
-  it('normalises the month to the first of the month when stepping', () => {
+  it('moves to the first of the month when stepping', () => {
     const { result } = renderHook(() => useMonthNavigation(new Date(2026, 0, 31)))
 
     act(() => result.current.goToNextMonth())
     expect(result.current.month).toEqual(new Date(2026, 1, 1))
   })
 
-  it('lets the consumer set the month directly', () => {
+  it('lets the consumer set the month', () => {
     const { result } = renderHook(() => useMonthNavigation(new Date(2026, 2, 1)))
 
     act(() => result.current.setMonth(new Date(2026, 5, 1)))

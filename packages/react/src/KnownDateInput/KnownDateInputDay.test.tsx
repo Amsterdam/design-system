@@ -11,7 +11,7 @@ import { KnownDateInput } from './KnownDateInput'
 import { KnownDateInputDay } from './KnownDateInputDay'
 
 describe('KnownDateInput.Day', () => {
-  it('renders a labelled input', () => {
+  it('renders', () => {
     render(<KnownDateInputDay />)
 
     const component = screen.getByLabelText('Dag')
@@ -20,7 +20,7 @@ describe('KnownDateInput.Day', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders design system BEM class names', () => {
+  it('renders the design system class names', () => {
     const { container } = render(<KnownDateInputDay />)
 
     expect(container.firstChild).toHaveClass('ams-known-date-input__field')
@@ -34,7 +34,7 @@ describe('KnownDateInput.Day', () => {
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<KnownDateInputDay ref={ref} />)
@@ -42,7 +42,7 @@ describe('KnownDateInput.Day', () => {
     expect(ref.current).toBe(screen.getByRole('textbox'))
   })
 
-  it('generates an id that contains the English word for its part', () => {
+  it('generates an id ending in ‘day’', () => {
     render(<KnownDateInputDay />)
 
     expect(screen.getByRole('textbox').id).toMatch(/-day$/)
@@ -54,33 +54,33 @@ describe('KnownDateInput.Day', () => {
     expect(screen.getByLabelText('Day')).toBeInTheDocument()
   })
 
-  it('uses a provided id', () => {
+  it('uses a custom id', () => {
     render(<KnownDateInputDay id="birth-day" />)
 
     expect(screen.getByLabelText('Dag')).toHaveAttribute('id', 'birth-day')
   })
 
-  it('asks for numbers in a narrow field', () => {
+  it('sets inputmode ‘numeric’ and size ‘2’', () => {
     render(<KnownDateInputDay />)
 
     expect(screen.getByRole('textbox')).toHaveAttribute('inputmode', 'numeric')
     expect(screen.getByRole('textbox')).toHaveAttribute('size', '2')
   })
 
-  it('passes other props to the input', () => {
+  it('passes additional props to the input', () => {
     render(<KnownDateInputDay invalid name="dag" />)
 
     expect(screen.getByRole('textbox')).toHaveAttribute('name', 'dag')
     expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
   })
 
-  it('renders no autocomplete value outside a Known Date Input', () => {
+  it('does not set autocomplete outside KnownDateInput', () => {
     render(<KnownDateInputDay />)
 
     expect(screen.getByRole('textbox')).not.toHaveAttribute('autocomplete')
   })
 
-  it('renders the autocomplete value for a date of birth', () => {
+  it('sets autocomplete ‘bday-day’ for autoComplete ‘birth-date’', () => {
     render(
       <KnownDateInput autoComplete="birth-date">
         <KnownDateInputDay />

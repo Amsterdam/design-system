@@ -22,7 +22,7 @@ describe('debounce', () => {
     expect(fn).toHaveBeenCalledWith('a', 'b')
   })
 
-  it('calls the function only once if called multiple times rapidly', () => {
+  it('calls the function once for rapid calls', () => {
     const fn = vi.fn()
     const debounced = debounce(fn, 100)
 
@@ -35,7 +35,7 @@ describe('debounce', () => {
     expect(fn).toHaveBeenCalledWith('third')
   })
 
-  it('preserves the `this` context', () => {
+  it('preserves the this context', () => {
     const context = {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       fn(this: any) {

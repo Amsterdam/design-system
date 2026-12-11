@@ -21,7 +21,7 @@ describe('PasswordInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<PasswordInput />)
 
     const component = container.querySelector(':only-child')
@@ -37,7 +37,7 @@ describe('PasswordInput', () => {
     expect(component).toHaveClass('ams-password-input extra')
   })
 
-  it('renders two attributes for privacy', () => {
+  it('sets autocorrect ‘off’ and spellcheck ‘false’', () => {
     const { container } = render(<PasswordInput />)
 
     const component = container.querySelector(':only-child')
@@ -46,7 +46,7 @@ describe('PasswordInput', () => {
     expect(component).toHaveAttribute('spellcheck', 'false')
   })
 
-  it('should be working in a controlled state', async () => {
+  it('updates its value when controlled', async () => {
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
@@ -69,7 +69,7 @@ describe('PasswordInput', () => {
     expect(newComponentText).toBeInTheDocument()
   })
 
-  it('should not update the value when disabled', async () => {
+  it('does not change its value when disabled', async () => {
     const { container } = render(<PasswordInput defaultValue="Hello" disabled />)
 
     const component = container.querySelector(':only-child')
@@ -80,7 +80,7 @@ describe('PasswordInput', () => {
     expect(component).toHaveValue('Hello')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     const { container } = render(<PasswordInput ref={ref} />)
@@ -90,7 +90,7 @@ describe('PasswordInput', () => {
     expect(ref.current).toBe(component)
   })
 
-  describe('Invalid state', () => {
+  describe('invalid', () => {
     it('is not invalid by default', () => {
       const { container } = render(<PasswordInput />)
 
@@ -99,7 +99,7 @@ describe('PasswordInput', () => {
       expect(component).not.toBeInvalid()
     })
 
-    it('can have an invalid state', () => {
+    it('is invalid when invalid', () => {
       const { container } = render(<PasswordInput invalid />)
 
       const component = container.querySelector(':only-child')
@@ -108,7 +108,7 @@ describe('PasswordInput', () => {
       expect(component).toBeInvalid()
     })
 
-    it('omits non-essential invalid attributes when not invalid', () => {
+    it('omits aria-invalid when invalid is false', () => {
       const { container } = render(<PasswordInput invalid={false} />)
 
       const component = container.querySelector(':only-child')
@@ -117,8 +117,8 @@ describe('PasswordInput', () => {
     })
   })
 
-  describe('Type', () => {
-    it('sets the ‘password’ type', () => {
+  describe('type', () => {
+    it('sets type ‘password’', () => {
       render(
         <>
           <Label htmlFor="password-field">Password</Label>

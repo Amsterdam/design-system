@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Select } from './Select'
 
-describe('SelectOptionGroup', () => {
+describe('Select.Group', () => {
   it('renders', () => {
     render(<Select.Group />)
 
@@ -19,7 +19,7 @@ describe('SelectOptionGroup', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders an group role element with a text label', () => {
+  it('renders its label', () => {
     render(<Select.Group label="Options" />)
 
     const option = screen.getByRole('group', {
@@ -29,7 +29,7 @@ describe('SelectOptionGroup', () => {
     expect(option).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Select.Group />)
 
     const component = screen.getByRole('group')
@@ -45,7 +45,7 @@ describe('SelectOptionGroup', () => {
     expect(component).toHaveClass('ams-select__group extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLOptGroupElement>()
 
     render(<Select.Group ref={ref} />)
@@ -55,7 +55,7 @@ describe('SelectOptionGroup', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('can be disabled', () => {
+  it('is disabled when disabled', () => {
     render(<Select.Group disabled />)
 
     const component = screen.getByRole('group')

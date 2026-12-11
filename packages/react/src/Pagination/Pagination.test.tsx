@@ -23,7 +23,7 @@ describe('Pagination', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Pagination linkTemplate={linkTemplate} totalPages={10} />)
 
     const component = screen.getByRole('navigation', { name: 'Paginering' })
@@ -39,7 +39,7 @@ describe('Pagination', () => {
     expect(component).toHaveClass('ams-pagination extra')
   })
 
-  it('should render all the pages when totalPages <= maxVisiblePages', () => {
+  it('renders every page when totalPages is at most maxVisiblePages', () => {
     render(<Pagination linkTemplate={linkTemplate} maxVisiblePages={6} totalPages={6} />)
 
     const listItem = screen.getAllByRole('listitem', { hidden: true })
@@ -51,7 +51,7 @@ describe('Pagination', () => {
     })
   })
 
-  it('should render the pages including one (last) ellipsis in the correct location when totalPages > maxVisiblePages', () => {
+  it('renders an ellipsis at the end when totalPages exceeds maxVisiblePages', () => {
     render(<Pagination linkTemplate={linkTemplate} maxVisiblePages={7} page={1} totalPages={10} />)
 
     const listItem = screen.getAllByRole('listitem', { hidden: true })
@@ -63,7 +63,7 @@ describe('Pagination', () => {
     })
   })
 
-  it('should render the pages including two ellipses in the correct location when totalPages > maxVisiblePages and current page > 4', () => {
+  it('renders an ellipsis at both ends when page is in the middle', () => {
     render(<Pagination linkTemplate={linkTemplate} maxVisiblePages={7} page={6} totalPages={10} />)
 
     const listItem = screen.getAllByRole('listitem', { hidden: true })
@@ -75,7 +75,7 @@ describe('Pagination', () => {
     })
   })
 
-  it('should render the pages including one (first) ellipsis in the correct location when totalPages > maxVisiblePages and page > maxVisiblePages', () => {
+  it('renders an ellipsis at the start when page is near the end', () => {
     render(<Pagination linkTemplate={linkTemplate} maxVisiblePages={7} page={7} totalPages={10} />)
 
     const listItem = screen.getAllByRole('listitem', { hidden: true })
@@ -87,7 +87,7 @@ describe('Pagination', () => {
     })
   })
 
-  it('renders the ellipsis element class on the ellipsis', () => {
+  it('renders the design system class name on the ellipsis', () => {
     render(<Pagination linkTemplate={linkTemplate} maxVisiblePages={7} page={1} totalPages={10} />)
 
     const ellipsis = screen.getByText('…')
@@ -95,7 +95,7 @@ describe('Pagination', () => {
     expect(ellipsis).toHaveClass('ams-pagination__ellipsis')
   })
 
-  it('should set aria-current to true on the current page', () => {
+  it('sets aria-current on the current page', () => {
     render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
 
     const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
@@ -103,7 +103,7 @@ describe('Pagination', () => {
     expect(currentPageLink).toHaveAttribute('aria-current', 'page')
   })
 
-  it('should set the correct href on the links', () => {
+  it('sets the href of each link from linkTemplate', () => {
     render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
 
     const previousPageLink = screen.getByRole('link', { name: 'Vorige pagina' })
@@ -115,7 +115,7 @@ describe('Pagination', () => {
     expect(nextPageLink).toHaveAttribute('href', '#?pagina=5')
   })
 
-  it('sets a custom id for the accessible name', () => {
+  it('uses a custom accessibleNameId for the accessible name', () => {
     render(<Pagination accessibleNameId="custom-id" linkTemplate={linkTemplate} totalPages={10} />)
 
     const component = screen.getByRole('navigation', { name: 'Paginering' })
@@ -123,7 +123,7 @@ describe('Pagination', () => {
     expect(component).toHaveAttribute('aria-labelledby', 'custom-id')
   })
 
-  it('generates a unique fallback id when none is provided', () => {
+  it('generates a unique id for the accessible name by default', () => {
     render(
       <>
         <Pagination linkTemplate={linkTemplate} totalPages={10} />
@@ -138,25 +138,25 @@ describe('Pagination', () => {
     expect(first.getAttribute('aria-labelledby')).not.toBe(second.getAttribute('aria-labelledby'))
   })
 
-  it('should not render when totalPages is 1 or less', () => {
+  it('renders nothing when totalPages is 1 or less', () => {
     render(<Pagination linkTemplate={linkTemplate} totalPages={1} />)
 
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
   })
 
-  it('should not show the previous link on the first page', () => {
+  it('does not render the previous link on the first page', () => {
     render(<Pagination linkTemplate={linkTemplate} page={1} totalPages={10} />)
 
     expect(screen.queryByRole('link', { name: 'Vorige pagina' })).not.toBeInTheDocument()
   })
 
-  it('should not show the next link on the last page', () => {
+  it('does not render the next link on the last page', () => {
     render(<Pagination linkTemplate={linkTemplate} page={10} totalPages={10} />)
 
     expect(screen.queryByRole('link', { name: 'Volgende pagina' })).not.toBeInTheDocument()
   })
 
-  it('renders custom labels for the previous and next links', () => {
+  it('renders a custom previousLabel and nextLabel', () => {
     render(
       <Pagination linkTemplate={linkTemplate} nextLabel="next" page={4} previousLabel="previous" totalPages={10} />,
     )
@@ -170,7 +170,7 @@ describe('Pagination', () => {
     expect(nextLink).toHaveAttribute('rel', 'next')
   })
 
-  it('renders the relative-link element class on the previous and next links', () => {
+  it('renders the design system class name on the previous and next links', () => {
     render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
 
     const previousLink = screen.getByRole('link', { name: 'Vorige pagina' })
@@ -180,7 +180,7 @@ describe('Pagination', () => {
     expect(nextLink).toHaveClass('ams-pagination__relative-link')
   })
 
-  it('renders an accessible name for the navigation', () => {
+  it('labels the navigation with a custom accessibleName', () => {
     render(<Pagination accessibleName="Pagination" linkTemplate={linkTemplate} totalPages={10} />)
 
     const component = screen.getByRole('navigation', { name: 'Pagination' })
@@ -188,7 +188,7 @@ describe('Pagination', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders accessible names for the previous and next links', () => {
+  it('names the previous and next links', () => {
     render(
       <Pagination
         linkTemplate={linkTemplate}
@@ -206,7 +206,7 @@ describe('Pagination', () => {
     expect(nextLink).toBeInTheDocument()
   })
 
-  it('renders accessible names for the page links', () => {
+  it('names the page links', () => {
     render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
 
     const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
@@ -216,7 +216,7 @@ describe('Pagination', () => {
     expect(otherPageLink).toBeInTheDocument()
   })
 
-  it('renders custom accessible names for the page links', () => {
+  it('renders a custom pageAccessibleName and currentPageAccessibleName', () => {
     render(
       <Pagination
         currentPageAccessibleName="Page"
@@ -244,7 +244,7 @@ describe('Pagination', () => {
     expect(customLink).toHaveAttribute('data-test')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<Pagination linkTemplate={linkTemplate} ref={ref} totalPages={10} />)

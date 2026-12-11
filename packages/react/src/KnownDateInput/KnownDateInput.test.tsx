@@ -19,7 +19,7 @@ describe('KnownDateInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<KnownDateInput />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('KnownDateInput', () => {
     expect(component).toHaveClass('ams-known-date-input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<KnownDateInput ref={ref} />)
@@ -59,7 +59,7 @@ describe('KnownDateInput', () => {
     expect(screen.getByLabelText('Jaar')).toBeInTheDocument()
   })
 
-  it('does not render the autocomplete value on its container', () => {
+  it('does not set autocomplete on its container', () => {
     const { container } = render(<KnownDateInput autoComplete="birth-date" />)
 
     const component = container.querySelector(':only-child')

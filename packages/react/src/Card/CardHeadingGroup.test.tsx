@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Metadata } from '../Metadata/Metadata'
 import { CardHeadingGroup } from './CardHeadingGroup'
 
-describe('CardHeadingGroup', () => {
+describe('Card.HeadingGroup', () => {
   afterEach(() => {
     vi.restoreAllMocks()
   })
@@ -24,7 +24,7 @@ describe('CardHeadingGroup', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<CardHeadingGroup />)
 
     const component = container.querySelector(':only-child')
@@ -40,7 +40,7 @@ describe('CardHeadingGroup', () => {
     expect(component).toHaveClass('ams-card__heading-group extra')
   })
 
-  it('renders a Metadata child after the heading, so screen readers reach the heading first', () => {
+  it('renders a Metadata child after the heading', () => {
     const { container } = render(
       <CardHeadingGroup>
         <h3>Berlagebrug dicht</h3>
@@ -54,7 +54,7 @@ describe('CardHeadingGroup', () => {
     expect(component?.lastElementChild).toHaveClass('ams-metadata')
   })
 
-  it('renders no metadata of its own without a tagline', () => {
+  it('renders no Metadata without tagline', () => {
     const { container } = render(
       <CardHeadingGroup>
         <h3>Berlagebrug dicht</h3>
@@ -66,7 +66,7 @@ describe('CardHeadingGroup', () => {
     expect(component?.querySelector('.ams-metadata')).not.toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<CardHeadingGroup ref={ref} />)
@@ -86,8 +86,8 @@ describe('CardHeadingGroup', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  describe('the deprecated tagline prop', () => {
-    it('renders the tagline as a small Metadata', () => {
+  describe('tagline', () => {
+    it('renders tagline as a small Metadata', () => {
       vi.spyOn(console, 'warn').mockImplementation(() => {})
 
       render(<CardHeadingGroup tagline="Nieuws" />)
@@ -97,7 +97,7 @@ describe('CardHeadingGroup', () => {
       expect(tagline).toHaveClass('ams-metadata ams-metadata--small')
     })
 
-    it('warns that the prop has been replaced', () => {
+    it('warns that tagline is deprecated', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
       render(<CardHeadingGroup tagline="Nieuws" />)
@@ -105,7 +105,7 @@ describe('CardHeadingGroup', () => {
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('has been replaced'))
     })
 
-    it('warns that it duplicates a Metadata child', () => {
+    it('warns when tagline duplicates a Metadata child', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
       render(
@@ -118,7 +118,7 @@ describe('CardHeadingGroup', () => {
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('renders a second Metadata'))
     })
 
-    it('does not warn when it is left off', () => {
+    it('does not warn without tagline', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
       render(

@@ -50,7 +50,7 @@ describe('CalendarBody', () => {
     expect(screen.queryByRole('link', { current: 'date' })).not.toBeInTheDocument()
   })
 
-  it('uses narrow weekday names for Arabic, whose ‘short’ names are the full ones', () => {
+  it('uses narrow weekday names for Arabic', () => {
     const { container } = render(
       <CalendarBody linkTemplate={(date) => `/day/${date.getDate()}`} locale="ar-MA" month={june2026} />,
     )

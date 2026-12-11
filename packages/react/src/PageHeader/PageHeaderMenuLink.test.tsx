@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 
 import { PageHeaderMenuLink } from './PageHeaderMenuLink'
 
-describe('PageHeaderMenuLink', () => {
+describe('PageHeader.MenuLink', () => {
   it('renders', () => {
     render(<PageHeaderMenuLink href="/" />)
 
@@ -22,7 +22,7 @@ describe('PageHeaderMenuLink', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<PageHeaderMenuLink href="/" />)
 
     const item = screen.getByRole('listitem')
@@ -42,7 +42,7 @@ describe('PageHeaderMenuLink', () => {
     expect(component).toHaveClass('ams-page-header__menu-link extra')
   })
 
-  it('renders the href attribute', () => {
+  it('renders the href', () => {
     render(<PageHeaderMenuLink href="/" />)
 
     const component = screen.getByRole('link')
@@ -50,7 +50,7 @@ describe('PageHeaderMenuLink', () => {
     expect(component).toHaveAttribute('href', '/')
   })
 
-  it('renders the ‘fixed’ prop classname', () => {
+  it('renders the class name when fixed', () => {
     render(<PageHeaderMenuLink fixed href="/" />)
 
     const component = screen.getByRole('listitem')
@@ -67,7 +67,7 @@ describe('PageHeaderMenuLink', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<PageHeaderMenuLink href="/" ref={ref} />)

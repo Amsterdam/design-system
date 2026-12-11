@@ -19,7 +19,7 @@ describe('LinkList', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<LinkList />)
 
     const component = screen.getByRole('list')
@@ -35,7 +35,7 @@ describe('LinkList', () => {
     expect(component).toHaveClass('ams-link-list extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
     render(<LinkList ref={ref} />)

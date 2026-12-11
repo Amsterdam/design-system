@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Label } from './Label'
 
 describe('Label', () => {
-  it('renders an HTML label element', () => {
+  it('renders', () => {
     const { container } = render(<Label htmlFor="form-control" />)
 
     const label = container.querySelector('label:only-child')
@@ -19,7 +19,7 @@ describe('Label', () => {
     expect(label).toBeVisible()
   })
 
-  it('renders an HTML label element with for attribute', () => {
+  it('sets for from htmlFor', () => {
     const { container } = render(<Label htmlFor="form-control" />)
 
     const label = container.querySelector('label[for="form-control"]:only-child')
@@ -27,7 +27,7 @@ describe('Label', () => {
     expect(label).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Label htmlFor="form-control" />)
 
     const label = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Label', () => {
     expect(label).toHaveClass('ams-label')
   })
 
-  it('renders rich text content', () => {
+  it('renders inline markup in its children', () => {
     const { container } = render(
       <Label htmlFor="form-control">
         <strong>Current</strong> password
@@ -49,7 +49,7 @@ describe('Label', () => {
     expect(richText).toBeInTheDocument()
   })
 
-  it('can be associated with an HTML form input', () => {
+  it('labels the control named in htmlFor', () => {
     render(
       <>
         <Label htmlFor="email">Email</Label>
@@ -65,7 +65,7 @@ describe('Label', () => {
     expect(textbox).toBeVisible()
   })
 
-  it('can be hidden', () => {
+  it('is not visible when hidden', () => {
     const { container } = render(<Label hidden htmlFor="form-control" />)
 
     const label = container.querySelector(':only-child')
@@ -81,7 +81,7 @@ describe('Label', () => {
     expect(label).toHaveClass('ams-label extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLLabelElement>()
 
     const { container } = render(<Label htmlFor="form-control" ref={ref} />)
@@ -91,7 +91,7 @@ describe('Label', () => {
     expect(ref.current).toBe(div)
   })
 
-  it('renders the provided hint text after the label', () => {
+  it('renders hint after the label', () => {
     const { container } = render(
       <Label hint="hint text" htmlFor="form-control">
         Label
@@ -103,7 +103,7 @@ describe('Label', () => {
     expect(label).toHaveTextContent('Label (hint text)')
   })
 
-  it('renders the default hint text after the label', () => {
+  it('renders a default hint after the label', () => {
     const { container } = render(
       <Label htmlFor="form-control" optional>
         Label
@@ -115,7 +115,7 @@ describe('Label', () => {
     expect(label).toHaveTextContent('Label (niet verplicht)')
   })
 
-  it('renders the provided hint text after the label when `optional` is set to `true`', () => {
+  it('renders hint after the label when optional', () => {
     const { container } = render(
       <Label hint="not required" htmlFor="form-control" optional>
         Label
@@ -127,7 +127,7 @@ describe('Label', () => {
     expect(label).toHaveTextContent('Label (not required)')
   })
 
-  it('renders the provided hint text after the label while `optional` is set to `false`', () => {
+  it('renders hint after the label when optional is false', () => {
     const { container } = render(
       <Label hint="required" htmlFor="form-control" optional={false}>
         Label
@@ -139,7 +139,7 @@ describe('Label', () => {
     expect(label).toHaveTextContent('Label (required)')
   })
 
-  it('renders a Heading component', () => {
+  it('renders a heading when isPageHeading', () => {
     render(<Label isPageHeading>Label</Label>)
 
     const heading = screen.getByRole('heading', { name: 'Label' })
@@ -147,7 +147,7 @@ describe('Label', () => {
     expect(heading).toBeInTheDocument()
   })
 
-  it('renders the correct class names when `inFieldSet` is true', () => {
+  it('renders the class names when inFieldSet', () => {
     const { container } = render(
       <Label inFieldSet optional>
         Label

@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { TabsButton } from './TabsButton'
 import { TabsContext } from './TabsContext'
 
-describe('TabsButton', () => {
+describe('Tabs.Button', () => {
   it('renders', () => {
     render(<TabsButton aria-controls="one" />)
 
@@ -20,7 +20,7 @@ describe('TabsButton', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabsButton aria-controls="one" />)
 
     const component = screen.getByRole('tab')
@@ -36,7 +36,7 @@ describe('TabsButton', () => {
     expect(component).toHaveClass('ams-tabs__button extra')
   })
 
-  it('renders a label', () => {
+  it('renders its label', () => {
     render(<TabsButton aria-controls="one">Label</TabsButton>)
 
     const component = screen.getByRole('tab', { name: 'Label' })
@@ -44,7 +44,7 @@ describe('TabsButton', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the correct id based on the tabs prop', () => {
+  it('derives its id from aria-controls', () => {
     const { container } = render(<TabsButton aria-controls="one" />)
 
     const component = container.querySelector('#button-one')
@@ -52,7 +52,7 @@ describe('TabsButton', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('should associate the button with the correct tab', () => {
+  it('links the button to its panel with aria-controls', () => {
     render(<TabsButton aria-controls="one" />)
 
     const component = screen.getByRole('tab')
@@ -60,7 +60,7 @@ describe('TabsButton', () => {
     expect(component).toHaveAttribute('aria-controls', 'one')
   })
 
-  it('does not call updateTab if event.preventDefault is invoked', async () => {
+  it('does not select its tab when onClick calls preventDefault', async () => {
     const user = userEvent.setup()
     const mockUpdateTab = vi.fn()
 
@@ -78,7 +78,7 @@ describe('TabsButton', () => {
     expect(mockUpdateTab).not.toHaveBeenCalled()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>()
 
     render(<TabsButton aria-controls="one" ref={ref} />)

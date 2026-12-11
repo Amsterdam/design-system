@@ -21,7 +21,7 @@ describe('Column', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Column />)
 
     const component = container.querySelector(':only-child')
@@ -30,7 +30,7 @@ describe('Column', () => {
   })
 
   columnGapSizes.map((gap) =>
-    it(`renders with ‘${gap}’ gap`, () => {
+    it(`renders the class name for gap ‘${gap}’`, () => {
       const { container } = render(<Column gap={gap} />)
 
       const component = container.querySelector(':only-child')
@@ -48,7 +48,7 @@ describe('Column', () => {
   })
 
   columnTags.forEach((tag) => {
-    it(`renders with a custom ${tag} tag`, () => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(<Column aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
 
       const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
@@ -57,7 +57,7 @@ describe('Column', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Column ref={ref} />)
@@ -67,9 +67,9 @@ describe('Column', () => {
     expect(ref.current).toBe(component)
   })
 
-  describe('Alignment', () => {
+  describe('align and alignHorizontal', () => {
     mainAlignOptions.map((align) =>
-      it(`sets the ‘${align}’ alignment`, () => {
+      it(`renders the class name for align ‘${align}’`, () => {
         const { container } = render(<Column align={align} />)
 
         const component = container.querySelector(':only-child')
@@ -79,7 +79,7 @@ describe('Column', () => {
     )
 
     crossAlignOptionsForColumn.map((align) =>
-      it(`sets the ‘${align}’ vertical alignment`, () => {
+      it(`renders the class name for alignHorizontal ‘${align}’`, () => {
         const { container } = render(<Column alignHorizontal={align} />)
 
         const component = container.querySelector(':only-child')

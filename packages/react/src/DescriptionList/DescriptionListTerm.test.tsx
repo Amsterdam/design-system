@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { DescriptionList } from './DescriptionList'
 
-describe('DescriptionListTerm', () => {
+describe('DescriptionList.Term', () => {
   it('renders', () => {
     render(<DescriptionList.Term>Test</DescriptionList.Term>)
 
@@ -19,7 +19,7 @@ describe('DescriptionListTerm', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<DescriptionList.Term>Test</DescriptionList.Term>)
 
     const component = screen.getByRole('term')
@@ -35,7 +35,7 @@ describe('DescriptionListTerm', () => {
     expect(component).toHaveClass('ams-description-list__term extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<DescriptionList.Term ref={ref}>Test</DescriptionList.Term>)

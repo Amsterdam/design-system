@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { Accordion } from './Accordion'
 
 describe('Accordion', () => {
-  it('renders an accordion', () => {
+  it('renders', () => {
     const { container } = render(<Accordion headingLevel={2} />)
 
     const accordion = container.querySelector('.ams-accordion')
@@ -28,7 +28,7 @@ describe('Accordion', () => {
     expect(accordion).toHaveClass('test')
   })
 
-  it('sets focus on Accordion buttons when using arrow keys', async () => {
+  it('moves focus between the section buttons with the arrow keys', async () => {
     const user = userEvent.setup()
 
     render(
@@ -58,7 +58,7 @@ describe('Accordion', () => {
     expect(firstButton).toHaveFocus()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Accordion headingLevel={2} ref={ref} />)

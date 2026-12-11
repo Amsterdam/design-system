@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { Button } from './Button'
 
 describe('Button', () => {
-  it('renders an element with role button', () => {
+  it('renders', () => {
     render(<Button>Click me!</Button>)
 
     const button = screen.getByRole('button', {
@@ -22,7 +22,7 @@ describe('Button', () => {
     expect(button).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Button>Click me!</Button>)
 
     const button = screen.getByRole('button', {
@@ -42,7 +42,7 @@ describe('Button', () => {
     expect(button).toHaveClass('ams-button extra')
   })
 
-  it('renders a default button with variant primary', () => {
+  it('renders the class name for variant ‘primary’ by default', () => {
     render(<Button>primary</Button>)
 
     const button = screen.getByRole('button', {
@@ -54,7 +54,7 @@ describe('Button', () => {
     expect(button).toHaveClass('ams-button--primary')
   })
 
-  it('renders a button with a specified variant', () => {
+  it('renders the class name for each variant', () => {
     render(
       <>
         <Button variant="primary">primary</Button>
@@ -83,7 +83,7 @@ describe('Button', () => {
     expect(buttonTertiary).toHaveClass('ams-button--tertiary')
   })
 
-  it('renders a disabled button with a specified variant', () => {
+  it('is disabled when disabled, for each variant', () => {
     render(
       <>
         <Button disabled variant="primary">
@@ -118,7 +118,7 @@ describe('Button', () => {
     expect(buttonTertiary).toBeDisabled()
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>()
 
     render(<Button ref={ref}>Click me!</Button>)
@@ -130,7 +130,7 @@ describe('Button', () => {
     expect(ref.current).toBe(button)
   })
 
-  it('renders a button with an icon at the end', () => {
+  it('renders the icon after the label', () => {
     render(
       <Button icon={CloseIcon}>
         <span>Sluiten</span>
@@ -146,7 +146,7 @@ describe('Button', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders a button with an icon before the label', () => {
+  it('renders the icon before the label when iconBefore', () => {
     render(
       <Button icon={CloseIcon} iconBefore>
         <span>Sluiten</span>
@@ -162,7 +162,7 @@ describe('Button', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders a button with an icon only', () => {
+  it('renders only the icon when iconOnly', () => {
     render(
       <Button icon={CloseIcon} iconOnly variant="tertiary">
         Sluiten

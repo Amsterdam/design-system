@@ -19,7 +19,7 @@ describe('Skeleton.Table', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<SkeletonTable />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Skeleton.Table', () => {
     expect(component).toHaveClass('ams-skeleton__table extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<SkeletonTable ref={ref} />)
@@ -45,7 +45,7 @@ describe('Skeleton.Table', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the requested rows and columns', () => {
+  it('renders the number of rows and columns in rows and columns', () => {
     const { container } = render(<SkeletonTable columns={4} rows={2} />)
 
     expect(container.querySelectorAll('.ams-skeleton__table-row')).toHaveLength(2)

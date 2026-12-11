@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Tabs } from './Tabs'
 
-describe('TabsPanel', () => {
+describe('Tabs.Panel', () => {
   it('renders', () => {
     render(
       <Tabs>
@@ -25,7 +25,7 @@ describe('TabsPanel', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <Tabs>
         <Tabs.List>
@@ -55,7 +55,7 @@ describe('TabsPanel', () => {
     expect(component).toHaveClass('ams-tabs__panel extra')
   })
 
-  it('renders the correct id based on the tabs prop', () => {
+  it('uses a custom id', () => {
     render(
       <Tabs>
         <Tabs.List>
@@ -70,7 +70,7 @@ describe('TabsPanel', () => {
     expect(component).toHaveAttribute('id', 'one')
   })
 
-  it('should associate the tab with the correct button', () => {
+  it('labels the panel with its button with aria-labelledby', () => {
     render(
       <Tabs>
         <Tabs.List>
@@ -85,7 +85,7 @@ describe('TabsPanel', () => {
     expect(component).toHaveAttribute('aria-labelledby', 'button-one')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     render(

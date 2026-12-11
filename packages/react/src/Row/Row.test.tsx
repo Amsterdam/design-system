@@ -21,7 +21,7 @@ describe('Row', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Row />)
 
     const component = container.querySelector(':only-child')
@@ -30,7 +30,7 @@ describe('Row', () => {
   })
 
   rowGapSizes.map((gap) =>
-    it(`renders with ‘${gap}’ gap`, () => {
+    it(`renders the class name for gap ‘${gap}’`, () => {
       const { container } = render(<Row gap={gap} />)
 
       const component = container.querySelector(':only-child')
@@ -47,7 +47,7 @@ describe('Row', () => {
     expect(component).toHaveClass('ams-row extra')
   })
 
-  it('renders a class name to allow wrapping', () => {
+  it('renders the class name when wrap', () => {
     const { container } = render(<Row wrap />)
 
     const component = container.querySelector(':only-child')
@@ -56,7 +56,7 @@ describe('Row', () => {
   })
 
   rowTags.forEach((tag) => {
-    it(`renders with a custom ${tag} tag`, () => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(<Row aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
 
       const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
@@ -65,7 +65,7 @@ describe('Row', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Row ref={ref} />)
@@ -75,9 +75,9 @@ describe('Row', () => {
     expect(ref.current).toBe(component)
   })
 
-  describe('Alignment', () => {
+  describe('align and alignVertical', () => {
     mainAlignOptions.map((align) =>
-      it(`sets the ‘${align}’ alignment`, () => {
+      it(`renders the class name for align ‘${align}’`, () => {
         const { container } = render(<Row align={align} />)
 
         const component = container.querySelector(':only-child')
@@ -87,7 +87,7 @@ describe('Row', () => {
     )
 
     crossAlignOptions.map((align) =>
-      it(`sets the ‘${align}’ vertical alignment`, () => {
+      it(`renders the class name for alignVertical ‘${align}’`, () => {
         const { container } = render(<Row alignVertical={align} />)
 
         const component = container.querySelector(':only-child')

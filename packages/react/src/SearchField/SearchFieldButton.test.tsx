@@ -9,8 +9,8 @@ import { describe, expect, it } from 'vitest'
 
 import { SearchField } from './SearchField'
 
-describe('SearchFieldButton', () => {
-  it('renders a submit button', () => {
+describe('SearchField.Button', () => {
+  it('renders', () => {
     render(<SearchField.Button>Click me!</SearchField.Button>)
 
     const button = screen.getByRole('button', {
@@ -30,7 +30,7 @@ describe('SearchFieldButton', () => {
     expect(button).toHaveTextContent('Zoeken')
   })
 
-  it('renders the primary variant of the Button component', () => {
+  it('renders the Button class names for variant ‘primary’', () => {
     render(<SearchField.Button>Click me!</SearchField.Button>)
 
     const button = screen.getByRole('button', {
@@ -50,7 +50,7 @@ describe('SearchFieldButton', () => {
     expect(button).toHaveClass('ams-button extra')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>()
 
     render(<SearchField.Button ref={ref}>Click me!</SearchField.Button>)

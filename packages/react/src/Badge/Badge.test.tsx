@@ -21,7 +21,7 @@ describe('Badge', () => {
     expect(component?.tagName).toBe('SPAN')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Badge label="test" />)
 
     const component = container.querySelector(':only-child')
@@ -37,7 +37,7 @@ describe('Badge', () => {
     expect(component).toHaveClass('ams-badge extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Badge label="test" ref={ref} />)
@@ -47,7 +47,7 @@ describe('Badge', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders with a number label', () => {
+  it('renders a number as its label', () => {
     const { container } = render(<Badge label={1} />)
 
     const component = container.querySelector(':only-child')
@@ -56,7 +56,7 @@ describe('Badge', () => {
   })
 
   badgeColors.map((color) =>
-    it(`renders with ${color} color`, () => {
+    it(`renders the class name for color ‘${color}’`, () => {
       const { container } = render(<Badge color={color} label="test" />)
 
       const component = container.querySelector(':only-child')
@@ -65,7 +65,7 @@ describe('Badge', () => {
     }),
   )
 
-  it('shows an icon', () => {
+  it('renders an icon', () => {
     const { container } = render(<Badge icon={CalendarFillIcon} label="test" />)
 
     const iconWrapper = container.querySelector('.ams-icon')

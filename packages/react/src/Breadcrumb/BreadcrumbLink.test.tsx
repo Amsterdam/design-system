@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 
 import { BreadcrumbLink } from './BreadcrumbLink'
 
-describe('BreadcrumbLink', () => {
+describe('Breadcrumb.Link', () => {
   it('renders', () => {
     render(<BreadcrumbLink href="/" />)
 
@@ -21,7 +21,7 @@ describe('BreadcrumbLink', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<BreadcrumbLink href="/" />)
 
     const item = screen.getByRole('listitem')
@@ -41,7 +41,7 @@ describe('BreadcrumbLink', () => {
     expect(component).toHaveClass('ams-breadcrumb__link extra')
   })
 
-  it('renders the href attribute', () => {
+  it('renders the href', () => {
     render(<BreadcrumbLink href="/" />)
 
     const component = screen.getByRole('link')
@@ -49,7 +49,7 @@ describe('BreadcrumbLink', () => {
     expect(component).toHaveAttribute('href', '/')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<BreadcrumbLink href="/" ref={ref} />)

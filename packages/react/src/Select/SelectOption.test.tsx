@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Select } from './Select'
 
-describe('SelectOption', () => {
+describe('Select.Option', () => {
   it('renders', () => {
     render(<Select.Option />)
 
@@ -19,7 +19,7 @@ describe('SelectOption', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders an option role element with a text label', () => {
+  it('renders its children as the label', () => {
     render(<Select.Option>Option</Select.Option>)
 
     const option = screen.getByRole('option', {
@@ -29,7 +29,7 @@ describe('SelectOption', () => {
     expect(option).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Select.Option />)
 
     const component = screen.getByRole('option')
@@ -45,7 +45,7 @@ describe('SelectOption', () => {
     expect(component).toHaveClass('ams-select__option extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLOptionElement>()
 
     render(<Select.Option ref={ref} />)
@@ -55,7 +55,7 @@ describe('SelectOption', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('can be disabled', () => {
+  it('is disabled when disabled', () => {
     render(<Select.Option disabled />)
 
     const component = screen.getByRole('option')

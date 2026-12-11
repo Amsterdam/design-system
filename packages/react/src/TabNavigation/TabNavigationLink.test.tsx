@@ -13,7 +13,7 @@ import { TabNavigationLink } from './TabNavigationLink'
 
 const TestIcon = () => <svg data-testid="test-icon" />
 
-describe('TabNavigationLink', () => {
+describe('TabNavigation.Link', () => {
   it('renders', () => {
     render(<TabNavigationLink href="/" />)
 
@@ -23,7 +23,7 @@ describe('TabNavigationLink', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabNavigationLink href="/" />)
 
     const item = screen.getByRole('listitem')
@@ -43,7 +43,7 @@ describe('TabNavigationLink', () => {
     expect(component).toHaveClass('ams-tab-navigation__link extra')
   })
 
-  it('renders the href attribute', () => {
+  it('renders the href', () => {
     render(<TabNavigationLink href="/test" />)
 
     const component = screen.getByRole('link')
@@ -51,7 +51,7 @@ describe('TabNavigationLink', () => {
     expect(component).toHaveAttribute('href', '/test')
   })
 
-  it('supports aria-current attribute', () => {
+  it('passes aria-current', () => {
     render(<TabNavigationLink aria-current="page" href="/" />)
 
     const component = screen.getByRole('link')
@@ -82,7 +82,7 @@ describe('TabNavigationLink', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('does not render an icon by default', () => {
+  it('renders no icon by default', () => {
     const { container } = render(<TabNavigationLink href="/" />)
 
     const icon = container.querySelector('.ams-icon')
@@ -90,7 +90,7 @@ describe('TabNavigationLink', () => {
     expect(icon).not.toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<TabNavigationLink href="/" ref={ref} />)

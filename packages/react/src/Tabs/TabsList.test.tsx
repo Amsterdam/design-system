@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { TabsList } from './TabsList'
 
-describe('TabsList', () => {
+describe('Tabs.List', () => {
   it('renders', () => {
     render(<TabsList />)
 
@@ -18,7 +18,7 @@ describe('TabsList', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabsList />)
 
     const component = screen.getByRole('tablist')
@@ -34,7 +34,7 @@ describe('TabsList', () => {
     expect(component).toHaveClass('ams-tabs__list extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     render(<TabsList ref={ref} />)

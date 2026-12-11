@@ -19,7 +19,7 @@ describe('Spinner', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Spinner />)
 
     const component = container.querySelector(':only-child')
@@ -27,7 +27,7 @@ describe('Spinner', () => {
     expect(component).toHaveClass('ams-spinner')
   })
 
-  it('renders the class name for contrast colour', () => {
+  it('renders the class name for color ‘contrast’', () => {
     const { container } = render(<Spinner color="contrast" />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Spinner', () => {
     expect(component).toHaveClass('ams-spinner--contrast')
   })
 
-  it('renders the class name for inverse colour', () => {
+  it('renders the class name for color ‘inverse’', () => {
     const { container } = render(<Spinner color="inverse" />)
 
     const component = container.querySelector(':only-child')
@@ -43,7 +43,7 @@ describe('Spinner', () => {
     expect(component).toHaveClass('ams-spinner--inverse')
   })
 
-  it('renders the class name for a square container', () => {
+  it('renders the class name when square', () => {
     const { container } = render(<Spinner square />)
 
     const component = container.querySelector(':only-child')
@@ -59,7 +59,7 @@ describe('Spinner', () => {
     expect(component).toHaveClass('ams-spinner extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLSpanElement>()
 
     const { container } = render(<Spinner ref={ref} />)

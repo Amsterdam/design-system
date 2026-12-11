@@ -20,7 +20,7 @@ describe('Grid', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Grid />)
 
     const component = container.querySelector(':only-child')
@@ -37,7 +37,7 @@ describe('Grid', () => {
   })
 
   gridGaps.forEach((size) => {
-    it(`renders the correct class name for a ${size} vertical gap`, () => {
+    it(`renders the class name for gapVertical ‘${size}’`, () => {
       const { container } = render(<Grid gapVertical={size} />)
 
       const component = container.querySelector(':only-child')
@@ -47,7 +47,7 @@ describe('Grid', () => {
   })
 
   gridPaddings.forEach((size) => {
-    it(`renders the correct class name for a ${size} bottom padding`, () => {
+    it(`renders the class name for paddingBottom ‘${size}’`, () => {
       const { container } = render(<Grid paddingBottom={size} />)
 
       const component = container.querySelector(':only-child')
@@ -57,7 +57,7 @@ describe('Grid', () => {
   })
 
   gridPaddings.forEach((size) => {
-    it(`renders the correct class name for a ${size} top padding`, () => {
+    it(`renders the class name for paddingTop ‘${size}’`, () => {
       const { container } = render(<Grid paddingTop={size} />)
 
       const component = container.querySelector(':only-child')
@@ -67,7 +67,7 @@ describe('Grid', () => {
   })
 
   gridPaddings.forEach((size) => {
-    it(`renders the correct class name for a ${size} vertical padding`, () => {
+    it(`renders the class name for paddingVertical ‘${size}’`, () => {
       const { container } = render(<Grid paddingVertical={size} />)
 
       const component = container.querySelector(':only-child')
@@ -77,7 +77,7 @@ describe('Grid', () => {
   })
 
   gridTags.forEach((tag) => {
-    it(`renders with a custom ${tag} tag`, () => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(<Grid aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
 
       const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
@@ -86,7 +86,7 @@ describe('Grid', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Grid ref={ref} />)

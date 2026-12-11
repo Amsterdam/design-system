@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { ProgressList } from './ProgressList'
 
-describe('ProgressListStep', () => {
+describe('ProgressList.Step', () => {
   it('renders', () => {
     render(
       <ProgressList headingLevel={3}>
@@ -23,7 +23,7 @@ describe('ProgressListStep', () => {
     expect(step).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -86,7 +86,7 @@ describe('ProgressListStep', () => {
     expect(step).toHaveClass('ams-progress-list__step extra')
   })
 
-  it('sets aria-current and current class when status is current', () => {
+  it('sets aria-current and the current class name for status ‘current’', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step" status="current">
@@ -101,7 +101,7 @@ describe('ProgressListStep', () => {
     expect(step).toHaveClass('ams-progress-list__step--current')
   })
 
-  it('adds completed class and does not set aria-current when status is completed', () => {
+  it('renders the completed class name without aria-current for status ‘completed’', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step" status="completed">
@@ -116,7 +116,7 @@ describe('ProgressListStep', () => {
     expect(step).not.toHaveAttribute('aria-current')
   })
 
-  it('adds has-substeps class when hasSubsteps is true', () => {
+  it('renders the class name when hasSubsteps', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step hasSubsteps heading="Test Step">
@@ -130,7 +130,7 @@ describe('ProgressListStep', () => {
     expect(step).toHaveClass('ams-progress-list__step--has-substeps')
   })
 
-  it('does not add has-substeps modifier when hasSubsteps is not set', () => {
+  it('renders no hasSubsteps class name by default', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -142,7 +142,7 @@ describe('ProgressListStep', () => {
     expect(step).not.toHaveClass('ams-progress-list__step--has-substeps')
   })
 
-  it('renders children inside the panel', () => {
+  it('renders its children in the panel', () => {
     const { container, getByText } = render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step">
@@ -157,7 +157,7 @@ describe('ProgressListStep', () => {
     expect(panel).toContainElement(getByText('Inner child'))
   })
 
-  it('renders the arrow icon only when status is current', () => {
+  it('renders the arrow icon only for status ‘current’', () => {
     const { container: currentContainer } = render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Current" status="current">
@@ -181,7 +181,7 @@ describe('ProgressListStep', () => {
     expect(nonCurrentMarkerShape?.querySelector('svg')).not.toBeInTheDocument()
   })
 
-  it('renders substep markers inside the panel', () => {
+  it('renders substep markers in the panel', () => {
     const { container } = render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step hasSubsteps heading="Test Step" status="current">
@@ -201,7 +201,7 @@ describe('ProgressListStep', () => {
     substepMarkers.forEach((marker) => expect(marker).toBeInTheDocument())
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLLIElement>()
 
     render(
@@ -228,7 +228,7 @@ describe('ProgressListStep', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Test Step' })).toBeInTheDocument()
   })
 
-  it('does not render the chevron icon by default', () => {
+  it('renders no chevron icon by default', () => {
     const { container } = render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -244,7 +244,7 @@ describe('ProgressListStep', () => {
     expect(icon).not.toBeInTheDocument()
   })
 
-  it('always shows content by default, even for completed steps', () => {
+  it('shows its content by default, even when completed', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step" status="completed">
@@ -258,7 +258,7 @@ describe('ProgressListStep', () => {
     expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
   })
 
-  it('ignores defaultExpanded by default', () => {
+  it('ignores defaultExpanded unless collapsible', () => {
     render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step defaultExpanded={false} heading="Test Step">
@@ -283,7 +283,7 @@ describe('ProgressListStep', () => {
   })
 
   describe('when collapsible', () => {
-    it('renders a button inside the heading', () => {
+    it('renders a button in the heading', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -296,7 +296,7 @@ describe('ProgressListStep', () => {
       expect(button).toHaveClass('ams-progress-list__button')
     })
 
-    it('renders the chevron icon inside the button', () => {
+    it('renders a chevron icon in the button', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -309,7 +309,7 @@ describe('ProgressListStep', () => {
       expect(icon).toBeInTheDocument()
     })
 
-    it('adds the collapsed class when the step is collapsed', () => {
+    it('renders the collapsed class name when collapsed', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step" status="completed">
@@ -323,7 +323,7 @@ describe('ProgressListStep', () => {
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('does not add the collapsed class when the step is expanded', () => {
+    it('renders no collapsed class name when expanded', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -335,7 +335,7 @@ describe('ProgressListStep', () => {
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('does not collapse when status is current', () => {
+    it('does not collapse for status ‘current’', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step" status="current">
@@ -349,7 +349,7 @@ describe('ProgressListStep', () => {
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('expands a completed step when defaultExpanded is true', () => {
+    it('expands a completed step when defaultExpanded', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step defaultExpanded heading="Test Step" status="completed">
@@ -377,7 +377,7 @@ describe('ProgressListStep', () => {
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('removes the collapsed class when the button is clicked', () => {
+    it('removes the collapsed class name when the button is clicked', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step" status="completed">
@@ -396,7 +396,7 @@ describe('ProgressListStep', () => {
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('toggles collapsed state when the button is clicked', () => {
+    it('toggles collapsed when the button is clicked', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step" status="completed">
@@ -437,7 +437,7 @@ describe('ProgressListStep', () => {
       expect(button).toHaveAttribute('aria-expanded', 'true')
     })
 
-    it('links the button to the panel via aria-controls', () => {
+    it('links the button to the panel with aria-controls', () => {
       const { container } = render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -453,7 +453,7 @@ describe('ProgressListStep', () => {
       expect(panel).toHaveClass('ams-progress-list__panel')
     })
 
-    it('calls onToggle with the new expanded state when the button is clicked', () => {
+    it('calls onToggle with the new state when the button is clicked', () => {
       const onToggle = vi.fn()
 
       render(
@@ -477,7 +477,7 @@ describe('ProgressListStep', () => {
       expect(onToggle).toHaveBeenLastCalledWith(false)
     })
 
-    it('does not throw when onToggle is not provided', () => {
+    it('does not throw without onToggle', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -489,7 +489,7 @@ describe('ProgressListStep', () => {
       expect(() => fireEvent.click(button)).not.toThrow()
     })
 
-    it('respects the expanded prop when false', () => {
+    it('collapses when expanded is false', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step expanded={false} heading="Test Step">
@@ -503,7 +503,7 @@ describe('ProgressListStep', () => {
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('respects the expanded prop when true, even with status completed', () => {
+    it('expands when expanded, even for status ‘completed’', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step expanded heading="Test Step" status="completed">
@@ -517,7 +517,7 @@ describe('ProgressListStep', () => {
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('does not toggle internally when controlled', () => {
+    it('does not toggle itself when controlled', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step expanded={false} heading="Test Step">
@@ -536,7 +536,7 @@ describe('ProgressListStep', () => {
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('calls onToggle in controlled mode', () => {
+    it('calls onToggle when controlled', () => {
       const onToggle = vi.fn()
 
       render(
@@ -558,7 +558,7 @@ describe('ProgressListStep', () => {
       expect(screen.getByRole('listitem')).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('ignores defaultExpanded when expanded is provided', () => {
+    it('ignores defaultExpanded when expanded is set', () => {
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step defaultExpanded expanded={false} heading="Test Step">
@@ -570,7 +570,7 @@ describe('ProgressListStep', () => {
       expect(screen.getByRole('listitem')).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('responds to controlled prop changes', () => {
+    it('follows changes to expanded', () => {
       const { rerender } = render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step expanded={false} heading="Test Step">
@@ -594,8 +594,8 @@ describe('ProgressListStep', () => {
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    describe('deprecated collapsed and defaultCollapsed props', () => {
-      it('still supports the deprecated collapsed prop', () => {
+    describe('collapsed and defaultCollapsed', () => {
+      it('supports the deprecated collapsed prop', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
         render(
@@ -611,7 +611,7 @@ describe('ProgressListStep', () => {
         warn.mockRestore()
       })
 
-      it('still supports the deprecated defaultCollapsed prop', () => {
+      it('supports the deprecated defaultCollapsed prop', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
         render(
@@ -627,7 +627,7 @@ describe('ProgressListStep', () => {
         warn.mockRestore()
       })
 
-      it('lets expanded take priority over the deprecated collapsed prop', () => {
+      it('prefers expanded over collapsed', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
         render(
@@ -643,7 +643,7 @@ describe('ProgressListStep', () => {
         warn.mockRestore()
       })
 
-      it('lets defaultExpanded take priority over the deprecated defaultCollapsed prop', () => {
+      it('prefers defaultExpanded over defaultCollapsed', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
         render(
@@ -659,7 +659,7 @@ describe('ProgressListStep', () => {
         warn.mockRestore()
       })
 
-      it('warns only once for the deprecated collapsed prop, even after re-rendering', () => {
+      it('warns only once for collapsed across rerenders', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
         const { rerender } = render(
@@ -686,7 +686,7 @@ describe('ProgressListStep', () => {
         warn.mockRestore()
       })
 
-      it('warns when the deprecated defaultCollapsed prop is used', () => {
+      it('warns when defaultCollapsed is used', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
         render(
@@ -703,7 +703,7 @@ describe('ProgressListStep', () => {
         warn.mockRestore()
       })
 
-      it('does not warn when only the canonical props are used', () => {
+      it('does not warn without the deprecated props', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
         render(

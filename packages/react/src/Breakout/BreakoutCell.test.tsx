@@ -11,7 +11,7 @@ import { ariaRoleForTag } from '../common/accessibility'
 import { Breakout } from './Breakout'
 import { breakoutCellTags } from './BreakoutCell'
 
-describe('BreakoutCell', () => {
+describe('Breakout.Cell', () => {
   it('renders', () => {
     const { container } = render(<Breakout.Cell />)
 
@@ -21,7 +21,7 @@ describe('BreakoutCell', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Breakout.Cell />)
 
     const component = container.querySelector(':only-child')
@@ -38,7 +38,7 @@ describe('BreakoutCell', () => {
   })
 
   breakoutCellTags.forEach((tag) => {
-    it(`renders with a custom ${tag} tag`, () => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(
         <Breakout.Cell aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />,
       )
@@ -49,7 +49,7 @@ describe('BreakoutCell', () => {
     })
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Breakout.Cell ref={ref} />)
@@ -59,7 +59,7 @@ describe('BreakoutCell', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders no class names for undefined values for colStart and colSpan', () => {
+  it('renders no column or row class names by default', () => {
     const { container } = render(<Breakout.Cell />)
 
     const elementWithColSpanClass = container.querySelector('[class*="ams-breakout__cell--col-span"]')
@@ -73,7 +73,7 @@ describe('BreakoutCell', () => {
     expect(elementWithRowStartClass).not.toBeInTheDocument()
   })
 
-  it('renders class names for single number values for colStart and colSpan', () => {
+  it('renders the class names for a number colStart and colSpan', () => {
     const { container } = render(<Breakout.Cell colSpan={4} colStart={2} />)
 
     const component = container.querySelector(':only-child')
@@ -81,7 +81,7 @@ describe('BreakoutCell', () => {
     expect(component).toHaveClass('ams-breakout__cell--col-span-4 ams-breakout__cell--col-start-2')
   })
 
-  it('renders class names for a single number value for colStart', () => {
+  it('renders the class names for a number colStart', () => {
     const { container } = render(<Breakout.Cell colSpan={8} />)
 
     const component = container.querySelector(':only-child')
@@ -89,7 +89,7 @@ describe('BreakoutCell', () => {
     expect(component).toHaveClass('ams-breakout__cell--col-span-8')
   })
 
-  it('renders class names for a single number value for colSpan', () => {
+  it('renders the class names for a number colSpan', () => {
     const { container } = render(<Breakout.Cell colStart={6} />)
 
     const component = container.querySelector(':only-child')
@@ -97,7 +97,7 @@ describe('BreakoutCell', () => {
     expect(component).toHaveClass('ams-breakout__cell--col-start-6')
   })
 
-  it('renders class names for a single number for colSpan and an object for colStart', () => {
+  it('renders the class names for a number colSpan and an object colStart', () => {
     const { container } = render(<Breakout.Cell colSpan={8} colStart={{ narrow: 2, medium: 4, wide: 6 }} />)
 
     const component = container.querySelector(':only-child')
@@ -107,7 +107,7 @@ describe('BreakoutCell', () => {
     )
   })
 
-  it('renders class names for an object for colSpan and a single number for colStart', () => {
+  it('renders the class names for an object colSpan and a number colStart', () => {
     const { container } = render(<Breakout.Cell colSpan={{ narrow: 3, medium: 5, wide: 7 }} colStart={2} />)
 
     const component = container.querySelector(':only-child')
@@ -117,7 +117,7 @@ describe('BreakoutCell', () => {
     )
   })
 
-  it('renders class names for an object for both colSpan and colStart', () => {
+  it('renders the class names for an object colSpan and colStart', () => {
     const { container } = render(
       <Breakout.Cell colSpan={{ narrow: 2, medium: 4, wide: 6 }} colStart={{ narrow: 1, medium: 3, wide: 5 }} />,
     )
@@ -129,7 +129,7 @@ describe('BreakoutCell', () => {
     )
   })
 
-  it('renders the correct class name for the “all” value of colSpan', () => {
+  it('renders the class name for colSpan ‘all’', () => {
     const { container } = render(<Breakout.Cell colSpan="all" />)
 
     const component = container.querySelector(':only-child')
@@ -137,7 +137,7 @@ describe('BreakoutCell', () => {
     expect(component).toHaveClass('ams-breakout__cell--col-span-all')
   })
 
-  it('renders class names for single number values for rowStart and rowSpan', () => {
+  it('renders the class names for a number rowStart and rowSpan', () => {
     const { container } = render(<Breakout.Cell rowSpan={3} rowStart={2} />)
 
     const component = container.querySelector(':only-child')
@@ -145,7 +145,7 @@ describe('BreakoutCell', () => {
     expect(component).toHaveClass('ams-breakout__cell--row-span-3 ams-breakout__cell--row-start-2')
   })
 
-  it('renders class names for a single number value for rowStart', () => {
+  it('renders the class names for a number rowStart', () => {
     const { container } = render(<Breakout.Cell rowStart={4} />)
 
     const component = container.querySelector(':only-child')
@@ -153,7 +153,7 @@ describe('BreakoutCell', () => {
     expect(component).toHaveClass('ams-breakout__cell--row-start-4')
   })
 
-  it('renders class names for a single number value for rowSpan', () => {
+  it('renders the class names for a number rowSpan', () => {
     const { container } = render(<Breakout.Cell rowSpan={2} />)
 
     const component = container.querySelector(':only-child')
@@ -161,7 +161,7 @@ describe('BreakoutCell', () => {
     expect(component).toHaveClass('ams-breakout__cell--row-span-2')
   })
 
-  it('renders class names for a single number for rowSpan and an object for rowStart', () => {
+  it('renders the class names for a number rowSpan and an object rowStart', () => {
     const { container } = render(<Breakout.Cell rowSpan={3} rowStart={{ narrow: 1, medium: 2, wide: 3 }} />)
 
     const component = container.querySelector(':only-child')
@@ -171,7 +171,7 @@ describe('BreakoutCell', () => {
     )
   })
 
-  it('renders class names for an object for rowSpan and a single number for rowStart', () => {
+  it('renders the class names for an object rowSpan and a number rowStart', () => {
     const { container } = render(<Breakout.Cell rowSpan={{ narrow: 2, medium: 3, wide: 4 }} rowStart={1} />)
 
     const component = container.querySelector(':only-child')
@@ -181,7 +181,7 @@ describe('BreakoutCell', () => {
     )
   })
 
-  it('renders class names for an object for both rowSpan and rowStart', () => {
+  it('renders the class names for an object rowSpan and rowStart', () => {
     const { container } = render(
       <Breakout.Cell rowSpan={{ narrow: 2, medium: 3, wide: 4 }} rowStart={{ narrow: 1, medium: 2, wide: 3 }} />,
     )
@@ -193,7 +193,7 @@ describe('BreakoutCell', () => {
     )
   })
 
-  it(`renders the correct class if it has a Figure`, () => {
+  it('renders the class name for has ‘figure’', () => {
     const { container } = render(<Breakout.Cell has="figure" />)
 
     const component = container.querySelector(':only-child')
@@ -201,7 +201,7 @@ describe('BreakoutCell', () => {
     expect(component).toHaveClass(`ams-breakout__cell--has-figure`)
   })
 
-  it(`renders the correct class if it has a Spotlight`, () => {
+  it('renders the class name for has ‘spotlight’', () => {
     const { container } = render(<Breakout.Cell colSpan="all" has="spotlight" />)
 
     const component = container.querySelector(':only-child')

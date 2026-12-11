@@ -21,7 +21,7 @@ describe('Image', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Image alt="" />)
 
     const component = screen.getByRole('presentation')
@@ -38,7 +38,7 @@ describe('Image', () => {
   })
 
   aspectRatioOptions.forEach((aspectRatio) => {
-    it(`renders class names to display the image in the ${aspectRatio} aspect ratio`, () => {
+    it(`renders the class names for aspectRatio ‘${aspectRatio}’`, () => {
       render(<Image alt="" aspectRatio={aspectRatio} />)
 
       const component = screen.getByRole('presentation')
@@ -48,7 +48,7 @@ describe('Image', () => {
     })
   })
 
-  it('fits the image inside its box when fit is set to contain', () => {
+  it('renders the class name for fit ‘contain’', () => {
     render(<Image alt="" fit="contain" />)
 
     const component = screen.getByRole('presentation')
@@ -56,7 +56,7 @@ describe('Image', () => {
     expect(component).toHaveClass('ams-image--contain')
   })
 
-  it('crops the image by default', () => {
+  it('renders no fit class name by default', () => {
     render(<Image alt="" />)
 
     const component = screen.getByRole('presentation')
@@ -64,7 +64,7 @@ describe('Image', () => {
     expect(component).not.toHaveClass('ams-image--contain')
   })
 
-  it('sets a default width attribute', () => {
+  it('sets width ‘600’ by default', () => {
     render(<Image alt="" />)
 
     const component = screen.getByRole('presentation')
@@ -72,7 +72,7 @@ describe('Image', () => {
     expect(component).toHaveAttribute('width', '600')
   })
 
-  it('overrides the default width attribute', () => {
+  it('sets a custom width', () => {
     render(<Image alt="" width={300} />)
 
     const component = screen.getByRole('presentation')
@@ -80,7 +80,7 @@ describe('Image', () => {
     expect(component).toHaveAttribute('width', '300')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLImageElement>()
 
     render(<Image alt="" ref={ref} />)

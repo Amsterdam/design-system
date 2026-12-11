@@ -27,7 +27,7 @@ describe('Logo', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Logo />)
 
     const component = container.querySelector(':only-child')
@@ -43,7 +43,7 @@ describe('Logo', () => {
     expect(component).toHaveClass('ams-logo extra')
   })
 
-  it('renders a custom logo through the brand prop', () => {
+  it('renders a custom logo from a brand object', () => {
     const testLogo: LogoBrandConfig = {
       label: 'Test logo',
       svg: TestLogo,
@@ -58,7 +58,7 @@ describe('Logo', () => {
     expect(component).toHaveAttribute('aria-label', 'Test logo')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<SVGSVGElement>()
 
     const { container } = render(<Logo ref={ref} />)
@@ -78,7 +78,7 @@ describe('Logo', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders the amsterdam-english brand logo', () => {
+  it('renders the logo for brand ‘amsterdam-english’', () => {
     render(<Logo brand="amsterdam-english" />)
 
     const component = screen.getByRole('img')
@@ -86,7 +86,7 @@ describe('Logo', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the museum-weesp brand logo', () => {
+  it('renders the logo for brand ‘museum-weesp’', () => {
     render(<Logo brand="museum-weesp" />)
 
     const component = screen.getByRole('img')
@@ -94,7 +94,7 @@ describe('Logo', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the stadsarchief brand logo', () => {
+  it('renders the logo for brand ‘stadsarchief’', () => {
     render(<Logo brand="stadsarchief" />)
 
     const component = screen.getByRole('img')
@@ -102,7 +102,7 @@ describe('Logo', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the stadsbank-van-lening brand logo', () => {
+  it('renders the logo for brand ‘stadsbank-van-lening’', () => {
     render(<Logo brand="stadsbank-van-lening" />)
 
     const component = screen.getByRole('img')
@@ -110,7 +110,7 @@ describe('Logo', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the ggd-amsterdam-inspectie brand logo', () => {
+  it('renders the logo for brand ‘ggd-amsterdam-inspectie’', () => {
     render(<Logo brand="ggd-amsterdam-inspectie" />)
 
     const component = screen.getByRole('img')
@@ -118,7 +118,7 @@ describe('Logo', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the vga-verzekeringen brand logo', () => {
+  it('renders the logo for brand ‘vga-verzekeringen’', () => {
     render(<Logo brand="vga-verzekeringen" />)
 
     const component = screen.getByRole('img')

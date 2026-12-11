@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { ModalDialogFooter } from './ModalDialogFooter'
 
-describe('ModalDialogFooter', () => {
+describe('ModalDialog.Footer', () => {
   it('renders', () => {
     render(<ModalDialogFooter>Footer content</ModalDialogFooter>)
 
@@ -19,7 +19,7 @@ describe('ModalDialogFooter', () => {
     expect(component).toHaveTextContent('Footer content')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ModalDialogFooter />)
 
     const component = screen.getByRole('contentinfo')
@@ -35,7 +35,7 @@ describe('ModalDialogFooter', () => {
     expect(component).toHaveClass('ams-modal-dialog__footer extra')
   })
 
-  it('renders children', () => {
+  it('renders its children', () => {
     render(
       <ModalDialogFooter>
         <button>Click Me</button>
@@ -45,7 +45,7 @@ describe('ModalDialogFooter', () => {
     expect(screen.getByRole('button', { name: 'Click Me' })).toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<ModalDialogFooter ref={ref} />)

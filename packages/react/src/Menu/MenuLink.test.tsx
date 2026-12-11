@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Menu } from './Menu'
 
-describe('MenuLink', () => {
+describe('Menu.Link', () => {
   it('renders', () => {
     const { container } = render(<Menu.Link href="#" icon={DocumentIcon} />)
 
@@ -28,7 +28,7 @@ describe('MenuLink', () => {
     expect(icon).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Menu.Link href="#" icon={DocumentIcon} />)
 
     const component = screen.getByRole('link')
@@ -44,7 +44,7 @@ describe('MenuLink', () => {
     expect(component).toHaveClass('ams-menu__link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<Menu.Link href="#" icon={DocumentIcon} ref={ref} />)
@@ -54,7 +54,7 @@ describe('MenuLink', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('shows a custom icon', () => {
+  it('renders a custom icon', () => {
     render(<Menu.Link href="#" icon={<StarIcon className="test-class" />} />)
 
     const component = screen.getByRole('link')

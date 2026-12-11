@@ -9,8 +9,8 @@ import { describe, expect, it } from 'vitest'
 
 import { PageFooter } from './PageFooter'
 
-describe('PageFooterMenu', () => {
-  it('renders a footer menu with children', () => {
+describe('PageFooter.Menu', () => {
+  it('renders', () => {
     render(
       <PageFooter.Menu>
         <PageFooter.MenuLink href="#" lang="en">
@@ -29,7 +29,7 @@ describe('PageFooterMenu', () => {
     expect(items).toHaveLength(2)
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<PageFooter.Menu />)
 
     const menu = screen.getByRole('list')
@@ -56,7 +56,7 @@ describe('PageFooterMenu', () => {
     expect(heading.tagName).toBe('H2')
   })
 
-  it('renders a visually hidden heading with a custom text or heading level', () => {
+  it('renders a visually hidden heading with a custom heading and headingLevel', () => {
     render(<PageFooter.Menu heading="Meer informatie" headingLevel={4} />)
 
     const heading = screen.getByRole('heading', {
@@ -67,7 +67,7 @@ describe('PageFooterMenu', () => {
     expect(heading.tagName).toBe('H4')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
     render(

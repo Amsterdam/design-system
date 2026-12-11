@@ -19,7 +19,7 @@ describe('TabNavigation', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabNavigation />)
 
     const component = screen.getByRole('navigation')
@@ -35,7 +35,7 @@ describe('TabNavigation', () => {
     expect(component).toHaveClass('ams-tab-navigation extra')
   })
 
-  it('renders the default accessible name for the navigation', () => {
+  it('labels the navigation with a default accessibleName', () => {
     render(<TabNavigation />)
 
     const component = screen.getByRole('navigation', { name: 'Navigatie' })
@@ -43,7 +43,7 @@ describe('TabNavigation', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders an accessible name for the navigation', () => {
+  it('labels the navigation with a custom accessibleName', () => {
     render(<TabNavigation accessibleName="Test accessible name" />)
 
     const component = screen.getByRole('navigation', { name: 'Test accessible name' })
@@ -51,7 +51,7 @@ describe('TabNavigation', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('sets a custom id for the accessible name', () => {
+  it('uses a custom accessibleNameId for the accessible name', () => {
     render(<TabNavigation accessibleNameId="test-accessible-name-id" />)
 
     const component = screen.getByRole('navigation', { name: 'Navigatie' })
@@ -59,7 +59,7 @@ describe('TabNavigation', () => {
     expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
   })
 
-  it('renders children', () => {
+  it('renders its children', () => {
     render(
       <TabNavigation>
         <TabNavigation.List>
@@ -76,7 +76,7 @@ describe('TabNavigation', () => {
     expect(links).toHaveLength(2)
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<TabNavigation ref={ref} />)
@@ -86,7 +86,7 @@ describe('TabNavigation', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders a vertical variant', () => {
+  it('renders the class name for orientation ‘vertical’', () => {
     render(<TabNavigation orientation="vertical" />)
 
     const component = screen.getByRole('navigation')
@@ -94,7 +94,7 @@ describe('TabNavigation', () => {
     expect(component).toHaveClass('ams-tab-navigation--vertical')
   })
 
-  it('does not render the vertical class for horizontal orientation', () => {
+  it('renders no orientation class name for orientation ‘horizontal’', () => {
     render(<TabNavigation orientation="horizontal" />)
 
     const component = screen.getByRole('navigation')

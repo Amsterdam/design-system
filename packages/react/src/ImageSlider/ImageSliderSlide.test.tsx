@@ -26,7 +26,7 @@ describe('ImageSliderSlide', () => {
     expect(image).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ImageSliderSlide {...defaultProps} />)
 
     const image = screen.getByRole('presentation')
@@ -34,7 +34,7 @@ describe('ImageSliderSlide', () => {
     expect(image).toHaveClass('ams-image-slider__slide')
   })
 
-  it('renders a caption when provided, and a figure element', () => {
+  it('renders a figure element with caption', () => {
     render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} />)
 
     const figure = screen.getByRole('figure')
@@ -43,7 +43,7 @@ describe('ImageSliderSlide', () => {
     expect(figure).toHaveTextContent(defaultCaption)
   })
 
-  it('does not render a figure element when no caption is provided', () => {
+  it('does not render a figure element without caption', () => {
     render(<ImageSliderSlide {...defaultProps} />)
 
     const figure = screen.queryByRole('figure')
@@ -51,7 +51,7 @@ describe('ImageSliderSlide', () => {
     expect(figure).not.toBeInTheDocument()
   })
 
-  it('hides a captioned slide from assistive technologies when it is not the current slide', () => {
+  it('hides a captioned slide from assistive technologies when it is not current', () => {
     const { container } = render(<ImageSliderSlide caption={defaultCaption} {...defaultProps} index={1} />)
 
     const figure = container.querySelector('figure')
@@ -59,7 +59,7 @@ describe('ImageSliderSlide', () => {
     expect(figure).toHaveAttribute('aria-hidden', 'true')
   })
 
-  it('does not hide a captioned slide from assistive technologies when it is the current slide', () => {
+  it('keeps a captioned current slide visible to assistive technologies', () => {
     render(<ImageSliderSlide caption={defaultCaption} {...defaultProps} />)
 
     const figure = screen.getByRole('figure')
