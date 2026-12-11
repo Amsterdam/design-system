@@ -1,6 +1,0 @@
-import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{N as n}from"./iframe-D_HJg4p2.js";import{n as r,t as i}from"./Card-sA4SwO1M.js";import{f as a,l as o,p as s}from"./argTypes-wd7-Lkhj.js";var c=t({Heading:()=>d,__namedExportsOrder:()=>f,default:()=>u}),l,u,d,f;function p(){return(p=e((()=>{r(),a(),l=n(),u={title:`Components/Navigation/Card`,component:i.Heading,argTypes:{color:s,level:o(),size:{control:{labels:{undefined:`level-3 (default)`},type:`select`},options:[void 0,`level-1`,`level-2`,`level-4`,`level-5`]}},decorators:[e=>(0,l.jsx)(i,{children:(0,l.jsx)(e,{})})],tags:[`!manifest`]},d={args:{children:(0,l.jsx)(i.Link,{href:`#`,children:`Meer plekken voor kunst en cultuur, verspreid over de stad`}),level:3}},f=[`Heading`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
-  args: {
-    children: <Card.Link href="#">Meer plekken voor kunst en cultuur, verspreid over de stad</Card.Link>,
-    level: 3
-  }
-}`,...d.parameters?.docs?.source}}}})))()}export{d as n,p as r,c as t};
