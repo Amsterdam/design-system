@@ -445,6 +445,7 @@ describe('TableOfContents', () => {
       // Use `fireEvent.click`, which does not focus the button first, mirroring platforms where
       // clicking a button leaves focus in place. Focus then moves to the toggle only because the
       // component restores it before hiding the subtree, which is the behaviour under test.
+      // eslint-disable-next-line testing-library/prefer-user-event
       fireEvent.click(button)
 
       expect(button).toHaveFocus()

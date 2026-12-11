@@ -254,6 +254,7 @@ describe('FileCard', () => {
       const otherButton = screen.getByRole('button', { name: 'Ergens anders' })
 
       otherButton.focus()
+      // eslint-disable-next-line testing-library/prefer-user-event
       fireEvent.click(screen.getByRole('button', { name: 'Verwijder tweede.pdf' }))
       rerender(getView(['eerste.pdf', 'derde.pdf']))
 

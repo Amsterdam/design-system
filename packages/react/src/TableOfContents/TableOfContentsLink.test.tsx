@@ -227,6 +227,7 @@ describe('TableOfContents.Link', () => {
       childLink.focus()
       expect(childLink).toHaveFocus()
 
+      // eslint-disable-next-line testing-library/prefer-user-event
       fireEvent.click(button)
 
       expect(button).toHaveFocus()

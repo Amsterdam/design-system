@@ -144,6 +144,7 @@ describe('DatePicker', () => {
     render(<DatePicker defaultMonth={march2026} onChange={noop} value={null} />)
 
     const day = screen.getByRole('button', { name: 'zaterdag 14 maart 2026' })
+    // eslint-disable-next-line testing-library/prefer-user-event
     fireEvent.click(day)
 
     expect(day).toHaveFocus()
