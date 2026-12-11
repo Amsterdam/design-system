@@ -143,8 +143,16 @@ export function findBaselineComponents(directory = sourceDirectory) {
   return { baseline, exported }
 }
 
+/** The components that need a test file but have none. */
+export function findMissingTestFiles(names, directory = sourceDirectory) {
+  const files = new Set(findFiles(directory, /\.tsx$/).map((file) => basename(file)))
+  return [...names]
+    .filter((name) => files.has(`${name}.tsx`) && !files.has(`${name}.test.tsx`))
+    .map((name) => `${name} has no ${name}.test.tsx`)
+}
+
 export function checkAll(directory = sourceDirectory) {
-  const { baseline, exported } = findBaselineComponents(directory)
+  const { baseline } = findBaselineComponents(directory)
   const problems = []
 
   for (const file of findFiles(directory, /\.test\.tsx?$/)) {
@@ -160,11 +168,7 @@ export function checkAll(directory = sourceDirectory) {
     problems.push(...messages.map((message) => `${relative(directory, file)} ${message}`))
   }
 
-  for (const name of exported) {
-    const hasSource = findFiles(directory, new RegExp(`^${name}\\.tsx$`)).length > 0
-    const hasTest = findFiles(directory, new RegExp(`^${name}\\.test\\.tsx$`)).length > 0
-    if (hasSource && !hasTest) problems.push(`${name} is exported but has no ${name}.test.tsx`)
-  }
+  problems.push(...findMissingTestFiles(baseline, directory))
 
   return problems
 }

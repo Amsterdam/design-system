@@ -4,9 +4,12 @@
  */
 
 import assert from 'node:assert/strict'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { checkTestFile } from './check-unit-tests.mjs'
+import { checkTestFile, findMissingTestFiles } from './check-unit-tests.mjs'
 
 const componentSource = "Button.displayName = 'Button'"
 
