@@ -3,7 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -195,12 +195,14 @@ describe('Accordion.Section', () => {
     expect(onToggle).toHaveBeenLastCalledWith(false)
   })
 
-  it('does not throw without onToggle', () => {
+  it('does not throw without onToggle', async () => {
+    const user = userEvent.setup()
+
     render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const button = screen.getByRole('button', { name: testLabel })
 
-    expect(() => fireEvent.click(button)).not.toThrow()
+    await expect(user.click(button)).resolves.toBeUndefined()
   })
 
   it('renders a chevron icon in the button', () => {

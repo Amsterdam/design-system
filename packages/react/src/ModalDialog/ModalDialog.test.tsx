@@ -168,10 +168,12 @@ describe('ModalDialog', () => {
     expect(closeMock).toHaveBeenCalledOnce()
   })
 
-  it('does not throw outside a dialog', () => {
+  it('does not throw outside a dialog', async () => {
+    const user = userEvent.setup()
+
     render(<button onClick={ModalDialog.close}>Stoppen</button>)
 
-    expect(() => screen.getByRole('button', { name: 'Stoppen' }).click()).not.toThrow()
+    await expect(user.click(screen.getByRole('button', { name: 'Stoppen' }))).resolves.toBeUndefined()
     expect(closeMock).not.toHaveBeenCalled()
   })
 

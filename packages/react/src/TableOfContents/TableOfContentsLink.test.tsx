@@ -208,12 +208,14 @@ describe('TableOfContents.Link', () => {
       expect(onToggle).toHaveBeenLastCalledWith(false)
     })
 
-    it('does not throw without onToggle', () => {
+    it('does not throw without onToggle', async () => {
+      const user = userEvent.setup()
+
       renderCollapsible()
 
       const button = screen.getByRole('button', { name: /Parent/ })
 
-      expect(() => fireEvent.click(button)).not.toThrow()
+      await expect(user.click(button)).resolves.toBeUndefined()
     })
 
     it('moves focus to the toggle button when collapsing hides the focused link', () => {

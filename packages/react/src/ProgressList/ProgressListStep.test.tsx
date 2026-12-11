@@ -3,7 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -418,7 +418,9 @@ describe('ProgressList.Step', () => {
       expect(onToggle).toHaveBeenLastCalledWith(false)
     })
 
-    it('does not throw without onToggle', () => {
+    it('does not throw without onToggle', async () => {
+      const user = userEvent.setup()
+
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -427,7 +429,7 @@ describe('ProgressList.Step', () => {
 
       const button = screen.getByRole('button', { name: /Test Step/ })
 
-      expect(() => fireEvent.click(button)).not.toThrow()
+      await expect(user.click(button)).resolves.toBeUndefined()
     })
 
     it('renders a button in the heading', () => {
