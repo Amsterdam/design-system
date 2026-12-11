@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 
 import { TabNavigationLink } from './TabNavigationLink'
 
-const TestIcon = () => <svg data-testid="test-icon" />
+const TestIcon = () => <svg className="test-icon" />
 
 describe('TabNavigation.Link', () => {
   it('renders', () => {
@@ -116,9 +116,9 @@ describe('TabNavigation.Link', () => {
   })
 
   it('renders an icon', () => {
-    render(<TabNavigationLink href="/" icon={TestIcon} />)
+    const { container } = render(<TabNavigationLink href="/" icon={TestIcon} />)
 
-    const icon = screen.getByTestId('test-icon')
+    const icon = container.querySelector('.test-icon')
 
     expect(icon).toBeInTheDocument()
   })
