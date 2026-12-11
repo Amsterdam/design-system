@@ -107,20 +107,20 @@ describe('TabNavigation.Link', () => {
     expect(ref.current).toBeNull()
   })
 
-  it('renders an icon', () => {
-    render(<TabNavigationLink href="/" icon={TestIcon} />)
-
-    const icon = screen.getByTestId('test-icon')
-
-    expect(icon).toBeInTheDocument()
-  })
-
   it('renders no icon by default', () => {
     const { container } = render(<TabNavigationLink href="/" />)
 
     const icon = container.querySelector('.ams-icon')
 
     expect(icon).not.toBeInTheDocument()
+  })
+
+  it('renders an icon', () => {
+    render(<TabNavigationLink href="/" icon={TestIcon} />)
+
+    const icon = screen.getByTestId('test-icon')
+
+    expect(icon).toBeInTheDocument()
   })
 
   it('renders the href', () => {

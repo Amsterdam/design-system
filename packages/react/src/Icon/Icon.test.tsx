@@ -87,6 +87,14 @@ describe('Icon', () => {
     expect(svg).toBeInTheDocument()
   })
 
+  it('renders the class name for color ‘inverse’', () => {
+    const { container } = render(<Icon color="inverse" svg={WarningIcon} />)
+
+    const icon = container.querySelector('span:only-child')
+
+    expect(icon).toHaveClass('ams-icon--inverse')
+  })
+
   iconSizes.forEach((size) => {
     it(`renders the class name for size ‘${size}’`, () => {
       const { container } = render(<Icon size={size} svg={WarningIcon} />)
@@ -103,14 +111,6 @@ describe('Icon', () => {
     const icon = container.querySelector('span:only-child')
 
     expect(icon).toHaveClass('ams-icon--square')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    const { container } = render(<Icon color="inverse" svg={WarningIcon} />)
-
-    const icon = container.querySelector('span:only-child')
-
-    expect(icon).toHaveClass('ams-icon--inverse')
   })
 
   it('renders data-directional for a directional icon', () => {

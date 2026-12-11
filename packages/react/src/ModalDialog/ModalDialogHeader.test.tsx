@@ -124,16 +124,16 @@ describe('ModalDialog.Header', () => {
       })
     })
 
-    it('renders the design system class names', () => {
-      render(<ModalDialogHeader />)
-
-      expect(screen.getByRole('button')).toHaveClass('ams-icon-button ams-modal-dialog__close-button')
-    })
-
     it('renders the class name for closeButtonSize ‘heading-2’ by default', () => {
       const { container } = render(<ModalDialogHeader />)
 
       expect(container.querySelector('.ams-icon')).toHaveClass('ams-icon--heading-2')
+    })
+
+    it('renders the design system class names', () => {
+      render(<ModalDialogHeader />)
+
+      expect(screen.getByRole('button')).toHaveClass('ams-icon-button ams-modal-dialog__close-button')
     })
 
     it('renders the class name for a custom closeButtonSize', () => {

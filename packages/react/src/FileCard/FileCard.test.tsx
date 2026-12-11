@@ -66,6 +66,12 @@ describe('FileCard', () => {
     expect(screen.getByRole('button', { name: 'Verwijderen besluit.pdf' })).toBeInTheDocument()
   })
 
+  it('renders the metadata in Dutch by default', () => {
+    render(<FileCard name="besluit.pdf" size={1536000} type="application/pdf" />)
+
+    expect(screen.getByText('(pdf, 1,5 MB)')).toBeInTheDocument()
+  })
+
   it('renders the name', () => {
     render(<FileCard name="besluit.pdf" />)
 
@@ -107,12 +113,6 @@ describe('FileCard', () => {
     expect(image).toHaveAttribute('src', 'blob:preview')
     expect(image).toHaveClass('ams-file-card__image')
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
-  })
-
-  it('renders the metadata in Dutch by default', () => {
-    render(<FileCard name="besluit.pdf" size={1536000} type="application/pdf" />)
-
-    expect(screen.getByText('(pdf, 1,5 MB)')).toBeInTheDocument()
   })
 
   it('renders the file name in the delete button as visually hidden text', () => {

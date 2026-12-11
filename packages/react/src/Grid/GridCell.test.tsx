@@ -72,16 +72,6 @@ describe('Grid.Cell', () => {
     })
   })
 
-  gridCellAppearances.forEach((appearance: GridCellAppearance) => {
-    it(`renders the class name for appearance ‘${appearance}’`, () => {
-      const { container } = render(<Grid.Cell appearance={appearance} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-grid__cell--${appearance}`)
-    })
-  })
-
   it('renders no column class names by default', () => {
     const { container } = render(<Grid.Cell />)
 
@@ -90,6 +80,40 @@ describe('Grid.Cell', () => {
 
     expect(elementWithSpanClass).not.toBeInTheDocument()
     expect(elementWithStartClass).not.toBeInTheDocument()
+  })
+
+  it('renders no rowSpan class name by default', () => {
+    const { container } = render(<Grid.Cell />)
+
+    const elementWithRowSpanClass = container.querySelector('[class*="ams-grid__cell--row-span"]')
+
+    expect(elementWithRowSpanClass).not.toBeInTheDocument()
+  })
+
+  it('renders no rowStart class name by default', () => {
+    const { container } = render(<Grid.Cell />)
+
+    const elementWithRowStartClass = container.querySelector('[class*="ams-grid__cell--row-start"]')
+
+    expect(elementWithRowStartClass).not.toBeInTheDocument()
+  })
+
+  it('renders the class name for span ‘all’', () => {
+    const { container } = render(<Grid.Cell span="all" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-grid__cell--span-all')
+  })
+
+  gridCellAppearances.forEach((appearance: GridCellAppearance) => {
+    it(`renders the class name for appearance ‘${appearance}’`, () => {
+      const { container } = render(<Grid.Cell appearance={appearance} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-grid__cell--${appearance}`)
+    })
   })
 
   it('renders the class names for a number start and span', () => {
@@ -148,14 +172,6 @@ describe('Grid.Cell', () => {
     )
   })
 
-  it('renders no rowSpan class name by default', () => {
-    const { container } = render(<Grid.Cell />)
-
-    const elementWithRowSpanClass = container.querySelector('[class*="ams-grid__cell--row-span"]')
-
-    expect(elementWithRowSpanClass).not.toBeInTheDocument()
-  })
-
   it('renders the class name for a number rowSpan', () => {
     const { container } = render(<Grid.Cell rowSpan={2} />)
 
@@ -174,14 +190,6 @@ describe('Grid.Cell', () => {
     )
   })
 
-  it('renders no rowStart class name by default', () => {
-    const { container } = render(<Grid.Cell />)
-
-    const elementWithRowStartClass = container.querySelector('[class*="ams-grid__cell--row-start"]')
-
-    expect(elementWithRowStartClass).not.toBeInTheDocument()
-  })
-
   it('renders the class name for a number rowStart', () => {
     const { container } = render(<Grid.Cell rowStart={2} />)
 
@@ -198,13 +206,5 @@ describe('Grid.Cell', () => {
     expect(component).toHaveClass(
       'ams-grid__cell--row-start-1 ams-grid__cell--row-start-3-medium ams-grid__cell--row-start-4-wide',
     )
-  })
-
-  it('renders the class name for span ‘all’', () => {
-    const { container } = render(<Grid.Cell span="all" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-grid__cell--span-all')
   })
 })

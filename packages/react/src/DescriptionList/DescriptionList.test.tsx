@@ -55,6 +55,14 @@ describe('DescriptionList', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders the class name for color ‘inverse’', () => {
+    const { container } = render(<DescriptionList color="inverse" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-description-list--inverse')
+  })
+
   descriptionListTermsWidths.map((width) =>
     it(`renders the class name for termsWidth ‘${width}’`, () => {
       const { container } = render(<DescriptionList termsWidth={width} />)
@@ -64,12 +72,4 @@ describe('DescriptionList', () => {
       expect(component).toHaveClass(`ams-description-list--${width}`)
     }),
   )
-
-  it('renders the class name for color ‘inverse’', () => {
-    const { container } = render(<DescriptionList color="inverse" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-description-list--inverse')
-  })
 })

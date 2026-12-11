@@ -64,14 +64,6 @@ describe('Metadata', () => {
     expect(component).not.toHaveClass('ams-metadata--inverse')
   })
 
-  it('renders the class name for size ‘small’', () => {
-    render(<Metadata size="small" />)
-
-    const component = screen.getByRole('paragraph')
-
-    expect(component).toHaveClass('ams-metadata--small')
-  })
-
   it('renders the class name for color ‘inverse’', () => {
     render(<Metadata color="inverse" />)
 
@@ -106,5 +98,13 @@ describe('Metadata', () => {
 
     expect(component.querySelector('.ams-metadata__separator')).not.toBeInTheDocument()
     expect(component.textContent).toBe('29 juli 2025')
+  })
+
+  it('renders the class name for size ‘small’', () => {
+    render(<Metadata size="small" />)
+
+    const component = screen.getByRole('paragraph')
+
+    expect(component).toHaveClass('ams-metadata--small')
   })
 })

@@ -26,6 +26,22 @@ describe('Radio', () => {
     expect(label).toBeVisible()
   })
 
+  it('renders the design system class names', () => {
+    const { container } = render(<Radio />)
+
+    const wrapper = container.querySelector(':only-child')
+    const input = screen.getByRole('radio')
+    const label = container.querySelector('label')
+    const circle = container.querySelector('.ams-radio__circle')
+    const indicator = container.querySelector('.ams-radio__checked-indicator')
+
+    expect(wrapper).toHaveClass('ams-radio')
+    expect(input).toHaveClass('ams-radio__input')
+    expect(label).toHaveClass('ams-radio__label')
+    expect(circle).toBeInTheDocument()
+    expect(indicator).toBeInTheDocument()
+  })
+
   it('renders an extra class name', () => {
     const { container } = render(<Radio className="extra" />)
 
@@ -52,22 +68,6 @@ describe('Radio', () => {
     expect(input).toHaveAttribute('aria-hidden', 'false')
     expect(input).toHaveAttribute('id', 'id')
     expect(input).toHaveAttribute('data-test', 'data-test')
-  })
-
-  it('renders the design system class names', () => {
-    const { container } = render(<Radio />)
-
-    const wrapper = container.querySelector(':only-child')
-    const input = screen.getByRole('radio')
-    const label = container.querySelector('label')
-    const circle = container.querySelector('.ams-radio__circle')
-    const indicator = container.querySelector('.ams-radio__checked-indicator')
-
-    expect(wrapper).toHaveClass('ams-radio')
-    expect(input).toHaveClass('ams-radio__input')
-    expect(label).toHaveClass('ams-radio__label')
-    expect(circle).toBeInTheDocument()
-    expect(indicator).toBeInTheDocument()
   })
 
   describe('checked', () => {

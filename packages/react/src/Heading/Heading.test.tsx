@@ -78,6 +78,31 @@ describe('Heading', () => {
     expect(h4).toBeInTheDocument()
   })
 
+  it('renders the class name for color ‘inverse’', () => {
+    render(
+      <Heading color="inverse" level={1}>
+        Heading
+      </Heading>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Heading' })
+
+    expect(heading).toHaveClass('ams-heading--inverse')
+  })
+
+  it('renders inline markup in its children', () => {
+    render(
+      <Heading level={1}>
+        <strong>Breaking</strong> news
+      </Heading>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Breaking news' })
+    const inlineMarkup = heading.querySelector('strong')
+
+    expect(inlineMarkup).toBeInTheDocument()
+  })
+
   it('renders the class name for size', () => {
     render(
       <>
@@ -110,30 +135,5 @@ describe('Heading', () => {
     expect(sizeLevel3).toHaveClass('ams-heading--3')
     expect(sizeLevel4).toHaveClass('ams-heading--4')
     expect(sizeLevel5).toHaveClass('ams-heading--5')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    render(
-      <Heading color="inverse" level={1}>
-        Heading
-      </Heading>,
-    )
-
-    const heading = screen.getByRole('heading', { name: 'Heading' })
-
-    expect(heading).toHaveClass('ams-heading--inverse')
-  })
-
-  it('renders inline markup in its children', () => {
-    render(
-      <Heading level={1}>
-        <strong>Breaking</strong> news
-      </Heading>,
-    )
-
-    const heading = screen.getByRole('heading', { name: 'Breaking news' })
-    const inlineMarkup = heading.querySelector('strong')
-
-    expect(inlineMarkup).toBeInTheDocument()
   })
 })

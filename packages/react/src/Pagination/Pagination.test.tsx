@@ -157,14 +157,6 @@ describe('Pagination', () => {
     expect(otherPageLink).toBeInTheDocument()
   })
 
-  it('sets aria-current on the current page', () => {
-    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
-
-    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
-
-    expect(currentPageLink).toHaveAttribute('aria-current', 'page')
-  })
-
   it('generates a unique id for the accessible name by default', () => {
     render(
       <>
@@ -178,6 +170,14 @@ describe('Pagination', () => {
     expect(first).toHaveAttribute('aria-labelledby')
     expect(second).toHaveAttribute('aria-labelledby')
     expect(first.getAttribute('aria-labelledby')).not.toBe(second.getAttribute('aria-labelledby'))
+  })
+
+  it('sets aria-current on the current page', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
+
+    expect(currentPageLink).toHaveAttribute('aria-current', 'page')
   })
 
   it('labels the navigation with a custom accessibleName', () => {

@@ -55,6 +55,14 @@ describe('Card.Image', () => {
     expect(image).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders no fit class name by default', () => {
+    render(<CardImage alt="" />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(component).not.toHaveClass('ams-image--contain')
+  })
+
   it('renders the Image class name', () => {
     render(<CardImage alt="" />)
 
@@ -77,13 +85,5 @@ describe('Card.Image', () => {
     const component = screen.getByRole('presentation')
 
     expect(component).toHaveClass('ams-image--contain')
-  })
-
-  it('renders no fit class name by default', () => {
-    render(<CardImage alt="" />)
-
-    const component = screen.getByRole('presentation')
-
-    expect(component).not.toHaveClass('ams-image--contain')
   })
 })

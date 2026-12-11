@@ -20,14 +20,6 @@ describe('KnownDateInput.Month', () => {
     expect(component).toBeVisible()
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
-
-    render(<KnownDateInputMonth ref={ref} />)
-
-    expect(ref.current).toBe(screen.getByRole('textbox'))
-  })
-
   it('renders the design system class names', () => {
     render(<KnownDateInputMonth />)
 
@@ -38,6 +30,14 @@ describe('KnownDateInput.Month', () => {
     render(<KnownDateInputMonth className="extra" />)
 
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
+  })
+
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    render(<KnownDateInputMonth ref={ref} />)
+
+    expect(ref.current).toBe(screen.getByRole('textbox'))
   })
 
   it('renders a custom label', () => {

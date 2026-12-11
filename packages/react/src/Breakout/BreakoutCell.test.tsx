@@ -83,6 +83,30 @@ describe('Breakout.Cell', () => {
     expect(elementWithRowStartClass).not.toBeInTheDocument()
   })
 
+  it('renders the class name for colSpan ‘all’', () => {
+    const { container } = render(<Breakout.Cell colSpan="all" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-breakout__cell--col-span-all')
+  })
+
+  it('renders the class name for has ‘spotlight’', () => {
+    const { container } = render(<Breakout.Cell colSpan="all" has="spotlight" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass(`ams-breakout__cell--has-spotlight`)
+  })
+
+  it('renders the class name for has ‘figure’', () => {
+    const { container } = render(<Breakout.Cell has="figure" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass(`ams-breakout__cell--has-figure`)
+  })
+
   it('renders the class names for a number colStart and colSpan', () => {
     const { container } = render(<Breakout.Cell colSpan={4} colStart={2} />)
 
@@ -139,14 +163,6 @@ describe('Breakout.Cell', () => {
     )
   })
 
-  it('renders the class name for colSpan ‘all’', () => {
-    const { container } = render(<Breakout.Cell colSpan="all" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-breakout__cell--col-span-all')
-  })
-
   it('renders the class names for a number rowStart and rowSpan', () => {
     const { container } = render(<Breakout.Cell rowSpan={3} rowStart={2} />)
 
@@ -201,21 +217,5 @@ describe('Breakout.Cell', () => {
     expect(component).toHaveClass(
       'ams-breakout__cell--row-span-2 ams-breakout__cell--row-span-3-medium ams-breakout__cell--row-span-4-wide ams-breakout__cell--row-start-1 ams-breakout__cell--row-start-2-medium ams-breakout__cell--row-start-3-wide',
     )
-  })
-
-  it('renders the class name for has ‘figure’', () => {
-    const { container } = render(<Breakout.Cell has="figure" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass(`ams-breakout__cell--has-figure`)
-  })
-
-  it('renders the class name for has ‘spotlight’', () => {
-    const { container } = render(<Breakout.Cell colSpan="all" has="spotlight" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass(`ams-breakout__cell--has-spotlight`)
   })
 })

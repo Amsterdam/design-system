@@ -55,6 +55,14 @@ describe('Select', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('is not required by default', () => {
+    render(<Select />)
+
+    const component = screen.getByRole('combobox')
+
+    expect(component).not.toBeRequired()
+  })
+
   it('is disabled when disabled', () => {
     render(<Select disabled />)
 
@@ -88,14 +96,6 @@ describe('Select', () => {
 
       expect(component).not.toHaveAttribute('aria-invalid')
     })
-  })
-
-  it('is not required by default', () => {
-    render(<Select />)
-
-    const component = screen.getByRole('combobox')
-
-    expect(component).not.toBeRequired()
   })
 
   it('omits required when required is false', () => {

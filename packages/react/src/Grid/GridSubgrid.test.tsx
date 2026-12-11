@@ -78,6 +78,14 @@ describe('Grid.Subgrid', () => {
     expect(container.querySelector('[class*="ams-grid__subgrid--row-start"]')).not.toBeInTheDocument()
   })
 
+  it('renders the class name for span ‘all’', () => {
+    const { container } = render(<Grid.Subgrid span="all" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-grid__subgrid--span-all')
+  })
+
   it('renders the class names for a number span and start', () => {
     const { container } = render(<Grid.Subgrid span={9} start={4} />)
 
@@ -96,14 +104,6 @@ describe('Grid.Subgrid', () => {
     expect(component).toHaveClass(
       'ams-grid__subgrid--span-4 ams-grid__subgrid--span-6-medium ams-grid__subgrid--span-9-wide ams-grid__subgrid--start-1 ams-grid__subgrid--start-3-medium ams-grid__subgrid--start-4-wide',
     )
-  })
-
-  it('renders the class name for span ‘all’', () => {
-    const { container } = render(<Grid.Subgrid span="all" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-grid__subgrid--span-all')
   })
 
   it('renders the class name for a number rowSpan', () => {

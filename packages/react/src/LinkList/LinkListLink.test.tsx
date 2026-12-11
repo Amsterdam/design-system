@@ -65,14 +65,6 @@ describe('LinkList.Link', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders the class name for size ‘small’', () => {
-    render(<LinkList.Link href="#" size="small" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link-list__link--small')
-  })
-
   it('renders the class name for color ‘contrast’', () => {
     render(<LinkList.Link color="contrast" href="#" />)
 
@@ -87,6 +79,14 @@ describe('LinkList.Link', () => {
     const component = screen.getByRole('link')
 
     expect(component).toHaveClass('ams-link-list__link--inverse')
+  })
+
+  it('renders the class name for size ‘small’', () => {
+    render(<LinkList.Link href="#" size="small" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--small')
   })
 
   it('renders a custom link component', () => {

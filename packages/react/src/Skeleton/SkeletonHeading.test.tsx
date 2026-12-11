@@ -45,15 +45,15 @@ describe('Skeleton.Heading', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the number of lines in lines', () => {
-    const { container } = render(<SkeletonHeading lines={3} />)
-
-    expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(3)
-  })
-
   it('renders a single line by default', () => {
     const { container } = render(<SkeletonHeading />)
 
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(1)
+  })
+
+  it('renders the number of lines in lines', () => {
+    const { container } = render(<SkeletonHeading lines={3} />)
+
+    expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(3)
   })
 })

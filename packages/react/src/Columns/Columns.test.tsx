@@ -19,21 +19,20 @@ describe('Columns', () => {
     expect(component).toBeVisible()
   })
 
+  it('renders the design system class name', () => {
+    const { container } = render(<Columns />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-columns')
+  })
+
   it('renders an extra class name', () => {
     const { container } = render(<Columns className="extra" />)
 
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass('ams-columns extra')
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Columns data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('forwards the ref', () => {
@@ -46,12 +45,13 @@ describe('Columns', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the design system class name', () => {
-    const { container } = render(<Columns />)
+  it('passes additional props', () => {
+    const { container } = render(<Columns data-test="data-test" id="id" />)
 
     const component = container.querySelector(':only-child')
 
-    expect(component).toHaveClass('ams-columns')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders its content', () => {

@@ -56,6 +56,14 @@ describe('TextArea', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders the class name for resize ‘none’', () => {
+    render(<TextArea resize="none" />)
+
+    const component = screen.getByRole('textbox')
+
+    expect(component).toHaveClass('ams-text-area ams-text-area--resize-none')
+  })
+
   it('renders the class name for resize ‘horizontal’', () => {
     render(<TextArea resize="horizontal" />)
 
@@ -70,14 +78,6 @@ describe('TextArea', () => {
     const component = screen.getByRole('textbox')
 
     expect(component).toHaveClass('ams-text-area ams-text-area--resize-vertical')
-  })
-
-  it('renders the class name for resize ‘none’', () => {
-    render(<TextArea resize="none" />)
-
-    const component = screen.getByRole('textbox')
-
-    expect(component).toHaveClass('ams-text-area ams-text-area--resize-none')
   })
 
   it('renders the class name when cols is set', () => {

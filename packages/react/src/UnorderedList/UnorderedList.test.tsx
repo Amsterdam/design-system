@@ -53,14 +53,6 @@ describe('UnorderedList', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
   })
 
-  it('renders the class name when markers is false', () => {
-    render(<UnorderedList markers={false} />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveClass('ams-unordered-list--no-markers')
-  })
-
   it('renders the class name for color ‘inverse’', () => {
     render(<UnorderedList color="inverse" />)
 
@@ -75,6 +67,14 @@ describe('UnorderedList', () => {
     const component = screen.getByRole('list')
 
     expect(component).toHaveClass('ams-unordered-list--small')
+  })
+
+  it('renders the class name when markers is false', () => {
+    render(<UnorderedList markers={false} />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveClass('ams-unordered-list--no-markers')
   })
 
   it('renders its subcomponents', () => {

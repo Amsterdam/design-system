@@ -55,20 +55,20 @@ describe('TabNavigation', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders the class name for orientation ‘vertical’', () => {
-    render(<TabNavigation orientation="vertical" />)
-
-    const component = screen.getByRole('navigation')
-
-    expect(component).toHaveClass('ams-tab-navigation--vertical')
-  })
-
   it('renders no orientation class name for orientation ‘horizontal’', () => {
     render(<TabNavigation orientation="horizontal" />)
 
     const component = screen.getByRole('navigation')
 
     expect(component).not.toHaveClass('ams-tab-navigation--vertical')
+  })
+
+  it('renders the class name for orientation ‘vertical’', () => {
+    render(<TabNavigation orientation="vertical" />)
+
+    const component = screen.getByRole('navigation')
+
+    expect(component).toHaveClass('ams-tab-navigation--vertical')
   })
 
   it('renders its children', () => {
