@@ -270,6 +270,17 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 1')
   })
 
+  it('does not throw for an empty Tabs.List', () => {
+    render(
+      <Tabs>
+        <Tabs.List />
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+      </Tabs>,
+    )
+
+    expect(screen.getByRole('tablist')).toBeInTheDocument()
+  })
+
   it('does not throw for non-button children in Tabs.List', () => {
     const { container } = render(
       <Tabs>
