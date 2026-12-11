@@ -91,9 +91,12 @@ describe('ErrorMessage', () => {
   })
 
   it('renders a custom icon', () => {
-    const { container } = render(<ErrorMessage icon={<StarIcon className="test-class" />} />)
+    render(<ErrorMessage icon={<StarIcon className="test-class" />} />)
 
-    expect(container.querySelector('svg')).toHaveClass('test-class')
+    const component = screen.getByRole('paragraph')
+    const icon = component.querySelector('svg')
+
+    expect(icon).toHaveClass('test-class')
   })
 
   it('does not render the prefix when prefix is empty', () => {
