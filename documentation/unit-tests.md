@@ -17,13 +17,15 @@ Run them with `pnpm --filter @amsterdam/design-system-react test`.
 
 ### The baseline
 
-Every component and subcomponent has these five tests, first in its file and in this order:
+Every component exported from `packages/react/src/index.ts`, and every subcomponent attached to one through `Object.assign`, has these five tests, first in its file and in this order:
 
 1. `renders` checks that the element is in the document and visible.
 2. `renders the design system class name` checks the `ams-…` class name on the root element.
 3. `renders an extra class name` checks that a `className` from the consumer sits next to it.
 4. `forwards the ref` checks that the ref points to the root element.
 5. `passes additional props` checks that props the component does not handle, such as `id` and `data-test`, reach the root element.
+
+An internal component, which the package does not export, tests its own behaviour directly, without the baseline.
 
 `pnpm run plop` writes these five tests for a new component.
 
@@ -155,7 +157,7 @@ Then run the tests, and read the changed file from top to bottom to check that t
   To find a custom icon, give it a class name and look for that class inside the element you found by role.
 - Query through `screen`, and take only `container` and `rerender` from `render`.
 - Click and type with `userEvent`, set up once per test with `userEvent.setup()`.
-- Render a subcomponent through its parent, such as `<Table.Row>`, so the test also checks that the parent exposes it.
+- Render an attached subcomponent through its parent, such as `<Table.Row>`, so the test also checks that the parent exposes it.
 - Put a test in the file of the component that owns the prop, state or handler it checks.
 - Repeat a test for each option with `forEach` and a template literal title, not with `it.each`.
 - Do not commit `it.skip`.

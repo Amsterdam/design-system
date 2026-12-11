@@ -63,7 +63,7 @@ Write TSDoc as [documentation/writing.md](../../documentation/writing.md) sets o
 
 Config: `vitest.config.ts` (jsdom, excludes `**/dist/**`).
 Follow [documentation/unit-tests.md](../../documentation/unit-tests.md) for which tests to write, how to write them, and how to title them.
-Every component and subcomponent starts with these five tests, in this order:
+Every exported component, and every subcomponent attached to one, starts with these five tests, in this order:
 
 ```tsx
 describe('ComponentName', () => {
