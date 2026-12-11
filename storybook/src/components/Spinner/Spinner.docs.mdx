@@ -1,0 +1,122 @@
+{/* @license CC0-1.0 */}
+
+import { Canvas, Controls, Description, Meta, Primary, Title } from "@storybook/addon-docs/blocks";
+
+import { DesignTokensTable } from "#storybook/_components/DesignTokensTable/DesignTokensTable";
+import tokens from "#tokens/components/ams/spinner.tokens.json";
+
+import * as SpinnerStories from "./Spinner.stories.tsx";
+
+<Meta of={SpinnerStories} />
+
+<Title />
+
+<Description of={SpinnerStories} />
+
+<Primary />
+
+<Controls />
+
+## Usage guidelines
+
+### When to use
+
+Use a Spinner when content is loading for a short or unknown amount of time.
+
+### When not to use
+
+When large items like cards or tables are loading, render Skeleton instead.
+A Skeleton shows users what the content will look like while it is loading, which a Spinner does not.
+
+Do not use a Spinner when the duration or progress is known, such as with a file upload.
+Show the actual progress instead.
+
+### How to use
+
+Place a Spinner next to text that describes the action or content being loaded.
+Avoid using multiple loading indicators in the same view.
+
+Only show a Spinner while the content or action is loading.
+Remove the Spinner and show the result, or an error, as soon as loading is finished.
+
+Consider waiting a short moment before showing the Spinner.
+This prevents the Spinner from briefly appearing when loading finishes almost immediately.
+
+A Spinner is decorative and hidden from screen readers, so it does not announce anything itself.
+Make the text next to it a status message, so that screen readers announce the loading state ([WCAG 4.1.3](https://www.w3.org/TR/WCAG22/#status-messages)).
+Render the element for that message before loading starts, empty or with an earlier message, and only change its text.
+Screen readers announce a status message reliably only if its element already exists when the text changes.
+Keep the message available, and change it from a loading message to the result when loading is finished.
+
+Set `aria-busy="true"` on the region that is loading, and keep the status message outside it.
+A screen reader may hold back changes inside a busy region until loading is finished.
+
+```tsx
+<>
+  <Paragraph role="status">
+    Adres wordt opgezocht <Spinner square />
+  </Paragraph>
+  <div aria-busy="true">…</div>
+</>
+```
+
+When the content has loaded, remove the Spinner, set `aria-busy` to `false`, and change the status message, for example to ‘Adres gevonden’.
+
+## Examples
+
+### Square
+
+A Spinner sits in a container that has the line height of body text.
+Make that container square to give the ring room on both sides, such as next to text.
+Keep the default for a Spinner that stands alone or starts a line, so that it lines up with the content around it.
+
+<Canvas of={SpinnerStories.Square} />
+
+### Contrast colour
+
+Use the contrast colour on a lime, orange, or yellow background.
+It will make the Spinner black.
+
+<Canvas of={SpinnerStories.ContrastColour} />
+
+### Inverse colour
+
+Use the inverse colour on an azure, blue, green, magenta, or purple background.
+It will make the Spinner white.
+
+<Canvas of={SpinnerStories.InverseColour} />
+
+### With text
+
+A Spinner follows the text that describes what is loading.
+The square container keeps the two apart.
+
+<Canvas of={SpinnerStories.WithText} />
+
+## Features
+
+A Spinner reserves the line height of body text, so it fits next to body text without changing the height of the line.
+
+## Design
+
+The ring is rounded to an even number of pixels to prevent wobbling.
+It is centred on the capital letters of body text, so it does not appear to float above the line.
+
+The ring has one colour and a gap.
+The gap makes the rotation visible, and leaving out a second colour keeps the loading state from drawing too much attention.
+
+## Accessibility
+
+A Spinner uses `aria-hidden="true"`, so screen readers ignore it.
+The text next to it carries the message.
+
+Users who prefer reduced motion see a slower rotation, so the ring does not look frozen.
+In forced colours mode, the ring takes a system colour and keeps its gap.
+
+## See also
+
+- [Skeleton](/docs/components-feedback-skeleton--docs) – for loading states where the shape of the content is known and useful to show while loading.
+
+## Design tokens
+
+<DesignTokensTable tokens={tokens} />

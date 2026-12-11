@@ -99,6 +99,7 @@ Until the merge-back is automated, agree a temporary pause on merges and pushes 
 
 1. Prepare: agree the publication date and release scope, identify the previous `chore: release main` commit, and wait for the checks on `develop` to pass.
 2. Write and merge the [release notes](./release-notes.md) into `develop` before promotion, using the planned date and expected package versions.
+   In the same pull request, [set the removal dates](#set-removal-dates).
 3. [Recount the introduction figures](./introduction-statistics.md) and merge any corrections into `develop`.
 4. [Fast-forward `main`](#merge-into-the-main-branch) to the agreed `develop` commit.
 5. [Review the release PR](#review-the-release-pr).
@@ -107,6 +108,20 @@ Until the merge-back is automated, agree a temporary pause on merges and pushes 
    Check that the publishing and production deployment workflows succeeded for the release commit.
 8. [Merge back into `develop`](#merge-back-into-develop) and verify the remote branches.
 9. [Announce the release](#announce-the-release) after those checks pass.
+
+### Set removal dates
+
+Our [release policy](../storybook/src/docs/guidelines/release-policy.docs.mdx) keeps deprecated features available for at least six months after we publish their deprecation.
+A pull request that deprecates something uses `NEXT_REMOVAL_DATE` as its removal date, because it doesn’t know when we will publish it.
+
+Before promoting `develop`, replace every `NEXT_REMOVAL_DATE` with the earliest allowed removal date from the [deprecations report](#find-deprecations).
+The checks and production deploys on `main` fail while a placeholder remains.
+
+If the publication date moves later, move any date that falls short on the release PR branch, and give the deprecations in one release the same date.
+This is the one exception to the rule that a release PR changes no source files.
+Change the date everywhere it appears: JSDoc, `$deprecated` in tokens, comments in CSS, `deprecations.mjs`, and the Storybook docs.
+Don’t push to `main` until the release PR is merged: Release Please then rebuilds the release PR branch and drops these changes.
+An update also replaces the PR description, so keep a local copy of manual edits until merging.
 
 ### Merge into the main branch
 
@@ -139,21 +154,10 @@ Check [peer dependencies](#dependencies-between-packages), especially when only 
 List the old names, their replacements, and the date from which we may remove them.
 Use the [deprecations report](#find-deprecations) as a starting point.
 
-#### Moving removal dates
-
-Our [release policy](../storybook/src/docs/guidelines/release-policy.docs.mdx) keeps deprecated features available for at least six months after we publish their deprecation.
-A pull request sets its removal date when it is merged into `develop`, so a later release can leave less than six months.
-Move every date that falls short to a date at least six months after publication, and give the deprecations in one release the same date.
-
-This is the one exception to the rule that a release PR changes no source files.
-Change the date everywhere it appears, on the release PR branch: JSDoc, `$deprecated` in tokens, comments in CSS, `deprecations.mjs`, and the Storybook docs.
-Don’t push to `main` until the release PR is merged: Release Please then rebuilds the release PR branch and drops these changes.
-An update also replaces the PR description, so keep a local copy of manual edits until merging.
-
 ### Approve and merge the release PR
 
 After another developer approves the PR, select **Squash and merge**, keeping the squash commit title `chore: release main (#…)`.
-Wait for the required checks, especially when [removal dates changed in source](#moving-removal-dates).
+Wait for the required checks, especially when [removal dates changed in source](#set-removal-dates).
 
 ### Merge back into develop
 

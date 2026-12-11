@@ -47,15 +47,7 @@ describe('ModalDialog', () => {
     expect(component).toBeVisible()
   })
 
-  it('is not visible without open', () => {
-    render(<ModalDialog />)
-
-    const component = screen.getByRole('dialog', { hidden: true })
-
-    expect(component).not.toBeVisible()
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ModalDialog open />)
 
     const component = screen.getByRole('dialog')
@@ -71,7 +63,7 @@ describe('ModalDialog', () => {
     expect(component).toHaveClass('ams-modal-dialog extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDialogElement>()
 
     render(<ModalDialog open ref={ref} />)
@@ -90,7 +82,55 @@ describe('ModalDialog', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders children directly, without a wrapper', () => {
+  it('is not visible without open', () => {
+    render(<ModalDialog />)
+
+    const component = screen.getByRole('dialog', { hidden: true })
+
+    expect(component).not.toBeVisible()
+  })
+
+  describe('open', () => {
+    it('opens as a modal on mount when open', () => {
+      render(<ModalDialog open />)
+
+      expect(showModalMock).toHaveBeenCalledOnce()
+    })
+
+    it('opens as a modal when open becomes true', () => {
+      const { rerender } = render(<ModalDialog open={false} />)
+
+      expect(showModalMock).not.toHaveBeenCalled()
+
+      rerender(<ModalDialog open />)
+
+      expect(showModalMock).toHaveBeenCalledOnce()
+    })
+
+    it('closes when open becomes false', () => {
+      const { rerender } = render(<ModalDialog open />)
+
+      rerender(<ModalDialog open={false} />)
+
+      expect(closeMock).toHaveBeenCalledOnce()
+    })
+
+    it('does not open or close when open is undefined', () => {
+      render(<ModalDialog />)
+
+      expect(showModalMock).not.toHaveBeenCalled()
+      expect(closeMock).not.toHaveBeenCalled()
+    })
+
+    it('does not render the open attribute on the server', () => {
+      const html = renderToString(<ModalDialog open />)
+
+      expect(html).toContain('<dialog')
+      expect(html).not.toContain('open=""')
+    })
+  })
+
+  it('renders its children without a wrapper', () => {
     const { container } = render(
       <ModalDialog open>
         <p>Content</p>
@@ -101,44 +141,35 @@ describe('ModalDialog', () => {
     expect(container.querySelector('.ams-modal-dialog__body')).not.toBeInTheDocument()
   })
 
-  describe('controlled open state', () => {
-    it('opens as a modal on mount when `open` is true', () => {
-      render(<ModalDialog open />)
+  it('opens the dialog matching the selector', () => {
+    render(<ModalDialog id="modal-dialog-id" />)
 
-      expect(showModalMock).toHaveBeenCalledOnce()
-    })
+    ModalDialog.open('#modal-dialog-id')
 
-    it('opens as a modal when `open` becomes true', () => {
-      const { rerender } = render(<ModalDialog open={false} />)
+    expect(showModalMock).toHaveBeenCalledOnce()
+  })
 
-      expect(showModalMock).not.toHaveBeenCalled()
+  it('does not throw when the selector matches nothing', () => {
+    expect(() => ModalDialog.open('#does-not-exist')).not.toThrow()
+  })
 
-      rerender(<ModalDialog open />)
+  it('closes the dialog containing the button', async () => {
+    render(
+      <ModalDialog open>
+        <button onClick={ModalDialog.close}>Stoppen</button>
+      </ModalDialog>,
+    )
 
-      expect(showModalMock).toHaveBeenCalledOnce()
-    })
+    screen.getByRole('button', { name: 'Stoppen' }).click()
 
-    it('closes when `open` becomes false', () => {
-      const { rerender } = render(<ModalDialog open />)
+    expect(closeMock).toHaveBeenCalledOnce()
+  })
 
-      rerender(<ModalDialog open={false} />)
+  it('does not throw outside a dialog', () => {
+    render(<button onClick={ModalDialog.close}>Stoppen</button>)
 
-      expect(closeMock).toHaveBeenCalledOnce()
-    })
-
-    it('does not open or close the dialog when `open` is undefined', () => {
-      render(<ModalDialog />)
-
-      expect(showModalMock).not.toHaveBeenCalled()
-      expect(closeMock).not.toHaveBeenCalled()
-    })
-
-    it('does not render the `open` attribute on the server', () => {
-      const html = renderToString(<ModalDialog open />)
-
-      expect(html).toContain('<dialog')
-      expect(html).not.toContain('open=""')
-    })
+    expect(() => screen.getByRole('button', { name: 'Stoppen' }).click()).not.toThrow()
+    expect(closeMock).not.toHaveBeenCalled()
   })
 
   describe('accessible name', () => {
@@ -150,7 +181,7 @@ describe('ModalDialog', () => {
       expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('provide an accessible name'))
     })
 
-    it('does not warn when `aria-label` is provided', () => {
+    it('does not warn with aria-label', () => {
       const warnSpy = vi.spyOn(console, 'warn')
 
       render(<ModalDialog aria-label="Titel" />)
@@ -158,45 +189,12 @@ describe('ModalDialog', () => {
       expect(warnSpy).not.toHaveBeenCalled()
     })
 
-    it('does not warn when `aria-labelledby` is provided', () => {
+    it('does not warn with aria-labelledby', () => {
       const warnSpy = vi.spyOn(console, 'warn')
 
       render(<ModalDialog aria-labelledby="heading-id" />)
 
       expect(warnSpy).not.toHaveBeenCalled()
-    })
-  })
-
-  describe('static methods', () => {
-    it('opens the dialog matching the selector with ModalDialog.open', () => {
-      render(<ModalDialog id="modal-dialog-id" />)
-
-      ModalDialog.open('#modal-dialog-id')
-
-      expect(showModalMock).toHaveBeenCalledOnce()
-    })
-
-    it('does not throw when the selector matches nothing', () => {
-      expect(() => ModalDialog.open('#does-not-exist')).not.toThrow()
-    })
-
-    it('closes the dialog containing the button with ModalDialog.close', async () => {
-      render(
-        <ModalDialog open>
-          <button onClick={ModalDialog.close}>Stoppen</button>
-        </ModalDialog>,
-      )
-
-      screen.getByRole('button', { name: 'Stoppen' }).click()
-
-      expect(closeMock).toHaveBeenCalledOnce()
-    })
-
-    it('does not throw when the button is not inside a dialog', () => {
-      render(<button onClick={ModalDialog.close}>Stoppen</button>)
-
-      expect(() => screen.getByRole('button', { name: 'Stoppen' }).click()).not.toThrow()
-      expect(closeMock).not.toHaveBeenCalled()
     })
   })
 })

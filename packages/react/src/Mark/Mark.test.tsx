@@ -19,7 +19,7 @@ describe('Mark', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Mark />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Mark', () => {
     expect(component).toHaveClass('ams-mark extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Mark ref={ref} />)

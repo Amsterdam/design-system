@@ -12,7 +12,7 @@ import type { IconProps } from '../Icon/Icon'
 
 import { Icon } from '../Icon/Icon'
 
-export const badgeColors = ['azure', 'lime', 'magenta', 'orange', 'purple', 'red', 'yellow'] as const
+export const badgeColors = ['azure', 'lime', 'magenta', 'orange', 'purple', 'red', 'steel', 'yellow'] as const
 type BadgeColor = (typeof badgeColors)[number]
 
 export type BadgeProps = {

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Select } from './Select'
 
-describe('SelectOption', () => {
+describe('Select.Option', () => {
   it('renders', () => {
     render(<Select.Option />)
 
@@ -19,17 +19,7 @@ describe('SelectOption', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders an option role element with a text label', () => {
-    render(<Select.Option>Option</Select.Option>)
-
-    const option = screen.getByRole('option', {
-      name: 'Option',
-    })
-
-    expect(option).toBeInTheDocument()
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Select.Option />)
 
     const component = screen.getByRole('option')
@@ -45,7 +35,7 @@ describe('SelectOption', () => {
     expect(component).toHaveClass('ams-select__option extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLOptionElement>()
 
     render(<Select.Option ref={ref} />)
@@ -53,14 +43,6 @@ describe('SelectOption', () => {
     const component = screen.getByRole('option')
 
     expect(ref.current).toBe(component)
-  })
-
-  it('can be disabled', () => {
-    render(<Select.Option disabled />)
-
-    const component = screen.getByRole('option')
-
-    expect(component).toBeDisabled()
   })
 
   it('passes additional props', () => {
@@ -71,5 +53,23 @@ describe('SelectOption', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('is disabled when disabled', () => {
+    render(<Select.Option disabled />)
+
+    const component = screen.getByRole('option')
+
+    expect(component).toBeDisabled()
+  })
+
+  it('renders its children as the label', () => {
+    render(<Select.Option>Option</Select.Option>)
+
+    const option = screen.getByRole('option', {
+      name: 'Option',
+    })
+
+    expect(option).toBeInTheDocument()
   })
 })

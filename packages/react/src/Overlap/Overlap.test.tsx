@@ -19,7 +19,7 @@ describe('Overlap', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Overlap />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Overlap', () => {
     expect(component).toHaveClass('ams-overlap extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLImageElement>()
 
     const { container } = render(<Overlap ref={ref} />)
@@ -43,18 +43,6 @@ describe('Overlap', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
-  })
-
-  it('renders children', () => {
-    render(
-      <Overlap>
-        <p>Test Child</p>
-      </Overlap>,
-    )
-
-    const testChild = screen.getByText('Test Child')
-
-    expect(testChild).toBeTruthy()
   })
 
   it('passes additional props', () => {
@@ -65,5 +53,17 @@ describe('Overlap', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders its children', () => {
+    render(
+      <Overlap>
+        <p>Test Child</p>
+      </Overlap>,
+    )
+
+    const testChild = screen.getByText('Test Child')
+
+    expect(testChild).toBeTruthy()
   })
 })

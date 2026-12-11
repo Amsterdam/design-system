@@ -12,7 +12,7 @@ import { TableHeader } from './TableHeader'
 import { TableHeaderCell } from './TableHeaderCell'
 import { TableRow } from './TableRow'
 
-describe('TableHeaderCell', () => {
+describe('Table.HeaderCell', () => {
   it('renders', () => {
     render(
       <Table>
@@ -30,24 +30,7 @@ describe('TableHeaderCell', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a rowheader when you specify it', () => {
-    render(
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHeaderCell scope="row">Data</TableHeaderCell>
-          </TableRow>
-        </TableHeader>
-      </Table>,
-    )
-
-    const component = screen.getByRole('rowheader')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toBeVisible()
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <Table>
         <TableHeader>
@@ -79,7 +62,7 @@ describe('TableHeaderCell', () => {
     expect(component).toHaveClass('ams-table__header-cell extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTableCellElement>()
 
     render(
@@ -107,7 +90,24 @@ describe('TableHeaderCell', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders an alignment modifier class when align is set', () => {
+  it('renders a rowheader for scope ‘row’', () => {
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHeaderCell scope="row">Data</TableHeaderCell>
+          </TableRow>
+        </TableHeader>
+      </Table>,
+    )
+
+    const component = screen.getByRole('rowheader')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toBeVisible()
+  })
+
+  it('renders the class name for align', () => {
     render(
       <Table>
         <TableHeader>

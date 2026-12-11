@@ -19,7 +19,7 @@ describe('ErrorMessage', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ErrorMessage />)
 
     const component = screen.getByRole('paragraph')
@@ -35,12 +35,24 @@ describe('ErrorMessage', () => {
     expect(component).toHaveClass('ams-error-message extra')
   })
 
-  it('renders a Dutch prefix by default', () => {
-    render(<ErrorMessage />)
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLParagraphElement>()
 
-    const component = screen.getByText('Invoerfout', { exact: false })
+    render(<ErrorMessage ref={ref} />)
 
-    expect(component).toBeInTheDocument()
+    const component = screen.getByRole('paragraph')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<ErrorMessage aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('paragraph')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders a custom prefix', () => {
@@ -51,17 +63,23 @@ describe('ErrorMessage', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('supports ForwardRef in React', () => {
-    const ref = createRef<HTMLParagraphElement>()
+  it('renders a Dutch prefix by default', () => {
+    render(<ErrorMessage />)
 
-    render(<ErrorMessage ref={ref} />)
+    const component = screen.getByText('Invoerfout', { exact: false })
 
-    const component = screen.getByRole('paragraph')
-
-    expect(ref.current).toBe(component)
+    expect(component).toBeInTheDocument()
   })
 
-  it('shows an icon', () => {
+  it('renders the prefix as visually hidden text', () => {
+    render(<ErrorMessage />)
+
+    const component = screen.getByText('Invoerfout:')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders an icon', () => {
     const { container } = render(<ErrorMessage />)
 
     const iconWrapper = container.querySelector('.ams-icon')
@@ -73,15 +91,11 @@ describe('ErrorMessage', () => {
 
   // TODO: we can't currently test this, because we can't pass a class or anything to the SVG
   // We plan on changing this, so we can test this in the future
-  it.skip('shows a custom icon', () => {})
+  it.skip('renders a custom icon', () => {})
 
-  it('passes additional props', () => {
-    render(<ErrorMessage aria-hidden={false} data-test="data-test" id="id" />)
+  it('does not render the prefix when prefix is empty', () => {
+    const { container } = render(<ErrorMessage prefix="" />)
 
-    const component = screen.getByRole('paragraph')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(container.querySelector('.ams-visually-hidden')).not.toBeInTheDocument()
   })
 })

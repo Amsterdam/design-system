@@ -21,7 +21,7 @@ describe('AmsterdamLogo', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<AmsterdamLogo />)
 
     const component = screen.getByRole('img')
@@ -29,32 +29,7 @@ describe('AmsterdamLogo', () => {
     expect(component).toHaveClass('ams-logo')
   })
 
-  it('renders with at least ‘emblem’ and ‘primary text’ paths', () => {
-    render(<AmsterdamLogo />)
-
-    const component = screen.getByRole('img')
-
-    expect(component.querySelector('.ams-logo__emblem')).toBeInTheDocument()
-    expect(component.querySelector('.ams-logo__text-primary')).toBeInTheDocument()
-  })
-
-  it('renders with height="2.5rem"', () => {
-    render(<AmsterdamLogo />)
-
-    const component = screen.getByRole('img')
-
-    expect(component).toHaveAttribute('height', '2.5rem')
-  })
-
-  it('does not render aria-hidden by default', () => {
-    render(<AmsterdamLogo />)
-
-    const component = screen.getByRole('img')
-
-    expect(component).not.toHaveAttribute('aria-hidden')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<SVGSVGElement>()
 
     render(<AmsterdamLogo ref={ref} />)
@@ -72,5 +47,30 @@ describe('AmsterdamLogo', () => {
     expect(component).toHaveAttribute('aria-label', 'Gemeente Amsterdam')
     expect(component).toHaveAttribute('data-test', 'data-test')
     expect(component).toHaveAttribute('id', 'id')
+  })
+
+  it('renders the emblem and the primary text', () => {
+    render(<AmsterdamLogo />)
+
+    const component = screen.getByRole('img')
+
+    expect(component.querySelector('.ams-logo__emblem')).toBeInTheDocument()
+    expect(component.querySelector('.ams-logo__text-primary')).toBeInTheDocument()
+  })
+
+  it('sets height ‘2.5rem’', () => {
+    render(<AmsterdamLogo />)
+
+    const component = screen.getByRole('img')
+
+    expect(component).toHaveAttribute('height', '2.5rem')
+  })
+
+  it('does not set aria-hidden by default', () => {
+    render(<AmsterdamLogo />)
+
+    const component = screen.getByRole('img')
+
+    expect(component).not.toHaveAttribute('aria-hidden')
   })
 })

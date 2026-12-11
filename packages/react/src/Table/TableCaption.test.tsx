@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Table } from './Table'
 import { TableCaption } from './TableCaption'
 
-describe('TableCaption', () => {
+describe('Table.Caption', () => {
   it('renders', () => {
     render(
       <Table>
@@ -26,7 +26,7 @@ describe('TableCaption', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <Table>
         <TableCaption>Caption</TableCaption>
@@ -56,7 +56,7 @@ describe('TableCaption', () => {
     expect(caption).toHaveClass('ams-table__caption extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTableCaptionElement>()
 
     render(

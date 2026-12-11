@@ -24,7 +24,7 @@ describe('InvalidFormAlert', () => {
     expect(component).toBeVisible()
   })
 
-  it('does not render when there are no errors', () => {
+  it('renders nothing without errors', () => {
     const { container } = render(<InvalidFormAlert errors={[]} headingLevel={2} />)
 
     const component = container.querySelector(':only-child')
@@ -32,7 +32,7 @@ describe('InvalidFormAlert', () => {
     expect(component).not.toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
 
     const component = container.querySelector(':only-child')
@@ -48,7 +48,7 @@ describe('InvalidFormAlert', () => {
     expect(component).toHaveClass('ams-invalid-form-alert extra')
   })
 
-  it('renders a list item and link for every error', () => {
+  it('renders a list item and a link for each error', () => {
     render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
 
     const listItems = screen.getAllByRole('listitem')
@@ -58,7 +58,7 @@ describe('InvalidFormAlert', () => {
     expect(links.length).toBe(2)
   })
 
-  it('renders a link with the correct name and href for every error', () => {
+  it('names each link and sets its href from the error', () => {
     render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
 
     const link1 = screen.getByRole('link', { name: testErrors[0].label })
@@ -66,6 +66,14 @@ describe('InvalidFormAlert', () => {
 
     expect(link1).toHaveAttribute('href', testErrors[0].id)
     expect(link2).toHaveAttribute('href', testErrors[1].id)
+  })
+
+  it('renders a default heading', () => {
+    render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
+
+    const component = screen.getByRole('heading', { name: 'Verbeter de fouten voor u verder gaat' })
+
+    expect(component).toBeInTheDocument()
   })
 
   it('renders a custom heading', () => {
@@ -76,7 +84,7 @@ describe('InvalidFormAlert', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders the correct heading level', () => {
+  it('renders the heading at the level of headingLevel', () => {
     render(<InvalidFormAlert errors={testErrors} headingLevel={4} />)
 
     const component = screen.getByRole('heading', { level: 4 })
@@ -87,8 +95,8 @@ describe('InvalidFormAlert', () => {
   const docTitle = 'Document title'
   const singleTestError = [{ id: '#', label: 'De geldigheidsdatum van uw paspoort moet in de toekomst liggen.' }]
 
-  describe('prepends the document title with the error count', () => {
-    it('single error', async () => {
+  describe('document title', () => {
+    it('prepends the error count for one error', async () => {
       document.title = docTitle
 
       render(<InvalidFormAlert errors={singleTestError} headingLevel={2} />)
@@ -96,7 +104,7 @@ describe('InvalidFormAlert', () => {
       await waitFor(() => expect(document.title).toBe(`(1 invoerfout) ${docTitle}`))
     })
 
-    it('multiple errors', async () => {
+    it('prepends the error count for several errors', async () => {
       document.title = docTitle
 
       render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
@@ -105,10 +113,10 @@ describe('InvalidFormAlert', () => {
     })
   })
 
-  describe('renders a custom document title label', () => {
+  describe('errorCountLabel', () => {
     const label = { plural: 'errors', singular: 'error' }
 
-    it('no errors', async () => {
+    it('leaves the document title unchanged without errors', async () => {
       document.title = docTitle
 
       render(<InvalidFormAlert errors={[]} headingLevel={2} />)
@@ -116,7 +124,7 @@ describe('InvalidFormAlert', () => {
       await waitFor(() => expect(document.title).toBe(docTitle))
     })
 
-    it('single error', async () => {
+    it('prepends a custom count for one error', async () => {
       document.title = docTitle
 
       render(<InvalidFormAlert errorCountLabel={label} errors={singleTestError} headingLevel={2} />)
@@ -124,7 +132,7 @@ describe('InvalidFormAlert', () => {
       await waitFor(() => expect(document.title).toBe(`(1 error) ${docTitle}`))
     })
 
-    it('multiple errors', async () => {
+    it('prepends a custom count for several errors', async () => {
       document.title = docTitle
 
       render(<InvalidFormAlert errorCountLabel={label} errors={testErrors} headingLevel={2} />)
@@ -141,7 +149,7 @@ describe('InvalidFormAlert', () => {
     expect(component).toHaveFocus()
   })
 
-  it('can disable automatic focus', async () => {
+  it('does not receive focus when focusOnRender is false', async () => {
     const { container } = render(<InvalidFormAlert errors={testErrors} focusOnRender={false} headingLevel={2} />)
 
     const component = container.querySelector(':only-child')
@@ -149,7 +157,7 @@ describe('InvalidFormAlert', () => {
     expect(component).not.toHaveFocus()
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<InvalidFormAlert errors={testErrors} headingLevel={2} ref={ref} />)

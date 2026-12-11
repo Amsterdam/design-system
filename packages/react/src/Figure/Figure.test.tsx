@@ -19,7 +19,7 @@ describe('Figure', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Figure />)
 
     const component = screen.getByRole('figure')
@@ -35,7 +35,7 @@ describe('Figure', () => {
     expect(component).toHaveClass('ams-figure extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<Figure ref={ref} />)

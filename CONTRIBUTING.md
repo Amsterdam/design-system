@@ -126,15 +126,8 @@ When NL Design System posts a ‘Help Wanted’ call for a component in a GitHub
 
 You need [Git](https://git-scm.com/), [Node.js](https://nodejs.org/en/), and [pnpm](https://pnpm.io/) to run Storybook locally.
 
-Install pnpm via [Corepack](https://nodejs.org/api/corepack.html), which is bundled with Node.js.
-Corepack activates the correct pnpm version automatically based on the `packageManager` field in `package.json`.
-Run this once on your system to enable it:
-
-```sh
-corepack enable
-```
-
-Do not use `npm install -g pnpm` – that installs a different version and may cause errors.
+Install pnpm as described in its [installation guide](https://pnpm.io/installation), for example with `npm install --global pnpm@latest`.
+pnpm then switches automatically to the version in the `packageManager` field of `package.json`.
 
 Do not use `npm install` inside this project – it does not understand the pnpm workspace structure and will produce a broken installation.
 

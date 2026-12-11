@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { DataList } from './DataList'
 
-describe('DataListValue', () => {
+describe('DataList.Value', () => {
   it('renders', () => {
     render(<DataList.Value>Test</DataList.Value>)
 
@@ -19,7 +19,7 @@ describe('DataListValue', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<DataList.Value>Test</DataList.Value>)
 
     const component = screen.getByRole('definition')
@@ -35,19 +35,7 @@ describe('DataListValue', () => {
     expect(component).toHaveClass('ams-data-list__value extra')
   })
 
-  it('renders composite content', () => {
-    render(
-      <DataList.Value>
-        <img alt="Een gemeentelijke brug" src="brug.jpg" />
-        <a href="#">Meer over deze brug</a>
-      </DataList.Value>,
-    )
-
-    expect(screen.getByRole('img', { name: 'Een gemeentelijke brug' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Meer over deze brug' })).toBeInTheDocument()
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<DataList.Value ref={ref}>Test</DataList.Value>)
@@ -65,5 +53,17 @@ describe('DataListValue', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders an image and a link as its children', () => {
+    render(
+      <DataList.Value>
+        <img alt="Een gemeentelijke brug" src="brug.jpg" />
+        <a href="#">Meer over deze brug</a>
+      </DataList.Value>,
+    )
+
+    expect(screen.getByRole('img', { name: 'Een gemeentelijke brug' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Meer over deze brug' })).toBeInTheDocument()
   })
 })

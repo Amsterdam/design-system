@@ -19,7 +19,7 @@ describe('KnownDateInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<KnownDateInput />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('KnownDateInput', () => {
     expect(component).toHaveClass('ams-known-date-input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<KnownDateInput ref={ref} />)
@@ -43,6 +43,16 @@ describe('KnownDateInput', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<KnownDateInput aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders its fields', () => {
@@ -59,7 +69,21 @@ describe('KnownDateInput', () => {
     expect(screen.getByLabelText('Jaar')).toBeInTheDocument()
   })
 
-  it('does not render the autocomplete value on its container', () => {
+  it('passes autoComplete to its subcomponents', () => {
+    render(
+      <KnownDateInput autoComplete="birth-date">
+        <KnownDateInput.Day />
+        <KnownDateInput.Month />
+        <KnownDateInput.Year />
+      </KnownDateInput>,
+    )
+
+    expect(screen.getByLabelText('Dag')).toHaveAttribute('autocomplete', 'bday-day')
+    expect(screen.getByLabelText('Maand')).toHaveAttribute('autocomplete', 'bday-month')
+    expect(screen.getByLabelText('Jaar')).toHaveAttribute('autocomplete', 'bday-year')
+  })
+
+  it('does not set autocomplete on its container', () => {
     const { container } = render(<KnownDateInput autoComplete="birth-date" />)
 
     const component = container.querySelector(':only-child')

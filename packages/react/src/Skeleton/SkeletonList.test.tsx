@@ -19,7 +19,7 @@ describe('Skeleton.List', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<SkeletonList />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Skeleton.List', () => {
     expect(component).toHaveClass('ams-skeleton__list extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<SkeletonList ref={ref} />)
@@ -43,6 +43,15 @@ describe('Skeleton.List', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<SkeletonList data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders three items by default', () => {

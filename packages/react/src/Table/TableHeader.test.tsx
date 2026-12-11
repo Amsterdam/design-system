@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Table } from './Table'
 import { TableHeader } from './TableHeader'
 
-describe('TableHeader', () => {
+describe('Table.Header', () => {
   it('renders', () => {
     render(
       <Table>
@@ -24,7 +24,7 @@ describe('TableHeader', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <Table>
         <TableHeader />
@@ -48,7 +48,7 @@ describe('TableHeader', () => {
     expect(component).toHaveClass('ams-table__header extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTableSectionElement>()
 
     render(

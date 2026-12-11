@@ -19,10 +19,6 @@ export const STRING_SAMPLE = 'Heldhaftig, vastberaden, barmhartig'
 export const NUMBER_SAMPLE = 20
 
 const byPropName: Record<string, PropFixture> = {
-  color: {
-    hasIcon: null,
-    values: ['default'],
-  },
   heading: {
     hasIcon: null,
     values: [HEADING_SAMPLE],

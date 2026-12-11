@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Heading } from './Heading'
 
 describe('Heading', () => {
-  it('renders an element with role heading', () => {
+  it('renders', () => {
     render(<Heading level={1}>Breaking news</Heading>)
 
     const heading = screen.getByRole('heading', {
@@ -21,7 +21,7 @@ describe('Heading', () => {
     expect(heading).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Heading level={1} />)
 
     const heading = screen.getByRole('heading')
@@ -37,7 +37,27 @@ describe('Heading', () => {
     expect(heading).toHaveClass('ams-heading extra')
   })
 
-  it('renders the allowed levels correctly', () => {
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLHeadingElement>()
+
+    render(<Heading level={1} ref={ref} />)
+
+    const heading = screen.getByRole('heading')
+
+    expect(ref.current).toBe(heading)
+  })
+
+  it('passes additional props', () => {
+    render(<Heading aria-hidden={false} data-test="data-test" id="id" level={1} />)
+
+    const heading = screen.getByRole('heading')
+
+    expect(heading).toHaveAttribute('aria-hidden', 'false')
+    expect(heading).toHaveAttribute('id', 'id')
+    expect(heading).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders an h1 to h4 element for level 1 to 4', () => {
     render(
       <>
         <Heading level={1}>Heading 1</Heading>
@@ -58,7 +78,48 @@ describe('Heading', () => {
     expect(h4).toBeInTheDocument()
   })
 
-  it('renders the correct size level class', () => {
+  it('renders no color class name by default', () => {
+    render(<Heading level={1}>Heading</Heading>)
+
+    const heading = screen.getByRole('heading', { name: 'Heading' })
+
+    expect(heading).not.toHaveClass('ams-heading--inverse')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(
+      <Heading color="inverse" level={1}>
+        Heading
+      </Heading>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Heading' })
+
+    expect(heading).toHaveClass('ams-heading--inverse')
+  })
+
+  it('renders inline markup in its children', () => {
+    render(
+      <Heading level={1}>
+        <strong>Breaking</strong> news
+      </Heading>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Breaking news' })
+    const inlineMarkup = heading.querySelector('strong')
+
+    expect(inlineMarkup).toBeInTheDocument()
+  })
+
+  it('renders the class name for level without size', () => {
+    render(<Heading level={3}>Heading</Heading>)
+
+    const heading = screen.getByRole('heading', { name: 'Heading' })
+
+    expect(heading).toHaveClass('ams-heading--3')
+  })
+
+  it('renders the class name for size', () => {
     render(
       <>
         <Heading level={1} size="level-1">
@@ -90,50 +151,5 @@ describe('Heading', () => {
     expect(sizeLevel3).toHaveClass('ams-heading--3')
     expect(sizeLevel4).toHaveClass('ams-heading--4')
     expect(sizeLevel5).toHaveClass('ams-heading--5')
-  })
-
-  it('renders the class name for inverse color', () => {
-    render(
-      <Heading color="inverse" level={1}>
-        Heading
-      </Heading>,
-    )
-
-    const heading = screen.getByRole('heading', { name: 'Heading' })
-
-    expect(heading).toHaveClass('ams-heading--inverse')
-  })
-
-  it('renders inline markup', () => {
-    render(
-      <Heading level={1}>
-        <strong>Breaking</strong> news
-      </Heading>,
-    )
-
-    const heading = screen.getByRole('heading', { name: 'Breaking news' })
-    const inlineMarkup = heading.querySelector('strong')
-
-    expect(inlineMarkup).toBeInTheDocument()
-  })
-
-  it('is able to pass a React ref', () => {
-    const ref = createRef<HTMLHeadingElement>()
-
-    render(<Heading level={1} ref={ref} />)
-
-    const heading = screen.getByRole('heading')
-
-    expect(ref.current).toBe(heading)
-  })
-
-  it('passes additional props', () => {
-    render(<Heading aria-hidden={false} data-test="data-test" id="id" level={1} />)
-
-    const heading = screen.getByRole('heading')
-
-    expect(heading).toHaveAttribute('aria-hidden', 'false')
-    expect(heading).toHaveAttribute('id', 'id')
-    expect(heading).toHaveAttribute('data-test', 'data-test')
   })
 })

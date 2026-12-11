@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { DataList } from './DataList'
 
-describe('DataListKey', () => {
+describe('DataList.Key', () => {
   it('renders', () => {
     render(<DataList.Key>Test</DataList.Key>)
 
@@ -20,7 +20,7 @@ describe('DataListKey', () => {
     expect(component.tagName).toBe('DT')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<DataList.Key>Test</DataList.Key>)
 
     expect(screen.getByRole('term')).toHaveClass('ams-data-list__key')
@@ -32,7 +32,7 @@ describe('DataListKey', () => {
     expect(screen.getByRole('term')).toHaveClass('ams-data-list__key extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     render(<DataList.Key ref={ref}>Test</DataList.Key>)

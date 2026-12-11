@@ -38,11 +38,29 @@ const NewsCard = ({ fit }: { readonly fit?: 'contain' }) => (
   </Card>
 )
 
+// Without a Card Link the heading keeps its own colour instead of the link colour, and never underlines.
+const StaticCard = () => (
+  <Card>
+    <Card.HeadingGroup>
+      <Card.Heading level={3}>Toetsenbordweg</Card.Heading>
+      <Metadata size="small">Noord</Metadata>
+    </Card.HeadingGroup>
+    <div>
+      <p>
+        Toetsenbordweg 41
+        <br />
+        1033 MZ Amsterdam
+      </p>
+    </div>
+  </Card>
+)
+
 /*
  * Both sides of the 36rem container width at which a Card with an image and a Content switches to a
  * horizontal layout. Each Card sits in its own query container, so one snapshot covers both layouts.
  * The image is portrait, so contain and cover are visibly different: the horizontal Card contains
  * the whole image in its narrow column, while the other two use the default cover fit.
+ * The StaticCard has no image, so it never switches layout and needs only one container width.
  */
 export const Test: Story = {
   render: () => (
@@ -55,6 +73,9 @@ export const Test: Story = {
       </div>
       <div className="ams-query-container-inline-size" style={{ inlineSize: '48rem' }}>
         <NewsCard fit="contain" />
+      </div>
+      <div className="ams-query-container-inline-size" style={{ inlineSize: '24rem' }}>
+        <StaticCard />
       </div>
     </div>
   ),

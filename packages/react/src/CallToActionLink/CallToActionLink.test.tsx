@@ -12,16 +12,7 @@ import { describe, expect, it } from 'vitest'
 import { CallToActionLink } from './CallToActionLink'
 
 describe('CallToActionLink', () => {
-  it('renders with href attribute', () => {
-    render(<CallToActionLink href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveAttribute('href', '#')
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<CallToActionLink href="#" />)
 
     const component = screen.getByRole('link')
@@ -37,7 +28,7 @@ describe('CallToActionLink', () => {
     expect(component).toHaveClass('ams-call-to-action-link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<CallToActionLink href="#" ref={ref} />)
@@ -92,5 +83,14 @@ describe('CallToActionLink', () => {
     render(<CallToActionLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders the href', () => {
+    render(<CallToActionLink href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('href', '#')
   })
 })

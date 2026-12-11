@@ -14,19 +14,19 @@ afterEach(() => {
 
 describe('useCollapsible', () => {
   describe('uncontrolled', () => {
-    it('defaults to false', () => {
+    it('returns false by default', () => {
       const { result } = renderHook(() => useCollapsible({}))
 
       expect(result.current[0]).toBe(false)
     })
 
-    it('uses fallback when no value or defaultValue is provided', () => {
+    it('uses fallback without value or defaultValue', () => {
       const { result } = renderHook(() => useCollapsible({ fallback: true }))
 
       expect(result.current[0]).toBe(true)
     })
 
-    it('seeds the initial value from defaultValue', () => {
+    it('starts from defaultValue', () => {
       const { result } = renderHook(() => useCollapsible({ defaultValue: true }))
 
       expect(result.current[0]).toBe(true)
@@ -38,7 +38,7 @@ describe('useCollapsible', () => {
       expect(result.current[0]).toBe(false)
     })
 
-    it('toggles the internal value', () => {
+    it('toggles its own value', () => {
       const { result } = renderHook(() => useCollapsible({}))
 
       act(() => result.current[1]())
@@ -50,7 +50,7 @@ describe('useCollapsible', () => {
       expect(result.current[0]).toBe(false)
     })
 
-    it('fires onToggle with the next value', () => {
+    it('calls onToggle with the next value', () => {
       const onToggle = vi.fn()
       const { result } = renderHook(() => useCollapsible({ onToggle }))
 
@@ -74,7 +74,7 @@ describe('useCollapsible', () => {
       expect(result.current[0]).toBe(false)
     })
 
-    it('reports that it is not controlled', () => {
+    it('reports that it is uncontrolled', () => {
       const { result } = renderHook(() => useCollapsible({}))
 
       expect(result.current[2]).toBe(false)
@@ -82,14 +82,14 @@ describe('useCollapsible', () => {
   })
 
   describe('controlled', () => {
-    it('reflects the controlled value and ignores defaultValue', () => {
+    it('follows value and ignores defaultValue', () => {
       const { result } = renderHook(() => useCollapsible({ defaultValue: false, value: true }))
 
       expect(result.current[0]).toBe(true)
       expect(result.current[2]).toBe(true)
     })
 
-    it('does not mutate the value when toggled', () => {
+    it('does not change the value when toggled', () => {
       const { result } = renderHook(() => useCollapsible({ value: true }))
 
       act(() => result.current[1]())
@@ -97,7 +97,7 @@ describe('useCollapsible', () => {
       expect(result.current[0]).toBe(true)
     })
 
-    it('fires onToggle with the next value even though the value does not change', () => {
+    it('calls onToggle with the next value while the value stays', () => {
       const onToggle = vi.fn()
       const { result } = renderHook(() => useCollapsible({ onToggle, value: true }))
 
@@ -107,7 +107,7 @@ describe('useCollapsible', () => {
       expect(onToggle).toHaveBeenCalledWith(false)
     })
 
-    it('responds to controlled value changes', () => {
+    it('follows changes to value', () => {
       const { rerender, result } = renderHook((props) => useCollapsible(props), {
         initialProps: { value: true },
       })
@@ -121,14 +121,14 @@ describe('useCollapsible', () => {
   })
 
   describe('gate', () => {
-    it('falls back to the internal value and ignores the controlled value when gated off', () => {
+    it('uses its own value and ignores value when gated off', () => {
       const { result } = renderHook(() => useCollapsible({ gate: false, value: true }))
 
       expect(result.current[0]).toBe(false)
       expect(result.current[2]).toBe(false)
     })
 
-    it('does nothing and does not fire onToggle when gated off', () => {
+    it('does not toggle or call onToggle when gated off', () => {
       const onToggle = vi.fn()
       const { result } = renderHook(() => useCollapsible({ gate: false, onToggle }))
 
@@ -139,7 +139,7 @@ describe('useCollapsible', () => {
     })
   })
 
-  describe('controlled/uncontrolled switch warning', () => {
+  describe('switch between controlled and uncontrolled', () => {
     it('warns when switching from uncontrolled to controlled', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
       const { rerender } = renderHook((props) => useCollapsible(props), {

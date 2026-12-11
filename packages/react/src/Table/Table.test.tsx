@@ -19,7 +19,7 @@ describe('Table', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Table />)
 
     const component = screen.getByRole('table')
@@ -35,7 +35,7 @@ describe('Table', () => {
     expect(component).toHaveClass('ams-table__table extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTableElement>()
 
     render(<Table ref={ref} />)
@@ -55,7 +55,7 @@ describe('Table', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('wraps the table in a keyboard-focusable group so it can be scrolled horizontally', () => {
+  it('wraps the table in a focusable group for horizontal scrolling', () => {
     render(<Table />)
 
     const group = screen.getByRole('group')

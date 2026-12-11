@@ -12,16 +12,7 @@ import { describe, expect, it } from 'vitest'
 import { Link } from './Link'
 
 describe('Link', () => {
-  it('renders with href attribute', () => {
-    render(<Link href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveAttribute('href', '#')
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Link href="#" />)
 
     const component = screen.getByRole('link')
@@ -37,23 +28,7 @@ describe('Link', () => {
     expect(component).toHaveClass('ams-link extra')
   })
 
-  it('renders the class name for contrast color', () => {
-    render(<Link color="contrast" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link ams-link--contrast')
-  })
-
-  it('renders the class name for inverse color', () => {
-    render(<Link color="inverse" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link ams-link--inverse')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<Link href="#" ref={ref} />)
@@ -71,6 +46,22 @@ describe('Link', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘contrast’', () => {
+    render(<Link color="contrast" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link ams-link--contrast')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<Link color="inverse" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link ams-link--inverse')
   })
 
   it('renders a custom link component', () => {
@@ -108,5 +99,14 @@ describe('Link', () => {
     render(<Link href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders the href', () => {
+    render(<Link href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('href', '#')
   })
 })

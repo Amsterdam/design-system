@@ -148,12 +148,12 @@ describe('extractVariantsFromArgTypes', () => {
     expect(extractVariantsFromArgTypes({} as StrictArgTypes)).toEqual([])
   })
 
-  it('merges enum values with the color fixture, adding "default"', () => {
+  it('reads the values of a color enum without adding a default', () => {
     const result = extractVariantsFromArgTypes(
       argTypes([argType({ name: 'color', type: { name: 'enum', value: ['inverse', 'contrast'] } })]),
     )
 
-    expect(result).toEqual([{ hasIcon: null, name: 'color', values: ['contrast', 'default', 'inverse'] }])
+    expect(result).toEqual([{ hasIcon: null, name: 'color', values: ['contrast', 'inverse'] }])
   })
 
   it('returns the heading fixture for a heading prop', () => {

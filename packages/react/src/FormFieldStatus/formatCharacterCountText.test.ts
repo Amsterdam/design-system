@@ -35,7 +35,7 @@ describe('formatCharacterCountText', () => {
     expect(formatCharacterCountTextAr(50, 1000)).toBe('50 من 1000 حرف') // other
   })
 
-  it('formats the count in Arabic by the remainder, not the size, of the maximum', () => {
+  it('formats the count in Arabic by the remainder of the maximum', () => {
     expect(formatCharacterCountTextAr(50, 103)).toBe('50 من 103 أحرف') // few
     expect(formatCharacterCountTextAr(50, 110)).toBe('50 من 110 أحرف') // few
     expect(formatCharacterCountTextAr(50, 111)).toBe('50 من 111 حرفًا') // many
@@ -45,19 +45,19 @@ describe('formatCharacterCountText', () => {
     expect(formatCharacterCountTextDe(7, 10)).toBe('7 von 10 Zeichen')
   })
 
-  it('formats the count in English with a singular for a maximum of one character', () => {
+  it('formats the count in English, singular for a maximum of one', () => {
     expect(formatCharacterCountTextEn(0, 1)).toBe('0 of 1 character')
     expect(formatCharacterCountTextEn(1, 1)).toBe('1 of 1 character')
     expect(formatCharacterCountTextEn(7, 10)).toBe('7 of 10 characters')
   })
 
-  it('formats the count in French with a singular below two characters', () => {
+  it('formats the count in French, singular below two', () => {
     expect(formatCharacterCountTextFr(0, 10)).toBe('0 caractère sur 10')
     expect(formatCharacterCountTextFr(1, 10)).toBe('1 caractère sur 10')
     expect(formatCharacterCountTextFr(7, 10)).toBe('7 caractères sur 10')
   })
 
-  it('formats the count in Dutch with a singular for a maximum of one character', () => {
+  it('formats the count in Dutch, singular for a maximum of one', () => {
     expect(formatCharacterCountTextNl(0, 1)).toBe('0 van 1 teken')
     expect(formatCharacterCountTextNl(1, 1)).toBe('1 van 1 teken')
     expect(formatCharacterCountTextNl(7, 10)).toBe('7 van 10 tekens')
@@ -83,17 +83,17 @@ describe('formatCharacterCountOverLimitText', () => {
     expect(formatCharacterCountOverLimitTextDe(5)).toBe('5 Zeichen zu viel')
   })
 
-  it('formats the excess in English with a singular for one character', () => {
+  it('formats the excess in English, singular for one', () => {
     expect(formatCharacterCountOverLimitTextEn(1)).toBe('1 character too many')
     expect(formatCharacterCountOverLimitTextEn(5)).toBe('5 characters too many')
   })
 
-  it('formats the excess in French with a singular below two characters', () => {
+  it('formats the excess in French, singular below two', () => {
     expect(formatCharacterCountOverLimitTextFr(1)).toBe('1 caractère de trop')
     expect(formatCharacterCountOverLimitTextFr(5)).toBe('5 caractères de trop')
   })
 
-  it('formats the excess in Dutch with a singular for one character', () => {
+  it('formats the excess in Dutch, singular for one', () => {
     expect(formatCharacterCountOverLimitTextNl(1)).toBe('1 teken te veel')
     expect(formatCharacterCountOverLimitTextNl(5)).toBe('5 tekens te veel')
   })

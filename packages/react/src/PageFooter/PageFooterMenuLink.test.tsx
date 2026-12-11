@@ -11,17 +11,8 @@ import { describe, expect, it } from 'vitest'
 
 import { PageFooter } from './PageFooter'
 
-describe('PageFooterMenuLink', () => {
-  it('renders with href attribute', () => {
-    render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveAttribute('href', '#')
-  })
-
-  it('renders a design system BEM class name', () => {
+describe('PageFooter.MenuLink', () => {
+  it('renders the design system class name', () => {
     render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
 
     const component = screen.getByRole('link')
@@ -41,7 +32,7 @@ describe('PageFooterMenuLink', () => {
     expect(component).toHaveClass('ams-page-footer__menu-link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(
@@ -116,5 +107,14 @@ describe('PageFooterMenuLink', () => {
     )
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders the href', () => {
+    render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('href', '#')
   })
 })

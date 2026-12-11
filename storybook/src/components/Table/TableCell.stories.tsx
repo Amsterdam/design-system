@@ -20,6 +20,13 @@ const meta = {
       },
       options: [undefined, 'center', 'end'],
     },
+    alignVertical: {
+      control: {
+        labels: { undefined: 'start (default)' },
+        type: 'radio',
+      },
+      options: [undefined, 'center', 'end'],
+    },
     children: childrenArgType('The content of the cell.'),
   },
   decorators: [

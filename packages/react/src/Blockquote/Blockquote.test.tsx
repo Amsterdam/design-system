@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { Blockquote } from './Blockquote'
 
 describe('Blockquote', () => {
-  it('renders a blockquote HTML element', () => {
+  it('renders', () => {
     render(<Blockquote />)
 
     const quote = screen.getByRole('blockquote')
@@ -19,16 +19,7 @@ describe('Blockquote', () => {
     expect(quote).toBeVisible()
   })
 
-  it('renders its content', () => {
-    render(<Blockquote>Quote</Blockquote>)
-
-    const quote = screen.getByText('Quote')
-
-    expect(quote).toBeInTheDocument()
-    expect(quote).toBeVisible()
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Blockquote />)
 
     const quote = screen.getByRole('blockquote')
@@ -44,15 +35,7 @@ describe('Blockquote', () => {
     expect(quote).toHaveClass('ams-blockquote extra')
   })
 
-  it('renders the class name for inverse color', () => {
-    render(<Blockquote color="inverse" />)
-
-    const quote = screen.getByRole('blockquote')
-
-    expect(quote).toHaveClass('ams-blockquote--inverse')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLQuoteElement>()
 
     render(<Blockquote ref={ref} />)
@@ -70,5 +53,22 @@ describe('Blockquote', () => {
     expect(quote).toHaveAttribute('aria-hidden', 'false')
     expect(quote).toHaveAttribute('id', 'id')
     expect(quote).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<Blockquote color="inverse" />)
+
+    const quote = screen.getByRole('blockquote')
+
+    expect(quote).toHaveClass('ams-blockquote--inverse')
+  })
+
+  it('renders its children', () => {
+    render(<Blockquote>Quote</Blockquote>)
+
+    const quote = screen.getByText('Quote')
+
+    expect(quote).toBeInTheDocument()
+    expect(quote).toBeVisible()
   })
 })

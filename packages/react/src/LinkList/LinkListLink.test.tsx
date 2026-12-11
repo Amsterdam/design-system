@@ -5,13 +5,14 @@
 
 import type { AnchorHTMLAttributes } from 'react'
 
+import { ChevronForwardIcon, StarIcon } from '@amsterdam/design-system-react-icons'
 import { render, screen } from '@testing-library/react'
 import { createRef, forwardRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { LinkList } from './LinkList'
 
-describe('LinkListLink', () => {
+describe('LinkList.Link', () => {
   it('renders', () => {
     const { container } = render(<LinkList.Link href="#" />)
 
@@ -27,7 +28,7 @@ describe('LinkListLink', () => {
     expect(icon).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<LinkList.Link href="#" />)
 
     const listItem = screen.getByRole('listitem')
@@ -45,31 +46,7 @@ describe('LinkListLink', () => {
     expect(component).toHaveClass('ams-link-list__link extra')
   })
 
-  it('renders a class name for the small size', () => {
-    render(<LinkList.Link href="#" size="small" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link-list__link--small')
-  })
-
-  it('renders the class name for contrast color', () => {
-    render(<LinkList.Link color="contrast" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link-list__link--contrast')
-  })
-
-  it('renders the class name for inverse color', () => {
-    render(<LinkList.Link color="inverse" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link-list__link--inverse')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<LinkList.Link href="#" ref={ref} />)
@@ -87,6 +64,49 @@ describe('LinkListLink', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘contrast’', () => {
+    render(<LinkList.Link color="contrast" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--contrast')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<LinkList.Link color="inverse" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--inverse')
+  })
+
+  it('renders the class name for size ‘small’', () => {
+    render(<LinkList.Link href="#" size="small" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--small')
+  })
+
+  it('renders the class name for size ‘large’', () => {
+    render(<LinkList.Link href="#" size="large" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--large')
+  })
+
+  it('renders a default icon', () => {
+    const { container } = render(<LinkList.Link href="#" />)
+    const { container: chevronContainer } = render(<ChevronForwardIcon />)
+
+    const icon = container.querySelector('svg')
+    const chevron = chevronContainer.querySelector('svg')
+
+    expect(icon).toBeInTheDocument()
+    expect(icon?.outerHTML).toBe(chevron?.outerHTML)
   })
 
   it('renders a custom link component', () => {
@@ -124,5 +144,31 @@ describe('LinkListLink', () => {
     render(<LinkList.Link href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders a custom icon', () => {
+    render(<LinkList.Link href="#" icon={<StarIcon className="test-class" />} />)
+
+    const component = screen.getByRole('link')
+    const icon = component.querySelector('.test-class')
+
+    expect(icon).toBeInTheDocument()
+  })
+
+  it('passes size to the icon', () => {
+    render(<LinkList.Link href="#" size="large" />)
+
+    const component = screen.getByRole('link')
+    const icon = component.querySelector('.ams-icon')
+
+    expect(icon).toHaveClass('ams-icon--large')
+  })
+
+  it('renders the href', () => {
+    render(<LinkList.Link href="/test" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '/test')
   })
 })
