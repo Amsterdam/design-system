@@ -66,7 +66,7 @@ describe('Logo', () => {
   it('renders the logo for brand ‘amsterdam-english’', () => {
     render(<Logo brand="amsterdam-english" />)
 
-    const component = screen.getByRole('img')
+    const component = screen.getByRole('img', { name: 'City of Amsterdam logo' })
 
     expect(component).toBeInTheDocument()
   })
@@ -74,7 +74,7 @@ describe('Logo', () => {
   it('renders the logo for brand ‘ggd-amsterdam’', () => {
     render(<Logo brand="ggd-amsterdam" />)
 
-    const component = screen.getByRole('img')
+    const component = screen.getByRole('img', { name: 'GGD Amsterdam logo' })
 
     expect(component).toBeInTheDocument()
   })
@@ -82,7 +82,7 @@ describe('Logo', () => {
   it('renders the logo for brand ‘ggd-amsterdam-inspectie’', () => {
     render(<Logo brand="ggd-amsterdam-inspectie" />)
 
-    const component = screen.getByRole('img')
+    const component = screen.getByRole('img', { name: 'GGD Amsterdam Inspectie logo' })
 
     expect(component).toBeInTheDocument()
   })
@@ -90,7 +90,7 @@ describe('Logo', () => {
   it('renders the logo for brand ‘museum-weesp’', () => {
     render(<Logo brand="museum-weesp" />)
 
-    const component = screen.getByRole('img')
+    const component = screen.getByRole('img', { name: 'Gemeente Amsterdam Museum Weesp logo' })
 
     expect(component).toBeInTheDocument()
   })
@@ -98,7 +98,7 @@ describe('Logo', () => {
   it('renders the logo for brand ‘stadsarchief’', () => {
     render(<Logo brand="stadsarchief" />)
 
-    const component = screen.getByRole('img')
+    const component = screen.getByRole('img', { name: 'Gemeente Amsterdam Stadsarchief logo' })
 
     expect(component).toBeInTheDocument()
   })
@@ -106,7 +106,7 @@ describe('Logo', () => {
   it('renders the logo for brand ‘stadsbank-van-lening’', () => {
     render(<Logo brand="stadsbank-van-lening" />)
 
-    const component = screen.getByRole('img')
+    const component = screen.getByRole('img', { name: 'Gemeente Amsterdam Stadsbank van Lening logo' })
 
     expect(component).toBeInTheDocument()
   })
@@ -114,7 +114,7 @@ describe('Logo', () => {
   it('renders the logo for brand ‘vga-verzekeringen’', () => {
     render(<Logo brand="vga-verzekeringen" />)
 
-    const component = screen.getByRole('img')
+    const component = screen.getByRole('img', { name: 'Gemeente Amsterdam VGA Verzekeringen logo' })
 
     expect(component).toBeInTheDocument()
   })
