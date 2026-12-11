@@ -32,8 +32,8 @@ const meta = {
   ...commonMeta,
   title: 'Pages/Internal/Detail Page',
   parameters: pageParameters(
-    'Suits websites whose content is organised into a handful of main sections ' +
-      'that each have their own subsections.',
+    'Shows everything known about a single record, such as a place, a permit or a case: ' +
+      'its details, its history and where it is, with the actions a user can take on it.',
   ),
 } satisfies Meta
 
