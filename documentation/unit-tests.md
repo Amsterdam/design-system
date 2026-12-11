@@ -67,7 +67,7 @@ The titles are patterns: replace the parts in angle brackets.
 - **Subcomponents:** the component exposes subcomponents, such as `Accordion.Section`.
   Test that they render inside it: `renders its subcomponents`.
 - **Static methods:** the component exposes helpers that are not components, such as `Dialog.open`.
-  Test each one in a nested `describe('static methods')`.
+  Test each one: `opens the dialog with open`, `closes the dialog with close`.
 - **Language and direction:** the component handles `locale`, `lang` or `dir`.
   Test the default and a custom value: `sets dir ‘auto’ by default`, `sets a custom dir`, `formats <content> for the locale`.
 - **Context:** a root prop reaches its subcomponents through React context.
