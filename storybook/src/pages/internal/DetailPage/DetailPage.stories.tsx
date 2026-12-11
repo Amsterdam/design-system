@@ -43,10 +43,11 @@ export const Default: StoryObj = {
   parameters: {
     docs: {
       source: {
-        // Because the `render` of this story lives on the shared meta, its own source is nothing but these parameters,
-        // and that is all the Code Panel would print. Provide the source by hand so the layout reads the way a
-        // developer would write it, without the interactive state.
+        // Because this story’s `render` takes no argument, the Code Panel prints its source as written, the story
+        // wrapper and its types included. Provide the source by hand so the panel shows the markup to compose,
+        // without that scaffolding.
         code: `<Grid paddingVertical="x-large">
+  {/* Internal pages give every Grid the same paddingVertical of x-large. */}
   <Grid.Cell appearance="transparent" span="all">
     <Breadcrumb>
       {detailPageData.breadcrumbs.map((breadcrumb) => (
@@ -66,6 +67,7 @@ export const Default: StoryObj = {
     </Row>
   </Grid.Cell>
 
+  {/* Each column takes a Subgrid of its own, so a tall block in one does not push the other down. */}
   <Grid.Subgrid span={{ narrow: 4, medium: 3, wide: 4 }} start={{ narrow: 1, medium: 6, wide: 9 }}>
     <Grid.Cell span="all">
       <TableOfContents heading="Op deze pagina">
@@ -88,8 +90,13 @@ export const Default: StoryObj = {
     </Grid.Cell>
   </Grid.Subgrid>
 
+  {/*
+   * The side column comes first in the source, so on narrow screens it sits above the content.
+   * rowStart moves this column up into the same row as the side column on wider screens.
+   */}
   <Grid.Subgrid rowStart={{ narrow: 3, medium: 2, wide: 2 }} span={{ narrow: 4, medium: 5, wide: 8 }}>
     <Grid.Cell className="ams-prose" span="all">
+      {/* ams-prose sets the vertical rhythm between the heading, the paragraph and the Data List. */}
       <Heading id="algemene-informatie" level={2}>Algemene informatie</Heading>
       <Paragraph>{detailPageData.description}</Paragraph>
       <DataList>
@@ -104,6 +111,7 @@ export const Default: StoryObj = {
     <Grid.Cell className="ams-prose" span="all">
       <Heading id="geschiedenis" level={2}>Geschiedenis</Heading>
       <Table>
+        {/* Table.Caption gives the table its accessible name. */}
         <Table.Caption>
           <Heading level={3}>Historische mijlpalen</Heading>
         </Table.Caption>
@@ -126,7 +134,12 @@ export const Default: StoryObj = {
       </Table>
     </Grid.Cell>
     <Grid.Cell span="all">
+      {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
       <Heading className="ams-mb-s" id="kaart" level={2}>Kaart</Heading>
+      {/*
+       * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
+       * Its region takes its accessible name from the heading above, through aria-labelledby="kaart".
+       */}
       <ObjectInformationMap geoJson={geoJson} />
     </Grid.Cell>
   </Grid.Subgrid>
@@ -137,6 +150,7 @@ export const Default: StoryObj = {
   },
   render: () => (
     <Grid paddingVertical="x-large">
+      {/* Internal pages give every Grid the same paddingVertical of x-large. */}
       <Grid.Cell appearance="transparent" span="all">
         <Breadcrumb>
           {detailPageData.breadcrumbs.map((breadcrumb) => (
@@ -156,6 +170,7 @@ export const Default: StoryObj = {
         </Row>
       </Grid.Cell>
 
+      {/* Each column takes a Subgrid of its own, so a tall block in one does not push the other down. */}
       <Grid.Subgrid span={{ narrow: 4, medium: 3, wide: 4 }} start={{ narrow: 1, medium: 6, wide: 9 }}>
         <Grid.Cell span="all">
           <TableOfContents heading="Op deze pagina">
@@ -180,8 +195,13 @@ export const Default: StoryObj = {
         </Grid.Cell>
       </Grid.Subgrid>
 
+      {/*
+       * The side column comes first in the source, so on narrow screens it sits above the content.
+       * rowStart moves this column up into the same row as the side column on wider screens.
+       */}
       <Grid.Subgrid rowStart={{ narrow: 3, medium: 2, wide: 2 }} span={{ narrow: 4, medium: 5, wide: 8 }}>
         <Grid.Cell className="ams-prose" span="all">
+          {/* ams-prose sets the vertical rhythm between the heading, the paragraph and the Data List. */}
           <Heading id="algemene-informatie" level={2}>
             Algemene informatie
           </Heading>
@@ -200,6 +220,7 @@ export const Default: StoryObj = {
             Geschiedenis
           </Heading>
           <Table>
+            {/* Table.Caption gives the table its accessible name. */}
             <Table.Caption>
               <Heading level={3}>Historische mijlpalen</Heading>
             </Table.Caption>
@@ -222,9 +243,14 @@ export const Default: StoryObj = {
           </Table>
         </Grid.Cell>
         <Grid.Cell span="all">
+          {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
           <Heading className="ams-mb-s" id="kaart" level={2}>
             Kaart
           </Heading>
+          {/*
+           * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
+           * Its region takes its accessible name from the heading above, through aria-labelledby="kaart".
+           */}
           <ObjectInformationMap geoJson={geoJson} />
         </Grid.Cell>
       </Grid.Subgrid>
