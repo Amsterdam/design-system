@@ -97,6 +97,17 @@ test('flags short, expired, and missing dates but accepts the exact boundary', (
   assert.deepEqual(dateWarnings('', '2026-10-22', true), ['No removal date'])
 })
 
+test('lists a deprecation date placeholder among fixes before release', () => {
+  const marker = {
+    file: 'packages-proprietary/tokens/src/example.tokens.json',
+    name: 'ams.example.old-token',
+    text: 'Use `ams.example.new-token` instead. Will be removed on or after NEXT_REMOVAL_DATE.',
+  }
+  const output = report([], [marker], '2026-10-22')
+
+  assert.match(output, /FIX BEFORE RELEASING[\s\S]*no removal date {2}`ams\.example\.old-token`/)
+})
+
 test('rejects invalid publication dates', () => {
   for (const value of ['2026-02-30', '2026-2-01', 'not-a-date']) {
     assert.throws(() => parseDate(value), /Invalid date/)
