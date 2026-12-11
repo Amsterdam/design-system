@@ -84,14 +84,22 @@ describe('Dialog', () => {
     expect(closeButton).toBeInTheDocument()
   })
 
-  it.skip('closes when the close button is clicked', () => {
-    // We currently can't test this because dialog isn't properly supported in jsdom
-    // https://github.com/jsdom/jsdom/issues/3294
+  it('closes when the close button is clicked', () => {
+    const close = vi.fn()
+    render(<Dialog heading="Test heading" open />)
+
+    screen.getByRole('dialog').close = close
+    screen.getByRole('button', { name: 'Sluiten' }).click()
+
+    expect(close).toHaveBeenCalledOnce()
   })
 
-  it.skip('hides its content from assistive technologies when closed', () => {
-    // We currently can't test this because dialog isn't properly supported in jsdom
-    // https://github.com/jsdom/jsdom/issues/3294
+  it('hides its content from assistive technologies when closed', () => {
+    render(<Dialog heading="Test heading">Test content</Dialog>)
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Test heading' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Sluiten' })).not.toBeInTheDocument()
   })
 
   it('renders its children', () => {
