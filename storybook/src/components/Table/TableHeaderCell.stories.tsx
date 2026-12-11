@@ -20,13 +20,6 @@ const meta = {
       },
       options: [undefined, 'center', 'end'],
     },
-    alignVertical: {
-      control: {
-        labels: { undefined: 'default' },
-        type: 'radio',
-      },
-      options: [undefined, 'center', 'end'],
-    },
     children: childrenArgType('The text for the column header.'),
   },
   decorators: [
