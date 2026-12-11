@@ -32,8 +32,7 @@ const meta = {
   ...commonMeta,
   title: 'Pages/Internal/Detail Page',
   parameters: pageParameters(
-    'Shows everything known about a single record, such as a place, a permit or a case: ' +
-      'its details, its history and where it is, with the actions a user can take on it.',
+    'Shows the details of a single object, a case, or a person, with the actions a user can take on it.',
   ),
 } satisfies Meta
 
