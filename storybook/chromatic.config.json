@@ -2,6 +2,15 @@
   "buildCommand": "pnpm run build:chromatic",
   "outputDir": "dist/",
   "projectId": "68db9df886b46f139748c074",
+  "externals": [
+    "packages/css/src/**",
+    "packages/react/src/**/!(*.test).{ts,tsx}",
+    "packages-proprietary/assets/**",
+    "packages-proprietary/react-icons/src/**",
+    "packages-proprietary/tokens/src/**",
+    "storybook/chromatic.config.json"
+  ],
+  "onlyChanged": true,
   "onlyStoryNames": ["Components/**/**/Test", "Modes/**/**/Test", "Pages/**", "Utilities/**/**/Test"],
   "storybookConfigDir": "./config"
 }

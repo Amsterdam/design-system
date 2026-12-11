@@ -129,6 +129,11 @@ It ignores only that specific diagnostic in the four writer workflows; remove th
 - **Chromatic snapshots a subset of the stories.**
   `onlyStoryNames` in [`storybook/chromatic.config.json`](../../storybook/chromatic.config.json) limits it to the story named “Test” for each component and CSS utility, plus every story under `Pages`.
   That is a Storybook convention unrelated to any workflow name; see the [testing documentation](../../documentation/tests.md).
+- **Chromatic uses TurboSnap to skip stories a change cannot affect.**
+  `onlyChanged` traces the diff through the Storybook build, which `build:chromatic` writes out as `dist/preview-stats.json`.
+  Storybook loads the CSS, the tokens and the React components from their built `dist` folders, so a change to their source is invisible to the trace.
+  `externals` in [`storybook/chromatic.config.json`](../../storybook/chromatic.config.json) lists those source paths, relative to the repository root, and a change to any of them snapshots everything.
+  When you add a package that stories consume from `dist`, add its source to `externals`, or its changes will pass without a snapshot.
 - **A pull request's Chromatic baseline does not come from its own history.**
   Because pull requests are squash-merged, no build runs on a commit that `develop` keeps, so Chromatic relies on the merge association from its GitHub App to carry baselines across.
   **Deploy acceptance Chromatic** puts a build on `develop` itself, so resolution has something on the integration branch to land on.
