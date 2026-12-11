@@ -17,15 +17,8 @@ This file adds only what an agent gets wrong.
   Never delete one of the five.
 - Read the source before you write any test.
   Decide which characteristics apply from the source, not from the props table in Storybook or from the tests of another component.
-- Write the characteristics in the order of the guide, even when the source declares the props in another order.
-- Use the canonical title where the guide gives one.
-  Do not invent a new wording for a test that the guide already names.
-- A test of a subcomponent lives in the file of that subcomponent.
-  An attached subcomponent is rendered through its parent.
 - Do not add a test that only raises coverage.
   Each test checks a behaviour that a consumer can see.
 - Assert the exact result the title names, such as `toHaveClass('ams-paragraph--inverse')`.
   Do not settle for `toBeInTheDocument` outside the tests about whether something is there.
-- Do not commit `it.skip`.
-  Write `it.todo` with a comment that says why.
 - Finish by running `pnpm --filter @amsterdam/design-system-react test`, and read the new file from top to bottom.
