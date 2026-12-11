@@ -97,3 +97,28 @@ test('asks for the order of the guide', () => {
     'is not in the order of the guide, run node scripts/reorder-unit-tests.mjs',
   ])
 })
+
+test('asks for set-up code above the first test, so that the order can be checked', () => {
+  const sourceText = `describe('Button', () => {\n${baseline}\n  const label = 'Label'\n\n  it('renders a label', () => {})\n})\n`
+
+  assert.deepEqual(check(sourceText), [
+    'cannot be checked for order (Button: set-up code between the tests): move the set-up code above the first test',
+  ])
+})
+
+test('asks for a test file of every component that has a source file', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'unit-tests-'))
+
+  try {
+    mkdirSync(join(directory, 'Accordion'))
+    for (const file of ['Accordion.tsx', 'Accordion.test.tsx', 'AccordionSection.tsx']) {
+      writeFileSync(join(directory, 'Accordion', file), '')
+    }
+
+    assert.deepEqual(findMissingTestFiles(['Accordion', 'AccordionSection', 'useThing'], directory), [
+      'AccordionSection has no AccordionSection.test.tsx',
+    ])
+  } finally {
+    rmSync(directory, { force: true, recursive: true })
+  }
+})

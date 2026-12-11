@@ -103,8 +103,12 @@ export function checkTestFile({ componentSource = '', fileName, requiresBaseline
     if (/['"]/.test(title)) messages.push(`has the title ‘${title}’, which uses a straight quote instead of ‘ ’ or ’`)
   }
 
-  if (reorder(fileName, sourceText).text !== sourceText) {
+  const { report, text } = reorder(fileName, sourceText)
+  if (text !== sourceText) {
     messages.push('is not in the order of the guide, run node scripts/reorder-unit-tests.mjs')
+  }
+  for (const reason of report.skipped) {
+    messages.push(`cannot be checked for order (${reason}): move the set-up code above the first test`)
   }
 
   return messages
