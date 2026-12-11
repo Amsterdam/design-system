@@ -77,9 +77,12 @@ describe('Accordion', () => {
       </Accordion>,
     )
 
-    const sections = screen.queryAllByRole('region')
+    const panels = screen
+      .getAllByRole('button')
+      .map((button) => document.getElementById(button.getAttribute('aria-controls') ?? ''))
 
-    expect(sections).toHaveLength(0)
+    expect(panels).toHaveLength(2)
+    panels.forEach((panel) => expect(panel).toBeInstanceOf(HTMLDivElement))
   })
 
   it('renders the heading at the level of headingLevel', () => {
