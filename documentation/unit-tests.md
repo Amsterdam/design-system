@@ -33,6 +33,7 @@ An internal component, which the package does not export, tests its own behaviou
 ### Tests per characteristic
 
 After the baseline, add tests for each characteristic the component has, in the order of this list.
+A test that fits several characteristics goes under the first of them in the list.
 Within a characteristic, test the default first, then each option in the order the source declares it, then the edge cases.
 A characteristic applies when the component’s source shows it.
 The titles are patterns: replace the parts in angle brackets.
