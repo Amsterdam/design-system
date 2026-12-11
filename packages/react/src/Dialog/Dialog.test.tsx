@@ -6,6 +6,7 @@
 import type { MouseEvent } from 'react'
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -84,12 +85,13 @@ describe('Dialog', () => {
     expect(closeButton).toBeInTheDocument()
   })
 
-  it('closes when the close button is clicked', () => {
+  it('closes when the close button is clicked', async () => {
+    const user = userEvent.setup()
     const close = vi.fn()
     render(<Dialog heading="Test heading" open />)
 
     screen.getByRole<HTMLDialogElement>('dialog').close = close
-    screen.getByRole('button', { name: 'Sluiten' }).click()
+    await user.click(screen.getByRole('button', { name: 'Sluiten' }))
 
     expect(close).toHaveBeenCalledOnce()
   })
