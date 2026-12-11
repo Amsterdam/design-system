@@ -245,7 +245,8 @@ A deprecated token keeps working until it is removed, so it must always hold a r
 
 We provide a reason and a migration path through the DTCG `$deprecated` field.
 When there is a direct replacement, start the message with ``Use `<replacement-token>` instead.``
-End every message with a removal date: `Will be removed on or after YYYY-MM-DD.`
+End every message with `Will be removed on or after NEXT_REMOVAL_DATE.`
+Before the release, we replace the placeholder with the earliest allowed removal date.
 
 ### Renaming a token
 
@@ -257,7 +258,7 @@ Wire the rename through a `var()` fallback, so downstream overrides of the old n
 ```jsonc
 "medium": {
   "padding-inline": {
-    "$deprecated": "Use `ams.grid.vi-medium.padding-inline` instead. Will be removed on or after 2026-10-20.",
+    "$deprecated": "Use `ams.grid.vi-medium.padding-inline` instead. Will be removed on or after NEXT_REMOVAL_DATE.",
     "$value": "{ams.grid.vi-medium.padding-inline}"
   }
 }
@@ -281,7 +282,7 @@ The value of the token cannot change during the deprecation window, as we consid
 
 ```jsonc
 "row-gap": {
-  "$deprecated": "Whitespace is now applied through the `ams.description-list.*.margin-block-end` tokens. Will be removed on or after 2026-10-20.",
+  "$deprecated": "Whitespace is now applied through the `ams.description-list.*.margin-block-end` tokens. Will be removed on or after NEXT_REMOVAL_DATE.",
   "$value": "(unchanged value)"
 }
 ```
@@ -289,7 +290,7 @@ The value of the token cannot change during the deprecation window, as we consid
 Surface the deprecation in the stylesheet as well.
 
 ```css
-row-gap: var(--ams-description-list-row-gap); /* @deprecated Will be removed on or after 2026-10-20. */
+row-gap: var(--ams-description-list-row-gap); /* @deprecated Will be removed on or after NEXT_REMOVAL_DATE. */
 ```
 
 ## Token types
