@@ -88,7 +88,7 @@ describe('Dialog', () => {
     const close = vi.fn()
     render(<Dialog heading="Test heading" open />)
 
-    screen.getByRole('dialog').close = close
+    screen.getByRole<HTMLDialogElement>('dialog').close = close
     screen.getByRole('button', { name: 'Sluiten' }).click()
 
     expect(close).toHaveBeenCalledOnce()
