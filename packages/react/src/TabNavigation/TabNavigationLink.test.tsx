@@ -116,9 +116,10 @@ describe('TabNavigation.Link', () => {
   })
 
   it('renders an icon', () => {
-    const { container } = render(<TabNavigationLink href="/" icon={TestIcon} />)
+    render(<TabNavigationLink href="/" icon={TestIcon} />)
 
-    const icon = container.querySelector('.test-icon')
+    const component = screen.getByRole('link')
+    const icon = component.querySelector('.test-icon')
 
     expect(icon).toBeInTheDocument()
   })
