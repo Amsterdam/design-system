@@ -60,7 +60,11 @@ export type PageAnatomyProps = {
 const gridColumn = (start: number | undefined, span: number): string =>
   start ? `${start} / span ${span}` : `span ${span}`
 
-const gridRow = (rowSpan: number | undefined): string | undefined => (rowSpan ? `span ${rowSpan}` : undefined)
+const gridRow = (rowStart: number | undefined, rowSpan: number | undefined): string | undefined => {
+  const end = rowSpan ? `span ${rowSpan}` : undefined
+
+  return rowStart ? [rowStart, end].filter(Boolean).join(' / ') : end
+}
 
 /**
  * Whether the cells of a section sit straight against what is above them, with no space in between: the cells of the
@@ -139,7 +143,7 @@ const Block = ({
       blockSize: block.blocks ? undefined : toContainerWidth(blockHeight(block, viewport, mode), viewport.contentWidth),
       gridColumn: block.bleed ? '1 / -1' : gridColumn(block.start[viewport.key], block.span[viewport.key]),
       // The blocks of an Overlap share one row; a bleed block reaches past the inline padding of the Grid.
-      gridRow: section.overlap ? 1 : gridRow(block.rowSpan[viewport.key]),
+      gridRow: section.overlap ? 1 : gridRow(block.rowStart[viewport.key], block.rowSpan[viewport.key]),
       // A margin utility on the Cell, which is what spaces it where the Grid has given up its row gap.
       marginBlockEnd: block.spaceAfter
         ? toContainerWidth(space(block.spaceAfter, viewport.width, mode), viewport.contentWidth)

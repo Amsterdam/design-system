@@ -96,6 +96,14 @@ describe('readPageAnatomy', () => {
     expect(block?.start).toEqual({ narrow: 1, medium: 2, wide: 3 })
   })
 
+  it('resolves the row a Subgrid starts at per Grid variant', () => {
+    const story = createElement(Grid, {}, createElement(Grid.Subgrid, { rowStart: { narrow: 3, medium: 2, wide: 2 } }))
+
+    const [block] = readPageAnatomy(story, [[]]).sections[0]?.blocks ?? []
+
+    expect(block?.rowStart).toEqual({ narrow: 3, medium: 2, wide: 2 })
+  })
+
   it('resolves a span of ‘all’ to the column count of each variant', () => {
     const story = createElement(Grid, {}, cell({ span: 'all' }))
 
