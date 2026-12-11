@@ -608,7 +608,7 @@ describe('ProgressList.Step', () => {
   })
 
   it('renders its children in the panel', () => {
-    const { container, getByText } = render(
+    const { container } = render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step">
           <span>Inner child</span>
@@ -619,7 +619,7 @@ describe('ProgressList.Step', () => {
     const panel = container.querySelector('.ams-progress-list__panel')
 
     expect(panel).toBeInTheDocument()
-    expect(panel).toContainElement(getByText('Inner child'))
+    expect(panel).toContainElement(screen.getByText('Inner child'))
   })
 
   it('ignores defaultExpanded unless collapsible', () => {

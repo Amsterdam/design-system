@@ -139,12 +139,12 @@ describe('Accordion.Section', () => {
   })
 
   it('toggles the expanded class name when the button is clicked', () => {
-    const { getByText } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
+    render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const button = screen.getByRole('button', {
       name: testLabel,
     })
-    const sectionContent = getByText(testContent)
+    const sectionContent = screen.getByText(testContent)
 
     expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
 
@@ -158,13 +158,13 @@ describe('Accordion.Section', () => {
   })
 
   it('renders the expanded class name when defaultExpanded', () => {
-    const { getByText } = render(
+    render(
       <Accordion.Section defaultExpanded label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const sectionContent = getByText(testContent)
+    const sectionContent = screen.getByText(testContent)
 
     expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
   })
@@ -210,25 +210,25 @@ describe('Accordion.Section', () => {
   })
 
   it('supports the deprecated expanded prop', () => {
-    const { getByText } = render(
+    render(
       <Accordion.Section expanded label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const sectionContent = getByText(testContent)
+    const sectionContent = screen.getByText(testContent)
 
     expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
   })
 
   it('prefers defaultExpanded over expanded', () => {
-    const { getByText } = render(
+    render(
       <Accordion.Section defaultExpanded={false} expanded label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const sectionContent = getByText(testContent)
+    const sectionContent = screen.getByText(testContent)
 
     expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
   })

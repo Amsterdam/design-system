@@ -105,9 +105,9 @@ describe('Dialog', () => {
   })
 
   it('renders its children', () => {
-    const { getByText } = render(<Dialog heading="Test heading">Test content</Dialog>)
+    render(<Dialog heading="Test heading">Test content</Dialog>)
 
-    expect(getByText('Test content')).toBeInTheDocument()
+    expect(screen.getByText('Test content')).toBeInTheDocument()
   })
 
   it('renders the footer', () => {
