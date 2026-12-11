@@ -44,7 +44,7 @@ Do not derive that text from `value` and `max` alone: say what is being counted,
 
 Give that text an `id` and pass it to the Progress Bar through `aria-labelledby`.
 Screen readers then announce the text as the name of the bar.
-The component passes the attribute on to its `<progress>` element.
+The component passes it on to its `<progress>` element, as it does with every attribute except `className`, `hidden`, and `style`.
 
 ```tsx
 <Column gap="x-small">

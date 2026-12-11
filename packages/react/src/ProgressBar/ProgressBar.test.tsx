@@ -57,22 +57,35 @@ describe('ProgressBar', () => {
   })
 
   it('supports ForwardRef in React', () => {
-    const ref = createRef<HTMLDivElement>()
+    const ref = createRef<HTMLProgressElement>()
 
-    const { container } = render(<ProgressBar {...defaultProps} ref={ref} />)
+    render(<ProgressBar {...defaultProps} ref={ref} />)
 
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
+    expect(ref.current).toBe(screen.getByRole('progressbar'))
   })
 
-  it('spreads additional props onto the root element', () => {
+  it('spreads additional props onto the native progress element', () => {
     const { container } = render(<ProgressBar {...defaultProps} data-test="data-test" id="id" />)
 
     const root = container.querySelector(':only-child')
+    const progress = screen.getByRole('progressbar')
 
-    expect(root).toHaveAttribute('id', 'id')
-    expect(root).toHaveAttribute('data-test', 'data-test')
+    expect(progress).toHaveAttribute('id', 'id')
+    expect(progress).toHaveAttribute('data-test', 'data-test')
+    expect(root).not.toHaveAttribute('id')
+    expect(root).not.toHaveAttribute('data-test')
+  })
+
+  it('renders `hidden` and `style` on the root element', () => {
+    const { container } = render(<ProgressBar {...defaultProps} hidden style={{ display: 'none' }} />)
+
+    const root = container.querySelector(':only-child')
+    const progress = container.querySelector('progress')
+
+    expect(root).toHaveAttribute('hidden')
+    expect(root).toHaveStyle({ display: 'none' })
+    expect(progress).not.toHaveAttribute('hidden')
+    expect(progress).not.toHaveAttribute('style')
   })
 
   it('renders a design system BEM class name on the native progress element', () => {
@@ -125,11 +138,14 @@ describe('ProgressBar', () => {
     expect(screen.getByRole('progressbar', { name: '7 van de 9 documenten ontvangen' })).toBeInTheDocument()
   })
 
-  it('does not render `aria-labelledby` on the root element', () => {
-    const { container } = render(<ProgressBar {...defaultProps} aria-labelledby="text" />)
+  it('describes the native progress element with the element that `aria-describedby` refers to', () => {
+    render(
+      <>
+        <p id="description">Bijgewerkt om 14.00 uur</p>
+        <ProgressBar {...defaultProps} aria-describedby="description" />
+      </>,
+    )
 
-    const component = container.querySelector(':only-child')
-
-    expect(component).not.toHaveAttribute('aria-labelledby')
+    expect(screen.getByRole('progressbar')).toHaveAccessibleDescription('Bijgewerkt om 14.00 uur')
   })
 })
