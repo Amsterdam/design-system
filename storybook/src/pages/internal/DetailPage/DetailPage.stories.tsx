@@ -22,7 +22,9 @@ import {
 import { LinkExternalIcon, PencilIcon, PlusIcon } from '@amsterdam/design-system-react-icons'
 
 import { commonMeta, pageParameters } from '../common/commonMeta'
+import { PageLayout } from '../common/PageLayout'
 import detailPageData from './detailPageData.json'
+import { DetailPageMenu } from './DetailPageMenu'
 import { ObjectInformationMap } from './ObjectInformationMap'
 
 // A JSON import widens the literal type names GeoJSON relies on to string.
@@ -31,6 +33,14 @@ const geoJson = detailPageData.geoJson as FeatureCollection
 const meta = {
   ...commonMeta,
   title: 'Pages/Internal/Detail Page',
+  decorators: [
+    // This page has a Menu of its own, with the section its record belongs to in place of Projecten.
+    (Story) => (
+      <PageLayout menu={DetailPageMenu}>
+        <Story />
+      </PageLayout>
+    ),
+  ],
   parameters: pageParameters(
     'Shows the details of a single object, a case, or a person, with the actions a user can take on it.',
   ),
