@@ -56,31 +56,6 @@ describe('SearchField.Input', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders a default label', () => {
-    render(<SearchFieldInput />)
-
-    const component = screen.getByLabelText('Zoeken')
-
-    expect(component).toBeInTheDocument()
-  })
-
-  it('renders a custom label', () => {
-    render(<SearchFieldInput label="Test label" />)
-
-    const component = screen.getByRole('searchbox', { name: 'Test label' })
-
-    expect(component).toBeInTheDocument()
-    expect(component).toBeVisible()
-  })
-
-  it('renders the label as visually hidden text', () => {
-    render(<SearchFieldInput label="Test label" />)
-
-    const component = screen.getByText('Test label')
-
-    expect(component).toHaveClass('ams-visually-hidden')
-  })
-
   describe('invalid', () => {
     it('is not invalid by default', () => {
       render(<SearchFieldInput />)
@@ -106,6 +81,31 @@ describe('SearchField.Input', () => {
 
       expect(component).not.toHaveAttribute('aria-invalid')
     })
+  })
+
+  it('renders a custom label', () => {
+    render(<SearchFieldInput label="Test label" />)
+
+    const component = screen.getByRole('searchbox', { name: 'Test label' })
+
+    expect(component).toBeInTheDocument()
+    expect(component).toBeVisible()
+  })
+
+  it('renders the label as visually hidden text', () => {
+    render(<SearchFieldInput label="Test label" />)
+
+    const component = screen.getByText('Test label')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders a default label', () => {
+    render(<SearchFieldInput />)
+
+    const component = screen.getByLabelText('Zoeken')
+
+    expect(component).toBeInTheDocument()
   })
 
   it('updates its value when controlled', async () => {

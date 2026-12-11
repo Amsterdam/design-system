@@ -56,6 +56,22 @@ describe('TableOfContents', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders the heading at level 2 by default', () => {
+    render(<TableOfContents heading="Test heading" />)
+
+    const heading = screen.getByRole('heading', { level: 2 })
+
+    expect(heading).toHaveTextContent('Test heading')
+  })
+
+  it('renders the heading at the level of headingLevel', () => {
+    render(<TableOfContents heading="Test heading" headingLevel={4} />)
+
+    const heading = screen.getByRole('heading', { level: 4 })
+
+    expect(heading).toHaveTextContent('Test heading')
+  })
+
   describe('when collapsible', () => {
     it('toggles aria-expanded and the collapsed class name when clicked', () => {
       render(
@@ -544,22 +560,6 @@ describe('TableOfContents', () => {
 
       expect(link).toHaveFocus()
     })
-  })
-
-  it('renders the heading at level 2 by default', () => {
-    render(<TableOfContents heading="Test heading" />)
-
-    const heading = screen.getByRole('heading', { level: 2 })
-
-    expect(heading).toHaveTextContent('Test heading')
-  })
-
-  it('renders the heading at the level of headingLevel', () => {
-    render(<TableOfContents heading="Test heading" headingLevel={4} />)
-
-    const heading = screen.getByRole('heading', { level: 4 })
-
-    expect(heading).toHaveTextContent('Test heading')
   })
 
   it('renders the heading', () => {

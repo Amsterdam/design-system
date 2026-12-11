@@ -83,6 +83,14 @@ describe('Badge', () => {
     }),
   )
 
+  it('renders no icon by default', () => {
+    const { container } = render(<Badge label="test" />)
+
+    const iconWrapper = container.querySelector('.ams-icon')
+
+    expect(iconWrapper).not.toBeInTheDocument()
+  })
+
   it('renders an icon', () => {
     const { container } = render(<Badge icon={CalendarFillIcon} label="test" />)
 
@@ -91,13 +99,5 @@ describe('Badge', () => {
 
     expect(iconWrapper).toBeInTheDocument()
     expect(icon).toBeInTheDocument()
-  })
-
-  it('renders no icon by default', () => {
-    const { container } = render(<Badge label="test" />)
-
-    const iconWrapper = container.querySelector('.ams-icon')
-
-    expect(iconWrapper).not.toBeInTheDocument()
   })
 })

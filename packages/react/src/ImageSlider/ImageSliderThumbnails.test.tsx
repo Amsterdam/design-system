@@ -48,6 +48,14 @@ describe('ImageSliderThumbnails', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders no aspectRatio class name by default', () => {
+    render(<ImageSliderThumbnails {...defaultProps} />)
+
+    const [firstThumbnail] = screen.getAllByRole('tab')
+
+    expect(firstThumbnail).not.toHaveClass('ams-aspect-ratio-3-4')
+  })
+
   it('renders the class name for aspectRatio ‘3:4’', () => {
     const portraitThumbnails = thumbnails.map((thumbnail) => ({ ...thumbnail, aspectRatio: '3:4' as const }))
 
@@ -56,14 +64,6 @@ describe('ImageSliderThumbnails', () => {
     const [firstThumbnail] = screen.getAllByRole('tab')
 
     expect(firstThumbnail).toHaveClass('ams-aspect-ratio-3-4')
-  })
-
-  it('renders no aspectRatio class name by default', () => {
-    render(<ImageSliderThumbnails {...defaultProps} />)
-
-    const [firstThumbnail] = screen.getAllByRole('tab')
-
-    expect(firstThumbnail).not.toHaveClass('ams-aspect-ratio-3-4')
   })
 
   it('renders the in-view class name only for the current thumbnail', () => {

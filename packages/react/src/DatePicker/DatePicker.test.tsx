@@ -76,6 +76,32 @@ describe('DatePicker', () => {
     expect(screen.getByText('maart 2026')).toBeInTheDocument()
   })
 
+  it('renders a custom rangeStartAccessibleName', () => {
+    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 16) }
+
+    render(
+      <DatePicker
+        defaultMonth={march2026}
+        mode="range"
+        onChange={noop}
+        rangeStartAccessibleName="from"
+        value={value}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'dinsdag 10 maart 2026, from' })).toBeInTheDocument()
+  })
+
+  it('renders a custom rangeEndAccessibleName', () => {
+    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 16) }
+
+    render(
+      <DatePicker defaultMonth={march2026} mode="range" onChange={noop} rangeEndAccessibleName="until" value={value} />,
+    )
+
+    expect(screen.getByRole('button', { name: 'maandag 16 maart 2026, until' })).toBeInTheDocument()
+  })
+
   it('shows the current month by default', () => {
     render(<DatePicker onChange={noop} value={null} />)
 
@@ -143,36 +169,6 @@ describe('DatePicker', () => {
     expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 10), end: null })
   })
 
-  it('calls onChange with the range when the second date is clicked', () => {
-    const onChange = vi.fn()
-    const value: DateRange = { start: new Date(2026, 2, 10), end: null }
-
-    render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
-
-    fireEvent.click(screen.getByRole('button', { name: 'donderdag 12 maart 2026' }))
-
-    expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 10), end: new Date(2026, 2, 12) })
-  })
-
-  it('restarts the range when the second click is before the start', () => {
-    const onChange = vi.fn()
-    const value: DateRange = { start: new Date(2026, 2, 10), end: null }
-
-    render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
-
-    fireEvent.click(screen.getByRole('button', { name: 'donderdag 5 maart 2026' }))
-
-    expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 5), end: null })
-  })
-
-  it('marks every date within the selected range', () => {
-    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 12) }
-
-    render(<DatePicker defaultMonth={march2026} mode="range" onChange={noop} value={value} />)
-
-    expect(screen.getAllByRole('gridcell', { selected: true })).toHaveLength(3)
-  })
-
   it('sets aria-multiselectable only in range mode', () => {
     const { rerender } = render(<DatePicker defaultMonth={march2026} onChange={noop} value={null} />)
 
@@ -202,30 +198,34 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button', { name: 'dinsdag 10 maart 2026, startdatum, einddatum' })).toBeInTheDocument()
   })
 
-  it('renders a custom rangeStartAccessibleName', () => {
-    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 16) }
+  it('calls onChange with the range when the second date is clicked', () => {
+    const onChange = vi.fn()
+    const value: DateRange = { start: new Date(2026, 2, 10), end: null }
 
-    render(
-      <DatePicker
-        defaultMonth={march2026}
-        mode="range"
-        onChange={noop}
-        rangeStartAccessibleName="from"
-        value={value}
-      />,
-    )
+    render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
 
-    expect(screen.getByRole('button', { name: 'dinsdag 10 maart 2026, from' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'donderdag 12 maart 2026' }))
+
+    expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 10), end: new Date(2026, 2, 12) })
   })
 
-  it('renders a custom rangeEndAccessibleName', () => {
-    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 16) }
+  it('restarts the range when the second click is before the start', () => {
+    const onChange = vi.fn()
+    const value: DateRange = { start: new Date(2026, 2, 10), end: null }
 
-    render(
-      <DatePicker defaultMonth={march2026} mode="range" onChange={noop} rangeEndAccessibleName="until" value={value} />,
-    )
+    render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
 
-    expect(screen.getByRole('button', { name: 'maandag 16 maart 2026, until' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'donderdag 5 maart 2026' }))
+
+    expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 5), end: null })
+  })
+
+  it('marks every date within the selected range', () => {
+    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 12) }
+
+    render(<DatePicker defaultMonth={march2026} mode="range" onChange={noop} value={value} />)
+
+    expect(screen.getAllByRole('gridcell', { selected: true })).toHaveLength(3)
   })
 
   it('renders custom navigation button icons', () => {

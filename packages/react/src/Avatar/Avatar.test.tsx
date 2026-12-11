@@ -113,6 +113,14 @@ describe('Avatar', () => {
     expect(component).toHaveTextContent('AB')
   })
 
+  it('renders the accessible name as visually hidden text', () => {
+    render(<Avatar label="NR" />)
+
+    const text = screen.getByText('Initialen gebruiker: NR')
+
+    expect(text).toHaveClass('ams-visually-hidden')
+  })
+
   it('renders the first two letters of the label in uppercase', () => {
     const { container } = render(<Avatar label="Design System" />)
 
@@ -130,13 +138,5 @@ describe('Avatar', () => {
     expect(component).toBeVisible()
     expect(svg).toBeInTheDocument()
     expect(svg).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
-  })
-
-  it('renders the accessible name as visually hidden text', () => {
-    render(<Avatar label="NR" />)
-
-    const text = screen.getByText('Initialen gebruiker: NR')
-
-    expect(text).toHaveClass('ams-visually-hidden')
   })
 })

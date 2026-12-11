@@ -93,6 +93,20 @@ describe('ImageSlider', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders a custom imageLabel', () => {
+    render(<ImageSlider imageLabel="Image" images={images} />)
+
+    const thumbnail = screen.getByRole('tab', { name: 'Image 1: One' })
+
+    expect(thumbnail).toBeInTheDocument()
+  })
+
+  it('renders thumbnails', () => {
+    const { container } = render(<ImageSlider images={images} />)
+
+    expect(container.querySelector('.ams-image-slider__thumbnails')).toBeInTheDocument()
+  })
+
   it('shows the first image by default', () => {
     const { getByAltText } = render(<ImageSlider images={images} />)
 
@@ -139,20 +153,6 @@ describe('ImageSlider', () => {
 
     expect(nextButton).toBeInTheDocument()
     expect(previousButton).toBeInTheDocument()
-  })
-
-  it('renders a custom imageLabel', () => {
-    render(<ImageSlider imageLabel="Image" images={images} />)
-
-    const thumbnail = screen.getByRole('tab', { name: 'Image 1: One' })
-
-    expect(thumbnail).toBeInTheDocument()
-  })
-
-  it('renders thumbnails', () => {
-    const { container } = render(<ImageSlider images={images} />)
-
-    expect(container.querySelector('.ams-image-slider__thumbnails')).toBeInTheDocument()
   })
 
   it('renders a default imageLabel', () => {

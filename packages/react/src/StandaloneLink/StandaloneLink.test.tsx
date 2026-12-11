@@ -76,6 +76,17 @@ describe('StandaloneLink', () => {
     expect(component).toHaveClass('ams-standalone-link ams-standalone-link--inverse')
   })
 
+  it('renders a default icon', () => {
+    const { container } = render(<StandaloneLink href="#" />)
+    const { container: chevronContainer } = render(<ChevronForwardIcon />)
+
+    const icon = container.querySelector('svg')
+    const chevron = chevronContainer.querySelector('svg')
+
+    expect(icon).toBeInTheDocument()
+    expect(icon?.outerHTML).toBe(chevron?.outerHTML)
+  })
+
   it('renders a custom link component', () => {
     const CustomLink = ({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a {...props} data-custom="true">
@@ -111,17 +122,6 @@ describe('StandaloneLink', () => {
     render(<StandaloneLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
-  })
-
-  it('renders a default icon', () => {
-    const { container } = render(<StandaloneLink href="#" />)
-    const { container: chevronContainer } = render(<ChevronForwardIcon />)
-
-    const icon = container.querySelector('svg')
-    const chevron = chevronContainer.querySelector('svg')
-
-    expect(icon).toBeInTheDocument()
-    expect(icon?.outerHTML).toBe(chevron?.outerHTML)
   })
 
   it('renders a custom icon', () => {

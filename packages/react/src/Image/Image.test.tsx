@@ -65,25 +65,6 @@ describe('Image', () => {
     expect(component).toHaveAttribute('class', 'ams-image')
   })
 
-  aspectRatioOptions.forEach((aspectRatio) => {
-    it(`renders the class names for aspectRatio ‘${aspectRatio}’`, () => {
-      render(<Image alt="" aspectRatio={aspectRatio} />)
-
-      const component = screen.getByRole('presentation')
-
-      const aspectRatioClass = generateAspectRatioClass(aspectRatio) || ''
-      expect(component).toHaveClass(aspectRatioClass)
-    })
-  })
-
-  it('renders the class name for fit ‘contain’', () => {
-    render(<Image alt="" fit="contain" />)
-
-    const component = screen.getByRole('presentation')
-
-    expect(component).toHaveClass('ams-image--contain')
-  })
-
   it('renders no fit class name by default', () => {
     render(<Image alt="" />)
 
@@ -98,6 +79,25 @@ describe('Image', () => {
     const component = screen.getByRole('img', { name: 'Een brug over de gracht' })
 
     expect(component).toHaveAttribute('alt', 'Een brug over de gracht')
+  })
+
+  it('renders the class name for fit ‘contain’', () => {
+    render(<Image alt="" fit="contain" />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(component).toHaveClass('ams-image--contain')
+  })
+
+  aspectRatioOptions.forEach((aspectRatio) => {
+    it(`renders the class names for aspectRatio ‘${aspectRatio}’`, () => {
+      render(<Image alt="" aspectRatio={aspectRatio} />)
+
+      const component = screen.getByRole('presentation')
+
+      const aspectRatioClass = generateAspectRatioClass(aspectRatio) || ''
+      expect(component).toHaveClass(aspectRatioClass)
+    })
   })
 
   it('sets width ‘600’ by default', () => {

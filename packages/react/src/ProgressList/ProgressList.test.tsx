@@ -79,17 +79,6 @@ describe('ProgressList', () => {
     })
   })
 
-  it('renders no buttons by default', () => {
-    render(
-      <ProgressList headingLevel={3}>
-        <ProgressList.Step heading="one">Content</ProgressList.Step>
-        <ProgressList.Step heading="two">Content</ProgressList.Step>
-      </ProgressList>,
-    )
-
-    expect(screen.queryByRole('button')).not.toBeInTheDocument()
-  })
-
   it('renders a custom completedAccessibleText', () => {
     render(
       <ProgressList completedAccessibleText="Completed" headingLevel={3}>
@@ -124,6 +113,17 @@ describe('ProgressList', () => {
     const heading = screen.getByRole('heading', { name: 'Aanvraag' })
 
     expect(heading).toBeInTheDocument()
+  })
+
+  it('renders no buttons by default', () => {
+    render(
+      <ProgressList headingLevel={3}>
+        <ProgressList.Step heading="one">Content</ProgressList.Step>
+        <ProgressList.Step heading="two">Content</ProgressList.Step>
+      </ProgressList>,
+    )
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
   it('renders a default completedAccessibleText', () => {

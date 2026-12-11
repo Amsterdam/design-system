@@ -42,14 +42,6 @@ describe('ImageSliderSlide', () => {
     expect(image).toHaveClass('ams-image-slider__slide extra')
   })
 
-  it('renders an extra class name on the figure when caption', () => {
-    render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} className="extra" />)
-
-    const figure = screen.getByRole('figure')
-
-    expect(figure).toHaveClass('ams-image-slider__slide extra')
-  })
-
   it('passes additional props', () => {
     render(<ImageSliderSlide data-test="data-test" id="id" {...defaultProps} />)
 
@@ -59,12 +51,13 @@ describe('ImageSliderSlide', () => {
     expect(image).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders the class name for aspectRatio ‘3:4’', () => {
-    render(<ImageSliderSlide {...defaultProps} aspectRatio="3:4" />)
+  it('renders a figure element with caption', () => {
+    render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} />)
 
-    const image = screen.getByRole('presentation')
+    const figure = screen.getByRole('figure')
 
-    expect(image).toHaveClass('ams-aspect-ratio-3-4')
+    expect(figure).toBeInTheDocument()
+    expect(figure).toHaveTextContent(defaultCaption)
   })
 
   it('renders no aspectRatio class name by default', () => {
@@ -75,21 +68,28 @@ describe('ImageSliderSlide', () => {
     expect(image).toHaveAttribute('class', 'ams-image ams-image-slider__slide')
   })
 
+  it('renders an extra class name on the figure when caption', () => {
+    render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} className="extra" />)
+
+    const figure = screen.getByRole('figure')
+
+    expect(figure).toHaveClass('ams-image-slider__slide extra')
+  })
+
+  it('renders the class name for aspectRatio ‘3:4’', () => {
+    render(<ImageSliderSlide {...defaultProps} aspectRatio="3:4" />)
+
+    const image = screen.getByRole('presentation')
+
+    expect(image).toHaveClass('ams-aspect-ratio-3-4')
+  })
+
   it('renders the figure class name when caption', () => {
     render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} />)
 
     const figure = screen.getByRole('figure')
 
     expect(figure).toHaveClass('ams-image-slider__figure')
-  })
-
-  it('renders a figure element with caption', () => {
-    render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} />)
-
-    const figure = screen.getByRole('figure')
-
-    expect(figure).toBeInTheDocument()
-    expect(figure).toHaveTextContent(defaultCaption)
   })
 
   it('does not render a figure element without caption', () => {

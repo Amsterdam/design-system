@@ -43,6 +43,46 @@ describe('CalendarHeader', () => {
     expect(screen.getByText('juni 2026')).toHaveClass('ams-calendar__caption')
   })
 
+  it('renders directional default icons', () => {
+    const { container } = render(
+      <CalendarHeader
+        goToNextMonth={noop}
+        goToNextYear={noop}
+        goToPreviousMonth={noop}
+        goToPreviousYear={noop}
+        locale="nl-NL"
+        month={june2026}
+      />,
+    )
+
+    // The default chevrons carry `data-directional`, so the Icon styles flip them under `dir="rtl"`.
+    expect(container.querySelectorAll('svg[data-directional="true"]')).toHaveLength(4)
+  })
+
+  it('renders custom navigation button icons', () => {
+    render(
+      <CalendarHeader
+        goToNextMonth={noop}
+        goToNextYear={noop}
+        goToPreviousMonth={noop}
+        goToPreviousYear={noop}
+        locale="nl-NL"
+        month={june2026}
+        nextMonthButtonIcon={<svg data-testid="next-month" />}
+        nextYearButtonIcon={<svg data-testid="next-year" />}
+        previousMonthButtonIcon={<svg data-testid="previous-month" />}
+        previousYearButtonIcon={<svg data-testid="previous-year" />}
+      />,
+    )
+
+    expect(within(screen.getByRole('button', { name: 'Vorig jaar' })).getByTestId('previous-year')).toBeInTheDocument()
+    expect(
+      within(screen.getByRole('button', { name: 'Vorige maand' })).getByTestId('previous-month'),
+    ).toBeInTheDocument()
+    expect(within(screen.getByRole('button', { name: 'Volgende maand' })).getByTestId('next-month')).toBeInTheDocument()
+    expect(within(screen.getByRole('button', { name: 'Volgend jaar' })).getByTestId('next-year')).toBeInTheDocument()
+  })
+
   it('renders the month and year in the locale', () => {
     render(
       <CalendarHeader
@@ -126,45 +166,5 @@ describe('CalendarHeader', () => {
     expect(screen.getByRole('button', { name: 'Previous month' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Next month' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Next year' })).toBeInTheDocument()
-  })
-
-  it('renders directional default icons', () => {
-    const { container } = render(
-      <CalendarHeader
-        goToNextMonth={noop}
-        goToNextYear={noop}
-        goToPreviousMonth={noop}
-        goToPreviousYear={noop}
-        locale="nl-NL"
-        month={june2026}
-      />,
-    )
-
-    // The default chevrons carry `data-directional`, so the Icon styles flip them under `dir="rtl"`.
-    expect(container.querySelectorAll('svg[data-directional="true"]')).toHaveLength(4)
-  })
-
-  it('renders custom navigation button icons', () => {
-    render(
-      <CalendarHeader
-        goToNextMonth={noop}
-        goToNextYear={noop}
-        goToPreviousMonth={noop}
-        goToPreviousYear={noop}
-        locale="nl-NL"
-        month={june2026}
-        nextMonthButtonIcon={<svg data-testid="next-month" />}
-        nextYearButtonIcon={<svg data-testid="next-year" />}
-        previousMonthButtonIcon={<svg data-testid="previous-month" />}
-        previousYearButtonIcon={<svg data-testid="previous-year" />}
-      />,
-    )
-
-    expect(within(screen.getByRole('button', { name: 'Vorig jaar' })).getByTestId('previous-year')).toBeInTheDocument()
-    expect(
-      within(screen.getByRole('button', { name: 'Vorige maand' })).getByTestId('previous-month'),
-    ).toBeInTheDocument()
-    expect(within(screen.getByRole('button', { name: 'Volgende maand' })).getByTestId('next-month')).toBeInTheDocument()
-    expect(within(screen.getByRole('button', { name: 'Volgend jaar' })).getByTestId('next-year')).toBeInTheDocument()
   })
 })

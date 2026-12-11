@@ -123,23 +123,6 @@ describe('Alert', () => {
     expect(closeButton).toBeInTheDocument()
   })
 
-  it('labels the alert with a custom headingId', () => {
-    render(<Alert heading="Let op!" headingId="custom-heading-id" headingLevel={2} />)
-
-    const component = screen.getByRole('region', { name: 'Let op!' })
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveAttribute('aria-labelledby', 'custom-heading-id')
-  })
-
-  it('does not label the alert when headingId is null', () => {
-    const { container } = render(<Alert heading="Let op!" headingId={null} headingLevel={2} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).not.toHaveAttribute('aria-labelledby')
-  })
-
   it('labels each alert with a unique generated id by default', () => {
     render(
       <>
@@ -156,6 +139,23 @@ describe('Alert', () => {
     expect(firstId).toBeTruthy()
     expect(secondId).toBeTruthy()
     expect(firstId).not.toEqual(secondId)
+  })
+
+  it('labels the alert with a custom headingId', () => {
+    render(<Alert heading="Let op!" headingId="custom-heading-id" headingLevel={2} />)
+
+    const component = screen.getByRole('region', { name: 'Let op!' })
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('aria-labelledby', 'custom-heading-id')
+  })
+
+  it('does not label the alert when headingId is null', () => {
+    const { container } = render(<Alert heading="Let op!" headingId={null} headingLevel={2} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).not.toHaveAttribute('aria-labelledby')
   })
 
   it('labels the alert with a generated id when headingId is empty', () => {

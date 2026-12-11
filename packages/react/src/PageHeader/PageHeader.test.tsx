@@ -128,6 +128,14 @@ describe('PageHeader', () => {
     expect(component[0]).toBeInTheDocument()
   })
 
+  it('renders a custom logoLinkTitle as visually hidden text', () => {
+    render(<PageHeader logoLinkTitle="Go to homepage" />)
+
+    const component = screen.getByText('Go to homepage')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
   it('renders the logo link', () => {
     render(<PageHeader />)
 
@@ -253,14 +261,6 @@ describe('PageHeader', () => {
     render(<PageHeader brandName="Application name" />)
 
     const component = screen.getByText('Ga naar de homepage van Application name')
-
-    expect(component).toHaveClass('ams-visually-hidden')
-  })
-
-  it('renders a custom logoLinkTitle as visually hidden text', () => {
-    render(<PageHeader logoLinkTitle="Go to homepage" />)
-
-    const component = screen.getByText('Go to homepage')
 
     expect(component).toHaveClass('ams-visually-hidden')
   })

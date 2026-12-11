@@ -169,24 +169,16 @@ describe('Pagination', () => {
     expect(screen.getByRole('link', { name: 'Volgende pagina' })).toHaveTextContent('volgende')
   })
 
-  it('sets aria-current on page 1 by default', () => {
-    render(<Pagination linkTemplate={linkTemplate} totalPages={10} />)
-
-    expect(screen.getByRole('link', { name: 'Pagina 1' })).toHaveAttribute('aria-current', 'page')
-  })
-
   it('renders seven items by default', () => {
     render(<Pagination linkTemplate={linkTemplate} totalPages={20} />)
 
     expect(screen.getAllByRole('listitem', { hidden: true })).toHaveLength(7)
   })
 
-  it('sets aria-current on the current page', () => {
-    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+  it('sets aria-current on page 1 by default', () => {
+    render(<Pagination linkTemplate={linkTemplate} totalPages={10} />)
 
-    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
-
-    expect(currentPageLink).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Pagina 1' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('generates a unique id for the accessible name by default', () => {
@@ -202,6 +194,14 @@ describe('Pagination', () => {
     expect(first).toHaveAttribute('aria-labelledby')
     expect(second).toHaveAttribute('aria-labelledby')
     expect(first.getAttribute('aria-labelledby')).not.toBe(second.getAttribute('aria-labelledby'))
+  })
+
+  it('sets aria-current on the current page', () => {
+    render(<Pagination linkTemplate={linkTemplate} page={4} totalPages={10} />)
+
+    const currentPageLink = screen.getByRole('link', { name: 'Pagina 4' })
+
+    expect(currentPageLink).toHaveAttribute('aria-current', 'page')
   })
 
   it('labels the navigation with a custom accessibleName', () => {

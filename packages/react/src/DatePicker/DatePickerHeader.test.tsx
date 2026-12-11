@@ -31,6 +31,24 @@ describe('DatePickerHeader', () => {
     expect(screen.getByText('maart 2026')).toHaveClass('ams-date-picker__caption')
   })
 
+  it('renders a custom nextYearButtonLabel', () => {
+    render(<DatePickerHeader {...defaultProps} nextYearButtonLabel="Next year" />)
+
+    expect(screen.getByRole('button', { name: 'Next year' })).toBeInTheDocument()
+  })
+
+  it('renders a custom previousMonthButtonLabel', () => {
+    render(<DatePickerHeader {...defaultProps} previousMonthButtonLabel="Previous month" />)
+
+    expect(screen.getByRole('button', { name: 'Previous month' })).toBeInTheDocument()
+  })
+
+  it('renders a custom previousYearButtonLabel', () => {
+    render(<DatePickerHeader {...defaultProps} previousYearButtonLabel="Previous year" />)
+
+    expect(screen.getByRole('button', { name: 'Previous year' })).toBeInTheDocument()
+  })
+
   it('renders the month and year caption with captionId', () => {
     render(<DatePickerHeader {...defaultProps} />)
 
@@ -79,6 +97,12 @@ describe('DatePickerHeader', () => {
     expect(goToPreviousMonth).toHaveBeenCalledTimes(1)
   })
 
+  it('renders a custom navigation button label', () => {
+    render(<DatePickerHeader {...defaultProps} nextMonthButtonLabel="Volgende" />)
+
+    expect(screen.getByRole('button', { name: 'Volgende' })).toBeInTheDocument()
+  })
+
   it('enables the navigation buttons by default', () => {
     render(<DatePickerHeader {...defaultProps} />)
 
@@ -107,30 +131,6 @@ describe('DatePickerHeader', () => {
     expect(screen.getByRole('button', { name: 'Volgende maand' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Vorig jaar' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Vorige maand' })).not.toBeDisabled()
-  })
-
-  it('renders a custom navigation button label', () => {
-    render(<DatePickerHeader {...defaultProps} nextMonthButtonLabel="Volgende" />)
-
-    expect(screen.getByRole('button', { name: 'Volgende' })).toBeInTheDocument()
-  })
-
-  it('renders a custom nextYearButtonLabel', () => {
-    render(<DatePickerHeader {...defaultProps} nextYearButtonLabel="Next year" />)
-
-    expect(screen.getByRole('button', { name: 'Next year' })).toBeInTheDocument()
-  })
-
-  it('renders a custom previousMonthButtonLabel', () => {
-    render(<DatePickerHeader {...defaultProps} previousMonthButtonLabel="Previous month" />)
-
-    expect(screen.getByRole('button', { name: 'Previous month' })).toBeInTheDocument()
-  })
-
-  it('renders a custom previousYearButtonLabel', () => {
-    render(<DatePickerHeader {...defaultProps} previousYearButtonLabel="Previous year" />)
-
-    expect(screen.getByRole('button', { name: 'Previous year' })).toBeInTheDocument()
   })
 
   it('renders directional default icons', () => {

@@ -57,6 +57,14 @@ describe('SkipLink', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders its children as visually hidden text', () => {
+    render(<SkipLink href="/">Skip to content</SkipLink>)
+
+    const component = screen.getByRole('link', { name: 'Skip to content' })
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
   it('renders a custom link component', () => {
     const CustomLink = ({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a {...props} data-custom="true">
@@ -92,14 +100,6 @@ describe('SkipLink', () => {
     render(<SkipLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
-  })
-
-  it('renders its children as visually hidden text', () => {
-    render(<SkipLink href="/">Skip to content</SkipLink>)
-
-    const component = screen.getByRole('link', { name: 'Skip to content' })
-
-    expect(component).toHaveClass('ams-visually-hidden')
   })
 
   it('renders the href', () => {

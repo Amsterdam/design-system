@@ -24,6 +24,30 @@ describe('CalendarBody', () => {
     expect(container.querySelector(':only-child')).toHaveClass('ams-calendar__body')
   })
 
+  it('renders the design system class name on the weekday names', () => {
+    render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={june2026} />)
+
+    expect(screen.getByText('ma')).toHaveClass('ams-calendar__weekday')
+  })
+
+  it('leaves the days before the first of the month empty', () => {
+    const { container } = render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={may2026} />)
+
+    expect(container.querySelectorAll('.ams-calendar__body > span:not([class])')).toHaveLength(4)
+  })
+
+  it('uses narrow weekday names for Arabic', () => {
+    const { container } = render(
+      <CalendarBody linkTemplate={(date) => `/day/${date.getDate()}`} locale="ar-MA" month={june2026} />,
+    )
+
+    const monday = new Date(2026, 5, 1)
+    const narrow = new Intl.DateTimeFormat('ar-MA', { weekday: 'narrow' }).format(monday)
+
+    expect(narrow).not.toBe(new Intl.DateTimeFormat('ar-MA', { weekday: 'short' }).format(monday))
+    expect(container.querySelector('.ams-calendar__weekday')).toHaveTextContent(narrow)
+  })
+
   it('sets aria-hidden on the weekday names', () => {
     render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={june2026} />)
 
@@ -87,29 +111,5 @@ describe('CalendarBody', () => {
     const weekdays = Array.from(container.querySelectorAll('.ams-calendar__weekday'))
 
     expect(weekdays.map((weekday) => weekday.textContent)).toEqual(['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'])
-  })
-
-  it('renders the design system class name on the weekday names', () => {
-    render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={june2026} />)
-
-    expect(screen.getByText('ma')).toHaveClass('ams-calendar__weekday')
-  })
-
-  it('leaves the days before the first of the month empty', () => {
-    const { container } = render(<CalendarBody linkTemplate={() => undefined} locale="nl-NL" month={may2026} />)
-
-    expect(container.querySelectorAll('.ams-calendar__body > span:not([class])')).toHaveLength(4)
-  })
-
-  it('uses narrow weekday names for Arabic', () => {
-    const { container } = render(
-      <CalendarBody linkTemplate={(date) => `/day/${date.getDate()}`} locale="ar-MA" month={june2026} />,
-    )
-
-    const monday = new Date(2026, 5, 1)
-    const narrow = new Intl.DateTimeFormat('ar-MA', { weekday: 'narrow' }).format(monday)
-
-    expect(narrow).not.toBe(new Intl.DateTimeFormat('ar-MA', { weekday: 'short' }).format(monday))
-    expect(container.querySelector('.ams-calendar__weekday')).toHaveTextContent(narrow)
   })
 })

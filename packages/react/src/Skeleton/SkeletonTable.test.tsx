@@ -54,6 +54,13 @@ describe('Skeleton.Table', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders the number of rows and columns in rows and columns', () => {
+    const { container } = render(<SkeletonTable columns={4} rows={2} />)
+
+    expect(container.querySelectorAll('.ams-skeleton__table-row')).toHaveLength(2)
+    expect(container.querySelectorAll('.ams-skeleton__table-cell')).toHaveLength(8)
+  })
+
   it('renders three rows by default', () => {
     const { container } = render(<SkeletonTable />)
 
@@ -66,12 +73,5 @@ describe('Skeleton.Table', () => {
     const [firstRow] = container.querySelectorAll('.ams-skeleton__table-row')
 
     expect(firstRow.querySelectorAll('.ams-skeleton__table-cell')).toHaveLength(3)
-  })
-
-  it('renders the number of rows and columns in rows and columns', () => {
-    const { container } = render(<SkeletonTable columns={4} rows={2} />)
-
-    expect(container.querySelectorAll('.ams-skeleton__table-row')).toHaveLength(2)
-    expect(container.querySelectorAll('.ams-skeleton__table-cell')).toHaveLength(8)
   })
 })

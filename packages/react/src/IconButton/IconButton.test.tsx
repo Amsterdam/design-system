@@ -97,14 +97,6 @@ describe('IconButton', () => {
     expect(icon).toHaveClass('ams-icon--large')
   })
 
-  it('sets type ‘button’ by default', () => {
-    render(<IconButton label="Test" />)
-
-    const component = screen.getByRole('button')
-
-    expect(component).toHaveAttribute('type', 'button')
-  })
-
   it('renders label as visually hidden text', () => {
     render(<IconButton label="Test" />)
 
@@ -137,5 +129,13 @@ describe('IconButton', () => {
     const component = screen.getByRole('button')
 
     expect(component).toHaveAttribute('type', 'submit')
+  })
+
+  it('sets type ‘button’ by default', () => {
+    render(<IconButton label="Test" />)
+
+    const component = screen.getByRole('button')
+
+    expect(component).toHaveAttribute('type', 'button')
   })
 })

@@ -20,14 +20,6 @@ describe('KnownDateInput.Month', () => {
     expect(component).toBeVisible()
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
-
-    render(<KnownDateInputMonth ref={ref} />)
-
-    expect(ref.current).toBe(screen.getByRole('textbox'))
-  })
-
   it('renders the design system class names', () => {
     render(<KnownDateInputMonth />)
 
@@ -40,16 +32,31 @@ describe('KnownDateInput.Month', () => {
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
   })
 
-  it('renders a default label', () => {
-    render(<KnownDateInputMonth />)
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
 
-    expect(screen.getByLabelText('Maand')).toBeInTheDocument()
+    render(<KnownDateInputMonth ref={ref} />)
+
+    expect(ref.current).toBe(screen.getByRole('textbox'))
+  })
+
+  it('passes additional props to the input', () => {
+    render(<KnownDateInputMonth invalid name="maand" />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'maand')
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
   })
 
   it('renders a custom label', () => {
     render(<KnownDateInputMonth label="Month" />)
 
     expect(screen.getByLabelText('Month')).toBeInTheDocument()
+  })
+
+  it('renders a default label', () => {
+    render(<KnownDateInputMonth />)
+
+    expect(screen.getByLabelText('Maand')).toBeInTheDocument()
   })
 
   it('generates an id ending in ‘month’', () => {
@@ -62,13 +69,6 @@ describe('KnownDateInput.Month', () => {
     render(<KnownDateInputMonth />)
 
     expect(screen.getByRole('textbox')).toHaveAttribute('size', '2')
-  })
-
-  it('passes additional props to the input', () => {
-    render(<KnownDateInputMonth invalid name="maand" />)
-
-    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'maand')
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
   })
 
   it('sets autocomplete ‘bday-month’ for autoComplete ‘birth-date’', () => {

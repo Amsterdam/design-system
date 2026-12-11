@@ -99,22 +99,6 @@ describe('Tabs.Button', () => {
     expect(component).toHaveAttribute('aria-controls', 'one')
   })
 
-  it('calls onClick when clicked', async () => {
-    const user = userEvent.setup()
-    const onClick = vi.fn()
-
-    render(
-      <TabsButton aria-controls="one" onClick={onClick}>
-        Label
-      </TabsButton>,
-    )
-
-    const button = screen.getByRole('tab', { name: 'Label' })
-    await user.click(button)
-
-    expect(onClick).toHaveBeenCalledTimes(1)
-  })
-
   it('calls updateTab with its aria-controls when clicked', async () => {
     const user = userEvent.setup()
     const mockUpdateTab = vi.fn()
@@ -167,6 +151,22 @@ describe('Tabs.Button', () => {
     await user.click(button)
 
     expect(mockUpdateTab).not.toHaveBeenCalled()
+  })
+
+  it('calls onClick when clicked', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+
+    render(
+      <TabsButton aria-controls="one" onClick={onClick}>
+        Label
+      </TabsButton>,
+    )
+
+    const button = screen.getByRole('tab', { name: 'Label' })
+    await user.click(button)
+
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 
   it('sets type ‘button’', () => {

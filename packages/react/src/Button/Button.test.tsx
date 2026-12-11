@@ -76,6 +76,14 @@ describe('Button', () => {
     expect(button).toHaveClass('ams-button--primary')
   })
 
+  it('renders no iconOnly class name by default', () => {
+    render(<Button icon={CloseIcon}>Sluiten</Button>)
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button).not.toHaveClass('ams-button--icon-only')
+  })
+
   it('renders the class name for each variant', () => {
     render(
       <>
@@ -103,14 +111,6 @@ describe('Button', () => {
     expect(buttonSecondary).toHaveClass('ams-button--secondary')
     expect(buttonTertiary).toBeInTheDocument()
     expect(buttonTertiary).toHaveClass('ams-button--tertiary')
-  })
-
-  it('renders no iconOnly class name by default', () => {
-    render(<Button icon={CloseIcon}>Sluiten</Button>)
-
-    const button = screen.getByRole('button', { name: 'Sluiten' })
-
-    expect(button).not.toHaveClass('ams-button--icon-only')
   })
 
   it('renders the class name when iconOnly', () => {
@@ -158,6 +158,15 @@ describe('Button', () => {
     expect(buttonSecondary).toBeDisabled()
     expect(buttonTertiary).toBeInTheDocument()
     expect(buttonTertiary).toBeDisabled()
+  })
+
+  it('renders no icon by default', () => {
+    render(<Button>Sluiten</Button>)
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+    const icon = button.querySelector('.ams-icon')
+
+    expect(icon).not.toBeInTheDocument()
   })
 
   it('renders the icon after the label', () => {
@@ -208,15 +217,6 @@ describe('Button', () => {
     expect(button).toBeInTheDocument()
     expect(icon).toBeInTheDocument()
     expect(label).toBeInTheDocument()
-  })
-
-  it('renders no icon by default', () => {
-    render(<Button>Sluiten</Button>)
-
-    const button = screen.getByRole('button', { name: 'Sluiten' })
-    const icon = button.querySelector('.ams-icon')
-
-    expect(icon).not.toBeInTheDocument()
   })
 
   it('sets type ‘button’ by default', () => {

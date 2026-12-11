@@ -66,6 +66,22 @@ describe('LinkList.Link', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders the class name for color ‘contrast’', () => {
+    render(<LinkList.Link color="contrast" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--contrast')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<LinkList.Link color="inverse" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-link-list__link--inverse')
+  })
+
   it('renders the class name for size ‘small’', () => {
     render(<LinkList.Link href="#" size="small" />)
 
@@ -82,20 +98,15 @@ describe('LinkList.Link', () => {
     expect(component).toHaveClass('ams-link-list__link--large')
   })
 
-  it('renders the class name for color ‘contrast’', () => {
-    render(<LinkList.Link color="contrast" href="#" />)
+  it('renders a default icon', () => {
+    const { container } = render(<LinkList.Link href="#" />)
+    const { container: chevronContainer } = render(<ChevronForwardIcon />)
 
-    const component = screen.getByRole('link')
+    const icon = container.querySelector('svg')
+    const chevron = chevronContainer.querySelector('svg')
 
-    expect(component).toHaveClass('ams-link-list__link--contrast')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    render(<LinkList.Link color="inverse" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-link-list__link--inverse')
+    expect(icon).toBeInTheDocument()
+    expect(icon?.outerHTML).toBe(chevron?.outerHTML)
   })
 
   it('renders a custom link component', () => {
@@ -133,17 +144,6 @@ describe('LinkList.Link', () => {
     render(<LinkList.Link href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
-  })
-
-  it('renders a default icon', () => {
-    const { container } = render(<LinkList.Link href="#" />)
-    const { container: chevronContainer } = render(<ChevronForwardIcon />)
-
-    const icon = container.querySelector('svg')
-    const chevron = chevronContainer.querySelector('svg')
-
-    expect(icon).toBeInTheDocument()
-    expect(icon?.outerHTML).toBe(chevron?.outerHTML)
   })
 
   it('renders a custom icon', () => {

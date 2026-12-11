@@ -41,34 +41,6 @@ describe('DatePickerBody', () => {
     expect(screen.getByRole('grid')).toHaveClass('ams-date-picker__body')
   })
 
-  it('sets aria-multiselectable when multiselectable', () => {
-    renderBody('nl-NL', { multiselectable: true })
-
-    expect(screen.getByRole('grid')).toHaveAttribute('aria-multiselectable', 'true')
-  })
-
-  it('omits aria-multiselectable by default', () => {
-    renderBody()
-
-    expect(screen.getByRole('grid')).not.toHaveAttribute('aria-multiselectable')
-  })
-
-  it('labels the grid with captionId', () => {
-    renderBody()
-
-    expect(screen.getByRole('grid')).toHaveAttribute('aria-labelledby', 'caption')
-  })
-
-  it('renders seven weekday column headers from Monday', () => {
-    renderBody()
-
-    const headers = screen.getAllByRole('columnheader')
-
-    expect(headers).toHaveLength(7)
-    expect(headers[0]).toHaveTextContent('ma')
-    expect(headers[6]).toHaveTextContent('zo')
-  })
-
   it('renders the design system class name on the weekday names', () => {
     renderBody()
 
@@ -144,19 +116,32 @@ describe('DatePickerBody', () => {
     expect(selected[0]).toHaveTextContent('10')
   })
 
-  it('holds the tab stop on focusedDate', () => {
-    renderBody('nl-NL', { focusedDate: new Date(2026, 2, 10) })
+  it('omits aria-multiselectable by default', () => {
+    renderBody()
 
-    expect(screen.getByRole('button', { name: 'dinsdag 10 maart 2026' })).toHaveAttribute('tabindex', '0')
-    expect(screen.getByRole('button', { name: 'woensdag 11 maart 2026' })).toHaveAttribute('tabindex', '-1')
+    expect(screen.getByRole('grid')).not.toHaveAttribute('aria-multiselectable')
   })
 
-  it('points focusedDayRef to the button of focusedDate', () => {
-    const focusedDayRef = createRef<HTMLButtonElement>()
+  it('sets aria-multiselectable when multiselectable', () => {
+    renderBody('nl-NL', { multiselectable: true })
 
-    renderBody('nl-NL', { focusedDate: new Date(2026, 2, 10), focusedDayRef })
+    expect(screen.getByRole('grid')).toHaveAttribute('aria-multiselectable', 'true')
+  })
 
-    expect(focusedDayRef.current).toBe(screen.getByRole('button', { name: 'dinsdag 10 maart 2026' }))
+  it('labels the grid with captionId', () => {
+    renderBody()
+
+    expect(screen.getByRole('grid')).toHaveAttribute('aria-labelledby', 'caption')
+  })
+
+  it('renders seven weekday column headers from Monday', () => {
+    renderBody()
+
+    const headers = screen.getAllByRole('columnheader')
+
+    expect(headers).toHaveLength(7)
+    expect(headers[0]).toHaveTextContent('ma')
+    expect(headers[6]).toHaveTextContent('zo')
   })
 
   it('calls onSelectDate with the date when a day is clicked', () => {
@@ -177,5 +162,20 @@ describe('DatePickerBody', () => {
     fireEvent.keyDown(screen.getByRole('grid'), { key: 'ArrowRight' })
 
     expect(onKeyDown).toHaveBeenCalledOnce()
+  })
+
+  it('holds the tab stop on focusedDate', () => {
+    renderBody('nl-NL', { focusedDate: new Date(2026, 2, 10) })
+
+    expect(screen.getByRole('button', { name: 'dinsdag 10 maart 2026' })).toHaveAttribute('tabindex', '0')
+    expect(screen.getByRole('button', { name: 'woensdag 11 maart 2026' })).toHaveAttribute('tabindex', '-1')
+  })
+
+  it('points focusedDayRef to the button of focusedDate', () => {
+    const focusedDayRef = createRef<HTMLButtonElement>()
+
+    renderBody('nl-NL', { focusedDate: new Date(2026, 2, 10), focusedDayRef })
+
+    expect(focusedDayRef.current).toBe(screen.getByRole('button', { name: 'dinsdag 10 maart 2026' }))
   })
 })

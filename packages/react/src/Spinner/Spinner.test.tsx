@@ -71,6 +71,14 @@ describe('Spinner', () => {
     expect(component).not.toHaveClass('ams-spinner--inverse')
   })
 
+  it('renders no square class name by default', () => {
+    const { container } = render(<Spinner />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).not.toHaveClass('ams-spinner--square')
+  })
+
   it('renders the class name for color ‘contrast’', () => {
     const { container } = render(<Spinner color="contrast" />)
 
@@ -85,14 +93,6 @@ describe('Spinner', () => {
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass('ams-spinner--inverse')
-  })
-
-  it('renders no square class name by default', () => {
-    const { container } = render(<Spinner />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).not.toHaveClass('ams-spinner--square')
   })
 
   it('renders the class name when square', () => {
