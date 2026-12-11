@@ -2,7 +2,10 @@
   "ams": {
     "skeleton": {
       "animation": {
-        "$value": "ams-skeleton-heartbeat 1.6s ease-in-out infinite"
+        "$value": "ams-skeleton-heartbeat 1.6s ease-in-out infinite",
+        "$extensions": {
+          "nl.amsterdam.type": "animation"
+        }
       },
       "background-color": {
         "$value": "#d1d1d1",

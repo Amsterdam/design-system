@@ -328,6 +328,7 @@ We use these types to help decide which preview to render in the Design Tokens T
 
 | Type                       | Description                         |
 | -------------------------- | ----------------------------------- |
+| `animation`                | Animation shorthand values          |
 | `aspectRatio`              | Aspect ratio values                 |
 | `backgroundImage`          | Background image values (e.g. SVGs) |
 | `backgroundPosition`       | Background position values          |
