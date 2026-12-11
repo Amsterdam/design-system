@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,b as n,f as r,g as i,y as a}from"./iframe-RrHOWRoq.js";import{n as o,t as s}from"./DesignTokensTable-CE2965bW.js";var c,l;function u(){return(u=e((()=>{c={cursor:{disabled:{$value:`not-allowed`,$extensions:{"nl.amsterdam.type":`cursor`}},interactive:{$value:`pointer`,$description:`All interactive elements in their default state that lack a cursor style.`,$extensions:{"nl.amsterdam.type":`cursor`}}}},l={ams:c}})))()}function d(e){let t={a:`a`,code:`code`,h1:`h1`,p:`p`,...n(),...e.components};return(0,p.jsxs)(p.Fragment,{children:[`
+`,`
+`,`
+`,(0,p.jsx)(r,{title:`Brand/Design tokens/Cursor`}),`
+`,(0,p.jsx)(t.h1,{id:`cursor`,children:`Cursor`}),`
+`,(0,p.jsxs)(t.p,{children:[(0,p.jsx)(t.a,{href:`/docs/docs-guidelines-interactivity--docs`,children:`Interactive elements`}),` that do not have a cursor style, such as buttons, should use one of these `,(0,p.jsx)(t.code,{children:`cursor`}),` values.`]}),`
+`,(0,p.jsx)(s,{hideExamples:!0,path:`ams.cursor`,showDescriptions:!0,tokens:l})]})}function f(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,p.jsx)(t,{...e,children:(0,p.jsx)(d,{...e})}):d(e)}var p;function m(){return(m=e((()=>{p=t(),a(),i(),o(),u()})))()}m();export{f as default};
