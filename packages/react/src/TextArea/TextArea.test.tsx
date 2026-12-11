@@ -117,6 +117,8 @@ describe('TextArea', () => {
   })
 
   it('updates its value when controlled', async () => {
+    const user = userEvent.setup()
+
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
@@ -130,9 +132,7 @@ describe('TextArea', () => {
     expect(componentText).toBeInTheDocument()
 
     const component = screen.getByRole('textbox')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    await user.type(component, ', World!')
 
     const newComponentText = screen.getByDisplayValue('Hello, World!')
 
@@ -140,12 +140,12 @@ describe('TextArea', () => {
   })
 
   it('does not change its value when disabled', async () => {
+    const user = userEvent.setup()
+
     render(<TextArea defaultValue="Hello" disabled />)
 
     const component = screen.getByRole('textbox')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    await user.type(component, ', World!')
 
     expect(component).toHaveValue('Hello')
   })
