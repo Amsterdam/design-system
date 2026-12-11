@@ -77,7 +77,7 @@ export const Default: StoryObj = {
       </TableOfContents>
     </Grid.Cell>
     <Grid.Cell span="all">
-      <Heading className="ams-mb-xs" level={3}>Bronnen</Heading>
+      <Heading className="ams-mb-s" level={3}>Bronnen</Heading>
       <LinkList>
         {detailPageData.links.map(({ label, url }) => (
           <LinkList.Link href={url} icon={LinkExternalIcon} key={url}>
@@ -167,7 +167,7 @@ export const Default: StoryObj = {
           </TableOfContents>
         </Grid.Cell>
         <Grid.Cell span="all">
-          <Heading className="ams-mb-xs" level={3}>
+          <Heading className="ams-mb-s" level={3}>
             Bronnen
           </Heading>
           <LinkList>
