@@ -130,7 +130,9 @@ export const Default: StoryObj = {
         </Table.Caption>
         <Table.Header>
           <Table.Row>
-            <Table.HeaderCell scope="col">Jaar</Table.HeaderCell>
+            <Table.HeaderCell align="end" scope="col">
+              Jaar
+            </Table.HeaderCell>
             <Table.HeaderCell scope="col">Gebeurtenis</Table.HeaderCell>
             <Table.HeaderCell scope="col">Toelichting</Table.HeaderCell>
           </Table.Row>
@@ -138,7 +140,9 @@ export const Default: StoryObj = {
         <Table.Body>
           {detailPageData.history.map(({ details, event, year }) => (
             <Table.Row key={year}>
-              <Table.HeaderCell scope="row">{year}</Table.HeaderCell>
+              <Table.HeaderCell align="end" scope="row">
+                {year}
+              </Table.HeaderCell>
               <Table.Cell>{event}</Table.Cell>
               <Table.Cell>{details}</Table.Cell>
             </Table.Row>
@@ -243,7 +247,9 @@ export const Default: StoryObj = {
             </Table.Caption>
             <Table.Header>
               <Table.Row>
-                <Table.HeaderCell scope="col">Jaar</Table.HeaderCell>
+                <Table.HeaderCell align="end" scope="col">
+                  Jaar
+                </Table.HeaderCell>
                 <Table.HeaderCell scope="col">Gebeurtenis</Table.HeaderCell>
                 <Table.HeaderCell scope="col">Toelichting</Table.HeaderCell>
               </Table.Row>
@@ -251,7 +257,9 @@ export const Default: StoryObj = {
             <Table.Body>
               {detailPageData.history.map(({ details, event, year }) => (
                 <Table.Row key={year}>
-                  <Table.HeaderCell scope="row">{year}</Table.HeaderCell>
+                  <Table.HeaderCell align="end" scope="row">
+                    {year}
+                  </Table.HeaderCell>
                   <Table.Cell>{event}</Table.Cell>
                   <Table.Cell>{details}</Table.Cell>
                 </Table.Row>
