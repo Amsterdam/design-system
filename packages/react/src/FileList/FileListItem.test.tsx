@@ -144,7 +144,7 @@ describe('FileList.Item', () => {
     expect(container.querySelector('.ams-file-list__item-preview svg')).toBeInTheDocument()
   })
 
-  it('moves focus to the next delete button when the focused one leaves the list', async () => {
+  it('moves focus to the next delete button when the focused file leaves', async () => {
     const user = userEvent.setup()
 
     const firstFile = new File(['first'], 'first.txt', { type: 'text/plain' })

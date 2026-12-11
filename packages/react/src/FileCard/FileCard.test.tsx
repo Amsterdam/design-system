@@ -208,7 +208,7 @@ describe('FileCard', () => {
       expect(screen.getByRole('button', { name: 'Verwijder derde.pdf' })).toHaveFocus()
     })
 
-    it('moves focus to the previous delete button when the last file is deleted', async () => {
+    it('moves focus to the previous delete button after deleting the last file', async () => {
       const user = userEvent.setup()
 
       const onDelete = vi.fn()
@@ -261,7 +261,7 @@ describe('FileCard', () => {
       expect(screen.getByRole('button', { name: 'Ergens anders' })).toHaveFocus()
     })
 
-    it('moves focus to the next delete button when the list is keyed by index', async () => {
+    it('moves focus to the next delete button with index keys', async () => {
       const user = userEvent.setup()
 
       const onDelete = vi.fn()
