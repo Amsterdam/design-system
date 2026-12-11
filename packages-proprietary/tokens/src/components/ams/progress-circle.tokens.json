@@ -1,0 +1,168 @@
+{
+  "ams": {
+    "progress-circle": {
+      "color": {
+        "$value": "{ams.color.text.default}",
+        "$extensions": {
+          "nl.amsterdam.type": "color"
+        }
+      },
+      "font-family": {
+        "$value": "{ams.typography.font-family}",
+        "$type": "fontFamily"
+      },
+      "font-size": {
+        "$value": "{ams.typography.body-text.font-size}",
+        "$extensions": {
+          "nl.amsterdam.type": "fontSize"
+        }
+      },
+      "font-weight": {
+        "$value": "{ams.typography.body-text.font-weight}",
+        "$type": "fontWeight"
+      },
+      "inline-size": {
+        "$value": {
+          "value": 4.5,
+          "unit": "rem"
+        },
+        "$type": "dimension",
+        "$description": "The diameter of the circle."
+      },
+      "line-height": {
+        "$value": "{ams.typography.body-text.line-height}",
+        "$extensions": {
+          "nl.amsterdam.subtype": "lineHeight"
+        },
+        "$type": "number"
+      },
+      "stroke-width": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$type": "dimension"
+      },
+      "transition-duration": {
+        "$value": "0.3s",
+        "$type": "duration"
+      },
+      "transition-timing-function": {
+        "$value": "ease",
+        "$extensions": {
+          "nl.amsterdam.type": "transitionTimingFunction"
+        }
+      },
+      "fill": {
+        "stroke": {
+          "$value": "{ams.color.progress.completed}",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
+      "track": {
+        "stroke": {
+          "$value": "#d1d1d1",
+          "$description": "A neutral grey for the part that is not completed yet. No brand colour represents this use.",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
+      "small": {
+        "font-size": {
+          "$value": "{ams.typography.body-text.small.font-size}",
+          "$extensions": {
+            "nl.amsterdam.type": "fontSize"
+          }
+        },
+        "inline-size": {
+          "$value": {
+            "value": 3,
+            "unit": "rem"
+          },
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{ams.typography.body-text.small.line-height}",
+          "$extensions": {
+            "nl.amsterdam.subtype": "lineHeight"
+          },
+          "$type": "number"
+        },
+        "stroke-width": {
+          "$value": {
+            "value": 0.5,
+            "unit": "rem"
+          },
+          "$type": "dimension"
+        }
+      },
+      "large": {
+        "font-size": {
+          "$value": "{ams.typography.body-text.x-large.font-size}",
+          "$extensions": {
+            "nl.amsterdam.type": "fontSize"
+          }
+        },
+        "inline-size": {
+          "$value": {
+            "value": 6,
+            "unit": "rem"
+          },
+          "$type": "dimension"
+        },
+        "line-height": {
+          "$value": "{ams.typography.body-text.x-large.line-height}",
+          "$extensions": {
+            "nl.amsterdam.subtype": "lineHeight"
+          },
+          "$type": "number"
+        },
+        "stroke-width": {
+          "$value": {
+            "value": 1,
+            "unit": "rem"
+          },
+          "$type": "dimension"
+        }
+      },
+      "contrast": {
+        "fill": {
+          "stroke": {
+            "$value": "{ams.color.text.default}",
+            "$extensions": {
+              "nl.amsterdam.hint": "Uses a text colour: no brand colour represents a fill on a light coloured background.",
+              "nl.amsterdam.type": "color"
+            }
+          }
+        },
+        "track": {
+          "stroke": {
+            "$value": "{ams.color.background.default}",
+            "$extensions": {
+              "nl.amsterdam.type": "color"
+            }
+          }
+        }
+      },
+      "inverse": {
+        "color": {
+          "$value": "{ams.color.text.inverse}",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        },
+        "track": {
+          "stroke": {
+            "$value": "{ams.color.background.default}",
+            "$extensions": {
+              "nl.amsterdam.type": "color"
+            }
+          }
+        }
+      }
+    }
+  }
+}
