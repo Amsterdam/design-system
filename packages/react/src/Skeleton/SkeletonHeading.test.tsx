@@ -45,6 +45,15 @@ describe('Skeleton.Heading', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<SkeletonHeading data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders a single line by default', () => {
     const { container } = render(<SkeletonHeading />)
 
@@ -55,5 +64,11 @@ describe('Skeleton.Heading', () => {
     const { container } = render(<SkeletonHeading lines={3} />)
 
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(3)
+  })
+
+  it('renders no lines when lines is 0', () => {
+    const { container } = render(<SkeletonHeading lines={0} />)
+
+    expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(0)
   })
 })

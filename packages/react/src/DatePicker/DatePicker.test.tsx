@@ -76,6 +76,57 @@ describe('DatePicker', () => {
     expect(screen.getByText('maart 2026')).toBeInTheDocument()
   })
 
+  it('renders a custom rangeStartAccessibleName', () => {
+    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 16) }
+
+    render(
+      <DatePicker
+        defaultMonth={march2026}
+        mode="range"
+        onChange={noop}
+        rangeStartAccessibleName="from"
+        value={value}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'dinsdag 10 maart 2026, from' })).toBeInTheDocument()
+  })
+
+  it('renders a custom rangeEndAccessibleName', () => {
+    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 16) }
+
+    render(
+      <DatePicker defaultMonth={march2026} mode="range" onChange={noop} rangeEndAccessibleName="until" value={value} />,
+    )
+
+    expect(screen.getByRole('button', { name: 'maandag 16 maart 2026, until' })).toBeInTheDocument()
+  })
+
+  it('shows the current month by default', () => {
+    render(<DatePicker onChange={noop} value={null} />)
+
+    expect(screen.getByText('juni 2026')).toBeInTheDocument()
+  })
+
+  it('renders custom navigation button labels', () => {
+    render(
+      <DatePicker
+        defaultMonth={march2026}
+        nextMonthButtonLabel="Next month"
+        nextYearButtonLabel="Next year"
+        onChange={noop}
+        previousMonthButtonLabel="Previous month"
+        previousYearButtonLabel="Previous year"
+        value={null}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Previous year' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous month' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Next month' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Next year' })).toBeInTheDocument()
+  })
+
   it('selects a date when clicked', () => {
     const onChange = vi.fn()
 
@@ -118,25 +169,6 @@ describe('DatePicker', () => {
     expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 10), end: null })
   })
 
-  it('restarts the range when the second click is before the start', () => {
-    const onChange = vi.fn()
-    const value: DateRange = { start: new Date(2026, 2, 10), end: null }
-
-    render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
-
-    fireEvent.click(screen.getByRole('button', { name: 'donderdag 5 maart 2026' }))
-
-    expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 5), end: null })
-  })
-
-  it('marks every date within the selected range', () => {
-    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 12) }
-
-    render(<DatePicker defaultMonth={march2026} mode="range" onChange={noop} value={value} />)
-
-    expect(screen.getAllByRole('gridcell', { selected: true })).toHaveLength(3)
-  })
-
   it('sets aria-multiselectable only in range mode', () => {
     const { rerender } = render(<DatePicker defaultMonth={march2026} onChange={noop} value={null} />)
 
@@ -166,6 +198,60 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button', { name: 'dinsdag 10 maart 2026, startdatum, einddatum' })).toBeInTheDocument()
   })
 
+  it('calls onChange with the range when the second date is clicked', () => {
+    const onChange = vi.fn()
+    const value: DateRange = { start: new Date(2026, 2, 10), end: null }
+
+    render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'donderdag 12 maart 2026' }))
+
+    expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 10), end: new Date(2026, 2, 12) })
+  })
+
+  it('restarts the range when the second click is before the start', () => {
+    const onChange = vi.fn()
+    const value: DateRange = { start: new Date(2026, 2, 10), end: null }
+
+    render(<DatePicker defaultMonth={march2026} mode="range" onChange={onChange} value={value} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'donderdag 5 maart 2026' }))
+
+    expect(onChange).toHaveBeenCalledWith({ start: new Date(2026, 2, 5), end: null })
+  })
+
+  it('marks every date within the selected range', () => {
+    const value: DateRange = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 12) }
+
+    render(<DatePicker defaultMonth={march2026} mode="range" onChange={noop} value={value} />)
+
+    expect(screen.getAllByRole('gridcell', { selected: true })).toHaveLength(3)
+  })
+
+  it('renders custom navigation button icons', () => {
+    render(
+      <DatePicker
+        defaultMonth={march2026}
+        nextMonthButtonIcon={<svg className="custom-next-month" />}
+        nextYearButtonIcon={<svg className="custom-next-year" />}
+        onChange={noop}
+        previousMonthButtonIcon={<svg className="custom-previous-month" />}
+        previousYearButtonIcon={<svg className="custom-previous-year" />}
+        value={null}
+      />,
+    )
+
+    const previousYear = screen.getByRole('button', { name: 'Vorig jaar' })
+    const previousMonth = screen.getByRole('button', { name: 'Vorige maand' })
+    const nextMonth = screen.getByRole('button', { name: 'Volgende maand' })
+    const nextYear = screen.getByRole('button', { name: 'Volgend jaar' })
+
+    expect(previousYear.querySelector('.custom-previous-year')).toBeInTheDocument()
+    expect(previousMonth.querySelector('.custom-previous-month')).toBeInTheDocument()
+    expect(nextMonth.querySelector('.custom-next-month')).toBeInTheDocument()
+    expect(nextYear.querySelector('.custom-next-year')).toBeInTheDocument()
+  })
+
   it('joins the start and end labels with the locale list separator', () => {
     const day = new Date(2026, 2, 10)
 
@@ -187,6 +273,18 @@ describe('DatePicker', () => {
     ).toBeInTheDocument()
   })
 
+  it('formats the month caption for locale ‘en-GB’', () => {
+    render(<DatePicker defaultMonth={march2026} locale="en-GB" onChange={noop} value={null} />)
+
+    expect(screen.getByText('March 2026')).toBeInTheDocument()
+  })
+
+  it('formats the accessible dates for locale ‘en-GB’', () => {
+    render(<DatePicker defaultMonth={march2026} locale="en-GB" onChange={noop} value={null} />)
+
+    expect(screen.getByRole('button', { name: /14 March 2026/ })).toBeInTheDocument()
+  })
+
   it('does not select a disabled date', () => {
     const onChange = vi.fn()
 
@@ -206,6 +304,74 @@ describe('DatePicker', () => {
     fireEvent.click(day)
 
     expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('does not select a date before minDate', () => {
+    const onChange = vi.fn()
+
+    render(<DatePicker defaultMonth={march2026} minDate={new Date(2026, 2, 10)} onChange={onChange} value={null} />)
+
+    const day = screen.getByRole('button', { name: 'maandag 9 maart 2026' })
+
+    fireEvent.click(day)
+
+    expect(day).toHaveAttribute('aria-disabled', 'true')
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('does not select a date after maxDate', () => {
+    const onChange = vi.fn()
+
+    render(<DatePicker defaultMonth={march2026} maxDate={new Date(2026, 2, 10)} onChange={onChange} value={null} />)
+
+    const day = screen.getByRole('button', { name: 'woensdag 11 maart 2026' })
+
+    fireEvent.click(day)
+
+    expect(day).toHaveAttribute('aria-disabled', 'true')
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('does not disable the navigation buttons without minDate and maxDate', () => {
+    render(<DatePicker defaultMonth={march2026} onChange={noop} value={null} />)
+
+    screen
+      .getAllByRole('button', { name: /^(Vorig jaar|Vorige maand|Volgende maand|Volgend jaar)$/ })
+      .forEach((button) => {
+        expect(button).toBeEnabled()
+      })
+  })
+
+  it('disables only the previous buttons at minDate', () => {
+    render(<DatePicker defaultMonth={march2026} minDate={new Date(2026, 2, 1)} onChange={noop} value={null} />)
+
+    expect(screen.getByRole('button', { name: 'Vorig jaar' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Vorige maand' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Volgende maand' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Volgend jaar' })).toBeEnabled()
+  })
+
+  it('disables only the next buttons at maxDate', () => {
+    render(<DatePicker defaultMonth={march2026} maxDate={new Date(2026, 2, 31)} onChange={noop} value={null} />)
+
+    expect(screen.getByRole('button', { name: 'Vorig jaar' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Vorige maand' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Volgende maand' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Volgend jaar' })).toBeDisabled()
+  })
+
+  it('disables only the previous year button for minDate last month', () => {
+    render(<DatePicker defaultMonth={march2026} minDate={new Date(2026, 1, 15)} onChange={noop} value={null} />)
+
+    expect(screen.getByRole('button', { name: 'Vorig jaar' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Vorige maand' })).toBeEnabled()
+  })
+
+  it('disables only the next year button for maxDate next month', () => {
+    render(<DatePicker defaultMonth={march2026} maxDate={new Date(2026, 3, 15)} onChange={noop} value={null} />)
+
+    expect(screen.getByRole('button', { name: 'Volgend jaar' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Volgende maand' })).toBeEnabled()
   })
 
   it('disables the navigation buttons beyond minDate and maxDate', () => {
@@ -290,6 +456,25 @@ describe('DatePicker', () => {
     day.focus()
 
     fireEvent.keyDown(day, { key: 'ArrowLeft' })
+
+    expect(screen.getByText('maart 2026')).toBeInTheDocument()
+    expect(day).toHaveFocus()
+  })
+
+  it('does not move focus past maxDate', () => {
+    render(
+      <DatePicker
+        defaultMonth={march2026}
+        maxDate={new Date(2026, 2, 31)}
+        onChange={noop}
+        value={new Date(2026, 2, 31)}
+      />,
+    )
+
+    const day = screen.getByRole('button', { name: 'dinsdag 31 maart 2026' })
+    day.focus()
+
+    fireEvent.keyDown(day, { key: 'ArrowRight' })
 
     expect(screen.getByText('maart 2026')).toBeInTheDocument()
     expect(day).toHaveFocus()

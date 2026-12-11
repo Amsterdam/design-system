@@ -107,6 +107,15 @@ describe('PageHeader.MenuLink', () => {
     expect(ref.current).toBeNull()
   })
 
+  it('renders no icon by default', () => {
+    render(<PageHeaderMenuLink href="/" />)
+
+    const component = screen.getByRole('listitem')
+    const icon = component.querySelector('.ams-icon')
+
+    expect(icon).not.toBeInTheDocument()
+  })
+
   it('renders an icon', () => {
     render(<PageHeaderMenuLink icon={SearchIcon} />)
 

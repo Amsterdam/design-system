@@ -45,6 +45,15 @@ describe('Skeleton.Paragraph', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<SkeletonParagraph data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders three lines by default', () => {
     const { container } = render(<SkeletonParagraph />)
 
@@ -55,5 +64,11 @@ describe('Skeleton.Paragraph', () => {
     const { container } = render(<SkeletonParagraph lines={5} />)
 
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(5)
+  })
+
+  it('renders no lines when lines is 0', () => {
+    const { container } = render(<SkeletonParagraph lines={0} />)
+
+    expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(0)
   })
 })

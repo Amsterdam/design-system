@@ -111,4 +111,12 @@ describe('TabNavigation', () => {
 
     expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
   })
+
+  it('renders the default accessibleName as visually hidden text', () => {
+    render(<TabNavigation />)
+
+    const component = screen.getByText('Navigatie')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
 })

@@ -71,6 +71,14 @@ describe('ErrorMessage', () => {
     expect(component).toBeInTheDocument()
   })
 
+  it('renders the prefix as visually hidden text', () => {
+    render(<ErrorMessage />)
+
+    const component = screen.getByText('Invoerfout:')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
   it('renders an icon', () => {
     const { container } = render(<ErrorMessage />)
 
@@ -84,4 +92,10 @@ describe('ErrorMessage', () => {
   // TODO: we can't currently test this, because we can't pass a class or anything to the SVG
   // We plan on changing this, so we can test this in the future
   it.skip('renders a custom icon', () => {})
+
+  it('does not render the prefix when prefix is empty', () => {
+    const { container } = render(<ErrorMessage prefix="" />)
+
+    expect(container.querySelector('.ams-visually-hidden')).not.toBeInTheDocument()
+  })
 })

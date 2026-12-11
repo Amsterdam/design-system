@@ -182,4 +182,12 @@ describe('Dialog', () => {
 
     expect(closeButton).toBeInTheDocument()
   })
+
+  it('sets type ‘button’ on the close button', () => {
+    render(<Dialog heading="Test heading" open />)
+
+    const closeButton = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(closeButton).toHaveAttribute('type', 'button')
+  })
 })

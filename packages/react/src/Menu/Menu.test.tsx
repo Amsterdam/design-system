@@ -57,6 +57,14 @@ describe('Menu', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders a div element by default', () => {
+    const { container } = render(<Menu />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toBeInstanceOf(HTMLDivElement)
+  })
+
   it('renders a nav element when inWideWindow', () => {
     render(<Menu inWideWindow />)
 
@@ -93,6 +101,30 @@ describe('Menu', () => {
     render(<Menu accessibleName="Custom accessible name" />)
 
     const component = screen.queryByRole('navigation', { name: 'Custom accessible name' })
+
+    expect(component).not.toBeInTheDocument()
+  })
+
+  it('omits aria-labelledby without inWideWindow', () => {
+    const { container } = render(<Menu />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).not.toHaveAttribute('aria-labelledby')
+  })
+
+  it('renders the accessibleName as visually hidden text when inWideWindow', () => {
+    render(<Menu accessibleName="Custom accessible name" inWideWindow />)
+
+    const component = screen.getByRole('heading', { name: 'Custom accessible name' })
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('does not render the accessibleName without inWideWindow', () => {
+    render(<Menu accessibleName="Custom accessible name" />)
+
+    const component = screen.queryByText('Custom accessible name')
 
     expect(component).not.toBeInTheDocument()
   })

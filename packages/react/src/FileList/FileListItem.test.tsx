@@ -186,4 +186,10 @@ describe('FileList.Item', () => {
     expect(button).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Verwijder third.txt' })).not.toHaveFocus()
   })
+
+  it('does not render a delete button without onDelete', () => {
+    render(<FileListItem file={file} />)
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
 })

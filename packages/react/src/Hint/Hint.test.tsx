@@ -94,4 +94,10 @@ describe('Hint', () => {
 
     expect(component).toHaveTextContent('(required)')
   })
+
+  it('renders nothing without hint or optional', () => {
+    const { container } = render(<Hint />)
+
+    expect(container).toBeEmptyDOMElement()
+  })
 })

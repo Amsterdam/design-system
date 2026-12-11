@@ -9,6 +9,8 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { Alert } from './Alert'
 
+const severities = ['error', 'success', 'warning'] as const
+
 describe('Alert', () => {
   it('renders', () => {
     render(<Alert heading="Let op!" headingLevel={2} />)
@@ -59,6 +61,32 @@ describe('Alert', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders the heading at the level of headingLevel', () => {
+    render(<Alert heading="Let op!" headingLevel={4} />)
+
+    const heading = screen.getByRole('heading', { level: 4, name: 'Let op!' })
+
+    expect(heading).toBeInTheDocument()
+  })
+
+  it('renders no severity class name by default', () => {
+    render(<Alert heading="Let op!" headingLevel={2} />)
+
+    const component = screen.getByRole('region', { name: 'Let op!' })
+
+    expect(component).toHaveAttribute('class', 'ams-alert')
+  })
+
+  severities.forEach((severity) => {
+    it(`renders the class name for severity ‘${severity}’`, () => {
+      render(<Alert heading="Let op!" headingLevel={2} severity={severity} />)
+
+      const component = screen.getByRole('region', { name: 'Let op!' })
+
+      expect(component).toHaveClass(`ams-alert--${severity}`)
+    })
+  })
+
   it('renders the heading', () => {
     render(<Alert heading="Test heading" headingLevel={2} />)
 
@@ -83,6 +111,14 @@ describe('Alert', () => {
     render(<Alert closeable closeButtonLabel="Close" heading="Let op!" headingLevel={2} />)
 
     const closeButton = screen.getByRole('button', { name: 'Close' })
+
+    expect(closeButton).toBeInTheDocument()
+  })
+
+  it('renders a default closeButtonLabel', () => {
+    render(<Alert closeable heading="Let op!" headingLevel={2} />)
+
+    const closeButton = screen.getByRole('button', { name: 'Sluiten' })
 
     expect(closeButton).toBeInTheDocument()
   })

@@ -120,6 +120,21 @@ describe('ModalDialog.Body', () => {
       expect(component).toHaveAttribute('tabindex', '0')
     })
 
+    it('is no longer focusable when its content stops overflowing', () => {
+      const { container } = render(<ModalDialogBody />)
+
+      const component = container.querySelector(':only-child') as HTMLDivElement
+      defineSizes(component, { clientHeight: 48, scrollHeight: 200 })
+
+      act(() => resizeCallback())
+
+      defineSizes(component, { clientHeight: 200, scrollHeight: 200 })
+
+      act(() => resizeCallback())
+
+      expect(component).not.toHaveAttribute('tabindex')
+    })
+
     it('keeps a custom tabIndex', () => {
       const { container } = render(<ModalDialogBody tabIndex={-1} />)
 

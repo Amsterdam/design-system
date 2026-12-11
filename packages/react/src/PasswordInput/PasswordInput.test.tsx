@@ -47,6 +47,16 @@ describe('PasswordInput', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<PasswordInput aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('sets autocorrect ‘off’ and spellcheck ‘false’', () => {
     const { container } = render(<PasswordInput />)
 
@@ -104,6 +114,22 @@ describe('PasswordInput', () => {
     const newComponentText = screen.getByDisplayValue('Hello, World!')
 
     expect(newComponentText).toBeInTheDocument()
+  })
+
+  it('sets dir ‘auto’ by default', () => {
+    const { container } = render(<PasswordInput />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('dir', 'auto')
+  })
+
+  it('sets a custom dir', () => {
+    const { container } = render(<PasswordInput dir="ltr" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('dir', 'ltr')
   })
 
   it('does not change its value when disabled', async () => {

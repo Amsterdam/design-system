@@ -81,4 +81,14 @@ describe('TimeInput', () => {
       expect(component).not.toHaveAttribute('aria-invalid')
     })
   })
+
+  describe('type', () => {
+    it('sets type ‘time’', () => {
+      const { container } = render(<TimeInput />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveAttribute('type', 'time')
+    })
+  })
 })

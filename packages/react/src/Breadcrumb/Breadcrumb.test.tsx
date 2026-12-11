@@ -106,4 +106,12 @@ describe('Breadcrumb', () => {
 
     expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
   })
+
+  it('renders the default accessibleName as visually hidden text', () => {
+    render(<Breadcrumb />)
+
+    const component = screen.getByText('Kruimelpad')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
 })

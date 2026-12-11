@@ -45,12 +45,38 @@ describe('Spinner', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<Spinner data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('is hidden from assistive technologies', () => {
     const { container } = render(<Spinner />)
 
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('renders no color class name by default', () => {
+    const { container } = render(<Spinner />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).not.toHaveClass('ams-spinner--contrast')
+    expect(component).not.toHaveClass('ams-spinner--inverse')
+  })
+
+  it('renders no square class name by default', () => {
+    const { container } = render(<Spinner />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).not.toHaveClass('ams-spinner--square')
   })
 
   it('renders the class name for color ‘contrast’', () => {

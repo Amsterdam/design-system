@@ -19,6 +19,36 @@ const defaultProps = {
 }
 
 describe('DatePickerHeader', () => {
+  it('renders the design system class name', () => {
+    const { container } = render(<DatePickerHeader {...defaultProps} />)
+
+    expect(container.querySelector(':only-child')).toHaveClass('ams-date-picker__header')
+  })
+
+  it('renders the design system class name on the caption', () => {
+    render(<DatePickerHeader {...defaultProps} />)
+
+    expect(screen.getByText('maart 2026')).toHaveClass('ams-date-picker__caption')
+  })
+
+  it('renders a custom nextYearButtonLabel', () => {
+    render(<DatePickerHeader {...defaultProps} nextYearButtonLabel="Next year" />)
+
+    expect(screen.getByRole('button', { name: 'Next year' })).toBeInTheDocument()
+  })
+
+  it('renders a custom previousMonthButtonLabel', () => {
+    render(<DatePickerHeader {...defaultProps} previousMonthButtonLabel="Previous month" />)
+
+    expect(screen.getByRole('button', { name: 'Previous month' })).toBeInTheDocument()
+  })
+
+  it('renders a custom previousYearButtonLabel', () => {
+    render(<DatePickerHeader {...defaultProps} previousYearButtonLabel="Previous year" />)
+
+    expect(screen.getByRole('button', { name: 'Previous year' })).toBeInTheDocument()
+  })
+
   it('renders the month and year caption with captionId', () => {
     render(<DatePickerHeader {...defaultProps} />)
 
@@ -47,18 +77,60 @@ describe('DatePickerHeader', () => {
     expect(goToPreviousYear).toHaveBeenCalledTimes(1)
   })
 
-  it('disables the navigation buttons that are out of bounds', () => {
-    render(<DatePickerHeader {...defaultProps} disableNextMonth disablePreviousYear />)
+  it('calls goToNextYear when the next year button is clicked', () => {
+    const goToNextYear = vi.fn()
 
-    expect(screen.getByRole('button', { name: 'Volgende maand' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Vorig jaar' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Vorige maand' })).not.toBeDisabled()
+    render(<DatePickerHeader {...defaultProps} goToNextYear={goToNextYear} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Volgend jaar' }))
+
+    expect(goToNextYear).toHaveBeenCalledTimes(1)
+  })
+
+  it('calls goToPreviousMonth when the previous month button is clicked', () => {
+    const goToPreviousMonth = vi.fn()
+
+    render(<DatePickerHeader {...defaultProps} goToPreviousMonth={goToPreviousMonth} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Vorige maand' }))
+
+    expect(goToPreviousMonth).toHaveBeenCalledTimes(1)
   })
 
   it('renders a custom navigation button label', () => {
     render(<DatePickerHeader {...defaultProps} nextMonthButtonLabel="Volgende" />)
 
     expect(screen.getByRole('button', { name: 'Volgende' })).toBeInTheDocument()
+  })
+
+  it('enables the navigation buttons by default', () => {
+    render(<DatePickerHeader {...defaultProps} />)
+
+    screen.getAllByRole('button').forEach((button) => {
+      expect(button).toBeEnabled()
+    })
+  })
+
+  it('disables the previous month button when disablePreviousMonth', () => {
+    render(<DatePickerHeader {...defaultProps} disablePreviousMonth />)
+
+    expect(screen.getByRole('button', { name: 'Vorige maand' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Vorig jaar' })).not.toBeDisabled()
+  })
+
+  it('disables the next year button when disableNextYear', () => {
+    render(<DatePickerHeader {...defaultProps} disableNextYear />)
+
+    expect(screen.getByRole('button', { name: 'Volgend jaar' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Volgende maand' })).not.toBeDisabled()
+  })
+
+  it('disables the navigation buttons that are out of bounds', () => {
+    render(<DatePickerHeader {...defaultProps} disableNextMonth disablePreviousYear />)
+
+    expect(screen.getByRole('button', { name: 'Volgende maand' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Vorig jaar' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Vorige maand' })).not.toBeDisabled()
   })
 
   it('renders directional default icons', () => {

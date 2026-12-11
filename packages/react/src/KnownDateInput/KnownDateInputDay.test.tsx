@@ -74,6 +74,12 @@ describe('KnownDateInput.Day', () => {
     expect(screen.getByRole('textbox')).toHaveAttribute('size', '2')
   })
 
+  it('renders a default label', () => {
+    render(<KnownDateInputDay />)
+
+    expect(screen.getByLabelText('Dag')).toBeInTheDocument()
+  })
+
   it('generates an id ending in ‘day’', () => {
     render(<KnownDateInputDay />)
 

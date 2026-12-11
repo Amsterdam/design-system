@@ -55,6 +55,14 @@ describe('Avatar', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders no color class name by default', () => {
+    const { container } = render(<Avatar label="AL" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('class', 'ams-avatar')
+  })
+
   avatarColors.map((color) =>
     it(`renders the class name for color ‘${color}’`, () => {
       const { container } = render(<Avatar color={color} label="AL" />)
@@ -64,6 +72,14 @@ describe('Avatar', () => {
       expect(component).toHaveClass(`ams-avatar--${color}`)
     }),
   )
+
+  it('renders the class name when imageSrc', () => {
+    const { container } = render(<Avatar imageSrc="image-source" label="RS" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-avatar--has-image')
+  })
 
   it('renders a custom initialsAccessibleName', () => {
     render(<Avatar initialsAccessibleName="User initials: NR" label="NR" />)
@@ -95,6 +111,14 @@ describe('Avatar', () => {
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveTextContent('AB')
+  })
+
+  it('renders the accessible name as visually hidden text', () => {
+    render(<Avatar label="NR" />)
+
+    const text = screen.getByText('Initialen gebruiker: NR')
+
+    expect(text).toHaveClass('ams-visually-hidden')
   })
 
   it('renders the first two letters of the label in uppercase', () => {

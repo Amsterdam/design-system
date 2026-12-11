@@ -78,6 +78,14 @@ describe('Heading', () => {
     expect(h4).toBeInTheDocument()
   })
 
+  it('renders no color class name by default', () => {
+    render(<Heading level={1}>Heading</Heading>)
+
+    const heading = screen.getByRole('heading', { name: 'Heading' })
+
+    expect(heading).not.toHaveClass('ams-heading--inverse')
+  })
+
   it('renders the class name for color ‘inverse’', () => {
     render(
       <Heading color="inverse" level={1}>
@@ -101,6 +109,14 @@ describe('Heading', () => {
     const inlineMarkup = heading.querySelector('strong')
 
     expect(inlineMarkup).toBeInTheDocument()
+  })
+
+  it('renders the class name for level without size', () => {
+    render(<Heading level={3}>Heading</Heading>)
+
+    const heading = screen.getByRole('heading', { name: 'Heading' })
+
+    expect(heading).toHaveClass('ams-heading--3')
   })
 
   it('renders the class name for size', () => {

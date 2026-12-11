@@ -57,12 +57,28 @@ describe('Image', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders no aspectRatio class name by default', () => {
+    render(<Image alt="" />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(component).toHaveAttribute('class', 'ams-image')
+  })
+
   it('renders no fit class name by default', () => {
     render(<Image alt="" />)
 
     const component = screen.getByRole('presentation')
 
     expect(component).not.toHaveClass('ams-image--contain')
+  })
+
+  it('renders alt as its accessible name', () => {
+    render(<Image alt="Een brug over de gracht" />)
+
+    const component = screen.getByRole('img', { name: 'Een brug over de gracht' })
+
+    expect(component).toHaveAttribute('alt', 'Een brug over de gracht')
   })
 
   it('renders the class name for fit ‘contain’', () => {

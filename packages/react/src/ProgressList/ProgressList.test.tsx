@@ -79,6 +79,42 @@ describe('ProgressList', () => {
     })
   })
 
+  it('renders a custom completedAccessibleText', () => {
+    render(
+      <ProgressList completedAccessibleText="Completed" headingLevel={3}>
+        <ProgressList.Step heading="Aanvraag" status="completed" />
+      </ProgressList>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Completed: Aanvraag' })
+
+    expect(heading).toBeInTheDocument()
+  })
+
+  it('renders a custom currentAccessibleText', () => {
+    render(
+      <ProgressList currentAccessibleText="In progress" headingLevel={3}>
+        <ProgressList.Step heading="Beoordeling" status="current" />
+      </ProgressList>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'In progress: Beoordeling' })
+
+    expect(heading).toBeInTheDocument()
+  })
+
+  it('renders no accessible text for an empty completedAccessibleText', () => {
+    render(
+      <ProgressList completedAccessibleText="" headingLevel={3}>
+        <ProgressList.Step heading="Aanvraag" status="completed" />
+      </ProgressList>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Aanvraag' })
+
+    expect(heading).toBeInTheDocument()
+  })
+
   it('renders no buttons by default', () => {
     render(
       <ProgressList headingLevel={3}>
@@ -88,6 +124,56 @@ describe('ProgressList', () => {
     )
 
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('renders a default completedAccessibleText', () => {
+    render(
+      <ProgressList headingLevel={3}>
+        <ProgressList.Step heading="Aanvraag" status="completed" />
+      </ProgressList>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Klaar: Aanvraag' })
+
+    expect(heading).toBeInTheDocument()
+  })
+
+  it('renders a default currentAccessibleText', () => {
+    render(
+      <ProgressList headingLevel={3}>
+        <ProgressList.Step heading="Beoordeling" status="current" />
+      </ProgressList>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Bezig: Beoordeling' })
+
+    expect(heading).toBeInTheDocument()
+  })
+
+  it('renders completedAccessibleText as visually hidden text', () => {
+    render(
+      <ProgressList headingLevel={3}>
+        <ProgressList.Step heading="Aanvraag" status="completed" />
+      </ProgressList>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Klaar: Aanvraag' })
+    const text = heading.querySelector('.ams-visually-hidden')
+
+    expect(text).toHaveTextContent('Klaar:')
+  })
+
+  it('renders currentAccessibleText as visually hidden text', () => {
+    render(
+      <ProgressList headingLevel={3}>
+        <ProgressList.Step heading="Beoordeling" status="current" />
+      </ProgressList>,
+    )
+
+    const heading = screen.getByRole('heading', { name: 'Bezig: Beoordeling' })
+    const text = heading.querySelector('.ams-visually-hidden')
+
+    expect(text).toHaveTextContent('Bezig:')
   })
 
   it('renders its subcomponents', () => {

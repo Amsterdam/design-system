@@ -13,6 +13,18 @@ import { CalendarDay } from './CalendarDay'
 const monday15June2026 = new Date(2026, 5, 15)
 
 describe('CalendarDay', () => {
+  it('renders the design system class name on the link', () => {
+    render(<CalendarDay date={monday15June2026} isCurrent={false} linkTemplate={() => '/day'} locale="nl-NL" />)
+
+    expect(screen.getByRole('link')).toHaveClass('ams-calendar__day-link')
+  })
+
+  it('renders the design system class name on a plain-text date', () => {
+    const { container } = render(<CalendarDay date={monday15June2026} isCurrent={false} locale="nl-NL" />)
+
+    expect(container.querySelector(':only-child')).toHaveClass('ams-calendar__day')
+  })
+
   it('builds the link target with linkTemplate', () => {
     render(
       <CalendarDay
@@ -52,6 +64,24 @@ describe('CalendarDay', () => {
     expect(screen.getByText('maandag 15 juni 2026')).toBeInTheDocument()
   })
 
+  it('sets aria-hidden on the day number', () => {
+    render(<CalendarDay date={monday15June2026} isCurrent={false} linkTemplate={() => '/day'} locale="nl-NL" />)
+
+    expect(screen.getByText('15')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('renders the full date as visually hidden text in a link', () => {
+    render(<CalendarDay date={monday15June2026} isCurrent={false} linkTemplate={() => '/day'} locale="nl-NL" />)
+
+    expect(screen.getByText('maandag 15 juni 2026')).toHaveClass('ams-visually-hidden')
+  })
+
+  it('renders the full date as visually hidden text in a plain-text date', () => {
+    render(<CalendarDay date={monday15June2026} isCurrent={false} locale="nl-NL" />)
+
+    expect(screen.getByText('maandag 15 juni 2026')).toHaveClass('ams-visually-hidden')
+  })
+
   it('renders a custom link component', () => {
     const CustomLink = (linkProps: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...linkProps} data-custom />
 
@@ -74,6 +104,24 @@ describe('CalendarDay', () => {
     // ar-EG uses Arabic-Indic digits, so the visible number and the accessible label agree.
     expect(screen.getByText('١٥')).toBeInTheDocument()
     expect(screen.getByText('الاثنين، ١٥ يونيو ٢٠٢٦')).toBeInTheDocument()
+  })
+
+  it('renders no current class name by default', () => {
+    render(<CalendarDay date={monday15June2026} isCurrent={false} linkTemplate={() => '/day'} locale="nl-NL" />)
+
+    expect(screen.getByRole('link')).not.toHaveClass('ams-calendar__day-link--current')
+  })
+
+  it('renders no current class name on a plain-text date by default', () => {
+    const { container } = render(<CalendarDay date={monday15June2026} isCurrent={false} locale="nl-NL" />)
+
+    expect(container.querySelector(':only-child')).not.toHaveClass('ams-calendar__day--current')
+  })
+
+  it('omits aria-current by default', () => {
+    render(<CalendarDay date={monday15June2026} isCurrent={false} linkTemplate={() => '/day'} locale="nl-NL" />)
+
+    expect(screen.getByRole('link')).not.toHaveAttribute('aria-current')
   })
 
   it('marks the date as current when isCurrent', () => {

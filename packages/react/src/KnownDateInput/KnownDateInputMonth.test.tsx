@@ -40,10 +40,23 @@ describe('KnownDateInput.Month', () => {
     expect(ref.current).toBe(screen.getByRole('textbox'))
   })
 
+  it('passes additional props to the input', () => {
+    render(<KnownDateInputMonth invalid name="maand" />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'maand')
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
+  })
+
   it('renders a custom label', () => {
     render(<KnownDateInputMonth label="Month" />)
 
     expect(screen.getByLabelText('Month')).toBeInTheDocument()
+  })
+
+  it('renders a default label', () => {
+    render(<KnownDateInputMonth />)
+
+    expect(screen.getByLabelText('Maand')).toBeInTheDocument()
   })
 
   it('generates an id ending in ‘month’', () => {

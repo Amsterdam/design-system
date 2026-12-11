@@ -93,4 +93,12 @@ describe('Card.Link', () => {
 
     expect(ref.current).toBeNull()
   })
+
+  it('renders the href', () => {
+    render(<CardLink href="/test" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '/test')
+  })
 })

@@ -40,10 +40,23 @@ describe('KnownDateInput.Year', () => {
     expect(ref.current).toBe(screen.getByRole('textbox'))
   })
 
+  it('passes additional props to the input', () => {
+    render(<KnownDateInputYear invalid name="jaar" />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'jaar')
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
+  })
+
   it('renders a custom label', () => {
     render(<KnownDateInputYear label="Year" />)
 
     expect(screen.getByLabelText('Year')).toBeInTheDocument()
+  })
+
+  it('renders a default label', () => {
+    render(<KnownDateInputYear />)
+
+    expect(screen.getByLabelText('Jaar')).toBeInTheDocument()
   })
 
   it('generates an id ending in ‘year’', () => {
