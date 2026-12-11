@@ -420,9 +420,7 @@ describe('TableOfContents', () => {
       expect(() => fireEvent.click(button)).not.toThrow()
     })
 
-    it('moves focus to the toggle button when collapsing hides the focused link', async () => {
-      const user = userEvent.setup()
-
+    it('moves focus to the toggle button when collapsing hides the focused link', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -445,7 +443,7 @@ describe('TableOfContents', () => {
       // Use `fireEvent.click`, which does not focus the button first, mirroring platforms where
       // clicking a button leaves focus in place. Focus then moves to the toggle only because the
       // component restores it before hiding the subtree, which is the behaviour under test.
-      await user.click(button)
+      fireEvent.click(button)
 
       expect(button).toHaveFocus()
     })

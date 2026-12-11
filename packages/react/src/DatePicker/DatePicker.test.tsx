@@ -140,13 +140,11 @@ describe('DatePicker', () => {
     expect(onChange).toHaveBeenCalledWith(new Date(2026, 2, 14))
   })
 
-  it('moves the tab stop to a clicked date', async () => {
-    const user = userEvent.setup()
-
+  it('moves the tab stop to a clicked date', () => {
     render(<DatePicker defaultMonth={march2026} onChange={noop} value={null} />)
 
     const day = screen.getByRole('button', { name: 'zaterdag 14 maart 2026' })
-    await user.click(day)
+    fireEvent.click(day)
 
     expect(day).toHaveFocus()
     expect(day).toHaveAttribute('tabindex', '0')

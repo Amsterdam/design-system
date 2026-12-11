@@ -216,9 +216,7 @@ describe('TableOfContents.Link', () => {
       expect(() => fireEvent.click(button)).not.toThrow()
     })
 
-    it('moves focus to the toggle button when collapsing hides the focused link', async () => {
-      const user = userEvent.setup()
-
+    it('moves focus to the toggle button when collapsing hides the focused link', () => {
       renderCollapsible({ defaultExpanded: true })
 
       const button = screen.getByRole('button', { name: /Parent/ })
@@ -227,7 +225,7 @@ describe('TableOfContents.Link', () => {
       childLink.focus()
       expect(childLink).toHaveFocus()
 
-      await user.click(button)
+      fireEvent.click(button)
 
       expect(button).toHaveFocus()
     })
