@@ -31,12 +31,11 @@ const getFeatureName = (feature?: Feature<Geometry, GeoJsonProperties> | null) =
 
 export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderProps) => {
   const containerRef = useRef<HTMLDivElement>(null)
-  const createdMapInstance = useRef(false)
   const initialScrollWheelZoomRef = useRef(scrollWheelZoom)
   const [mapInstance, setMapInstance] = useState<LeafletMap | null>(null)
 
   useEffect(() => {
-    if (containerRef.current === null || createdMapInstance.current) {
+    if (containerRef.current === null) {
       return undefined
     }
 
@@ -62,39 +61,6 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
     })
 
     map.attributionControl.setPrefix(false)
-    createdMapInstance.current = true
-    setMapInstance(map)
-
-    requestAnimationFrame(() => {
-      map.invalidateSize()
-    })
-
-    return () => {
-      createdMapInstance.current = false
-      map.remove()
-    }
-  }, [])
-
-  useEffect(() => {
-    if (mapInstance === null) {
-      return undefined
-    }
-
-    if (scrollWheelZoom) {
-      mapInstance.scrollWheelZoom.enable()
-
-      return undefined
-    }
-
-    mapInstance.scrollWheelZoom.disable()
-
-    return undefined
-  }, [mapInstance, scrollWheelZoom])
-
-  useEffect(() => {
-    if (mapInstance === null) {
-      return undefined
-    }
 
     const layer = L.geoJSON(geoJson, {
       onEachFeature: (feature, featureLayer) => {
@@ -117,18 +83,41 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
       }),
     })
 
-    layer.addTo(mapInstance)
+    layer.addTo(map)
 
     const bounds = layer.getBounds()
 
     if (bounds.isValid()) {
-      mapInstance.fitBounds(bounds.pad(0.2))
+      map.fitBounds(bounds.pad(0.2))
     }
 
+    setMapInstance(map)
+
+    requestAnimationFrame(() => {
+      map.invalidateSize()
+    })
+
     return () => {
-      layer.removeFrom(mapInstance)
+      setMapInstance(null)
+      map.remove()
     }
-  }, [geoJson, mapInstance])
+  }, [geoJson])
+
+  useEffect(() => {
+    if (mapInstance === null) {
+      return undefined
+    }
+
+    if (scrollWheelZoom) {
+      mapInstance.scrollWheelZoom.enable()
+
+      return undefined
+    }
+
+    mapInstance.scrollWheelZoom.disable()
+
+    return undefined
+  }, [mapInstance, scrollWheelZoom])
 
   return (
     <div className="_ams-object-information-map">
