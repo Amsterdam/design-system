@@ -19,16 +19,6 @@ describe('Select.Group', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders its label', () => {
-    render(<Select.Group label="Options" />)
-
-    const option = screen.getByRole('group', {
-      name: 'Options',
-    })
-
-    expect(option).toBeInTheDocument()
-  })
-
   it('renders the design system class name', () => {
     render(<Select.Group />)
 
@@ -55,14 +45,6 @@ describe('Select.Group', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('is disabled when disabled', () => {
-    render(<Select.Group disabled />)
-
-    const component = screen.getByRole('group')
-
-    expect(component).toBeDisabled()
-  })
-
   it('passes additional props', () => {
     render(<Select.Group aria-hidden="false" data-test="data-test" id="id" />)
 
@@ -71,5 +53,23 @@ describe('Select.Group', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('is disabled when disabled', () => {
+    render(<Select.Group disabled />)
+
+    const component = screen.getByRole('group')
+
+    expect(component).toBeDisabled()
+  })
+
+  it('renders its label', () => {
+    render(<Select.Group label="Options" />)
+
+    const option = screen.getByRole('group', {
+      name: 'Options',
+    })
+
+    expect(option).toBeInTheDocument()
   })
 })

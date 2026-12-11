@@ -40,6 +40,26 @@ describe('Card.HeadingGroup', () => {
     expect(component).toHaveClass('ams-card__heading-group extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    const { container } = render(<CardHeadingGroup ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<CardHeadingGroup aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders a Metadata child after the heading', () => {
     const { container } = render(
       <CardHeadingGroup>
@@ -64,26 +84,6 @@ describe('Card.HeadingGroup', () => {
     const component = container.querySelector(':only-child')
 
     expect(component?.querySelector('.ams-metadata')).not.toBeInTheDocument()
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(<CardHeadingGroup ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<CardHeadingGroup aria-hidden={false} data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   describe('tagline', () => {

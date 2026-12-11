@@ -36,6 +36,25 @@ describe('Tabs.Button', () => {
     expect(component).toHaveClass('ams-tabs__button extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLButtonElement>()
+
+    render(<TabsButton aria-controls="one" ref={ref} />)
+
+    const component = screen.getByRole('tab')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<TabsButton aria-controls="one" data-test="data-test" />)
+
+    const component = screen.getByRole('tab')
+
+    expect(component).toHaveAttribute('id', 'button-one')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders its label', () => {
     render(<TabsButton aria-controls="one">Label</TabsButton>)
 
@@ -76,24 +95,5 @@ describe('Tabs.Button', () => {
     await user.click(button)
 
     expect(mockUpdateTab).not.toHaveBeenCalled()
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLButtonElement>()
-
-    render(<TabsButton aria-controls="one" ref={ref} />)
-
-    const component = screen.getByRole('tab')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<TabsButton aria-controls="one" data-test="data-test" />)
-
-    const component = screen.getByRole('tab')
-
-    expect(component).toHaveAttribute('id', 'button-one')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

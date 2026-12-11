@@ -18,20 +18,48 @@ describe('Paragraph', () => {
     expect(paragraph).toBeInTheDocument()
   })
 
-  it('displays as a block', () => {
-    render(<Paragraph />)
-
-    const paragraph = screen.getByRole('paragraph')
-
-    expect(paragraph).toHaveStyle({ display: 'block' })
-  })
-
   it('renders the design system class name', () => {
     render(<Paragraph />)
 
     const paragraph = screen.getByRole('paragraph')
 
     expect(paragraph).toHaveClass('ams-paragraph')
+  })
+
+  it('renders an extra class name', () => {
+    render(<Paragraph className="intro" />)
+
+    const paragraph = screen.getByRole('paragraph')
+
+    expect(paragraph).toHaveClass('intro')
+    expect(paragraph).toHaveClass('ams-paragraph')
+  })
+
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLParagraphElement>()
+
+    render(<Paragraph ref={ref} />)
+    const paragraph = screen.getByRole('paragraph')
+
+    expect(ref.current).toBe(paragraph)
+  })
+
+  it('passes additional props', () => {
+    render(<Paragraph aria-hidden={false} data-test="data-test" id="id" />)
+
+    const paragraph = screen.getByRole('paragraph')
+
+    expect(paragraph).toHaveAttribute('aria-hidden', 'false')
+    expect(paragraph).toHaveAttribute('id', 'id')
+    expect(paragraph).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('displays as a block', () => {
+    render(<Paragraph />)
+
+    const paragraph = screen.getByRole('paragraph')
+
+    expect(paragraph).toHaveStyle({ display: 'block' })
   })
 
   it('renders inline markup in its children', () => {
@@ -98,33 +126,5 @@ describe('Paragraph', () => {
     const paragraph = screen.getByRole('paragraph')
 
     expect(paragraph).toHaveClass('ams-paragraph--inverse')
-  })
-
-  it('renders an extra class name', () => {
-    render(<Paragraph className="intro" />)
-
-    const paragraph = screen.getByRole('paragraph')
-
-    expect(paragraph).toHaveClass('intro')
-    expect(paragraph).toHaveClass('ams-paragraph')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLParagraphElement>()
-
-    render(<Paragraph ref={ref} />)
-    const paragraph = screen.getByRole('paragraph')
-
-    expect(ref.current).toBe(paragraph)
-  })
-
-  it('passes additional props', () => {
-    render(<Paragraph aria-hidden={false} data-test="data-test" id="id" />)
-
-    const paragraph = screen.getByRole('paragraph')
-
-    expect(paragraph).toHaveAttribute('aria-hidden', 'false')
-    expect(paragraph).toHaveAttribute('id', 'id')
-    expect(paragraph).toHaveAttribute('data-test', 'data-test')
   })
 })

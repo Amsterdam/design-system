@@ -73,80 +73,12 @@ describe('TableOfContents.Link', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders a custom link component', () => {
-    const CustomLink = ({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => (
-      <a {...props} data-custom="true">
-        {children}
-      </a>
-    )
-
-    render(<TableOfContents.Link href="/test" label="Test" linkComponent={CustomLink} />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveAttribute('data-custom', 'true')
-    expect(component).toHaveAttribute('href', '/test')
-    expect(component).toHaveClass('ams-table-of-contents__link')
-  })
-
-  it('forwards the ref to an intrinsic link component', () => {
-    const ref = createRef<HTMLAnchorElement>()
-
-    render(<TableOfContents.Link href="/test" label="Test" linkComponent="a" ref={ref} />)
-
-    expect(ref.current).toBe(screen.getByRole('link'))
-  })
-
-  it('does not forward the ref to a custom link component', () => {
-    const ref = createRef<HTMLAnchorElement>()
-    const CustomLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement>>(
-      function CustomLink(props, customRef) {
-        return <a {...props} ref={customRef} />
-      },
-    )
-
-    render(<TableOfContents.Link href="/test" label="Test" linkComponent={CustomLink} ref={ref} />)
-
-    expect(ref.current).toBeNull()
-  })
-
   describe('when collapsible', () => {
-    it('renders a toggle button for a link with a nested list', () => {
-      renderCollapsible()
-
-      expect(screen.getByRole('button', { name: /Parent/ })).toBeInTheDocument()
-    })
-
-    it('does not render a toggle button unless the parent is collapsible', () => {
-      renderCollapsible({}, { collapsible: false })
-
-      expect(screen.queryByRole('button')).not.toBeInTheDocument()
-    })
-
-    it('renders no toggle button for a link without a nested list', () => {
-      render(
-        <TableOfContents collapsible>
-          <TableOfContents.List>
-            <TableOfContents.Link href="#parent" label="Parent" />
-          </TableOfContents.List>
-        </TableOfContents>,
-      )
-
-      expect(screen.queryByRole('button')).not.toBeInTheDocument()
-    })
-
     it('is collapsed by default', () => {
       renderCollapsible()
 
       expect(getParentItem()).toHaveClass('ams-table-of-contents__item--collapsed')
       expect(screen.getByRole('button', { name: /Parent/ })).toHaveAttribute('aria-expanded', 'false')
-    })
-
-    it('expands when defaultExpanded', () => {
-      renderCollapsible({ defaultExpanded: true })
-
-      expect(getParentItem()).not.toHaveClass('ams-table-of-contents__item--collapsed')
-      expect(screen.getByRole('button', { name: /Parent/ })).toHaveAttribute('aria-expanded', 'true')
     })
 
     it('links the toggle button to the nested list with aria-controls', () => {
@@ -178,28 +110,11 @@ describe('TableOfContents.Link', () => {
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('calls onToggle with the new state when the button is clicked', () => {
-      const onToggle = vi.fn()
-      renderCollapsible({ onToggle })
+    it('expands when defaultExpanded', () => {
+      renderCollapsible({ defaultExpanded: true })
 
-      const button = screen.getByRole('button', { name: /Parent/ })
-
-      fireEvent.click(button)
-
-      expect(onToggle).toHaveBeenCalledTimes(1)
-      expect(onToggle).toHaveBeenCalledWith(true)
-
-      fireEvent.click(button)
-
-      expect(onToggle).toHaveBeenLastCalledWith(false)
-    })
-
-    it('does not throw without onToggle', () => {
-      renderCollapsible()
-
-      const button = screen.getByRole('button', { name: /Parent/ })
-
-      expect(() => fireEvent.click(button)).not.toThrow()
+      expect(getParentItem()).not.toHaveClass('ams-table-of-contents__item--collapsed')
+      expect(screen.getByRole('button', { name: /Parent/ })).toHaveAttribute('aria-expanded', 'true')
     })
 
     it('expands when expanded', () => {
@@ -268,6 +183,30 @@ describe('TableOfContents.Link', () => {
       expect(screen.queryByRole('button')).not.toBeInTheDocument()
     })
 
+    it('calls onToggle with the new state when the button is clicked', () => {
+      const onToggle = vi.fn()
+      renderCollapsible({ onToggle })
+
+      const button = screen.getByRole('button', { name: /Parent/ })
+
+      fireEvent.click(button)
+
+      expect(onToggle).toHaveBeenCalledTimes(1)
+      expect(onToggle).toHaveBeenCalledWith(true)
+
+      fireEvent.click(button)
+
+      expect(onToggle).toHaveBeenLastCalledWith(false)
+    })
+
+    it('does not throw without onToggle', () => {
+      renderCollapsible()
+
+      const button = screen.getByRole('button', { name: /Parent/ })
+
+      expect(() => fireEvent.click(button)).not.toThrow()
+    })
+
     it('moves focus to the toggle button when collapsing hides the focused link', () => {
       renderCollapsible({ defaultExpanded: true })
 
@@ -281,5 +220,66 @@ describe('TableOfContents.Link', () => {
 
       expect(button).toHaveFocus()
     })
+
+    it('renders a toggle button for a link with a nested list', () => {
+      renderCollapsible()
+
+      expect(screen.getByRole('button', { name: /Parent/ })).toBeInTheDocument()
+    })
+
+    it('does not render a toggle button unless the parent is collapsible', () => {
+      renderCollapsible({}, { collapsible: false })
+
+      expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    })
+
+    it('renders no toggle button for a link without a nested list', () => {
+      render(
+        <TableOfContents collapsible>
+          <TableOfContents.List>
+            <TableOfContents.Link href="#parent" label="Parent" />
+          </TableOfContents.List>
+        </TableOfContents>,
+      )
+
+      expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    })
+  })
+
+  it('renders a custom link component', () => {
+    const CustomLink = ({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => (
+      <a {...props} data-custom="true">
+        {children}
+      </a>
+    )
+
+    render(<TableOfContents.Link href="/test" label="Test" linkComponent={CustomLink} />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('data-custom', 'true')
+    expect(component).toHaveAttribute('href', '/test')
+    expect(component).toHaveClass('ams-table-of-contents__link')
+  })
+
+  it('forwards the ref to an intrinsic link component', () => {
+    const ref = createRef<HTMLAnchorElement>()
+
+    render(<TableOfContents.Link href="/test" label="Test" linkComponent="a" ref={ref} />)
+
+    expect(ref.current).toBe(screen.getByRole('link'))
+  })
+
+  it('does not forward the ref to a custom link component', () => {
+    const ref = createRef<HTMLAnchorElement>()
+    const CustomLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement>>(
+      function CustomLink(props, customRef) {
+        return <a {...props} ref={customRef} />
+      },
+    )
+
+    render(<TableOfContents.Link href="/test" label="Test" linkComponent={CustomLink} ref={ref} />)
+
+    expect(ref.current).toBeNull()
   })
 })

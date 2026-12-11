@@ -47,14 +47,6 @@ describe('ModalDialog', () => {
     expect(component).toBeVisible()
   })
 
-  it('is not visible without open', () => {
-    render(<ModalDialog />)
-
-    const component = screen.getByRole('dialog', { hidden: true })
-
-    expect(component).not.toBeVisible()
-  })
-
   it('renders the design system class name', () => {
     render(<ModalDialog open />)
 
@@ -90,15 +82,12 @@ describe('ModalDialog', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders its children without a wrapper', () => {
-    const { container } = render(
-      <ModalDialog open>
-        <p>Content</p>
-      </ModalDialog>,
-    )
+  it('is not visible without open', () => {
+    render(<ModalDialog />)
 
-    expect(screen.getByText('Content')).toBeInTheDocument()
-    expect(container.querySelector('.ams-modal-dialog__body')).not.toBeInTheDocument()
+    const component = screen.getByRole('dialog', { hidden: true })
+
+    expect(component).not.toBeVisible()
   })
 
   describe('open', () => {
@@ -141,30 +130,15 @@ describe('ModalDialog', () => {
     })
   })
 
-  describe('accessible name', () => {
-    it('warns when no accessible name is provided', () => {
-      const warnSpy = vi.spyOn(console, 'warn')
+  it('renders its children without a wrapper', () => {
+    const { container } = render(
+      <ModalDialog open>
+        <p>Content</p>
+      </ModalDialog>,
+    )
 
-      render(<ModalDialog />)
-
-      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('provide an accessible name'))
-    })
-
-    it('does not warn with aria-label', () => {
-      const warnSpy = vi.spyOn(console, 'warn')
-
-      render(<ModalDialog aria-label="Titel" />)
-
-      expect(warnSpy).not.toHaveBeenCalled()
-    })
-
-    it('does not warn with aria-labelledby', () => {
-      const warnSpy = vi.spyOn(console, 'warn')
-
-      render(<ModalDialog aria-labelledby="heading-id" />)
-
-      expect(warnSpy).not.toHaveBeenCalled()
-    })
+    expect(screen.getByText('Content')).toBeInTheDocument()
+    expect(container.querySelector('.ams-modal-dialog__body')).not.toBeInTheDocument()
   })
 
   it('opens the dialog matching the selector', () => {
@@ -196,5 +170,31 @@ describe('ModalDialog', () => {
 
     expect(() => screen.getByRole('button', { name: 'Stoppen' }).click()).not.toThrow()
     expect(closeMock).not.toHaveBeenCalled()
+  })
+
+  describe('accessible name', () => {
+    it('warns when no accessible name is provided', () => {
+      const warnSpy = vi.spyOn(console, 'warn')
+
+      render(<ModalDialog />)
+
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('provide an accessible name'))
+    })
+
+    it('does not warn with aria-label', () => {
+      const warnSpy = vi.spyOn(console, 'warn')
+
+      render(<ModalDialog aria-label="Titel" />)
+
+      expect(warnSpy).not.toHaveBeenCalled()
+    })
+
+    it('does not warn with aria-labelledby', () => {
+      const warnSpy = vi.spyOn(console, 'warn')
+
+      render(<ModalDialog aria-labelledby="heading-id" />)
+
+      expect(warnSpy).not.toHaveBeenCalled()
+    })
   })
 })

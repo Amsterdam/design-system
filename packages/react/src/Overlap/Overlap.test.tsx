@@ -45,6 +45,16 @@ describe('Overlap', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<Overlap aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders its children', () => {
     render(
       <Overlap>
@@ -55,15 +65,5 @@ describe('Overlap', () => {
     const testChild = screen.getByText('Test Child')
 
     expect(testChild).toBeTruthy()
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Overlap aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

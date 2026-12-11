@@ -37,6 +37,26 @@ describe('Image', () => {
     expect(component).toHaveClass('ams-image extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLImageElement>()
+
+    render(<Image alt="" ref={ref} />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<Image alt="" aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   aspectRatioOptions.forEach((aspectRatio) => {
     it(`renders the class names for aspectRatio ‘${aspectRatio}’`, () => {
       render(<Image alt="" aspectRatio={aspectRatio} />)
@@ -78,25 +98,5 @@ describe('Image', () => {
     const component = screen.getByRole('presentation')
 
     expect(component).toHaveAttribute('width', '300')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLImageElement>()
-
-    render(<Image alt="" ref={ref} />)
-
-    const component = screen.getByRole('presentation')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<Image alt="" aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('presentation')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

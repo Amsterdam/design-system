@@ -60,16 +60,16 @@ describe('FileCard', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders a custom deleteButtonLabel', () => {
+    render(<FileCard deleteButtonLabel="Verwijderen" name="besluit.pdf" onDelete={() => {}} />)
+
+    expect(screen.getByRole('button', { name: 'Verwijderen besluit.pdf' })).toBeInTheDocument()
+  })
+
   it('renders the name', () => {
     render(<FileCard name="besluit.pdf" />)
 
     expect(screen.getByText('besluit.pdf')).toBeInTheDocument()
-  })
-
-  it('renders the metadata in Dutch by default', () => {
-    render(<FileCard name="besluit.pdf" size={1536000} type="application/pdf" />)
-
-    expect(screen.getByText('(pdf, 1,5 MB)')).toBeInTheDocument()
   })
 
   it('renders the name and the metadata in separate div elements', () => {
@@ -109,6 +109,31 @@ describe('FileCard', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
+  it('renders the metadata in Dutch by default', () => {
+    render(<FileCard name="besluit.pdf" size={1536000} type="application/pdf" />)
+
+    expect(screen.getByText('(pdf, 1,5 MB)')).toBeInTheDocument()
+  })
+
+  it('renders the file name in the delete button as visually hidden text', () => {
+    render(<FileCard name="besluit.pdf" onDelete={() => {}} />)
+
+    const button = screen.getByRole('button', { name: 'Verwijder besluit.pdf' })
+
+    expect(button).toHaveTextContent('Verwijder besluit.pdf')
+    expect(button.querySelector('.ams-visually-hidden')).toHaveTextContent('besluit.pdf')
+  })
+
+  it('calls onDelete when the delete button is clicked', () => {
+    const onDelete = vi.fn()
+
+    render(<FileCard name="besluit.pdf" onDelete={onDelete} />)
+
+    fireEvent.click(screen.getByRole('button'))
+
+    expect(onDelete).toHaveBeenCalledTimes(1)
+  })
+
   it('renders a document icon without previewUrl', () => {
     const { container } = render(<FileCard name="besluit.pdf" type="application/pdf" />)
 
@@ -134,31 +159,6 @@ describe('FileCard', () => {
 
     expect(screen.getByRole('button', { name: 'Download besluit.pdf' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Verwijder besluit.pdf' })).toBeInTheDocument()
-  })
-
-  it('calls onDelete when the delete button is clicked', () => {
-    const onDelete = vi.fn()
-
-    render(<FileCard name="besluit.pdf" onDelete={onDelete} />)
-
-    fireEvent.click(screen.getByRole('button'))
-
-    expect(onDelete).toHaveBeenCalledTimes(1)
-  })
-
-  it('renders the file name in the delete button as visually hidden text', () => {
-    render(<FileCard name="besluit.pdf" onDelete={() => {}} />)
-
-    const button = screen.getByRole('button', { name: 'Verwijder besluit.pdf' })
-
-    expect(button).toHaveTextContent('Verwijder besluit.pdf')
-    expect(button.querySelector('.ams-visually-hidden')).toHaveTextContent('besluit.pdf')
-  })
-
-  it('renders a custom deleteButtonLabel', () => {
-    render(<FileCard deleteButtonLabel="Verwijderen" name="besluit.pdf" onDelete={() => {}} />)
-
-    expect(screen.getByRole('button', { name: 'Verwijderen besluit.pdf' })).toBeInTheDocument()
   })
 
   describe('focus after a delete', () => {

@@ -26,54 +26,12 @@ describe('OrderedList', () => {
     expect(component).toHaveClass('ams-ordered-list')
   })
 
-  it('renders the class name when markers is false', () => {
-    render(<OrderedList markers={false} />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveClass('ams-ordered-list--no-markers')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    render(<OrderedList color="inverse" />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveClass('ams-ordered-list--inverse')
-  })
-
   it('renders an extra class name', () => {
     render(<OrderedList className="extra" />)
 
     const component = screen.getByRole('list')
 
     expect(component).toHaveClass('ams-ordered-list extra')
-  })
-
-  it('renders its subcomponents', () => {
-    const listItems = ['Item 1', 'Item 2', 'Item 3']
-
-    const { container } = render(
-      <OrderedList>
-        {listItems.map((item) => (
-          <OrderedList.Item key={item}>{item}</OrderedList.Item>
-        ))}
-      </OrderedList>,
-    )
-
-    const list = screen.getByRole('list')
-    const items = container.querySelectorAll('.ams-ordered-list__item')
-
-    expect(list).toBeInTheDocument()
-    expect(items.length).toBe(3)
-  })
-
-  it('renders the class name for size ‘small’', () => {
-    render(<OrderedList size="small" />)
-
-    const component = screen.getByRole('list')
-
-    expect(component).toHaveClass('ams-ordered-list--small')
   })
 
   it('forwards the ref', () => {
@@ -94,5 +52,47 @@ describe('OrderedList', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name when markers is false', () => {
+    render(<OrderedList markers={false} />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveClass('ams-ordered-list--no-markers')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<OrderedList color="inverse" />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveClass('ams-ordered-list--inverse')
+  })
+
+  it('renders the class name for size ‘small’', () => {
+    render(<OrderedList size="small" />)
+
+    const component = screen.getByRole('list')
+
+    expect(component).toHaveClass('ams-ordered-list--small')
+  })
+
+  it('renders its subcomponents', () => {
+    const listItems = ['Item 1', 'Item 2', 'Item 3']
+
+    const { container } = render(
+      <OrderedList>
+        {listItems.map((item) => (
+          <OrderedList.Item key={item}>{item}</OrderedList.Item>
+        ))}
+      </OrderedList>,
+    )
+
+    const list = screen.getByRole('list')
+    const items = container.querySelectorAll('.ams-ordered-list__item')
+
+    expect(list).toBeInTheDocument()
+    expect(items.length).toBe(3)
   })
 })

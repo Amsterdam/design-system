@@ -29,16 +29,6 @@ describe('Row', () => {
     expect(component).toHaveClass('ams-row')
   })
 
-  rowGapSizes.map((gap) =>
-    it(`renders the class name for gap ‘${gap}’`, () => {
-      const { container } = render(<Row gap={gap} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-row--gap-${gap}`)
-    }),
-  )
-
   it('renders an extra class name', () => {
     const { container } = render(<Row className="extra" />)
 
@@ -47,12 +37,24 @@ describe('Row', () => {
     expect(component).toHaveClass('ams-row extra')
   })
 
-  it('renders the class name when wrap', () => {
-    const { container } = render(<Row wrap />)
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    const { container } = render(<Row ref={ref} />)
 
     const component = container.querySelector(':only-child')
 
-    expect(component).toHaveClass('ams-row--wrap')
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Row aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   rowTags.forEach((tag) => {
@@ -65,14 +67,22 @@ describe('Row', () => {
     })
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
+  rowGapSizes.map((gap) =>
+    it(`renders the class name for gap ‘${gap}’`, () => {
+      const { container } = render(<Row gap={gap} />)
 
-    const { container } = render(<Row ref={ref} />)
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-row--gap-${gap}`)
+    }),
+  )
+
+  it('renders the class name when wrap', () => {
+    const { container } = render(<Row wrap />)
 
     const component = container.querySelector(':only-child')
 
-    expect(ref.current).toBe(component)
+    expect(component).toHaveClass('ams-row--wrap')
   })
 
   describe('align and alignVertical', () => {
@@ -95,15 +105,5 @@ describe('Row', () => {
         expect(component).toHaveClass(`ams-row--align-vertical-${align}`)
       }),
     )
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Row aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

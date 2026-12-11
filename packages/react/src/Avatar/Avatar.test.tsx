@@ -19,13 +19,6 @@ describe('Avatar', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a custom initialsAccessibleName', () => {
-    render(<Avatar initialsAccessibleName="User initials: NR" label="NR" />)
-
-    expect(screen.getByText('User initials: NR')).toBeInTheDocument()
-    expect(screen.queryByText('Initialen gebruiker: NR')).not.toBeInTheDocument()
-  })
-
   it('renders the design system class name', () => {
     const { container } = render(<Avatar label="RS" />)
 
@@ -42,23 +35,41 @@ describe('Avatar', () => {
     expect(component).toHaveClass('ams-avatar extra')
   })
 
-  it('renders the first two letters of the label in uppercase', () => {
-    const { container } = render(<Avatar label="Design System" />)
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLSpanElement>()
+
+    const { container } = render(<Avatar label="AL" ref={ref} />)
 
     const component = container.querySelector(':only-child')
 
-    expect(component).toHaveTextContent('DE')
+    expect(ref.current).toBe(component)
   })
 
-  it('renders a default user icon and accessible name for an empty label', () => {
-    const { container } = render(<Avatar label="" />)
+  it('passes additional props', () => {
+    const { container } = render(<Avatar aria-hidden={false} data-test="data-test" id="id" label="EW" />)
 
-    const component = screen.getByText('Gebruiker')
-    const svg = container.querySelector('svg')
+    const component = container.querySelector(':only-child')
 
-    expect(component).toBeVisible()
-    expect(svg).toBeInTheDocument()
-    expect(svg).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  avatarColors.map((color) =>
+    it(`renders the class name for color ‘${color}’`, () => {
+      const { container } = render(<Avatar color={color} label="AL" />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-avatar--${color}`)
+    }),
+  )
+
+  it('renders a custom initialsAccessibleName', () => {
+    render(<Avatar initialsAccessibleName="User initials: NR" label="NR" />)
+
+    expect(screen.getByText('User initials: NR')).toBeInTheDocument()
+    expect(screen.queryByText('Initialen gebruiker: NR')).not.toBeInTheDocument()
   })
 
   it('renders a custom userAccessibleName for an empty label', () => {
@@ -86,33 +97,22 @@ describe('Avatar', () => {
     expect(component).toHaveTextContent('AB')
   })
 
-  avatarColors.map((color) =>
-    it(`renders the class name for color ‘${color}’`, () => {
-      const { container } = render(<Avatar color={color} label="AL" />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-avatar--${color}`)
-    }),
-  )
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLSpanElement>()
-
-    const { container } = render(<Avatar label="AL" ref={ref} />)
+  it('renders the first two letters of the label in uppercase', () => {
+    const { container } = render(<Avatar label="Design System" />)
 
     const component = container.querySelector(':only-child')
 
-    expect(ref.current).toBe(component)
+    expect(component).toHaveTextContent('DE')
   })
 
-  it('passes additional props', () => {
-    const { container } = render(<Avatar aria-hidden={false} data-test="data-test" id="id" label="EW" />)
+  it('renders a default user icon and accessible name for an empty label', () => {
+    const { container } = render(<Avatar label="" />)
 
-    const component = container.querySelector(':only-child')
+    const component = screen.getByText('Gebruiker')
+    const svg = container.querySelector('svg')
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(component).toBeVisible()
+    expect(svg).toBeInTheDocument()
+    expect(svg).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
   })
 })

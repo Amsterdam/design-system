@@ -12,15 +12,6 @@ import { describe, expect, it } from 'vitest'
 import { PageFooter } from './PageFooter'
 
 describe('PageFooter.MenuLink', () => {
-  it('renders the href', () => {
-    render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveAttribute('href', '#')
-  })
-
   it('renders the design system class name', () => {
     render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
 
@@ -116,5 +107,14 @@ describe('PageFooter.MenuLink', () => {
     )
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders the href', () => {
+    render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('href', '#')
   })
 })

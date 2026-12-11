@@ -83,20 +83,14 @@ describe('ImageSlider', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('does not render controls by default', () => {
-    const { container } = render(<ImageSlider images={images} />)
+  it('passes additional props', () => {
+    const { container } = render(<ImageSlider aria-hidden="false" data-test="data-test" id="id" images={images} />)
 
-    const controls = container.querySelector('.ams-image-slider__controls')
+    const component = container.querySelector(':only-child')
 
-    expect(controls).not.toBeInTheDocument()
-  })
-
-  it('renders controls when controls', () => {
-    const { container } = render(<ImageSlider controls images={images} />)
-
-    const controls = container.querySelector('.ams-image-slider__controls')
-
-    expect(controls).toBeInTheDocument()
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('shows the first image by default', () => {
@@ -151,6 +145,36 @@ describe('ImageSlider', () => {
     const { container } = render(<ImageSlider images={images} />)
 
     expect(container.querySelector('.ams-image-slider__thumbnails')).toBeInTheDocument()
+  })
+
+  it('scrolls to the current slide when the window is resized', () => {
+    vi.useFakeTimers()
+    try {
+      render(<ImageSlider images={images} />)
+      act(() => {
+        window.dispatchEvent(new Event('resize'))
+        vi.advanceTimersByTime(100)
+      })
+      expect(scrollToCurrentSlideOnResize).toHaveBeenCalled()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not render controls by default', () => {
+    const { container } = render(<ImageSlider images={images} />)
+
+    const controls = container.querySelector('.ams-image-slider__controls')
+
+    expect(controls).not.toBeInTheDocument()
+  })
+
+  it('renders controls when controls', () => {
+    const { container } = render(<ImageSlider controls images={images} />)
+
+    const controls = container.querySelector('.ams-image-slider__controls')
+
+    expect(controls).toBeInTheDocument()
   })
 
   it('renders nothing without images', () => {
@@ -211,29 +235,5 @@ describe('ImageSlider', () => {
     } finally {
       window.IntersectionObserver = originalIntersectionObserver
     }
-  })
-
-  it('scrolls to the current slide when the window is resized', () => {
-    vi.useFakeTimers()
-    try {
-      render(<ImageSlider images={images} />)
-      act(() => {
-        window.dispatchEvent(new Event('resize'))
-        vi.advanceTimersByTime(100)
-      })
-      expect(scrollToCurrentSlideOnResize).toHaveBeenCalled()
-    } finally {
-      vi.useRealTimers()
-    }
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<ImageSlider aria-hidden="false" data-test="data-test" id="id" images={images} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

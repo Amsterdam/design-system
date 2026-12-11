@@ -42,6 +42,28 @@ describe('Button', () => {
     expect(button).toHaveClass('ams-button extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLButtonElement>()
+
+    render(<Button ref={ref}>Click me!</Button>)
+
+    const button = screen.getByRole('button', {
+      name: 'Click me!',
+    })
+
+    expect(ref.current).toBe(button)
+  })
+
+  it('passes additional props', () => {
+    render(<Button aria-hidden={false} data-test="data-test" id="id" />)
+
+    const button = screen.getByRole('button')
+
+    expect(button).toHaveAttribute('aria-hidden', 'false')
+    expect(button).toHaveAttribute('id', 'id')
+    expect(button).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders the class name for variant ‘primary’ by default', () => {
     render(<Button>primary</Button>)
 
@@ -118,18 +140,6 @@ describe('Button', () => {
     expect(buttonTertiary).toBeDisabled()
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLButtonElement>()
-
-    render(<Button ref={ref}>Click me!</Button>)
-
-    const button = screen.getByRole('button', {
-      name: 'Click me!',
-    })
-
-    expect(ref.current).toBe(button)
-  })
-
   it('renders the icon after the label', () => {
     render(
       <Button icon={CloseIcon}>
@@ -178,15 +188,5 @@ describe('Button', () => {
     expect(button).toBeInTheDocument()
     expect(icon).toBeInTheDocument()
     expect(label).toBeInTheDocument()
-  })
-
-  it('passes additional props', () => {
-    render(<Button aria-hidden={false} data-test="data-test" id="id" />)
-
-    const button = screen.getByRole('button')
-
-    expect(button).toHaveAttribute('aria-hidden', 'false')
-    expect(button).toHaveAttribute('id', 'id')
-    expect(button).toHaveAttribute('data-test', 'data-test')
   })
 })

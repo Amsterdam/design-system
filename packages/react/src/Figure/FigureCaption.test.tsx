@@ -27,14 +27,6 @@ describe('Figure.Caption', () => {
     expect(component).toHaveClass('ams-figure__caption')
   })
 
-  it('renders the class name for color ‘inverse’', () => {
-    const { container } = render(<FigureCaption color="inverse">Caption</FigureCaption>)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-figure__caption--inverse')
-  })
-
   it('renders an extra class name', () => {
     const { container } = render(<FigureCaption className="extra" />)
 
@@ -61,5 +53,13 @@ describe('Figure.Caption', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    const { container } = render(<FigureCaption color="inverse">Caption</FigureCaption>)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-figure__caption--inverse')
   })
 })

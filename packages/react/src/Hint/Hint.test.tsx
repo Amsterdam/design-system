@@ -45,12 +45,30 @@ describe('Hint', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<Hint aria-hidden="false" data-test="data-test" hint="hint text" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders hint', () => {
     const { container } = render(<Hint hint="hint text" />)
 
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveTextContent('(hint text)')
+  })
+
+  it('renders the class name when inFieldSet', () => {
+    const { container } = render(<Hint hint="hint text" inFieldSet />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-hint--in-fieldset')
   })
 
   it('renders a default hint', () => {
@@ -75,23 +93,5 @@ describe('Hint', () => {
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveTextContent('(required)')
-  })
-
-  it('renders the class name when inFieldSet', () => {
-    const { container } = render(<Hint hint="hint text" inFieldSet />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-hint--in-fieldset')
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Hint aria-hidden="false" data-test="data-test" hint="hint text" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

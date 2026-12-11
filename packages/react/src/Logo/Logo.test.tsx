@@ -43,21 +43,6 @@ describe('Logo', () => {
     expect(component).toHaveClass('ams-logo extra')
   })
 
-  it('renders a custom logo from a brand object', () => {
-    const testLogo: LogoBrandConfig = {
-      label: 'Test logo',
-      svg: TestLogo,
-    }
-
-    const { container } = render(<Logo brand={testLogo} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveClass('ams-logo')
-    expect(component).toHaveAttribute('aria-label', 'Test logo')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<SVGSVGElement>()
 
@@ -76,6 +61,21 @@ describe('Logo', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders a custom logo from a brand object', () => {
+    const testLogo: LogoBrandConfig = {
+      label: 'Test logo',
+      svg: TestLogo,
+    }
+
+    const { container } = render(<Logo brand={testLogo} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveClass('ams-logo')
+    expect(component).toHaveAttribute('aria-label', 'Test logo')
   })
 
   it('renders the logo for brand ‘amsterdam-english’', () => {

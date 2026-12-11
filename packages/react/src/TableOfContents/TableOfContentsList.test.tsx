@@ -33,6 +33,16 @@ describe('TableOfContents.List', () => {
     expect(component).toHaveClass('ams-table-of-contents__list extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLUListElement>()
+
+    render(<TableOfContents.List ref={ref} />)
+
+    const component = screen.getByRole('list')
+
+    expect(ref.current).toBe(component)
+  })
+
   it('renders its subcomponents', () => {
     const listItems = ['Item 1', 'Item 2', 'Item 3']
 
@@ -49,15 +59,5 @@ describe('TableOfContents.List', () => {
 
     expect(list).toBeInTheDocument()
     expect(items.length).toBe(3)
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLUListElement>()
-
-    render(<TableOfContents.List ref={ref} />)
-
-    const component = screen.getByRole('list')
-
-    expect(ref.current).toBe(component)
   })
 })

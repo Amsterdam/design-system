@@ -51,28 +51,49 @@ describe('PageHeader', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the logo link', () => {
-    render(<PageHeader />)
+  it('passes additional props', () => {
+    render(<PageHeader aria-hidden="false" data-test="data-test" id="id" />)
 
-    const component = screen.getByRole('link')
+    const component = screen.getByRole('banner')
 
-    expect(component).toHaveClass('ams-page-header__logo-link')
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders the logo for logoBrand', () => {
-    const { container } = render(<PageHeader logoBrand="ggd-amsterdam" />)
+  it('renders the logo container class name when brandName is set', () => {
+    const { container } = render(<PageHeader brandName="Application name" />)
 
-    const component = container.querySelector('.ams-logo__text-secondary')
+    const logoContainer = container.querySelector('.ams-page-header__logo-container')
 
-    expect(component).toBeInTheDocument()
+    expect(logoContainer).toBeInTheDocument()
   })
 
-  it('sets the href of the logo link from logoLink', () => {
-    render(<PageHeader logoLink="/home" />)
+  it('renders the class name when noMenuButtonOnWideWindow', () => {
+    render(<PageHeader noMenuButtonOnWideWindow>Test</PageHeader>)
 
-    const logoLink = screen.getByRole('link')
+    const component = screen.getByRole('listitem', { hidden: true })
 
-    expect(logoLink).toHaveAttribute('href', '/home')
+    expect(component).toHaveClass('ams-page-header__mega-menu-button-item--hide-on-wide-window')
+  })
+
+  it('toggles the mega menu when the menu button is clicked', async () => {
+    const user = userEvent.setup()
+
+    const { container } = render(<PageHeader>Test</PageHeader>)
+
+    const closedMegaMenu = container.querySelector('.ams-page-header__mega-menu--closed')
+
+    expect(closedMegaMenu).toBeInTheDocument()
+
+    const menuButton = screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' })
+
+    await user.click(menuButton)
+
+    const openMegaMenu = container.querySelector('.ams-page-header__mega-menu')
+
+    expect(openMegaMenu).toBeInTheDocument()
+    expect(openMegaMenu).not.toHaveClass('ams-page-header__mega-menu--closed')
   })
 
   it('renders a custom logoLinkTitle', () => {
@@ -99,12 +120,28 @@ describe('PageHeader', () => {
     expect(brandName).toBeInTheDocument()
   })
 
-  it('renders the logo container class name when brandName is set', () => {
-    const { container } = render(<PageHeader brandName="Application name" />)
+  it('renders a custom menuButtonText', () => {
+    render(<PageHeader menuButtonText="Custom button text">Test</PageHeader>)
 
-    const logoContainer = container.querySelector('.ams-page-header__logo-container')
+    const component = screen.getAllByText('Custom button text')
 
-    expect(logoContainer).toBeInTheDocument()
+    expect(component[0]).toBeInTheDocument()
+  })
+
+  it('renders the logo link', () => {
+    render(<PageHeader />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-page-header__logo-link')
+  })
+
+  it('renders the logo for logoBrand', () => {
+    const { container } = render(<PageHeader logoBrand="ggd-amsterdam" />)
+
+    const component = container.querySelector('.ams-logo__text-secondary')
+
+    expect(component).toBeInTheDocument()
   })
 
   it('renders the navigation', () => {
@@ -113,6 +150,24 @@ describe('PageHeader', () => {
     const component = screen.getByRole('navigation')
 
     expect(component).toHaveClass('ams-page-header__navigation')
+  })
+
+  it('renders a custom menuButtonTextForShow and menuButtonTextForHide', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <PageHeader menuButtonTextForHide="Custom hide text" menuButtonTextForShow="Custom show text">
+        Test
+      </PageHeader>,
+    )
+
+    const menuButton = screen.getByRole('button', { hidden: true })
+
+    expect(menuButton).toHaveTextContent('Custom show text')
+
+    await user.click(menuButton)
+
+    expect(menuButton).toHaveTextContent('Custom hide text')
   })
 
   it('labels the navigation with a default navigationLabel', () => {
@@ -168,49 +223,6 @@ describe('PageHeader', () => {
     expect(component).toHaveClass('ams-page-header__mega-menu-button')
   })
 
-  it('renders an icon in the menu button', () => {
-    const { container } = render(<PageHeader>Test</PageHeader>)
-
-    const component = container.querySelector('.ams-page-header__menu-icon')
-
-    expect(component).toBeInTheDocument()
-  })
-
-  it('renders a custom menuButtonText', () => {
-    render(<PageHeader menuButtonText="Custom button text">Test</PageHeader>)
-
-    const component = screen.getAllByText('Custom button text')
-
-    expect(component[0]).toBeInTheDocument()
-  })
-
-  it('renders the class name when noMenuButtonOnWideWindow', () => {
-    render(<PageHeader noMenuButtonOnWideWindow>Test</PageHeader>)
-
-    const component = screen.getByRole('listitem', { hidden: true })
-
-    expect(component).toHaveClass('ams-page-header__mega-menu-button-item--hide-on-wide-window')
-  })
-
-  it('toggles the mega menu when the menu button is clicked', async () => {
-    const user = userEvent.setup()
-
-    const { container } = render(<PageHeader>Test</PageHeader>)
-
-    const closedMegaMenu = container.querySelector('.ams-page-header__mega-menu--closed')
-
-    expect(closedMegaMenu).toBeInTheDocument()
-
-    const menuButton = screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' })
-
-    await user.click(menuButton)
-
-    const openMegaMenu = container.querySelector('.ams-page-header__mega-menu')
-
-    expect(openMegaMenu).toBeInTheDocument()
-    expect(openMegaMenu).not.toHaveClass('ams-page-header__mega-menu--closed')
-  })
-
   it('links each menu button to its own mega menu', () => {
     const { container } = render(
       <>
@@ -247,22 +259,247 @@ describe('PageHeader', () => {
     expect(menuButton).toHaveTextContent('Laat navigatiemenu zien')
   })
 
-  it('renders a custom menuButtonTextForShow and menuButtonTextForHide', async () => {
+  it('renders a custom logoLinkComponent', () => {
+    const CustomLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a data-test {...props} />
+
+    render(<PageHeader logoLinkComponent={CustomLink} />)
+
+    const customLink = screen.getByRole('link', { name: 'Gemeente Amsterdam logo Ga naar de homepage' })
+
+    expect(customLink).toHaveAttribute('data-test')
+  })
+
+  it('ignores defaultOpen on a wide window without a menu button', () => {
+    const originalMatchMedia = window.matchMedia
+    window.matchMedia = vi.fn().mockReturnValue({
+      addEventListener: vi.fn(),
+      matches: true, // wide window
+      removeEventListener: vi.fn(),
+    } as unknown as MediaQueryList)
+
+    try {
+      const { container } = render(
+        <PageHeader defaultOpen noMenuButtonOnWideWindow>
+          Test
+        </PageHeader>,
+      )
+
+      // There is no menu button on a wide window, so the menu must not start open.
+      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
+    } finally {
+      window.matchMedia = originalMatchMedia
+    }
+  })
+
+  describe('when controlled', () => {
+    it('follows changes to open', () => {
+      const { container, rerender } = render(<PageHeader open={false}>Test</PageHeader>)
+
+      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
+
+      rerender(<PageHeader open>Test</PageHeader>)
+
+      expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass(
+        'ams-page-header__mega-menu--closed',
+      )
+    })
+
+    it('ignores defaultOpen', () => {
+      const { container } = render(
+        <PageHeader defaultOpen open={false}>
+          Test
+        </PageHeader>,
+      )
+
+      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
+    })
+
+    it('opens the mega menu when open', () => {
+      const { container } = render(<PageHeader open>Test</PageHeader>)
+
+      expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass(
+        'ams-page-header__mega-menu--closed',
+      )
+      expect(screen.getByRole('button', { hidden: true })).toHaveAttribute('aria-expanded', 'true')
+    })
+
+    it('closes the mega menu when open is false', () => {
+      const { container } = render(<PageHeader open={false}>Test</PageHeader>)
+
+      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
+    })
+
+    it('does not toggle itself', async () => {
+      const user = userEvent.setup()
+
+      const { container } = render(<PageHeader open={false}>Test</PageHeader>)
+
+      const menuButton = screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' })
+
+      await user.click(menuButton)
+
+      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
+    })
+
+    it('calls onOpenChange with the next state and does not change itself', async () => {
+      const onOpenChange = vi.fn()
+      const user = userEvent.setup()
+
+      const { container } = render(
+        <PageHeader onOpenChange={onOpenChange} open={false}>
+          Test
+        </PageHeader>,
+      )
+
+      await user.click(screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' }))
+
+      expect(onOpenChange).toHaveBeenCalledTimes(1)
+      expect(onOpenChange).toHaveBeenCalledWith(true)
+      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
+    })
+
+    it('calls onOpenChange and does not change itself when the window becomes wide', () => {
+      let changeListener: (() => void) | undefined
+      const mediaQueryList = {
+        addEventListener: vi.fn((_event: string, listener: () => void) => {
+          changeListener = listener
+        }),
+        matches: false,
+        removeEventListener: vi.fn(),
+      }
+
+      const originalMatchMedia = window.matchMedia
+      window.matchMedia = vi.fn().mockReturnValue(mediaQueryList as unknown as MediaQueryList)
+
+      try {
+        const onOpenChange = vi.fn()
+        const { container } = render(
+          <PageHeader noMenuButtonOnWideWindow onOpenChange={onOpenChange} open>
+            Test
+          </PageHeader>,
+        )
+
+        // Cross the 'wide' breakpoint so the button hides while the parent still controls `open` as true.
+        mediaQueryList.matches = true
+        act(() => {
+          changeListener?.()
+        })
+
+        // The component requests a close via the callback but leaves the visual state to the parent.
+        expect(onOpenChange).toHaveBeenCalledWith(false)
+        expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass(
+          'ams-page-header__mega-menu--closed',
+        )
+      } finally {
+        window.matchMedia = originalMatchMedia
+      }
+    })
+  })
+
+  describe('switch between controlled and uncontrolled', () => {
+    it('warns when switching from uncontrolled to controlled', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+      const { rerender } = render(<PageHeader>Test</PageHeader>)
+
+      rerender(<PageHeader open>Test</PageHeader>)
+
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('uncontrolled to controlled'))
+
+      warn.mockRestore()
+    })
+
+    it('warns when switching from controlled to uncontrolled', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+      const { rerender } = render(<PageHeader open>Test</PageHeader>)
+
+      rerender(<PageHeader>Test</PageHeader>)
+
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('controlled to uncontrolled'))
+
+      warn.mockRestore()
+    })
+  })
+
+  it('calls onOpenChange with the new state when the menu button is clicked', async () => {
+    const onOpenChange = vi.fn()
     const user = userEvent.setup()
 
-    render(
-      <PageHeader menuButtonTextForHide="Custom hide text" menuButtonTextForShow="Custom show text">
-        Test
-      </PageHeader>,
-    )
+    const { container } = render(<PageHeader onOpenChange={onOpenChange}>Test</PageHeader>)
 
-    const menuButton = screen.getByRole('button', { hidden: true })
-
-    expect(menuButton).toHaveTextContent('Custom show text')
+    const menuButton = screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' })
 
     await user.click(menuButton)
 
-    expect(menuButton).toHaveTextContent('Custom hide text')
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(true)
+    expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass('ams-page-header__mega-menu--closed')
+
+    await user.click(menuButton)
+
+    expect(onOpenChange).toHaveBeenLastCalledWith(false)
+  })
+
+  it('opens the mega menu on mount when defaultOpen', () => {
+    const { container } = render(<PageHeader defaultOpen>Test</PageHeader>)
+
+    expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass('ams-page-header__mega-menu--closed')
+  })
+
+  it('calls onOpenChange when a wide window closes the open mega menu', async () => {
+    let changeListener: (() => void) | undefined
+    const mediaQueryList = {
+      addEventListener: vi.fn((_event: string, listener: () => void) => {
+        changeListener = listener
+      }),
+      matches: false,
+      removeEventListener: vi.fn(),
+    }
+
+    const originalMatchMedia = window.matchMedia
+    window.matchMedia = vi.fn().mockReturnValue(mediaQueryList as unknown as MediaQueryList)
+
+    try {
+      const onOpenChange = vi.fn()
+      const user = userEvent.setup()
+      render(
+        <PageHeader noMenuButtonOnWideWindow onOpenChange={onOpenChange}>
+          Test
+        </PageHeader>,
+      )
+
+      const menuButton = screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' })
+      await user.click(menuButton)
+
+      expect(onOpenChange).toHaveBeenLastCalledWith(true)
+
+      // Simulate the viewport crossing the 'wide' breakpoint: the button hides and the menu force-closes.
+      mediaQueryList.matches = true
+      act(() => {
+        changeListener?.()
+      })
+
+      expect(onOpenChange).toHaveBeenLastCalledWith(false)
+    } finally {
+      window.matchMedia = originalMatchMedia
+    }
+  })
+
+  it('renders an icon in the menu button', () => {
+    const { container } = render(<PageHeader>Test</PageHeader>)
+
+    const component = container.querySelector('.ams-page-header__menu-icon')
+
+    expect(component).toBeInTheDocument()
+  })
+
+  it('renders a custom menuButtonIcon', () => {
+    render(<PageHeader menuButtonIcon={<PlusIcon aria-label="plus-icon" className="test-class" />}>Test</PageHeader>)
+
+    const icon = screen.getByLabelText('plus-icon')
+
+    expect(icon).toHaveClass('test-class')
   })
 
   it('closes the mega menu when the window becomes wide', async () => {
@@ -350,248 +587,11 @@ describe('PageHeader', () => {
     expect(component).toHaveClass('ams-page-header__brand-name-short')
   })
 
-  it('renders a custom logoLinkComponent', () => {
-    const CustomLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a data-test {...props} />
+  it('sets the href of the logo link from logoLink', () => {
+    render(<PageHeader logoLink="/home" />)
 
-    render(<PageHeader logoLinkComponent={CustomLink} />)
+    const logoLink = screen.getByRole('link')
 
-    const customLink = screen.getByRole('link', { name: 'Gemeente Amsterdam logo Ga naar de homepage' })
-
-    expect(customLink).toHaveAttribute('data-test')
-  })
-
-  it('renders a custom menuButtonIcon', () => {
-    render(<PageHeader menuButtonIcon={<PlusIcon aria-label="plus-icon" className="test-class" />}>Test</PageHeader>)
-
-    const icon = screen.getByLabelText('plus-icon')
-
-    expect(icon).toHaveClass('test-class')
-  })
-
-  it('passes additional props', () => {
-    render(<PageHeader aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('banner')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
-  })
-
-  it('calls onOpenChange with the new state when the menu button is clicked', async () => {
-    const onOpenChange = vi.fn()
-    const user = userEvent.setup()
-
-    const { container } = render(<PageHeader onOpenChange={onOpenChange}>Test</PageHeader>)
-
-    const menuButton = screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' })
-
-    await user.click(menuButton)
-
-    expect(onOpenChange).toHaveBeenCalledTimes(1)
-    expect(onOpenChange).toHaveBeenCalledWith(true)
-    expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass('ams-page-header__mega-menu--closed')
-
-    await user.click(menuButton)
-
-    expect(onOpenChange).toHaveBeenLastCalledWith(false)
-  })
-
-  it('opens the mega menu on mount when defaultOpen', () => {
-    const { container } = render(<PageHeader defaultOpen>Test</PageHeader>)
-
-    expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass('ams-page-header__mega-menu--closed')
-  })
-
-  it('ignores defaultOpen on a wide window without a menu button', () => {
-    const originalMatchMedia = window.matchMedia
-    window.matchMedia = vi.fn().mockReturnValue({
-      addEventListener: vi.fn(),
-      matches: true, // wide window
-      removeEventListener: vi.fn(),
-    } as unknown as MediaQueryList)
-
-    try {
-      const { container } = render(
-        <PageHeader defaultOpen noMenuButtonOnWideWindow>
-          Test
-        </PageHeader>,
-      )
-
-      // There is no menu button on a wide window, so the menu must not start open.
-      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
-    } finally {
-      window.matchMedia = originalMatchMedia
-    }
-  })
-
-  it('calls onOpenChange when a wide window closes the open mega menu', async () => {
-    let changeListener: (() => void) | undefined
-    const mediaQueryList = {
-      addEventListener: vi.fn((_event: string, listener: () => void) => {
-        changeListener = listener
-      }),
-      matches: false,
-      removeEventListener: vi.fn(),
-    }
-
-    const originalMatchMedia = window.matchMedia
-    window.matchMedia = vi.fn().mockReturnValue(mediaQueryList as unknown as MediaQueryList)
-
-    try {
-      const onOpenChange = vi.fn()
-      const user = userEvent.setup()
-      render(
-        <PageHeader noMenuButtonOnWideWindow onOpenChange={onOpenChange}>
-          Test
-        </PageHeader>,
-      )
-
-      const menuButton = screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' })
-      await user.click(menuButton)
-
-      expect(onOpenChange).toHaveBeenLastCalledWith(true)
-
-      // Simulate the viewport crossing the 'wide' breakpoint: the button hides and the menu force-closes.
-      mediaQueryList.matches = true
-      act(() => {
-        changeListener?.()
-      })
-
-      expect(onOpenChange).toHaveBeenLastCalledWith(false)
-    } finally {
-      window.matchMedia = originalMatchMedia
-    }
-  })
-
-  describe('when controlled', () => {
-    it('opens the mega menu when open', () => {
-      const { container } = render(<PageHeader open>Test</PageHeader>)
-
-      expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass(
-        'ams-page-header__mega-menu--closed',
-      )
-      expect(screen.getByRole('button', { hidden: true })).toHaveAttribute('aria-expanded', 'true')
-    })
-
-    it('closes the mega menu when open is false', () => {
-      const { container } = render(<PageHeader open={false}>Test</PageHeader>)
-
-      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
-    })
-
-    it('does not toggle itself', async () => {
-      const user = userEvent.setup()
-
-      const { container } = render(<PageHeader open={false}>Test</PageHeader>)
-
-      const menuButton = screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' })
-
-      await user.click(menuButton)
-
-      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
-    })
-
-    it('calls onOpenChange with the next state and does not change itself', async () => {
-      const onOpenChange = vi.fn()
-      const user = userEvent.setup()
-
-      const { container } = render(
-        <PageHeader onOpenChange={onOpenChange} open={false}>
-          Test
-        </PageHeader>,
-      )
-
-      await user.click(screen.getByRole('button', { hidden: true, name: 'Laat navigatiemenu zien' }))
-
-      expect(onOpenChange).toHaveBeenCalledTimes(1)
-      expect(onOpenChange).toHaveBeenCalledWith(true)
-      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
-    })
-
-    it('follows changes to open', () => {
-      const { container, rerender } = render(<PageHeader open={false}>Test</PageHeader>)
-
-      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
-
-      rerender(<PageHeader open>Test</PageHeader>)
-
-      expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass(
-        'ams-page-header__mega-menu--closed',
-      )
-    })
-
-    it('ignores defaultOpen', () => {
-      const { container } = render(
-        <PageHeader defaultOpen open={false}>
-          Test
-        </PageHeader>,
-      )
-
-      expect(container.querySelector('.ams-page-header__mega-menu')).toHaveClass('ams-page-header__mega-menu--closed')
-    })
-
-    it('calls onOpenChange and does not change itself when the window becomes wide', () => {
-      let changeListener: (() => void) | undefined
-      const mediaQueryList = {
-        addEventListener: vi.fn((_event: string, listener: () => void) => {
-          changeListener = listener
-        }),
-        matches: false,
-        removeEventListener: vi.fn(),
-      }
-
-      const originalMatchMedia = window.matchMedia
-      window.matchMedia = vi.fn().mockReturnValue(mediaQueryList as unknown as MediaQueryList)
-
-      try {
-        const onOpenChange = vi.fn()
-        const { container } = render(
-          <PageHeader noMenuButtonOnWideWindow onOpenChange={onOpenChange} open>
-            Test
-          </PageHeader>,
-        )
-
-        // Cross the 'wide' breakpoint so the button hides while the parent still controls `open` as true.
-        mediaQueryList.matches = true
-        act(() => {
-          changeListener?.()
-        })
-
-        // The component requests a close via the callback but leaves the visual state to the parent.
-        expect(onOpenChange).toHaveBeenCalledWith(false)
-        expect(container.querySelector('.ams-page-header__mega-menu')).not.toHaveClass(
-          'ams-page-header__mega-menu--closed',
-        )
-      } finally {
-        window.matchMedia = originalMatchMedia
-      }
-    })
-  })
-
-  describe('switch between controlled and uncontrolled', () => {
-    it('warns when switching from uncontrolled to controlled', () => {
-      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-
-      const { rerender } = render(<PageHeader>Test</PageHeader>)
-
-      rerender(<PageHeader open>Test</PageHeader>)
-
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining('uncontrolled to controlled'))
-
-      warn.mockRestore()
-    })
-
-    it('warns when switching from controlled to uncontrolled', () => {
-      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-
-      const { rerender } = render(<PageHeader open>Test</PageHeader>)
-
-      rerender(<PageHeader>Test</PageHeader>)
-
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining('controlled to uncontrolled'))
-
-      warn.mockRestore()
-    })
+    expect(logoLink).toHaveAttribute('href', '/home')
   })
 })

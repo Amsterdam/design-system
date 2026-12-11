@@ -27,30 +27,6 @@ describe('Spinner', () => {
     expect(component).toHaveClass('ams-spinner')
   })
 
-  it('renders the class name for color ‘contrast’', () => {
-    const { container } = render(<Spinner color="contrast" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-spinner--contrast')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    const { container } = render(<Spinner color="inverse" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-spinner--inverse')
-  })
-
-  it('renders the class name when square', () => {
-    const { container } = render(<Spinner square />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-spinner--square')
-  })
-
   it('renders an extra class name', () => {
     const { container } = render(<Spinner className="extra" />)
 
@@ -75,5 +51,29 @@ describe('Spinner', () => {
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('renders the class name for color ‘contrast’', () => {
+    const { container } = render(<Spinner color="contrast" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-spinner--contrast')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    const { container } = render(<Spinner color="inverse" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-spinner--inverse')
+  })
+
+  it('renders the class name when square', () => {
+    const { container } = render(<Spinner square />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-spinner--square')
   })
 })

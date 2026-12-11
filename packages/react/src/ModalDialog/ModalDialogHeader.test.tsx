@@ -59,75 +59,6 @@ describe('ModalDialog.Header', () => {
   })
 
   describe('close button', () => {
-    it('renders a default accessible name', () => {
-      render(<ModalDialogHeader />)
-
-      expect(screen.getByRole('button', { name: 'Sluiten' })).toBeInTheDocument()
-    })
-
-    it('renders a custom closeButtonAccessibleName', () => {
-      render(<ModalDialogHeader closeButtonAccessibleName="Close" />)
-
-      expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
-    })
-
-    it('renders the design system class names', () => {
-      render(<ModalDialogHeader />)
-
-      expect(screen.getByRole('button')).toHaveClass('ams-icon-button ams-modal-dialog__close-button')
-    })
-
-    it('sets type ‘button’', () => {
-      render(<ModalDialogHeader />)
-
-      expect(screen.getByRole('button')).toHaveAttribute('type', 'button')
-    })
-
-    it('renders a custom closeButtonIcon', () => {
-      const { container } = render(<ModalDialogHeader closeButtonIcon={<svg className="custom-icon" />} />)
-
-      expect(container.querySelector('.custom-icon')).toBeInTheDocument()
-    })
-
-    it('renders the class name for closeButtonSize ‘heading-2’ by default', () => {
-      const { container } = render(<ModalDialogHeader />)
-
-      expect(container.querySelector('.ams-icon')).toHaveClass('ams-icon--heading-2')
-    })
-
-    it('renders the class name for a custom closeButtonSize', () => {
-      const { container } = render(<ModalDialogHeader closeButtonSize="heading-5" />)
-
-      expect(container.querySelector('.ams-icon')).toHaveClass('ams-icon--heading-5')
-    })
-
-    it('comes after the header content', () => {
-      render(
-        <ModalDialogHeader>
-          <h1>Titel</h1>
-        </ModalDialogHeader>,
-      )
-
-      const header = screen.getByRole('banner')
-
-      expect(header.lastElementChild).toBe(screen.getByRole('button', { name: 'Sluiten' }))
-    })
-
-    it('closes the enclosing dialog when clicked', () => {
-      const closeMock = vi.fn()
-      HTMLDialogElement.prototype.close = closeMock
-
-      render(
-        <dialog open>
-          <ModalDialogHeader />
-        </dialog>,
-      )
-
-      fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
-
-      expect(closeMock).toHaveBeenCalledOnce()
-    })
-
     it('renders a button element for closeButtonComponent ‘button’', () => {
       render(<ModalDialogHeader closeButtonAccessibleName="Close" closeButtonComponent="button" />)
 
@@ -191,6 +122,75 @@ describe('ModalDialog.Header', () => {
         onClick: expect.any(Function),
         type: 'button',
       })
+    })
+
+    it('renders the design system class names', () => {
+      render(<ModalDialogHeader />)
+
+      expect(screen.getByRole('button')).toHaveClass('ams-icon-button ams-modal-dialog__close-button')
+    })
+
+    it('renders the class name for closeButtonSize ‘heading-2’ by default', () => {
+      const { container } = render(<ModalDialogHeader />)
+
+      expect(container.querySelector('.ams-icon')).toHaveClass('ams-icon--heading-2')
+    })
+
+    it('renders the class name for a custom closeButtonSize', () => {
+      const { container } = render(<ModalDialogHeader closeButtonSize="heading-5" />)
+
+      expect(container.querySelector('.ams-icon')).toHaveClass('ams-icon--heading-5')
+    })
+
+    it('comes after the header content', () => {
+      render(
+        <ModalDialogHeader>
+          <h1>Titel</h1>
+        </ModalDialogHeader>,
+      )
+
+      const header = screen.getByRole('banner')
+
+      expect(header.lastElementChild).toBe(screen.getByRole('button', { name: 'Sluiten' }))
+    })
+
+    it('closes the enclosing dialog when clicked', () => {
+      const closeMock = vi.fn()
+      HTMLDialogElement.prototype.close = closeMock
+
+      render(
+        <dialog open>
+          <ModalDialogHeader />
+        </dialog>,
+      )
+
+      fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
+
+      expect(closeMock).toHaveBeenCalledOnce()
+    })
+
+    it('renders a custom closeButtonAccessibleName', () => {
+      render(<ModalDialogHeader closeButtonAccessibleName="Close" />)
+
+      expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
+    })
+
+    it('renders a default accessible name', () => {
+      render(<ModalDialogHeader />)
+
+      expect(screen.getByRole('button', { name: 'Sluiten' })).toBeInTheDocument()
+    })
+
+    it('renders a custom closeButtonIcon', () => {
+      const { container } = render(<ModalDialogHeader closeButtonIcon={<svg className="custom-icon" />} />)
+
+      expect(container.querySelector('.custom-icon')).toBeInTheDocument()
+    })
+
+    it('sets type ‘button’', () => {
+      render(<ModalDialogHeader />)
+
+      expect(screen.getByRole('button')).toHaveAttribute('type', 'button')
     })
   })
 })

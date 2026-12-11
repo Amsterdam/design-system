@@ -71,16 +71,6 @@ describe('FileList.Item', () => {
     expect(screen.getByText('(txt, 14 bytes)')).toBeInTheDocument()
   })
 
-  it('calls onDelete when the delete button is clicked', () => {
-    const onDelete = vi.fn()
-
-    render(<FileListItem file={file} onDelete={onDelete} />)
-
-    fireEvent.click(screen.getByRole('button'))
-
-    expect(onDelete).toHaveBeenCalledTimes(1)
-  })
-
   it('renders the file name in the delete button as visually hidden text', () => {
     render(<FileListItem file={file} onDelete={() => {}} />)
 
@@ -128,6 +118,16 @@ describe('FileList.Item', () => {
     expect(createObjectURL).toHaveBeenCalledTimes(2)
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:first')
     expect(screen.getByAltText('')).toHaveAttribute('src', 'blob:second')
+  })
+
+  it('calls onDelete when the delete button is clicked', () => {
+    const onDelete = vi.fn()
+
+    render(<FileListItem file={file} onDelete={onDelete} />)
+
+    fireEvent.click(screen.getByRole('button'))
+
+    expect(onDelete).toHaveBeenCalledTimes(1)
   })
 
   it('renders a document icon for a non-image file', () => {

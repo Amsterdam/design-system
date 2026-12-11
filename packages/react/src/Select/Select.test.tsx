@@ -45,21 +45,14 @@ describe('Select', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders its options', () => {
-    render(
-      <Select>
-        <Select.Option value="a">Option A</Select.Option>
-        <Select.Option value="b">Option B</Select.Option>
-      </Select>,
-    )
+  it('passes additional props', () => {
+    render(<Select aria-hidden="false" data-test="data-test" id="id" />)
 
-    const select = screen.getByRole('combobox')
+    const component = screen.getByRole('combobox')
 
-    const option = screen.getByRole('option', {
-      name: 'Option B',
-    })
-
-    expect(select).toContain(option)
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('is disabled when disabled', () => {
@@ -113,13 +106,20 @@ describe('Select', () => {
     expect(component).not.toHaveAttribute('required')
   })
 
-  it('passes additional props', () => {
-    render(<Select aria-hidden="false" data-test="data-test" id="id" />)
+  it('renders its options', () => {
+    render(
+      <Select>
+        <Select.Option value="a">Option A</Select.Option>
+        <Select.Option value="b">Option B</Select.Option>
+      </Select>,
+    )
 
-    const component = screen.getByRole('combobox')
+    const select = screen.getByRole('combobox')
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    const option = screen.getByRole('option', {
+      name: 'Option B',
+    })
+
+    expect(select).toContain(option)
   })
 })

@@ -33,30 +33,21 @@ describe('Calendar', () => {
     expect(screen.getByRole('navigation')).toHaveClass('ams-calendar extra')
   })
 
-  it('labels the navigation with a default accessibleName', () => {
-    render(<Calendar linkTemplate={() => undefined} />)
-
-    expect(screen.getByRole('navigation', { name: 'Kalender' })).toBeInTheDocument()
-  })
-
-  it('labels the navigation with a custom accessibleName', () => {
-    render(<Calendar accessibleName="Activiteiten" linkTemplate={() => undefined} />)
-
-    expect(screen.getByRole('navigation', { name: 'Activiteiten' })).toBeInTheDocument()
-  })
-
-  it('uses a custom accessibleNameId for the accessible name', () => {
-    render(<Calendar accessibleNameId="custom-id" linkTemplate={() => undefined} />)
-
-    expect(screen.getByRole('navigation')).toHaveAttribute('aria-labelledby', 'custom-id')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Calendar linkTemplate={() => undefined} ref={ref} />)
 
     expect(ref.current).toBe(container.querySelector(':only-child'))
+  })
+
+  it('passes additional props', () => {
+    render(<Calendar data-test="data-test" id="id" linkTemplate={() => undefined} />)
+
+    const component = screen.getByRole('navigation')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('shows defaultMonth', () => {
@@ -94,12 +85,21 @@ describe('Calendar', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 
-  it('passes additional props', () => {
-    render(<Calendar data-test="data-test" id="id" linkTemplate={() => undefined} />)
+  it('labels the navigation with a default accessibleName', () => {
+    render(<Calendar linkTemplate={() => undefined} />)
 
-    const component = screen.getByRole('navigation')
+    expect(screen.getByRole('navigation', { name: 'Kalender' })).toBeInTheDocument()
+  })
 
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+  it('labels the navigation with a custom accessibleName', () => {
+    render(<Calendar accessibleName="Activiteiten" linkTemplate={() => undefined} />)
+
+    expect(screen.getByRole('navigation', { name: 'Activiteiten' })).toBeInTheDocument()
+  })
+
+  it('uses a custom accessibleNameId for the accessible name', () => {
+    render(<Calendar accessibleNameId="custom-id" linkTemplate={() => undefined} />)
+
+    expect(screen.getByRole('navigation')).toHaveAttribute('aria-labelledby', 'custom-id')
   })
 })

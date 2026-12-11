@@ -36,6 +36,26 @@ describe('TextArea', () => {
     expect(component).toHaveClass('ams-text-area extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLTextAreaElement>()
+
+    render(<TextArea ref={ref} />)
+
+    const component = screen.getByRole('textbox')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<TextArea aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('textbox')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders the class name for resize ‘horizontal’', () => {
     render(<TextArea resize="horizontal" />)
 
@@ -66,6 +86,34 @@ describe('TextArea', () => {
     const component = screen.getByRole('textbox')
 
     expect(component).toHaveClass('ams-text-area ams-text-area--cols')
+  })
+
+  describe('invalid', () => {
+    it('is not invalid by default', () => {
+      render(<TextArea />)
+
+      const component = screen.getByRole('textbox')
+
+      expect(component).not.toBeInvalid()
+    })
+
+    it('is invalid when invalid', () => {
+      render(<TextArea invalid />)
+
+      const component = screen.getByRole('textbox')
+
+      expect(component).toHaveAttribute('aria-invalid')
+
+      expect(component).toBeInvalid()
+    })
+
+    it('omits aria-invalid when invalid is false', () => {
+      render(<TextArea invalid={false} />)
+
+      const component = screen.getByRole('textbox')
+
+      expect(component).not.toHaveAttribute('aria-invalid')
+    })
   })
 
   it('updates its value when controlled', async () => {
@@ -102,16 +150,6 @@ describe('TextArea', () => {
     expect(component).toHaveValue('Hello')
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLTextAreaElement>()
-
-    render(<TextArea ref={ref} />)
-
-    const component = screen.getByRole('textbox')
-
-    expect(ref.current).toBe(component)
-  })
-
   it('sets dir ‘auto’ by default', () => {
     render(<TextArea />)
 
@@ -126,43 +164,5 @@ describe('TextArea', () => {
     const component = screen.getByRole('textbox')
 
     expect(component).toHaveAttribute('dir', 'ltr')
-  })
-
-  describe('invalid', () => {
-    it('is not invalid by default', () => {
-      render(<TextArea />)
-
-      const component = screen.getByRole('textbox')
-
-      expect(component).not.toBeInvalid()
-    })
-
-    it('is invalid when invalid', () => {
-      render(<TextArea invalid />)
-
-      const component = screen.getByRole('textbox')
-
-      expect(component).toHaveAttribute('aria-invalid')
-
-      expect(component).toBeInvalid()
-    })
-
-    it('omits aria-invalid when invalid is false', () => {
-      render(<TextArea invalid={false} />)
-
-      const component = screen.getByRole('textbox')
-
-      expect(component).not.toHaveAttribute('aria-invalid')
-    })
-  })
-
-  it('passes additional props', () => {
-    render(<TextArea aria-hidden={false} data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('textbox')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

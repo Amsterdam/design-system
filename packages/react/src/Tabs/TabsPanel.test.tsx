@@ -55,36 +55,6 @@ describe('Tabs.Panel', () => {
     expect(component).toHaveClass('ams-tabs__panel extra')
   })
 
-  it('uses a custom id', () => {
-    render(
-      <Tabs>
-        <Tabs.List>
-          <Tabs.Button aria-controls="one" />
-        </Tabs.List>
-        <Tabs.Panel id="one" />
-      </Tabs>,
-    )
-
-    const component = screen.getByRole('tabpanel')
-
-    expect(component).toHaveAttribute('id', 'one')
-  })
-
-  it('labels the panel with its button with aria-labelledby', () => {
-    render(
-      <Tabs>
-        <Tabs.List>
-          <Tabs.Button aria-controls="one" />
-        </Tabs.List>
-        <Tabs.Panel id="one" />
-      </Tabs>,
-    )
-
-    const component = screen.getByRole('tabpanel')
-
-    expect(component).toHaveAttribute('aria-labelledby', 'button-one')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
@@ -117,5 +87,35 @@ describe('Tabs.Panel', () => {
     expect(component).toHaveAttribute('id', 'one')
     expect(component).toHaveAttribute('data-test', 'data-test')
     expect(component).toHaveAttribute('aria-controls', 'one')
+  })
+
+  it('uses a custom id', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one" />
+        </Tabs.List>
+        <Tabs.Panel id="one" />
+      </Tabs>,
+    )
+
+    const component = screen.getByRole('tabpanel')
+
+    expect(component).toHaveAttribute('id', 'one')
+  })
+
+  it('labels the panel with its button with aria-labelledby', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one" />
+        </Tabs.List>
+        <Tabs.Panel id="one" />
+      </Tabs>,
+    )
+
+    const component = screen.getByRole('tabpanel')
+
+    expect(component).toHaveAttribute('aria-labelledby', 'button-one')
   })
 })

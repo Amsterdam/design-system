@@ -35,6 +35,59 @@ describe('TabNavigation', () => {
     expect(component).toHaveClass('ams-tab-navigation extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    const { container } = render(<TabNavigation ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<TabNavigation aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('navigation')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for orientation ‘vertical’', () => {
+    render(<TabNavigation orientation="vertical" />)
+
+    const component = screen.getByRole('navigation')
+
+    expect(component).toHaveClass('ams-tab-navigation--vertical')
+  })
+
+  it('renders no orientation class name for orientation ‘horizontal’', () => {
+    render(<TabNavigation orientation="horizontal" />)
+
+    const component = screen.getByRole('navigation')
+
+    expect(component).not.toHaveClass('ams-tab-navigation--vertical')
+  })
+
+  it('renders its children', () => {
+    render(
+      <TabNavigation>
+        <TabNavigation.List>
+          <TabNavigation.Link href="/one">One</TabNavigation.Link>
+          <TabNavigation.Link href="/two">Two</TabNavigation.Link>
+        </TabNavigation.List>
+      </TabNavigation>,
+    )
+
+    const navigation = screen.getByRole('navigation')
+    const links = screen.getAllByRole('link')
+
+    expect(navigation).toBeInTheDocument()
+    expect(links).toHaveLength(2)
+  })
+
   it('labels the navigation with a default accessibleName', () => {
     render(<TabNavigation />)
 
@@ -57,58 +110,5 @@ describe('TabNavigation', () => {
     const component = screen.getByRole('navigation', { name: 'Navigatie' })
 
     expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
-  })
-
-  it('renders its children', () => {
-    render(
-      <TabNavigation>
-        <TabNavigation.List>
-          <TabNavigation.Link href="/one">One</TabNavigation.Link>
-          <TabNavigation.Link href="/two">Two</TabNavigation.Link>
-        </TabNavigation.List>
-      </TabNavigation>,
-    )
-
-    const navigation = screen.getByRole('navigation')
-    const links = screen.getAllByRole('link')
-
-    expect(navigation).toBeInTheDocument()
-    expect(links).toHaveLength(2)
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(<TabNavigation ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('renders the class name for orientation ‘vertical’', () => {
-    render(<TabNavigation orientation="vertical" />)
-
-    const component = screen.getByRole('navigation')
-
-    expect(component).toHaveClass('ams-tab-navigation--vertical')
-  })
-
-  it('renders no orientation class name for orientation ‘horizontal’', () => {
-    render(<TabNavigation orientation="horizontal" />)
-
-    const component = screen.getByRole('navigation')
-
-    expect(component).not.toHaveClass('ams-tab-navigation--vertical')
-  })
-
-  it('passes additional props', () => {
-    render(<TabNavigation aria-hidden={false} data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('navigation')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

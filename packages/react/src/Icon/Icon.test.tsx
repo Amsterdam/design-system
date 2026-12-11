@@ -19,6 +19,42 @@ describe('Icon', () => {
     expect(icon).toBeInTheDocument()
   })
 
+  it('renders the design system class name', () => {
+    const { container } = render(<Icon svg={WarningIcon} />)
+
+    const icon = container.querySelector(':only-child')
+
+    expect(icon).toHaveClass('ams-icon')
+  })
+
+  it('renders an extra class name', () => {
+    const { container } = render(<Icon className="extra" svg={WarningIcon} />)
+
+    const icon = container.querySelector(':only-child')
+
+    expect(icon).toHaveClass('ams-icon extra')
+  })
+
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLSpanElement>()
+
+    const { container } = render(<Icon ref={ref} svg={WarningIcon} />)
+
+    const icon = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(icon)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Icon aria-hidden="false" data-test="data-test" id="id" svg={WarningIcon} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders a ReactNode in svg', () => {
     const { container } = render(<Icon svg={<WarningIcon />} />)
 
@@ -41,14 +77,6 @@ describe('Icon', () => {
     const icon = container.querySelector(':only-child svg')
 
     expect(icon).toBeInTheDocument()
-  })
-
-  it('renders the design system class name', () => {
-    const { container } = render(<Icon svg={WarningIcon} />)
-
-    const icon = container.querySelector(':only-child')
-
-    expect(icon).toHaveClass('ams-icon')
   })
 
   it('renders an svg element', () => {
@@ -85,24 +113,6 @@ describe('Icon', () => {
     expect(icon).toHaveClass('ams-icon--inverse')
   })
 
-  it('renders an extra class name', () => {
-    const { container } = render(<Icon className="extra" svg={WarningIcon} />)
-
-    const icon = container.querySelector(':only-child')
-
-    expect(icon).toHaveClass('ams-icon extra')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLSpanElement>()
-
-    const { container } = render(<Icon ref={ref} svg={WarningIcon} />)
-
-    const icon = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(icon)
-  })
-
   it('renders data-directional for a directional icon', () => {
     const { container } = render(<Icon svg={ArrowBackwardIcon} />)
 
@@ -117,15 +127,5 @@ describe('Icon', () => {
     const svg = container.querySelector(':only-child svg')
 
     expect(svg).not.toHaveAttribute('data-directional')
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Icon aria-hidden="false" data-test="data-test" id="id" svg={WarningIcon} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

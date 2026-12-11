@@ -47,6 +47,16 @@ describe('Badge', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<Badge aria-hidden={false} data-test="data-test" id="id" label="test" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders a number as its label', () => {
     const { container } = render(<Badge label={1} />)
 
@@ -73,15 +83,5 @@ describe('Badge', () => {
 
     expect(iconWrapper).toBeInTheDocument()
     expect(icon).toBeInTheDocument()
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Badge aria-hidden={false} data-test="data-test" id="id" label="test" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

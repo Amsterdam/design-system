@@ -19,15 +19,6 @@ describe('Blockquote', () => {
     expect(quote).toBeVisible()
   })
 
-  it('renders its children', () => {
-    render(<Blockquote>Quote</Blockquote>)
-
-    const quote = screen.getByText('Quote')
-
-    expect(quote).toBeInTheDocument()
-    expect(quote).toBeVisible()
-  })
-
   it('renders the design system class name', () => {
     render(<Blockquote />)
 
@@ -42,14 +33,6 @@ describe('Blockquote', () => {
     const quote = screen.getByRole('blockquote')
 
     expect(quote).toHaveClass('ams-blockquote extra')
-  })
-
-  it('renders the class name for color ‘inverse’', () => {
-    render(<Blockquote color="inverse" />)
-
-    const quote = screen.getByRole('blockquote')
-
-    expect(quote).toHaveClass('ams-blockquote--inverse')
   })
 
   it('forwards the ref', () => {
@@ -70,5 +53,22 @@ describe('Blockquote', () => {
     expect(quote).toHaveAttribute('aria-hidden', 'false')
     expect(quote).toHaveAttribute('id', 'id')
     expect(quote).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<Blockquote color="inverse" />)
+
+    const quote = screen.getByRole('blockquote')
+
+    expect(quote).toHaveClass('ams-blockquote--inverse')
+  })
+
+  it('renders its children', () => {
+    render(<Blockquote>Quote</Blockquote>)
+
+    const quote = screen.getByText('Quote')
+
+    expect(quote).toBeInTheDocument()
+    expect(quote).toBeVisible()
   })
 })

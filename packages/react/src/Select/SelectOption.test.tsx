@@ -19,16 +19,6 @@ describe('Select.Option', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders its children as the label', () => {
-    render(<Select.Option>Option</Select.Option>)
-
-    const option = screen.getByRole('option', {
-      name: 'Option',
-    })
-
-    expect(option).toBeInTheDocument()
-  })
-
   it('renders the design system class name', () => {
     render(<Select.Option />)
 
@@ -55,14 +45,6 @@ describe('Select.Option', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('is disabled when disabled', () => {
-    render(<Select.Option disabled />)
-
-    const component = screen.getByRole('option')
-
-    expect(component).toBeDisabled()
-  })
-
   it('passes additional props', () => {
     render(<Select.Option aria-hidden="false" data-test="data-test" id="id" />)
 
@@ -71,5 +53,23 @@ describe('Select.Option', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('is disabled when disabled', () => {
+    render(<Select.Option disabled />)
+
+    const component = screen.getByRole('option')
+
+    expect(component).toBeDisabled()
+  })
+
+  it('renders its children as the label', () => {
+    render(<Select.Option>Option</Select.Option>)
+
+    const option = screen.getByRole('option', {
+      name: 'Option',
+    })
+
+    expect(option).toBeInTheDocument()
   })
 })

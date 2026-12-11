@@ -20,6 +20,14 @@ describe('KnownDateInput.Day', () => {
     expect(component).toBeVisible()
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    render(<KnownDateInputDay ref={ref} />)
+
+    expect(ref.current).toBe(screen.getByRole('textbox'))
+  })
+
   it('renders the design system class names', () => {
     const { container } = render(<KnownDateInputDay />)
 
@@ -32,20 +40,6 @@ describe('KnownDateInput.Day', () => {
     render(<KnownDateInputDay className="extra" />)
 
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
-
-    render(<KnownDateInputDay ref={ref} />)
-
-    expect(ref.current).toBe(screen.getByRole('textbox'))
-  })
-
-  it('generates an id ending in ‘day’', () => {
-    render(<KnownDateInputDay />)
-
-    expect(screen.getByRole('textbox').id).toMatch(/-day$/)
   })
 
   it('renders a custom label', () => {
@@ -78,6 +72,12 @@ describe('KnownDateInput.Day', () => {
     render(<KnownDateInputDay />)
 
     expect(screen.getByRole('textbox')).not.toHaveAttribute('autocomplete')
+  })
+
+  it('generates an id ending in ‘day’', () => {
+    render(<KnownDateInputDay />)
+
+    expect(screen.getByRole('textbox').id).toMatch(/-day$/)
   })
 
   it('sets autocomplete ‘bday-day’ for autoComplete ‘birth-date’', () => {

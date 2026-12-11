@@ -45,14 +45,6 @@ describe('Page', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders the class name when withMenu', () => {
-    const { container } = render(<Page withMenu />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-page--with-menu')
-  })
-
   it('passes additional props', () => {
     const { container } = render(<Page aria-hidden="false" data-test="data-test" id="id" />)
 
@@ -61,5 +53,13 @@ describe('Page', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name when withMenu', () => {
+    const { container } = render(<Page withMenu />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-page--with-menu')
   })
 })

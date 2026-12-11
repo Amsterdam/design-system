@@ -20,6 +20,14 @@ describe('KnownDateInput.Year', () => {
     expect(component).toBeVisible()
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    render(<KnownDateInputYear ref={ref} />)
+
+    expect(ref.current).toBe(screen.getByRole('textbox'))
+  })
+
   it('renders the design system class names', () => {
     render(<KnownDateInputYear />)
 
@@ -32,24 +40,16 @@ describe('KnownDateInput.Year', () => {
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
+  it('renders a custom label', () => {
+    render(<KnownDateInputYear label="Year" />)
 
-    render(<KnownDateInputYear ref={ref} />)
-
-    expect(ref.current).toBe(screen.getByRole('textbox'))
+    expect(screen.getByLabelText('Year')).toBeInTheDocument()
   })
 
   it('generates an id ending in ‘year’', () => {
     render(<KnownDateInputYear />)
 
     expect(screen.getByRole('textbox').id).toMatch(/-year$/)
-  })
-
-  it('renders a custom label', () => {
-    render(<KnownDateInputYear label="Year" />)
-
-    expect(screen.getByLabelText('Year')).toBeInTheDocument()
   })
 
   it('sets size ‘4’', () => {

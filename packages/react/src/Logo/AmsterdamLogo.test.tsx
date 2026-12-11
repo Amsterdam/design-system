@@ -29,6 +29,26 @@ describe('AmsterdamLogo', () => {
     expect(component).toHaveClass('ams-logo')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<SVGSVGElement>()
+
+    render(<AmsterdamLogo ref={ref} />)
+
+    const component = screen.getByRole('img')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<AmsterdamLogo aria-label="Gemeente Amsterdam" data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('img')
+
+    expect(component).toHaveAttribute('aria-label', 'Gemeente Amsterdam')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(component).toHaveAttribute('id', 'id')
+  })
+
   it('renders the emblem and the primary text', () => {
     render(<AmsterdamLogo />)
 
@@ -52,25 +72,5 @@ describe('AmsterdamLogo', () => {
     const component = screen.getByRole('img')
 
     expect(component).not.toHaveAttribute('aria-hidden')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<SVGSVGElement>()
-
-    render(<AmsterdamLogo ref={ref} />)
-
-    const component = screen.getByRole('img')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<AmsterdamLogo aria-label="Gemeente Amsterdam" data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('img')
-
-    expect(component).toHaveAttribute('aria-label', 'Gemeente Amsterdam')
-    expect(component).toHaveAttribute('data-test', 'data-test')
-    expect(component).toHaveAttribute('id', 'id')
   })
 })

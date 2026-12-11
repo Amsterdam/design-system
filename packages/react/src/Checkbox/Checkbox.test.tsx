@@ -46,6 +46,26 @@ describe('Checkbox', () => {
     expect(wrapper).toHaveClass('ams-checkbox extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    render(<Checkbox ref={ref} />)
+
+    const input = screen.getByRole('checkbox')
+
+    expect(ref.current).toBe(input)
+  })
+
+  it('passes additional props', () => {
+    render(<Checkbox aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('checkbox')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   describe('checked', () => {
     it('is not checked by default', () => {
       render(<Checkbox />)
@@ -197,25 +217,5 @@ describe('Checkbox', () => {
     const icon = container.querySelector('svg')
 
     expect(icon).toHaveClass('test-class')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
-
-    render(<Checkbox ref={ref} />)
-
-    const input = screen.getByRole('checkbox')
-
-    expect(ref.current).toBe(input)
-  })
-
-  it('passes additional props', () => {
-    render(<Checkbox aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('checkbox')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

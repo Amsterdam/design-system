@@ -37,6 +37,26 @@ describe('Breakout.Cell', () => {
     expect(component).toHaveClass('ams-breakout__cell extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    const { container } = render(<Breakout.Cell ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Breakout.Cell aria-hidden={false} data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   breakoutCellTags.forEach((tag) => {
     it(`renders a ${tag} element for as ‘${tag}’`, () => {
       const { container } = render(
@@ -47,16 +67,6 @@ describe('Breakout.Cell', () => {
 
       expect(component).toBeInTheDocument()
     })
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
-
-    const { container } = render(<Breakout.Cell ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
   })
 
   it('renders no column or row class names by default', () => {
@@ -207,15 +217,5 @@ describe('Breakout.Cell', () => {
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass(`ams-breakout__cell--has-spotlight`)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Breakout.Cell aria-hidden={false} data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

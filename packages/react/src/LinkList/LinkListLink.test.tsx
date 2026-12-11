@@ -45,6 +45,26 @@ describe('LinkList.Link', () => {
     expect(component).toHaveClass('ams-link-list__link extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLAnchorElement>()
+
+    render(<LinkList.Link href="#" ref={ref} />)
+
+    const component = screen.getByRole('link')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<LinkList.Link aria-hidden="false" data-test="data-test" href="#" id="id" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders the class name for size ‘small’', () => {
     render(<LinkList.Link href="#" size="small" />)
 
@@ -67,26 +87,6 @@ describe('LinkList.Link', () => {
     const component = screen.getByRole('link')
 
     expect(component).toHaveClass('ams-link-list__link--inverse')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLAnchorElement>()
-
-    render(<LinkList.Link href="#" ref={ref} />)
-
-    const component = screen.getByRole('link')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<LinkList.Link aria-hidden="false" data-test="data-test" href="#" id="id" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders a custom link component', () => {

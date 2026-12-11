@@ -54,31 +54,6 @@ describe('Menu.Link', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders a custom icon', () => {
-    render(<Menu.Link href="#" icon={<StarIcon className="test-class" />} />)
-
-    const component = screen.getByRole('link')
-    const icon = component.querySelector('.test-class')
-
-    expect(icon).toBeInTheDocument()
-  })
-
-  it('hides the duplicate current-link label from assistive technology', () => {
-    render(
-      <Menu.Link aria-current="page" href="#" icon={DocumentIcon}>
-        Dashboard
-      </Menu.Link>,
-    )
-
-    const link = screen.getByRole('link', { name: 'Dashboard' })
-    const hiddenLabel = screen.getByText('Dashboard', { selector: '.ams-menu__link-label-hidden' })
-
-    expect(link).toHaveAccessibleName('Dashboard')
-    expect(screen.queryByRole('link', { name: 'Dashboard Dashboard' })).not.toBeInTheDocument()
-    expect(hiddenLabel).toHaveAttribute('aria-hidden', 'true')
-    expect(hiddenLabel).toHaveAttribute('hidden')
-  })
-
   it('passes additional props', () => {
     render(<Menu.Link aria-hidden="false" data-test="data-test" href="#" icon={DocumentIcon} id="id" />)
 
@@ -124,5 +99,30 @@ describe('Menu.Link', () => {
     render(<Menu.Link href="/test" icon={DocumentIcon} linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders a custom icon', () => {
+    render(<Menu.Link href="#" icon={<StarIcon className="test-class" />} />)
+
+    const component = screen.getByRole('link')
+    const icon = component.querySelector('.test-class')
+
+    expect(icon).toBeInTheDocument()
+  })
+
+  it('hides the duplicate current-link label from assistive technology', () => {
+    render(
+      <Menu.Link aria-current="page" href="#" icon={DocumentIcon}>
+        Dashboard
+      </Menu.Link>,
+    )
+
+    const link = screen.getByRole('link', { name: 'Dashboard' })
+    const hiddenLabel = screen.getByText('Dashboard', { selector: '.ams-menu__link-label-hidden' })
+
+    expect(link).toHaveAccessibleName('Dashboard')
+    expect(screen.queryByRole('link', { name: 'Dashboard Dashboard' })).not.toBeInTheDocument()
+    expect(hiddenLabel).toHaveAttribute('aria-hidden', 'true')
+    expect(hiddenLabel).toHaveAttribute('hidden')
   })
 })

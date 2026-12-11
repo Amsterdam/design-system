@@ -49,6 +49,16 @@ describe('Alert', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    render(<Alert aria-hidden={false} data-test="data-test" heading="Let op!" headingLevel={2} id="id" />)
+
+    const component = screen.getByRole('region', { name: 'Let op!' })
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders the heading', () => {
     render(<Alert heading="Test heading" headingLevel={2} />)
 
@@ -75,18 +85,6 @@ describe('Alert', () => {
     const closeButton = screen.getByRole('button', { name: 'Close' })
 
     expect(closeButton).toBeInTheDocument()
-  })
-
-  it('calls onClose when the close button is clicked', () => {
-    const onClose = vi.fn()
-    render(<Alert closeable heading="Let op!" headingLevel={2} onClose={onClose} />)
-
-    const component = screen.getByRole('region', { name: 'Let op!' })
-    const closeButton = component?.querySelector('.ams-icon-button')
-
-    fireEvent.click(closeButton!)
-
-    expect(onClose).toHaveBeenCalled()
   })
 
   it('labels the alert with a custom headingId', () => {
@@ -132,13 +130,15 @@ describe('Alert', () => {
     expect(component.getAttribute('aria-labelledby')).toBeTruthy()
   })
 
-  it('passes additional props', () => {
-    render(<Alert aria-hidden={false} data-test="data-test" heading="Let op!" headingLevel={2} id="id" />)
+  it('calls onClose when the close button is clicked', () => {
+    const onClose = vi.fn()
+    render(<Alert closeable heading="Let op!" headingLevel={2} onClose={onClose} />)
 
     const component = screen.getByRole('region', { name: 'Let op!' })
+    const closeButton = component?.querySelector('.ams-icon-button')
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    fireEvent.click(closeButton!)
+
+    expect(onClose).toHaveBeenCalled()
   })
 })

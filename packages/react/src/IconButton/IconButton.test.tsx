@@ -35,6 +35,26 @@ describe('IconButton', () => {
     expect(component).toHaveClass('ams-icon-button extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLButtonElement>()
+
+    render(<IconButton label="Test" ref={ref} />)
+
+    const component = screen.getByRole('button')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<IconButton aria-hidden="false" data-test="data-test" id="id" label="Test" />)
+
+    const component = screen.getByRole('button')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders label as its accessible name', () => {
     render(<IconButton className="extra" label="Test" />)
 
@@ -57,25 +77,5 @@ describe('IconButton', () => {
     const component = screen.getByRole('button')
 
     expect(component).toHaveClass('ams-icon-button--inverse')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLButtonElement>()
-
-    render(<IconButton label="Test" ref={ref} />)
-
-    const component = screen.getByRole('button')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    render(<IconButton aria-hidden="false" data-test="data-test" id="id" label="Test" />)
-
-    const component = screen.getByRole('button')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

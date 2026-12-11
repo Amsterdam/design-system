@@ -39,6 +39,39 @@ describe('Grid.Cell', () => {
     expect(component).toHaveClass('ams-grid__cell extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
+
+    const { container } = render(<Grid.Cell ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(<Grid.Cell aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  gridCellTags.forEach((tag) => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
+      const cell = <Grid.Cell aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />
+
+      // A list item only takes its role inside a list.
+      const { container } = render(tag === 'li' ? <ul>{cell}</ul> : cell)
+
+      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
+
+      expect(component).toBeInTheDocument()
+    })
+  })
+
   gridCellAppearances.forEach((appearance: GridCellAppearance) => {
     it(`renders the class name for appearance ‘${appearance}’`, () => {
       const { container } = render(<Grid.Cell appearance={appearance} />)
@@ -173,38 +206,5 @@ describe('Grid.Cell', () => {
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass('ams-grid__cell--span-all')
-  })
-
-  gridCellTags.forEach((tag) => {
-    it(`renders a ${tag} element for as ‘${tag}’`, () => {
-      const cell = <Grid.Cell aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />
-
-      // A list item only takes its role inside a list.
-      const { container } = render(tag === 'li' ? <ul>{cell}</ul> : cell)
-
-      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
-
-      expect(component).toBeInTheDocument()
-    })
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLElement>()
-
-    const { container } = render(<Grid.Cell ref={ref} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Grid.Cell aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

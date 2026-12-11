@@ -45,28 +45,6 @@ describe('PageFooter.Menu', () => {
     expect(menu).toHaveClass('ams-page-footer__menu intro')
   })
 
-  it('renders a visually hidden heading with a default text', () => {
-    render(<PageFooter.Menu />)
-
-    const heading = screen.getByRole('heading', {
-      name: 'Over deze website',
-    })
-
-    expect(heading).toBeInTheDocument()
-    expect(heading.tagName).toBe('H2')
-  })
-
-  it('renders a visually hidden heading with a custom heading and headingLevel', () => {
-    render(<PageFooter.Menu heading="Meer informatie" headingLevel={4} />)
-
-    const heading = screen.getByRole('heading', {
-      name: 'Meer informatie',
-    })
-
-    expect(heading).toBeInTheDocument()
-    expect(heading.tagName).toBe('H4')
-  })
-
   it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
@@ -91,5 +69,27 @@ describe('PageFooter.Menu', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders a visually hidden heading with a custom heading and headingLevel', () => {
+    render(<PageFooter.Menu heading="Meer informatie" headingLevel={4} />)
+
+    const heading = screen.getByRole('heading', {
+      name: 'Meer informatie',
+    })
+
+    expect(heading).toBeInTheDocument()
+    expect(heading.tagName).toBe('H4')
+  })
+
+  it('renders a visually hidden heading with a default text', () => {
+    render(<PageFooter.Menu />)
+
+    const heading = screen.getByRole('heading', {
+      name: 'Over deze website',
+    })
+
+    expect(heading).toBeInTheDocument()
+    expect(heading.tagName).toBe('H2')
   })
 })

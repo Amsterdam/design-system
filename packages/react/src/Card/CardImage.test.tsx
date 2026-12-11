@@ -35,6 +35,26 @@ describe('Card.Image', () => {
     expect(component).toHaveClass('ams-card__image extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLImageElement>()
+
+    render(<CardImage alt="" ref={ref} />)
+
+    const image = screen.getByRole('presentation')
+
+    expect(ref.current).toBe(image)
+  })
+
+  it('passes additional props', () => {
+    render(<CardImage alt="" aria-hidden={false} data-test="data-test" id="id" />)
+
+    const image = screen.getByRole('presentation')
+
+    expect(image).toHaveAttribute('aria-hidden', 'false')
+    expect(image).toHaveAttribute('id', 'id')
+    expect(image).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders the Image class name', () => {
     render(<CardImage alt="" />)
 
@@ -65,25 +85,5 @@ describe('Card.Image', () => {
     const component = screen.getByRole('presentation')
 
     expect(component).not.toHaveClass('ams-image--contain')
-  })
-
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLImageElement>()
-
-    render(<CardImage alt="" ref={ref} />)
-
-    const image = screen.getByRole('presentation')
-
-    expect(ref.current).toBe(image)
-  })
-
-  it('passes additional props', () => {
-    render(<CardImage alt="" aria-hidden={false} data-test="data-test" id="id" />)
-
-    const image = screen.getByRole('presentation')
-
-    expect(image).toHaveAttribute('aria-hidden', 'false')
-    expect(image).toHaveAttribute('id', 'id')
-    expect(image).toHaveAttribute('data-test', 'data-test')
   })
 })
