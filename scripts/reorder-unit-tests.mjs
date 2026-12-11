@@ -11,6 +11,14 @@ import { parseArgs } from 'node:util'
 const require = createRequire(import.meta.url)
 const ts = require('typescript')
 
+const baselinePatterns = [
+  /^renders$/,
+  /^renders the design system class names?$/,
+  /^renders an extra class name( on the \w+)?$/,
+  /^forwards the ref$/,
+  /^passes additional props( to the \w+)?$/,
+]
+
 export const baselineTitles = [
   'renders',
   'renders the design system class name',
@@ -74,7 +82,7 @@ const rules = [
   [/\bhref\b|^sets (type|autocomplete|size)\b|^calls onChange/, 'Native element'],
   [/^renders (the|a custom) (label|title|heading|text|caption|description|accessible name|tagline|hint)\b/, 'Text'],
   [/^renders a custom \w+(Label|AccessibleName|Text|Title)\b/, 'Text'],
-  [/^formats |^returns /, 'Computed content'],
+  [/^formats |^returns |\blines\b/, 'Computed content'],
 ]
 
 // These match the wording of almost any title, so they only count when no rule above matches.
@@ -90,7 +98,10 @@ export function classify(title) {
   if (title === undefined) return undefined
   const matches = rules.filter(([pattern]) => pattern.test(title)).map(([, characteristic]) => characteristic)
   if (matches.length) return matches.toSorted(byListOrder)[0]
-  return fallbackRules.find(([pattern]) => pattern.test(title))?.[1]
+  return fallbackRules
+    .filter(([pattern]) => pattern.test(title))
+    .map(([, characteristic]) => characteristic)
+    .toSorted(byListOrder)[0]
 }
 
 const testFunctions = new Set(['it', 'test'])
@@ -151,13 +162,34 @@ function classifyUnit(unit) {
   return unit.innerTitles.map(classify).filter(Boolean).sort(byListOrder)[0]
 }
 
-function rankUnits(units, isRoot) {
+const defaultTitle = /\bby default\b|^renders a default\b/
+
+// Within a characteristic the default comes first, then the options in the order the source declares them.
+function withinCharacteristic(title, componentSource) {
+  const value = title?.match(/‘([^’]+)’/)?.[1]
+  const index = value === undefined ? -1 : componentSource.indexOf(`'${value}'`)
+  return {
+    default: defaultTitle.test(title ?? '') ? 0 : 1,
+    source: index === -1 ? Number.POSITIVE_INFINITY : index,
+  }
+}
+
+function rankUnits(units, isRoot, componentSource) {
   const ranks = units.map((unit) => {
-    const baselineIndex = isRoot && unit.kind === 'test' ? baselineTitles.indexOf(unit.title) : -1
-    if (baselineIndex >= 0) return { characteristic: 'Baseline', rank: baselineIndex - baselineTitles.length }
+    const baselineIndex =
+      isRoot && unit.kind === 'test' ? baselinePatterns.findIndex((pattern) => pattern.test(unit.title ?? '')) : -1
+    if (baselineIndex >= 0) {
+      return { characteristic: 'Baseline', default: 0, rank: baselineIndex - baselineTitles.length, source: 0 }
+    }
 
     const characteristic = classifyUnit(unit)
-    return characteristic ? { characteristic, rank: characteristics.indexOf(characteristic) } : undefined
+    return characteristic
+      ? {
+          characteristic,
+          rank: characteristics.indexOf(characteristic),
+          ...withinCharacteristic(unit.title, componentSource),
+        }
+      : undefined
   })
 
   // An unclassified unit stays with the unit before it, or with the one after it at the start.
@@ -168,7 +200,9 @@ function rankUnits(units, isRoot) {
     const neighbour = previous ?? next
     ranks[index] = {
       characteristic: undefined,
+      default: neighbour?.default ?? 1,
       rank: neighbour ? Math.max(neighbour.rank, 0) : characteristics.length,
+      source: neighbour?.source ?? Number.POSITIVE_INFINITY,
     }
   }
 
@@ -194,7 +228,7 @@ function statementText(sourceText, statement, indent, edits) {
   return [...comments, applyEdits(statement.getText(), inner, start)].join(`\n${indent}`)
 }
 
-function reorderBlock(sourceText, block, isRoot, report, path) {
+function reorderBlock(sourceText, block, isRoot, report, path, componentSource) {
   const statements = [...block.statements]
   const units = statements.map(toUnit)
   const firstUnitIndex = units.findIndex(Boolean)
@@ -205,7 +239,7 @@ function reorderBlock(sourceText, block, isRoot, report, path) {
   for (const unit of units) {
     if (unit?.kind !== 'describe') continue
     const body = describeBody(unit.statement.expression)
-    if (body) edits.push(...reorderBlock(sourceText, body, false, report, `${path} › ${unit.title}`))
+    if (body) edits.push(...reorderBlock(sourceText, body, false, report, `${path} › ${unit.title}`, componentSource))
   }
 
   const setupAfterTests = statements.slice(firstUnitIndex).some((_, index) => !units[firstUnitIndex + index])
@@ -215,12 +249,20 @@ function reorderBlock(sourceText, block, isRoot, report, path) {
   }
 
   const testUnits = units.slice(firstUnitIndex)
-  const ranks = rankUnits(testUnits, isRoot)
+  const ranks = rankUnits(testUnits, isRoot, componentSource)
   for (const [index, unit] of testUnits.entries()) {
     report.units.push({ title: unit.title, characteristic: ranks[index].characteristic, path })
   }
 
-  const order = testUnits.map((_, index) => index).sort((a, b) => ranks[a].rank - ranks[b].rank || a - b)
+  const order = testUnits
+    .map((_, index) => index)
+    .sort(
+      (a, b) =>
+        ranks[a].rank - ranks[b].rank ||
+        ranks[a].default - ranks[b].default ||
+        (ranks[a].source === ranks[b].source ? 0 : ranks[a].source < ranks[b].source ? -1 : 1) ||
+        a - b,
+    )
   if (order.every((value, index) => value === index)) return edits
 
   const first = testUnits[0].statement
@@ -259,6 +301,18 @@ export function reorder(fileName, sourceText) {
   return result
 }
 
+function readComponentSource(fileName) {
+  const base = fileName.replace(/\.test\.tsx?$/, '')
+  for (const extension of ['.tsx', '.ts']) {
+    try {
+      return readFileSync(base + extension, 'utf8')
+    } catch {
+      continue
+    }
+  }
+  return ''
+}
+
 function reorderOnce(fileName, sourceText) {
   const report = { skipped: [], units: [] }
   const sourceFile = parse(fileName, sourceText)
@@ -273,7 +327,7 @@ function reorderOnce(fileName, sourceText) {
   }
 
   const call = rootDescribes[0].expression
-  const edits = reorderBlock(sourceText, describeBody(call), true, report, titleOf(call))
+  const edits = reorderBlock(sourceText, describeBody(call), true, report, titleOf(call), readComponentSource(fileName))
   const text = applyEdits(sourceText, edits)
 
   const before = testSources(sourceFile)
