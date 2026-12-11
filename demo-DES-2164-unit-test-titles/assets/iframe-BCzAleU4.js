@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BJ7PalUd.js";e();
