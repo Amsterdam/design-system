@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/94 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/94 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/94 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/333 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/333 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">132 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/95 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/95 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/95 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/339 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/339 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">133 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.8s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -2616,7 +2616,7 @@ Neither wording is fixed: both can be configured, so an Avatar can be announced 
             <pre><code>/**
  * The background colour.
  */
-color?: &quot;azure&quot; | &quot;lime&quot; | &quot;magenta&quot; | &quot;orange&quot; | &quot;yellow&quot; | &quot;purple&quot; | &quot;red&quot;
+color?: &quot;azure&quot; | &quot;lime&quot; | &quot;magenta&quot; | &quot;orange&quot; | &quot;yellow&quot; | &quot;purple&quot; | &quot;red&quot; | &quot;steel&quot;
 
 /**
  * The icon to show before the badge text.
@@ -2714,7 +2714,7 @@ This may be helpful for statuses, alerts, or categories that users look over ins
 
 ## Design
 
-Use any of the feedback or highlight [colours](/docs/brand-design-tokens-colour--docs) for the background.
+Use any of the feedback or highlight [colours](/docs/brand-design-tokens-colour--docs) for the background, or steel, a neutral grey.
 The default is green.
 Red, orange and green are especially useful for showing an error, warning, or success.
 However, they can also be combined with the other colours without carrying these meanings.
@@ -4402,14 +4402,14 @@ That is the distinction the underline makes visually and the element makes for e
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-14-components-navigation-card-stories" class="badge err as-toggle">1/5 story errors</label>
+        <label for="c-14-components-navigation-card-stories" class="badge err as-toggle">1/6 story errors</label>
         <label for="c-14-components-navigation-card-docs" class="badge ok as-toggle">1 doc</label>
         <label for="c-14-components-navigation-card-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Card/Card.stories.tsx">components-navigation-card · ./src/components/Card/Card.stories.tsx</div>
     
-    <div class="hint">A brief section of a heading, some text, and optionally an image, that leads to a related page.</div>
+    <div class="hint">A brief section of a heading, some text, and optionally an image, usually leading to a related page.</div>
     <div class="kv"><span class="chip">see: {@link https://designsystem.amsterdam/?path=/docs/components-navigation-card--docs Card docs at Amsterdam Design System}</span></div>
   </div>
 
@@ -4588,6 +4588,55 @@ The first keeps all of the image in view; the second uses the default fit and cr
 &lt;/Grid&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutLink = () =&gt; &lt;Grid as=&quot;ul&quot; paddingVertical=&quot;x-large&quot;&gt;
+    &lt;Grid.Cell as=&quot;li&quot; span={{ narrow: 4, medium: 4, wide: 4 }}&gt;
+        &lt;Card&gt;
+            &lt;Card.HeadingGroup&gt;
+                &lt;Card.Heading level={2}&gt;Toetsenbordweg&lt;/Card.Heading&gt;
+                &lt;Metadata size=&quot;small&quot;&gt;Noord&lt;/Metadata&gt;
+            &lt;/Card.HeadingGroup&gt;
+            &lt;Paragraph&gt;Toetsenbordweg 41
+                            &lt;br /&gt;1033 MZ Amsterdam
+                            &lt;br /&gt;Maandag – zaterdag: 08.00 – 17.00 uur
+                            &lt;br /&gt;Zondag: 10.00 – 16.00 uur
+                          &lt;/Paragraph&gt;
+        &lt;/Card&gt;
+    &lt;/Grid.Cell&gt;
+    &lt;Grid.Cell as=&quot;li&quot; span={{ narrow: 4, medium: 4, wide: 4 }}&gt;
+        &lt;Card&gt;
+            &lt;Card.HeadingGroup&gt;
+                &lt;Card.Heading level={2}&gt;Nijverheidslaan&lt;/Card.Heading&gt;
+                &lt;Metadata size=&quot;small&quot;&gt;Weesp&lt;/Metadata&gt;
+            &lt;/Card.HeadingGroup&gt;
+            &lt;Paragraph&gt;Nijverheidslaan 1
+                            &lt;br /&gt;1382 LE Weesp
+                            &lt;br /&gt;Maandag – zaterdag: 08.00 – 17.00 uur
+                          &lt;/Paragraph&gt;
+        &lt;/Card&gt;
+    &lt;/Grid.Cell&gt;
+    &lt;Grid.Cell as=&quot;li&quot; span={{ narrow: 4, medium: 4, wide: 4 }}&gt;
+        &lt;Card&gt;
+            &lt;Card.HeadingGroup&gt;
+                &lt;Card.Heading level={2}&gt;Meerkerkdreef&lt;/Card.Heading&gt;
+                &lt;Metadata size=&quot;small&quot;&gt;Zuidoost&lt;/Metadata&gt;
+            &lt;/Card.HeadingGroup&gt;
+            &lt;Paragraph&gt;Meerkerkdreef 31
+                            &lt;br /&gt;1106 GZ Amsterdam
+                            &lt;br /&gt;Maandag – zaterdag: 08.00 – 17.00 uur
+                            &lt;br /&gt;Zondag: 10.00 – 16.00 uur
+                          &lt;/Paragraph&gt;
+        &lt;/Card&gt;
+    &lt;/Grid.Cell&gt;
+&lt;/Grid&gt;;</code></pre>
+              
+            </div>
         </div>
     
         <div class="panel panel-docs">
@@ -4648,7 +4697,7 @@ The heading provides screen reader users with enough context.
 
 ### Heading
 
-Contains the name and link of the Card.
+Contains the name of the Card, often wrapped in a link.
 Accepts all props of a regular [Heading](/docs/components-text-heading--docs).
 Set its `level` to fit the document outline.
 
@@ -4687,18 +4736,26 @@ Set `linkComponent` to integrate with a routing library.
 A Card needs more content than just a title.
 Add a short text and optionally an image and metadata.
 
+A Card does not need a link.
+Leave the link out for a set of blocks that carry the same kind of content and line up in a row, where each names something that has no page of its own.
+
 ### When not to use
 
-This component is not the best option if the target content does not represent an article-like page.
+This component is not the best option for a link to content that does not represent an article-like page.
 In that case, use a Heading, a Paragraph and a [Standalone Link](/docs/components-navigation-standalone-link--docs) instead.
+
+Do not use a Card for a block of a heading and a set of links, such as the ones a [Navigation Page](/docs/pages-public-navigation-page--docs) is built from.
+[Prose](/docs/utilities-css-prose--docs) spaces the parts of such a block, and the `article` element of a Card would announce it as a composition of its own.
 
 ### How to use
 
 Card Heading requires a `level`, because there is no sensible default.
 The guidelines for regular [links](/docs/components-navigation-link--docs) and [headings](/docs/components-text-heading--docs) apply.
 
-Give a Card one link and no more.
+Give a Card that leads to a page one link and no more.
 The Card Link covers the whole Card to make it clickable, so a second link inside it would sit underneath and be impossible to click.
+
+Don’t give a Card without a link a hover effect or anything else that suggests it can be clicked.
 
 ### How to write
 
@@ -4744,10 +4801,16 @@ For a group of links without a description, use a [Link List](/docs/components-n
 
 &lt;Canvas of={CardStories.TopTasks} /&gt;
 
+### Without a link
+
+A Card can present something that has no page of its own, such as the recycling points where residents bring their waste.
+
+&lt;Canvas of={CardStories.WithoutLink} /&gt;
+
 ## Features
 
-The mandatory title of a Card is a link within a Heading.
-The link is made active across the entire area of the Card.
+The title of a Card is mandatory and takes a Heading.
+Where the Card leads to a page, that link sits within the Heading and is made active across the entire area of the Card.
 
 A Card that pairs an image with a Content lays out horizontally once its container is wide enough, and vertically below that.
 
@@ -4756,10 +4819,10 @@ A Card that pairs an image with a Content lays out horizontally once its contain
 A Card has no border, no background, and no padding.
 It is a stack of parts with white space between them, so a row of Cards reads as a set of articles rather than as a row of boxes.
 
-The whole Card is made clickable by stretching an invisible layer from the link across it.
+Where a Card has a link, the whole Card is made clickable by stretching an invisible layer from the link across it.
 Only the title is the link, and everything else stays plain content, so the target grows without the accessible name growing with it.
 
-The focus ring is drawn around the entire Card instead of around the title alone, and the link’s own ring is switched off.
+In that case the focus ring is drawn around the entire Card instead of around the title alone, and the link’s own ring is switched off.
 Browsers that cannot express that condition get neither rule, so they still show the ordinary ring on the title rather than nothing at all.
 
 In a Heading Group the Metadata is written after the heading and displayed above it.
@@ -4780,7 +4843,7 @@ Stretching the image instead would crop each one differently, according to how f
 ## Accessibility
 
 Visually, Card Heading has the size of a level 3 Heading by default.
-Screen reader users can navigate by heading or by link; a Card supports both because its title is a heading that contains a link.
+Screen reader users can navigate by heading or by link; a Card with a link supports both, because its title is a heading that contains one.
 A screen reader reads the title first, then the rest of the content.
 
 The layer that makes the Card clickable is empty and carries no text, so it adds nothing to the name of the link and is not announced.
@@ -4813,7 +4876,7 @@ A description there would be read when browsing the page but skipped when moving
       </div>
       <div class="hint">/home/runner/work/design-system/design-system/packages/react/src/index.ts</div>
       
-      <div class="hint">The heading within a Card, containing the link to the associated page.</div>
+      <div class="hint">The heading within a Card, containing the link to the associated page if the Card has one.</div>
       <div class="kv"><span class="chip">see: {@link https://designsystem.amsterdam/?path=/docs/components-navigation-card--docs Card docs at Amsterdam Design System}</span></div>
       <pre><code>import { Card } from &#39;@amsterdam/design-system-react/src&#39;;</code></pre>
       
@@ -12903,7 +12966,7 @@ import { FormPageLayout, PageLayout } from '@amsterdam/storybook';</code></pre>
               
               <pre><code>const LandingPage = (args) =&gt; (
   // The Skip Link in the Page Layout targets this id, so the next Tab press lands in the main content.
-  (&lt;main id=&quot;inhoud&quot;&gt;
+  &lt;main id=&quot;inhoud&quot;&gt;
     {/* The Content Header takes a Grid of its own, so the space below it is a padding rather than a row gap. */}
     {/* This page opens with the Content Header rather than a Breadcrumb, so that Grid takes the paddingTop of large. */}
     {/* Both this Grid and the one below it have the default background colour, so this Grid takes a paddingBottom of 2x-large. */}
@@ -12951,7 +13014,7 @@ import { FormPageLayout, PageLayout } from '@amsterdam/storybook';</code></pre>
         &lt;CallToActionLink href=&quot;#&quot;&gt;Start het formulier&lt;/CallToActionLink&gt;
       &lt;/Grid.Cell&gt;
     &lt;/Grid&gt;
-  &lt;/main&gt;)
+  &lt;/main&gt;
 );</code></pre>
               
             </div>
@@ -14610,7 +14673,7 @@ export const Default: StoryObj = {
         &lt;/main&gt;
       &lt;/Grid.Cell&gt;
     &lt;/Grid&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -15358,7 +15421,7 @@ export const Default: StoryObj = {
               
               <pre><code>const Default = (args: unknown) =&gt; (
   // The Skip Link in the Page Layout targets this id, so the next Tab press lands in the main content.
-  (&lt;main id=&quot;inhoud&quot;&gt;
+  &lt;main id=&quot;inhoud&quot;&gt;
     {/*
      * The homepage’s visible headings start at the section level, so give the page one visually hidden
      * h1. Screen readers still announce a page title and the heading outline keeps a single top level.
@@ -15457,7 +15520,7 @@ export const Default: StoryObj = {
         ))}
       &lt;/Grid.Subgrid&gt;
     &lt;/Grid&gt;
-  &lt;/main&gt;)
+  &lt;/main&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -19847,6 +19910,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -19909,7 +19973,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -19979,6 +20043,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -20041,7 +20106,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -20111,6 +20176,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -20173,7 +20239,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23239,7 +23305,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const Default = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23286,7 +23352,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23299,7 +23365,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithTopTasks = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23357,7 +23423,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23370,7 +23436,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithInteractiveElement = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23457,7 +23523,7 @@ export const SubnavigationPage: StoryObj = {
       {/* This image carries no information the text does not, so it takes an empty alt. */}
       &lt;Image alt=&quot;&quot; aspectRatio=&quot;16:9&quot; className=&quot;ams-mb-2xl&quot; src=&quot;https://picsum.photos/id/133/1440/810&quot; /&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23665,7 +23731,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithSideNavigation = (args) =&gt; (
   // currentShop is the shop on screen: it titles the section and marks that entry in the navigation.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23764,7 +23830,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid.Subgrid&gt;
     &lt;/Grid&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -23777,7 +23843,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const SubnavigationPage = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -23909,7 +23975,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -38071,6 +38137,269 @@ The [Utrecht design system](https://github.com/nl-design-system/utrecht/blob/mai
   </div>
 </article>
 <article
+  id="components-feedback-spinner"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Spinner">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Spinner</h2>
+      <div class="badges">
+        <label for="c-81-components-feedback-spinner-props" class="badge ok as-toggle">2 prop types</label>
+        
+        <label for="c-81-components-feedback-spinner-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-81-components-feedback-spinner-docs" class="badge ok as-toggle">1 doc</label>
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Spinner/Spinner.stories.tsx">components-feedback-spinner · ./src/components/Spinner/Spinner.stories.tsx</div>
+    
+    <div class="hint">A spinning circle that is used for a short or unknown amount of time when something on the page is loading.</div>
+    <div class="kv"><span class="chip">see: {@link https://designsystem.amsterdam/?path=/docs/components-feedback-spinner--docs Spinner docs at Amsterdam Design System}</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-81-components-feedback-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-81-components-feedback-spinner-docs" class="tg tg-docs" type="checkbox" hidden />
+  
+  <input id="c-81-components-feedback-spinner-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ../packages/react/src/index.ts::Spinner</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Changes the ring colour for visibility on a light or dark background.
+ */
+color?: &quot;inverse&quot; | &quot;contrast&quot;
+
+/**
+ * Whether the Spinner container should be made square.
+ */
+square?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Paragraph, Spinner } from '@amsterdam/design-system-react/src';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Spinner /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Square</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Square = () =&gt; &lt;Spinner square /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Contrast Colour</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ContrastColour = () =&gt; &lt;Spinner color=&quot;contrast&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Inverse Colour</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InverseColour = () =&gt; &lt;Spinner color=&quot;inverse&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Text</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithText = args =&gt; &lt;Paragraph color={args.color === &#39;inverse&#39; ? &#39;inverse&#39; : undefined}&gt;Uw aanvraag wordt verwerkt &lt;Spinner square /&gt;
+&lt;/Paragraph&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Docs</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/components/Spinner/Spinner.docs.mdx</div>
+              <div>## Usage guidelines ### When to use Use a Spinner when content is loading for a short or u...</div>
+              <div class="mdx-content"><pre><code>{/* @license CC0-1.0 */}
+
+import { Canvas, Controls, Description, Meta, Primary, Title } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import { DesignTokensTable } from &quot;#storybook/_components/DesignTokensTable/DesignTokensTable&quot;;
+import tokens from &quot;#tokens/components/ams/spinner.tokens.json&quot;;
+
+import * as SpinnerStories from &quot;./Spinner.stories.tsx&quot;;
+
+&lt;Meta of={SpinnerStories} /&gt;
+
+&lt;Title /&gt;
+
+&lt;Description of={SpinnerStories} /&gt;
+
+&lt;Primary /&gt;
+
+&lt;Controls /&gt;
+
+## Usage guidelines
+
+### When to use
+
+Use a Spinner when content is loading for a short or unknown amount of time.
+
+### When not to use
+
+When large items like cards or tables are loading, render Skeleton instead.
+A Skeleton shows users what the content will look like while it is loading, which a Spinner does not.
+
+Do not use a Spinner when the duration or progress is known, such as with a file upload.
+Show the actual progress instead.
+
+### How to use
+
+Place a Spinner next to text that describes the action or content being loaded.
+Avoid using multiple loading indicators in the same view.
+
+Only show a Spinner while the content or action is loading.
+Remove the Spinner and show the result, or an error, as soon as loading is finished.
+
+Consider waiting a short moment before showing the Spinner.
+This prevents the Spinner from briefly appearing when loading finishes almost immediately.
+
+A Spinner is decorative and hidden from screen readers, so it does not announce anything itself.
+Make the text next to it a status message, so that screen readers announce the loading state ([WCAG 4.1.3](https://www.w3.org/TR/WCAG22/#status-messages)).
+Render the element for that message before loading starts, empty or with an earlier message, and only change its text.
+Screen readers announce a status message reliably only if its element already exists when the text changes.
+Keep the message available, and change it from a loading message to the result when loading is finished.
+
+Set `aria-busy=&quot;true&quot;` on the region that is loading, and keep the status message outside it.
+A screen reader may hold back changes inside a busy region until loading is finished.
+
+```tsx
+&lt;&gt;
+  &lt;Paragraph role=&quot;status&quot;&gt;
+    Adres wordt opgezocht &lt;Spinner square /&gt;
+  &lt;/Paragraph&gt;
+  &lt;div aria-busy=&quot;true&quot;&gt;…&lt;/div&gt;
+&lt;/&gt;
+```
+
+When the content has loaded, remove the Spinner, set `aria-busy` to `false`, and change the status message, for example to ‘Adres gevonden’.
+
+## Examples
+
+### Square
+
+A Spinner sits in a container that has the line height of body text.
+Make that container square to give the ring room on both sides, such as next to text.
+Keep the default for a Spinner that stands alone or starts a line, so that it lines up with the content around it.
+
+&lt;Canvas of={SpinnerStories.Square} /&gt;
+
+### Contrast colour
+
+Use the contrast colour on a lime, orange, or yellow background.
+It will make the Spinner black.
+
+&lt;Canvas of={SpinnerStories.ContrastColour} /&gt;
+
+### Inverse colour
+
+Use the inverse colour on an azure, blue, green, magenta, or purple background.
+It will make the Spinner white.
+
+&lt;Canvas of={SpinnerStories.InverseColour} /&gt;
+
+### With text
+
+A Spinner follows the text that describes what is loading.
+The square container keeps the two apart.
+
+&lt;Canvas of={SpinnerStories.WithText} /&gt;
+
+## Features
+
+A Spinner reserves the line height of body text, so it fits next to body text without changing the height of the line.
+
+## Design
+
+The ring is rounded to an even number of pixels to prevent wobbling.
+It is centred on the capital letters of body text, so it does not appear to float above the line.
+
+The ring has one colour and a gap.
+The gap makes the rotation visible, and leaving out a second colour keeps the loading state from drawing too much attention.
+
+## Accessibility
+
+A Spinner uses `aria-hidden=&quot;true&quot;`, so screen readers ignore it.
+The text next to it carries the message.
+
+Users who prefer reduced motion see a slower rotation, so the ring does not look frozen.
+In forced colours mode, the ring takes a system colour and keeps its gap.
+
+## See also
+
+- [Skeleton](/docs/components-feedback-skeleton--docs) – for loading states where the shape of the content is known and useful to show while loading.
+
+## Design tokens
+
+&lt;DesignTokensTable tokens={tokens} /&gt;
+</code></pre></div>
+            </div>
+        </div>
+    
+  </div>
+</article>
+<article
   id="components-containers-spotlight"
   class="card 
   no-error
@@ -38085,10 +38414,10 @@ The [Utrecht design system](https://github.com/nl-design-system/utrecht/blob/mai
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Spotlight</h2>
       <div class="badges">
-        <label for="c-81-components-containers-spotlight-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-82-components-containers-spotlight-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-81-components-containers-spotlight-stories" class="badge ok as-toggle">2 stories</label>
-        <label for="c-81-components-containers-spotlight-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-82-components-containers-spotlight-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-82-components-containers-spotlight-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -38101,10 +38430,10 @@ The [Utrecht design system](https://github.com/nl-design-system/utrecht/blob/mai
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-81-components-containers-spotlight-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-81-components-containers-spotlight-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-82-components-containers-spotlight-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-82-components-containers-spotlight-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-81-components-containers-spotlight-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-82-components-containers-spotlight-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -38317,10 +38646,10 @@ Which foreground colour to use depends on the highlight colour behind it, since 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StandaloneLink</h2>
       <div class="badges">
-        <label for="c-82-components-navigation-standalone-link-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-83-components-navigation-standalone-link-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-82-components-navigation-standalone-link-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-82-components-navigation-standalone-link-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-83-components-navigation-standalone-link-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-83-components-navigation-standalone-link-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -38333,10 +38662,10 @@ Which foreground colour to use depends on the highlight colour behind it, since 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-82-components-navigation-standalone-link-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-82-components-navigation-standalone-link-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-83-components-navigation-standalone-link-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-83-components-navigation-standalone-link-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-82-components-navigation-standalone-link-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-83-components-navigation-standalone-link-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -38565,8 +38894,8 @@ This is what makes dropping the underline safe here, where an inline [Link](/doc
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-83-components-forms-switch-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-83-components-forms-switch-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-84-components-forms-switch-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-84-components-forms-switch-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -38579,8 +38908,8 @@ This is what makes dropping the underline safe here, where an inline [Link](/doc
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-83-components-forms-switch-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-83-components-forms-switch-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-84-components-forms-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-84-components-forms-switch-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -38780,9 +39109,9 @@ Its focus ring is moved onto the track so the ring surrounds the switch rather t
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-84-components-containers-table-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-84-components-containers-table-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-84-components-containers-table-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-85-components-containers-table-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-85-components-containers-table-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-85-components-containers-table-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Table/Table.stories.tsx">components-containers-table · ./src/components/Table/Table.stories.tsx</div>
@@ -38794,9 +39123,9 @@ Its focus ring is moved onto the track so the ring surrounds the switch rather t
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-84-components-containers-table-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-84-components-containers-table-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-84-components-containers-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-85-components-containers-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-85-components-containers-table-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-85-components-containers-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -38896,7 +39225,7 @@ import { Table } from '@amsterdam/design-system-react/src';</code></pre>
               
               <pre><code>const WithHeadingAndDescription = () =&gt; (
   // ams-prose sets the vertical rhythm between the heading, the description and the table.
-  (&lt;div className=&quot;ams-prose&quot;&gt;
+  &lt;div className=&quot;ams-prose&quot;&gt;
     {/* Move the Heading outside the Table to have content between them. */}
     &lt;Heading level={3}&gt;Kosten voor de aanvraag&lt;/Heading&gt;
     &lt;Paragraph size=&quot;small&quot;&gt;
@@ -38925,7 +39254,7 @@ import { Table } from '@amsterdam/design-system-react/src';</code></pre>
         &lt;/Table.Row&gt;
       &lt;/Table.Body&gt;
     &lt;/Table&gt;
-  &lt;/div&gt;)
+  &lt;/div&gt;
 );</code></pre>
               
             </div>
@@ -39178,11 +39507,11 @@ align?: &quot;center&quot; | &quot;end&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TableOfContents</h2>
       <div class="badges">
-        <label for="c-85-components-navigation-table-of-contents-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-86-components-navigation-table-of-contents-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-85-components-navigation-table-of-contents-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-85-components-navigation-table-of-contents-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-85-components-navigation-table-of-contents-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-86-components-navigation-table-of-contents-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-86-components-navigation-table-of-contents-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-86-components-navigation-table-of-contents-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/TableOfContents/TableOfContents.stories.tsx">components-navigation-table-of-contents · ./src/components/TableOfContents/TableOfContents.stories.tsx</div>
@@ -39194,10 +39523,10 @@ align?: &quot;center&quot; | &quot;end&quot;</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-85-components-navigation-table-of-contents-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-85-components-navigation-table-of-contents-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-85-components-navigation-table-of-contents-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-85-components-navigation-table-of-contents-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-86-components-navigation-table-of-contents-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-86-components-navigation-table-of-contents-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-86-components-navigation-table-of-contents-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-86-components-navigation-table-of-contents-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -39615,8 +39944,8 @@ onToggle?: (expanded: boolean) =&gt; void</code></pre>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-86-pages-internal-table-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
-        <label for="c-86-pages-internal-table-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-87-pages-internal-table-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-87-pages-internal-table-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -39629,8 +39958,8 @@ onToggle?: (expanded: boolean) =&gt; void</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-86-pages-internal-table-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-86-pages-internal-table-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-87-pages-internal-table-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-87-pages-internal-table-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -39875,11 +40204,11 @@ The heading text is duplicated for assistive technology; this is the trade-off f
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TabNavigation</h2>
       <div class="badges">
-        <label for="c-87-components-navigation-tab-navigation-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-88-components-navigation-tab-navigation-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-87-components-navigation-tab-navigation-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-87-components-navigation-tab-navigation-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-87-components-navigation-tab-navigation-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-88-components-navigation-tab-navigation-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-88-components-navigation-tab-navigation-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-88-components-navigation-tab-navigation-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/TabNavigation/TabNavigation.stories.tsx">components-navigation-tab-navigation · ./src/components/TabNavigation/TabNavigation.stories.tsx</div>
@@ -39891,10 +40220,10 @@ The heading text is duplicated for assistive technology; this is the trade-off f
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-87-components-navigation-tab-navigation-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-87-components-navigation-tab-navigation-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-87-components-navigation-tab-navigation-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-87-components-navigation-tab-navigation-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-88-components-navigation-tab-navigation-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-88-components-navigation-tab-navigation-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-88-components-navigation-tab-navigation-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-88-components-navigation-tab-navigation-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40248,11 +40577,11 @@ linkComponent?: ElementType | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-88-components-containers-tabs-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-89-components-containers-tabs-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-88-components-containers-tabs-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-88-components-containers-tabs-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-88-components-containers-tabs-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-89-components-containers-tabs-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-89-components-containers-tabs-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-89-components-containers-tabs-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Tabs/Tabs.stories.tsx">components-containers-tabs · ./src/components/Tabs/Tabs.stories.tsx</div>
@@ -40264,10 +40593,10 @@ linkComponent?: ElementType | undefined</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-88-components-containers-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-88-components-containers-tabs-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-88-components-containers-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-88-components-containers-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-89-components-containers-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-89-components-containers-tabs-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-89-components-containers-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-89-components-containers-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40536,10 +40865,10 @@ id: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextArea</h2>
       <div class="badges">
-        <label for="c-89-components-forms-text-area-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-90-components-forms-text-area-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-89-components-forms-text-area-stories" class="badge ok as-toggle">8 stories</label>
-        <label for="c-89-components-forms-text-area-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-90-components-forms-text-area-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-90-components-forms-text-area-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -40552,10 +40881,10 @@ id: string</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-89-components-forms-text-area-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-89-components-forms-text-area-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-90-components-forms-text-area-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-90-components-forms-text-area-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-89-components-forms-text-area-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-90-components-forms-text-area-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40843,10 +41172,10 @@ The invalid styling responds to `aria-invalid=&quot;true&quot;` and to the brows
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextInput</h2>
       <div class="badges">
-        <label for="c-90-components-forms-text-input-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-91-components-forms-text-input-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-90-components-forms-text-input-stories" class="badge ok as-toggle">11 stories</label>
-        <label for="c-90-components-forms-text-input-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-91-components-forms-text-input-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-91-components-forms-text-input-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -40859,10 +41188,10 @@ The invalid styling responds to `aria-invalid=&quot;true&quot;` and to the brows
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-90-components-forms-text-input-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-90-components-forms-text-input-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-91-components-forms-text-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-91-components-forms-text-input-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-90-components-forms-text-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-91-components-forms-text-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41344,10 +41673,10 @@ Placeholder text is styled but not recommended, and it is not a label: it disapp
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TimeInput</h2>
       <div class="badges">
-        <label for="c-91-components-forms-time-input-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-92-components-forms-time-input-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-91-components-forms-time-input-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-91-components-forms-time-input-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-92-components-forms-time-input-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-92-components-forms-time-input-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -41360,10 +41689,10 @@ Placeholder text is styled but not recommended, and it is not a label: it disapp
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-91-components-forms-time-input-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-91-components-forms-time-input-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-92-components-forms-time-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-92-components-forms-time-input-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-91-components-forms-time-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-92-components-forms-time-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41587,10 +41916,10 @@ The invalid styling responds to `aria-invalid=&quot;true&quot;` and to the brows
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> UnorderedList</h2>
       <div class="badges">
-        <label for="c-92-components-text-unordered-list-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-93-components-text-unordered-list-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-92-components-text-unordered-list-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-92-components-text-unordered-list-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-93-components-text-unordered-list-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-93-components-text-unordered-list-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -41603,10 +41932,10 @@ The invalid styling responds to `aria-invalid=&quot;true&quot;` and to the brows
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-92-components-text-unordered-list-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-92-components-text-unordered-list-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-93-components-text-unordered-list-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-93-components-text-unordered-list-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-92-components-text-unordered-list-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-93-components-text-unordered-list-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41845,8 +42174,8 @@ That is the point of the variant: the grouping still reaches assistive technolog
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-93-utilities-css-visually-hidden-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-93-utilities-css-visually-hidden-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-94-utilities-css-visually-hidden-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-94-utilities-css-visually-hidden-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -41859,8 +42188,8 @@ That is the point of the variant: the grouping still reaches assistive technolog
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-93-utilities-css-visually-hidden-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-93-utilities-css-visually-hidden-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-94-utilities-css-visually-hidden-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-94-utilities-css-visually-hidden-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -45186,7 +45515,7 @@ import { FormPageLayout, PageLayout } from '@amsterdam/storybook';</code></pre>
               
               <pre><code>const LandingPage = (args) =&gt; (
   // The Skip Link in the Page Layout targets this id, so the next Tab press lands in the main content.
-  (&lt;main id=&quot;inhoud&quot;&gt;
+  &lt;main id=&quot;inhoud&quot;&gt;
     {/* The Content Header takes a Grid of its own, so the space below it is a padding rather than a row gap. */}
     {/* This page opens with the Content Header rather than a Breadcrumb, so that Grid takes the paddingTop of large. */}
     {/* Both this Grid and the one below it have the default background colour, so this Grid takes a paddingBottom of 2x-large. */}
@@ -45234,7 +45563,7 @@ import { FormPageLayout, PageLayout } from '@amsterdam/storybook';</code></pre>
         &lt;CallToActionLink href=&quot;#&quot;&gt;Start het formulier&lt;/CallToActionLink&gt;
       &lt;/Grid.Cell&gt;
     &lt;/Grid&gt;
-  &lt;/main&gt;)
+  &lt;/main&gt;
 );</code></pre>
               
             </div>
@@ -46123,7 +46452,7 @@ export const Default: StoryObj = {
         &lt;/main&gt;
       &lt;/Grid.Cell&gt;
     &lt;/Grid&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -46530,7 +46859,7 @@ export const Default: StoryObj = {
               
               <pre><code>const Default = (args: unknown) =&gt; (
   // The Skip Link in the Page Layout targets this id, so the next Tab press lands in the main content.
-  (&lt;main id=&quot;inhoud&quot;&gt;
+  &lt;main id=&quot;inhoud&quot;&gt;
     {/*
      * The homepage’s visible headings start at the section level, so give the page one visually hidden
      * h1. Screen readers still announce a page title and the heading outline keeps a single top level.
@@ -46629,7 +46958,7 @@ export const Default: StoryObj = {
         ))}
       &lt;/Grid.Subgrid&gt;
     &lt;/Grid&gt;
-  &lt;/main&gt;)
+  &lt;/main&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -48507,6 +48836,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -48569,7 +48899,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -48639,6 +48969,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -48701,7 +49032,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -48771,6 +49102,7 @@ export const Loaded: Story = {
           &lt;/SearchField&gt;
         &lt;/Grid.Cell&gt;
       &lt;/Grid&gt;
+
       {/*
        * Mark the whole results region busy while it loads and let it announce once, rather than once per
        * Skeleton – which would repeat the message for every card. The Skeletons are hidden from assistive
@@ -48833,7 +49165,7 @@ export const Loaded: Story = {
           ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  );
+  )
 };</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50334,7 +50666,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const Default = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50381,7 +50713,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50394,7 +50726,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithTopTasks = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50452,7 +50784,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50465,7 +50797,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithInteractiveElement = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50552,7 +50884,7 @@ export const SubnavigationPage: StoryObj = {
       {/* This image carries no information the text does not, so it takes an empty alt. */}
       &lt;Image alt=&quot;&quot; aspectRatio=&quot;16:9&quot; className=&quot;ams-mb-2xl&quot; src=&quot;https://picsum.photos/id/133/1440/810&quot; /&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50760,7 +51092,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const WithSideNavigation = (args) =&gt; (
   // currentShop is the shop on screen: it titles the section and marks that entry in the navigation.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -50859,7 +51191,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid.Subgrid&gt;
     &lt;/Grid&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -50872,7 +51204,7 @@ export const SubnavigationPage: StoryObj = {
               
               <pre><code>const SubnavigationPage = (args) =&gt; (
   // getLinks shows a single StandaloneLink when a group has one link, or a LinkList when it has several.
-  (&lt;&gt;
+  &lt;&gt;
     {/* Keep the breadcrumb in its own Grid above &lt;main&gt;, so it sits outside the main content region. */}
     &lt;Grid paddingTop=&quot;large&quot;&gt;
       &lt;Grid.Cell span={{ narrow: 4, medium: 7, wide: 9 }} start={{ narrow: 1, medium: 1, wide: 2 }}&gt;
@@ -51004,7 +51336,7 @@ export const SubnavigationPage: StoryObj = {
         ))}
       &lt;/Grid&gt;
     &lt;/main&gt;
-  &lt;/&gt;)
+  &lt;/&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...commonMeta` could not be resolved statically.</div>
             </div>
@@ -59729,10 +60061,10 @@ Faster and cheaper to build and iterate with.
 
 &lt;InlineList&gt;
   &lt;InlineList.Item&gt;
-    &lt;strong&gt;72&lt;/strong&gt; components
+    &lt;strong&gt;73&lt;/strong&gt; components
   &lt;/InlineList.Item&gt;
   &lt;InlineList.Item&gt;
-    &lt;strong&gt;220+&lt;/strong&gt; icons
+    &lt;strong&gt;230+&lt;/strong&gt; icons
   &lt;/InlineList.Item&gt;
   &lt;InlineList.Item&gt;
     &lt;strong&gt;1400+&lt;/strong&gt; design tokens
@@ -59744,7 +60076,7 @@ Faster and cheaper to build and iterate with.
     &lt;strong&gt;3&lt;/strong&gt; modes
   &lt;/InlineList.Item&gt;
   &lt;InlineList.Item&gt;
-    &lt;strong&gt;1700+&lt;/strong&gt; tests
+    &lt;strong&gt;1800+&lt;/strong&gt; tests
   &lt;/InlineList.Item&gt;
 &lt;/InlineList&gt;
 
