@@ -40,7 +40,9 @@ Put both in a [Row](/docs/components-layout-row--docs) with `wrap`, so the actio
 ### Give each kind of information a section
 
 Start a section with a level 2 heading for each kind of information, such as the details, the history and the location.
-Link those headings from a [Table of Contents](/docs/components-navigation-table-of-contents--docs) in the side column, so a user can jump to the one they need.
+
+On a long page, you can link those headings from a [Table of Contents](/docs/components-navigation-table-of-contents--docs) in the side column, so a user can jump to the one they need.
+It is optional.
 
 Show the details as a [Data List](/docs/components-containers-data-list--docs), which pairs each term with its value.
 Show events over time in a [Table](/docs/components-containers-table--docs), with the date as the header of each row.
@@ -53,33 +55,29 @@ Then give the content a `rowStart` of 2 on medium and wide screens, to move it u
 
 ### Add a map
 
-The design system has no map.
-This example uses [Leaflet](https://leafletjs.com/) with the topographic tiles of the City.
+Where the location matters, you can add a map.
+It is optional.
+
+The design system has no map of its own.
+This example is based on the [map documentation of the City](https://maps.developers.amsterdam/), and uses [Leaflet](https://leafletjs.com/) with the topographic tiles of the City.
 Switch off zooming with the scroll wheel, so scrolling the page does not zoom the map, and add buttons to zoom in and out instead.
 
 ## Layout and spacing
 
-The page follows the [Layout and spacing](/docs/pages-guidelines-layout-and-spacing--docs) guidelines for internal pages.
-
-Those guidelines have no sizes for a side column.
-Here the content takes 5 of 8 columns on medium screens and 8 of 12 on wide ones, and the side column takes the rest.
-That is wider than the Content Body of a public page.
+The content takes 5 of 8 columns on medium screens and 8 of 12 on wide ones, and the side column takes the rest.
 Give a Table a cell wider than a column of reading text, as the content column does here.
 
 ## Accessibility
 
-The Table of Contents has a level 2 heading.
-Give the other headings in the side column level 2 as well, so they do not nest under it.
-Give them the size of a level 3, as the Table of Contents does with its own.
+Give the headings in the side column level 2, so none of them nests under another.
+Give them the size of a level 3, as a Table of Contents does with its own level 2 heading.
 
 A Table takes its accessible name from its Caption, so keep the Caption even where a heading above already names the section.
 Mark the first cell of each row with `scope="row"`, so screen readers treat it as the header of the other cells in that row.
 
-A region needs an accessible name to be listed as a landmark.
-Name the map region after the heading above it, with `aria-labelledby`.
-
-The zoom buttons show only an icon.
-Their text stays available to screen readers as their accessible name.
+If you add a map, give its region an accessible name, because a region without one is not listed as a landmark.
+Name it after the heading above it, with `aria-labelledby`.
+The zoom buttons show only an icon, and their text stays available to screen readers as their accessible name.
 
 ## See also
 
