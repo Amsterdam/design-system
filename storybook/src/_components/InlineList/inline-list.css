@@ -10,8 +10,7 @@
   padding-inline-start: 0;
   text-align: center;
 
-  /* Balances the wrapped lines (3 + 3 rather than 5 + 1). Not yet Baseline-wide; degrades to normal wrapping. */
-  /* stylelint-disable-next-line plugin/use-baseline */
+  /* Balances the wrapped lines (3 + 3 rather than 5 + 1). */
   text-wrap: balance;
 }
 

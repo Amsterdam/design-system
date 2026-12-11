@@ -11,12 +11,21 @@
   @include reset-ul;
 
   box-sizing: border-box;
-  display: grid;
-  gap: var(--ams-link-list-gap);
   text-wrap: var(--ams-link-list-text-wrap);
 
   @include hyphenation;
   @include text-rendering;
+
+  /* @deprecated `.ams-link-list > li` styles items without a class. Use `ams-link-list__item` instead. Will be removed on or after NEXT_DEPRECATION_DATE. */
+  > li,
+  > .ams-link-list__item {
+    break-inside: avoid;
+
+    // Padding rather than margin, because Safari can move a margin at a column break to the top of the next column.
+    &:not(:last-child) {
+      padding-block-end: var(--ams-link-list-gap /* @deprecated */, var(--ams-link-list-item-padding-block-end));
+    }
+  }
 }
 
 .ams-link-list__link {

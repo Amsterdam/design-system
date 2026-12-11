@@ -39,18 +39,3 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
-
-export const InverseColour: Story = {
-  render: (args) => (
-    <Figure {...args}>
-      <Image
-        alt=""
-        aspectRatio="16:5"
-        sizes="(max-width: 37.5rem) 640px, (max-width: 72.5rem) 1280px, 1440px"
-        src="https://picsum.photos/1440/450"
-        srcSet="https://picsum.photos/640/200 640w, https://picsum.photos/1280/400 1280w, https://picsum.photos/1440/450 1440w"
-      />
-      <Figure.Caption color="inverse">{caption}</Figure.Caption>
-    </Figure>
-  ),
-}
