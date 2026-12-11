@@ -83,7 +83,7 @@ export const Default: StoryObj = {
         <TableOfContents.List>
           <TableOfContents.Link href="#algemene-informatie" label="Algemene informatie" />
           <TableOfContents.Link href="#geschiedenis" label="Geschiedenis" />
-          <TableOfContents.Link href="#kaart" label="Kaart" />
+          <TableOfContents.Link href="#locatie" label="Locatie" />
         </TableOfContents.List>
       </TableOfContents>
     </Grid.Cell>
@@ -152,10 +152,10 @@ export const Default: StoryObj = {
     </Grid.Cell>
     <Grid.Cell span="all">
       {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
-      <Heading className="ams-mb-s" id="kaart" level={2}>Kaart</Heading>
+      <Heading className="ams-mb-s" id="locatie" level={2}>Locatie</Heading>
       {/*
        * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
-       * Its region takes its accessible name from the heading above, through aria-labelledby="kaart".
+       * Its region takes its accessible name from the heading above, through aria-labelledby="locatie".
        */}
       <ObjectInformationMap geoJson={geoJson} />
     </Grid.Cell>
@@ -194,7 +194,7 @@ export const Default: StoryObj = {
             <TableOfContents.List>
               <TableOfContents.Link href="#algemene-informatie" label="Algemene informatie" />
               <TableOfContents.Link href="#geschiedenis" label="Geschiedenis" />
-              <TableOfContents.Link href="#kaart" label="Kaart" />
+              <TableOfContents.Link href="#locatie" label="Locatie" />
             </TableOfContents.List>
           </TableOfContents>
         </Grid.Cell>
@@ -269,12 +269,12 @@ export const Default: StoryObj = {
         </Grid.Cell>
         <Grid.Cell span="all">
           {/* Prose has no rule for a map, so every element but the last in this cell sets its own margin. */}
-          <Heading className="ams-mb-s" id="kaart" level={2}>
-            Kaart
+          <Heading className="ams-mb-s" id="locatie" level={2}>
+            Locatie
           </Heading>
           {/*
            * The map comes from Leaflet, a mapping library outside the design system, with two zoom Buttons on top.
-           * Its region takes its accessible name from the heading above, through aria-labelledby="kaart".
+           * Its region takes its accessible name from the heading above, through aria-labelledby="locatie".
            */}
           <ObjectInformationMap geoJson={geoJson} />
         </Grid.Cell>
