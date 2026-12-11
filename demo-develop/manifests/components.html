@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.4s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -3832,7 +3832,8 @@ The icon can also appear before the label.
 
 A Button can consist of just an icon, but only one of our [functional icons](/docs/brand-assets-icons--docs#functional-icons).
 You must still provide a label for screen reader users.
-If the icon-only Button must align with surrounding text, use an [Icon Button](/docs/components-buttons-icon-button--docs) instead.
+An icon-only Button is as tall as an input element or a Button with text, so it lines up well.
+If it must align with a line of text instead, use an [Icon Button](/docs/components-buttons-icon-button--docs), which is only as tall as that line.
 
 &lt;Canvas of={ButtonStories.WithIconOnly} /&gt;
 
@@ -3854,6 +3855,9 @@ This lets a screen present one clear focal action without ranking every other Bu
 
 A label is set at the same size and weight as body text, with a tighter line height of 1.4 against the 1.6 of running text.
 Nothing about the type marks a Button as important; its colour and its filled shape do that.
+
+A Button shares its line height, padding, and border width with the form inputs.
+That makes the two equally tall, so a Button lines up with an input next to it.
 
 All three variants carry a border of the same width, and the corners are square.
 A tertiary Button keeps that border transparent until the pointer is over it, and a secondary Button thickens its outline with an inset shadow rather than a wider border.
@@ -16310,7 +16314,7 @@ svg?: IconSvg | undefined = CloseIcon</code></pre>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./src/components/IconButton/IconButton.docs.mdx</div>
-              <div>## Usage guidelines ### When to use Choose an Icon Button instead of a regular Button when...</div>
+              <div>## Usage guidelines ### When to use Use an Icon Button for an action that belongs to a lin...</div>
               <div class="mdx-content"><pre><code>{/* @license CC0-1.0 */}
 
 import { Canvas, Controls, Description, Meta, Primary, Title } from &quot;@storybook/addon-docs/blocks&quot;;
@@ -16334,13 +16338,16 @@ import * as IconButtonStories from &quot;./IconButton.stories.tsx&quot;;
 
 ### When to use
 
-Choose an Icon Button instead of a regular Button when it must align with text.
-Match the size of the Icon Button to the surrounding text.
+Use an Icon Button for an action that belongs to a line of text, such as closing a Dialog next to its heading.
+It is as tall as one line of that text and has no padding, so the line keeps its height.
+Match the size of the Icon Button to that text.
 
 ### When not to use
 
 Only [functional icons](/docs/brand-assets-icons--docs#functional-icons) belong in an Icon Button.
 For other icons, use a [Button](/docs/components-buttons-button--docs) so that the user can read its label.
+
+An action that stands on its own, or sits beside inputs and other Buttons, needs an [icon-only Button](/docs/components-buttons-button--docs#with-icon-only), which is as tall as they are.
 
 Do not use an Icon Button to submit a form; that is a [Button](/docs/components-buttons-button--docs)’s job.
 Even the one icon-only submit in the system — the search button — is a Button, not an Icon Button.
@@ -16374,10 +16381,12 @@ It will make the icon white.
 ## Design
 
 An Icon Button has no shape of its own: no border, no background, and no padding.
-It takes up no more room than the icon it holds, which is what lets it sit inside a line of text without disturbing the line.
+It is a square as tall as one line of the text it is sized to, which is what lets it sit inside that line without disturbing it.
+Its actions are among the best known and sit in a fixed place, such as the close button of a Dialog, so they need no more affordance than this.
 
 The icon is given a square box, so the area that responds to the pointer is a square centred on the icon rather than a shape that follows its outline.
-Hovering tints that square with the icon’s own colour at one-eighth opacity instead of filling it, so the affordance appears without the icon shifting or changing weight.
+Hovering tints that square at one-eighth opacity instead of filling it, so the affordance appears without the icon shifting or changing weight.
+The tint takes the icon’s own colour, except behind a white icon, where a dark tint keeps the contrast.
 
 The focus outline is offset from the icon rather than drawn against it, which keeps a thin glyph readable inside the ring.
 
