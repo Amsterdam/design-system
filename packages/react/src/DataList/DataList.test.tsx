@@ -54,6 +54,7 @@ describe('DataList', () => {
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
+
   it('renders a dl element', () => {
     const { container } = render(<DataList />)
 

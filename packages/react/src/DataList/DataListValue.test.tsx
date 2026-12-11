@@ -54,6 +54,7 @@ describe('DataList.Value', () => {
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
+
   it('renders an image and a link as its children', () => {
     render(
       <DataList.Value>

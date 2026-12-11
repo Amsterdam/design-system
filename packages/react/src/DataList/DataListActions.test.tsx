@@ -54,6 +54,7 @@ describe('DataList.Actions', () => {
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
+
   it('renders a link or a button as an action', () => {
     render(
       <>
