@@ -71,6 +71,20 @@ describe('ErrorMessage', () => {
     expect(component).toBeInTheDocument()
   })
 
+  it('renders the prefix as visually hidden text', () => {
+    render(<ErrorMessage />)
+
+    const component = screen.getByText('Invoerfout:')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  it('does not render the prefix when prefix is empty', () => {
+    const { container } = render(<ErrorMessage prefix="" />)
+
+    expect(container.querySelector('.ams-visually-hidden')).not.toBeInTheDocument()
+  })
+
   it('renders an icon', () => {
     const { container } = render(<ErrorMessage />)
 

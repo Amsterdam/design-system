@@ -68,6 +68,14 @@ describe('InvalidFormAlert', () => {
     expect(link2).toHaveAttribute('href', testErrors[1].id)
   })
 
+  it('renders a default heading', () => {
+    render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
+
+    const component = screen.getByRole('heading', { name: 'Verbeter de fouten voor u verder gaat' })
+
+    expect(component).toBeInTheDocument()
+  })
+
   it('renders a custom heading', () => {
     render(<InvalidFormAlert errors={testErrors} heading="Test heading" headingLevel={2} />)
 

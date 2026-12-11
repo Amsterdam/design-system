@@ -22,6 +22,16 @@ describe('SearchField.Button', () => {
     expect(button).toHaveAttribute('type', 'submit')
   })
 
+  it('renders the design system class name', () => {
+    render(<SearchField.Button>Click me!</SearchField.Button>)
+
+    const button = screen.getByRole('button', {
+      name: 'Click me!',
+    })
+
+    expect(button).toHaveClass('ams-button')
+  })
+
   it('renders an extra class name', () => {
     render(<SearchField.Button className="extra">Click me!</SearchField.Button>)
 
@@ -70,5 +80,15 @@ describe('SearchField.Button', () => {
     const button = screen.getByRole('button')
 
     expect(button).toHaveTextContent('Zoeken')
+  })
+
+  it('sets type ‘submit’', () => {
+    render(<SearchField.Button>Click me!</SearchField.Button>)
+
+    const button = screen.getByRole('button', {
+      name: 'Click me!',
+    })
+
+    expect(button).toHaveAttribute('type', 'submit')
   })
 })

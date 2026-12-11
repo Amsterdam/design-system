@@ -45,6 +45,16 @@ describe('KnownDateInput', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<KnownDateInput aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders its fields', () => {
     render(
       <KnownDateInput>
@@ -57,6 +67,20 @@ describe('KnownDateInput', () => {
     expect(screen.getByLabelText('Dag')).toBeInTheDocument()
     expect(screen.getByLabelText('Maand')).toBeInTheDocument()
     expect(screen.getByLabelText('Jaar')).toBeInTheDocument()
+  })
+
+  it('passes autoComplete to its subcomponents', () => {
+    render(
+      <KnownDateInput autoComplete="birth-date">
+        <KnownDateInput.Day />
+        <KnownDateInput.Month />
+        <KnownDateInput.Year />
+      </KnownDateInput>,
+    )
+
+    expect(screen.getByLabelText('Dag')).toHaveAttribute('autocomplete', 'bday-day')
+    expect(screen.getByLabelText('Maand')).toHaveAttribute('autocomplete', 'bday-month')
+    expect(screen.getByLabelText('Jaar')).toHaveAttribute('autocomplete', 'bday-year')
   })
 
   it('does not set autocomplete on its container', () => {

@@ -56,6 +56,14 @@ describe('SearchField.Input', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders a default label', () => {
+    render(<SearchFieldInput />)
+
+    const component = screen.getByLabelText('Zoeken')
+
+    expect(component).toBeInTheDocument()
+  })
+
   it('renders a custom label', () => {
     render(<SearchFieldInput label="Test label" />)
 
@@ -63,6 +71,41 @@ describe('SearchField.Input', () => {
 
     expect(component).toBeInTheDocument()
     expect(component).toBeVisible()
+  })
+
+  it('renders the label as visually hidden text', () => {
+    render(<SearchFieldInput label="Test label" />)
+
+    const component = screen.getByText('Test label')
+
+    expect(component).toHaveClass('ams-visually-hidden')
+  })
+
+  describe('invalid', () => {
+    it('is not invalid by default', () => {
+      render(<SearchFieldInput />)
+
+      const component = screen.getByRole('searchbox', { name: 'Zoeken' })
+
+      expect(component).not.toBeInvalid()
+    })
+
+    it('is invalid when invalid', () => {
+      render(<SearchFieldInput invalid />)
+
+      const component = screen.getByRole('searchbox', { name: 'Zoeken' })
+
+      expect(component).toHaveAttribute('aria-invalid')
+      expect(component).toBeInvalid()
+    })
+
+    it('omits aria-invalid when invalid is false', () => {
+      render(<SearchFieldInput invalid={false} />)
+
+      const component = screen.getByRole('searchbox', { name: 'Zoeken' })
+
+      expect(component).not.toHaveAttribute('aria-invalid')
+    })
   })
 
   it('updates its value when controlled', async () => {

@@ -20,6 +20,14 @@ describe('KnownDateInput.Day', () => {
     expect(component).toBeVisible()
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    render(<KnownDateInputDay ref={ref} />)
+
+    expect(ref.current).toBe(screen.getByRole('textbox'))
+  })
+
   it('renders the design system class names', () => {
     const { container } = render(<KnownDateInputDay />)
 
@@ -34,25 +42,10 @@ describe('KnownDateInput.Day', () => {
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
-
-    render(<KnownDateInputDay ref={ref} />)
-
-    expect(ref.current).toBe(screen.getByRole('textbox'))
-  })
-
-  it('passes additional props to the input', () => {
-    render(<KnownDateInputDay invalid name="dag" />)
-
-    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'dag')
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
-  })
-
-  it('does not set autocomplete outside KnownDateInput', () => {
+  it('renders a default label', () => {
     render(<KnownDateInputDay />)
 
-    expect(screen.getByRole('textbox')).not.toHaveAttribute('autocomplete')
+    expect(screen.getByLabelText('Dag')).toBeInTheDocument()
   })
 
   it('renders a custom label', () => {
@@ -72,6 +65,19 @@ describe('KnownDateInput.Day', () => {
 
     expect(screen.getByRole('textbox')).toHaveAttribute('inputmode', 'numeric')
     expect(screen.getByRole('textbox')).toHaveAttribute('size', '2')
+  })
+
+  it('passes additional props to the input', () => {
+    render(<KnownDateInputDay invalid name="dag" />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'dag')
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
+  })
+
+  it('does not set autocomplete outside KnownDateInput', () => {
+    render(<KnownDateInputDay />)
+
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('autocomplete')
   })
 
   it('generates an id ending in ‘day’', () => {

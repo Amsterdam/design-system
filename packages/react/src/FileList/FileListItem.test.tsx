@@ -141,6 +141,12 @@ describe('FileList.Item', () => {
     expect(container.querySelector('.ams-file-list__item-preview svg')).toBeInTheDocument()
   })
 
+  it('does not render a delete button without onDelete', () => {
+    render(<FileListItem file={file} />)
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
   it('moves focus to the next delete button when the focused one leaves the list', () => {
     const firstFile = new File(['first'], 'first.txt', { type: 'text/plain' })
     const secondFile = new File(['second'], 'second.txt', { type: 'text/plain' })

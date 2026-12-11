@@ -20,6 +20,14 @@ describe('KnownDateInput.Year', () => {
     expect(component).toBeVisible()
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    render(<KnownDateInputYear ref={ref} />)
+
+    expect(ref.current).toBe(screen.getByRole('textbox'))
+  })
+
   it('renders the design system class names', () => {
     render(<KnownDateInputYear />)
 
@@ -32,12 +40,10 @@ describe('KnownDateInput.Year', () => {
     expect(screen.getByRole('textbox')).toHaveClass('ams-known-date-input__input extra')
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLInputElement>()
+  it('renders a default label', () => {
+    render(<KnownDateInputYear />)
 
-    render(<KnownDateInputYear ref={ref} />)
-
-    expect(ref.current).toBe(screen.getByRole('textbox'))
+    expect(screen.getByLabelText('Jaar')).toBeInTheDocument()
   })
 
   it('renders a custom label', () => {
@@ -56,6 +62,13 @@ describe('KnownDateInput.Year', () => {
     render(<KnownDateInputYear />)
 
     expect(screen.getByRole('textbox')).toHaveAttribute('size', '4')
+  })
+
+  it('passes additional props to the input', () => {
+    render(<KnownDateInputYear invalid name="jaar" />)
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'jaar')
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true')
   })
 
   it('sets autocomplete ‘bday-year’ for autoComplete ‘birth-date’', () => {
