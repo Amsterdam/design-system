@@ -18,8 +18,8 @@ This file adds only what an agent gets wrong.
   A renamed or removed prop also appears in titles and set-up elsewhere in the file.
 - Put a new test after the tests of the characteristics before it in the guide.
   Do not append it to the end of the file.
-- When you touch a file that breaks the guide, such as the five baseline tests not being first, fix that in a separate commit.
-  Do not mix it into the commit of the change.
+- Leave tests that break the guide but that your change does not touch as they are, until the reordering and retitling is done.
+  Put your new tests in the place the guide gives them.
 - A test that fails after your change is not always wrong.
   Decide whether the behaviour changed on purpose before you edit the test.
 - Never lower coverage to make a change pass.
