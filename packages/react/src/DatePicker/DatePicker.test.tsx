@@ -15,16 +15,16 @@ import { DatePicker } from './DatePicker'
 const march2026 = new Date(2026, 2, 1)
 const noop = () => {}
 
-beforeEach(() => {
-  vi.useFakeTimers({ toFake: ['Date'] })
-  vi.setSystemTime(new Date(2026, 5, 4)) // 4 June 2026
-})
-
-afterEach(() => {
-  vi.useRealTimers()
-})
-
 describe('DatePicker', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 5, 4)) // 4 June 2026
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('renders', () => {
     render(<DatePicker defaultMonth={march2026} onChange={noop} value={null} />)
 
