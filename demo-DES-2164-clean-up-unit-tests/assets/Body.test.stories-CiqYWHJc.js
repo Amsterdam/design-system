@@ -1,3 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n}from"./Body.stories-C0I7N1Pd.js";var r,i,a;function o(){return(o=e((()=>{t(),r={...n,title:`Utilities/CSS/Body`},i={tags:[`!dev`,`!autodocs`,`!manifest`]},a=[`Test`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
-  tags: ['!dev', '!autodocs', '!manifest']
-}`,...i.parameters?.docs?.source},description:{story:`The utility has no variants: it sets the page background and the base text style, which the meta already shows.`,...i.parameters?.docs?.description}}}})))()}o();export{i as Test,a as __namedExportsOrder,r as default};
