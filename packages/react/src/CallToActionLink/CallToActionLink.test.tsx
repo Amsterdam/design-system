@@ -12,6 +12,15 @@ import { describe, expect, it } from 'vitest'
 import { CallToActionLink } from './CallToActionLink'
 
 describe('CallToActionLink', () => {
+  it('renders', () => {
+    render(<CallToActionLink href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toBeVisible()
+  })
+
   it('renders the design system class name', () => {
     render(<CallToActionLink href="#" />)
 

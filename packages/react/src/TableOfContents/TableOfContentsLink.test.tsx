@@ -6,6 +6,7 @@
 import type { AnchorHTMLAttributes } from 'react'
 
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef, forwardRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -92,7 +93,9 @@ describe('TableOfContents.Link', () => {
       expect(nestedList).toHaveAttribute('id', nestedListId)
     })
 
-    it('toggles expanded when the button is clicked', () => {
+    it('toggles expanded when the button is clicked', async () => {
+      const user = userEvent.setup()
+
       renderCollapsible()
 
       const item = getParentItem()
@@ -100,12 +103,12 @@ describe('TableOfContents.Link', () => {
 
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(item).not.toHaveClass('ams-table-of-contents__item--collapsed')
       expect(button).toHaveAttribute('aria-expanded', 'true')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
     })
@@ -135,22 +138,26 @@ describe('TableOfContents.Link', () => {
       expect(getParentItem()).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('does not toggle itself when controlled', () => {
+    it('does not toggle itself when controlled', async () => {
+      const user = userEvent.setup()
+
       renderCollapsible({ expanded: false })
 
       const item = getParentItem()
       const button = screen.getByRole('button', { name: /Parent/ })
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('calls onToggle with the next state when controlled', () => {
+    it('calls onToggle with the next state when controlled', async () => {
+      const user = userEvent.setup()
+
       const onToggle = vi.fn()
       renderCollapsible({ expanded: false, onToggle })
 
-      fireEvent.click(screen.getByRole('button', { name: /Parent/ }))
+      await user.click(screen.getByRole('button', { name: /Parent/ }))
 
       expect(onToggle).toHaveBeenCalledTimes(1)
       expect(onToggle).toHaveBeenCalledWith(true)
@@ -183,28 +190,32 @@ describe('TableOfContents.Link', () => {
       expect(screen.queryByRole('button')).not.toBeInTheDocument()
     })
 
-    it('calls onToggle with the new state when the button is clicked', () => {
+    it('calls onToggle with the new state when the button is clicked', async () => {
+      const user = userEvent.setup()
+
       const onToggle = vi.fn()
       renderCollapsible({ onToggle })
 
       const button = screen.getByRole('button', { name: /Parent/ })
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onToggle).toHaveBeenCalledTimes(1)
       expect(onToggle).toHaveBeenCalledWith(true)
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onToggle).toHaveBeenLastCalledWith(false)
     })
 
-    it('does not throw without onToggle', () => {
+    it('does not throw without onToggle', async () => {
+      const user = userEvent.setup()
+
       renderCollapsible()
 
       const button = screen.getByRole('button', { name: /Parent/ })
 
-      expect(() => fireEvent.click(button)).not.toThrow()
+      await expect(user.click(button)).resolves.toBeUndefined()
     })
 
     it('moves focus to the toggle button when collapsing hides the focused link', () => {
@@ -216,6 +227,7 @@ describe('TableOfContents.Link', () => {
       childLink.focus()
       expect(childLink).toHaveFocus()
 
+      // eslint-disable-next-line testing-library/prefer-user-event
       fireEvent.click(button)
 
       expect(button).toHaveFocus()

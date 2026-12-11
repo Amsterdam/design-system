@@ -96,9 +96,7 @@ describe('Tabs', () => {
     expect(tabTwo).toHaveAttribute('tabindex', '-1')
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 1')
 
-    if (tabTwo) {
-      await user.click(tabTwo)
-    }
+    await user.click(tabTwo)
 
     expect(tabOne).toHaveAttribute('aria-selected', 'false')
     expect(tabOne).toHaveAttribute('tabindex', '-1')

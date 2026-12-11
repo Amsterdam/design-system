@@ -3,7 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -20,6 +21,14 @@ describe('Accordion.Section', () => {
 
     expect(accordionSection).toBeInTheDocument()
     expect(accordionSection).toBeVisible()
+  })
+
+  it('renders the design system class name', () => {
+    const { container } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-accordion__section')
   })
 
   it('renders an extra class name', () => {
@@ -138,38 +147,42 @@ describe('Accordion.Section', () => {
     expect(section).toBeInTheDocument()
   })
 
-  it('toggles the expanded class name when the button is clicked', () => {
-    const { getByText } = render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
+  it('toggles the expanded class name when the button is clicked', async () => {
+    const user = userEvent.setup()
+
+    render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const button = screen.getByRole('button', {
       name: testLabel,
     })
-    const sectionContent = getByText(testContent)
+    const sectionContent = screen.getByText(testContent)
 
     expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
 
-    fireEvent.click(button)
+    await user.click(button)
 
     expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
 
-    fireEvent.click(button)
+    await user.click(button)
 
     expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
   })
 
   it('renders the expanded class name when defaultExpanded', () => {
-    const { getByText } = render(
+    render(
       <Accordion.Section defaultExpanded label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const sectionContent = getByText(testContent)
+    const sectionContent = screen.getByText(testContent)
 
     expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
   })
 
-  it('calls onToggle with the new state when the button is clicked', () => {
+  it('calls onToggle with the new state when the button is clicked', async () => {
+    const user = userEvent.setup()
+
     const onToggle = vi.fn()
 
     render(
@@ -180,22 +193,24 @@ describe('Accordion.Section', () => {
 
     const button = screen.getByRole('button', { name: testLabel })
 
-    fireEvent.click(button)
+    await user.click(button)
 
     expect(onToggle).toHaveBeenCalledTimes(1)
     expect(onToggle).toHaveBeenCalledWith(true)
 
-    fireEvent.click(button)
+    await user.click(button)
 
     expect(onToggle).toHaveBeenLastCalledWith(false)
   })
 
-  it('does not throw without onToggle', () => {
+  it('does not throw without onToggle', async () => {
+    const user = userEvent.setup()
+
     render(<Accordion.Section label={testLabel}>{testContent}</Accordion.Section>)
 
     const button = screen.getByRole('button', { name: testLabel })
 
-    expect(() => fireEvent.click(button)).not.toThrow()
+    await expect(user.click(button)).resolves.toBeUndefined()
   })
 
   it('renders a chevron icon in the button', () => {
@@ -210,25 +225,25 @@ describe('Accordion.Section', () => {
   })
 
   it('supports the deprecated expanded prop', () => {
-    const { getByText } = render(
+    render(
       <Accordion.Section expanded label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const sectionContent = getByText(testContent)
+    const sectionContent = screen.getByText(testContent)
 
     expect(sectionContent).toHaveClass('ams-accordion__panel--expanded')
   })
 
   it('prefers defaultExpanded over expanded', () => {
-    const { getByText } = render(
+    render(
       <Accordion.Section defaultExpanded={false} expanded label={testLabel}>
         {testContent}
       </Accordion.Section>,
     )
 
-    const sectionContent = getByText(testContent)
+    const sectionContent = screen.getByText(testContent)
 
     expect(sectionContent).not.toHaveClass('ams-accordion__panel--expanded')
   })

@@ -3,7 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -120,12 +121,14 @@ describe('FileList.Item', () => {
     expect(screen.getByAltText('')).toHaveAttribute('src', 'blob:second')
   })
 
-  it('calls onDelete when the delete button is clicked', () => {
+  it('calls onDelete when the delete button is clicked', async () => {
+    const user = userEvent.setup()
+
     const onDelete = vi.fn()
 
     render(<FileListItem file={file} onDelete={onDelete} />)
 
-    fireEvent.click(screen.getByRole('button'))
+    await user.click(screen.getByRole('button'))
 
     expect(onDelete).toHaveBeenCalledTimes(1)
   })
@@ -141,7 +144,9 @@ describe('FileList.Item', () => {
     expect(container.querySelector('.ams-file-list__item-preview svg')).toBeInTheDocument()
   })
 
-  it('moves focus to the next delete button when the focused one leaves the list', () => {
+  it('moves focus to the next delete button when the focused file leaves', async () => {
+    const user = userEvent.setup()
+
     const firstFile = new File(['first'], 'first.txt', { type: 'text/plain' })
     const secondFile = new File(['second'], 'second.txt', { type: 'text/plain' })
     const thirdFile = new File(['third'], 'third.txt', { type: 'text/plain' })
@@ -158,7 +163,7 @@ describe('FileList.Item', () => {
     const button = screen.getByRole('button', { name: 'Verwijder second.txt' })
 
     button.focus()
-    fireEvent.click(button)
+    await user.click(button)
     rerender(getList([firstFile, thirdFile]))
 
     expect(onDelete).toHaveBeenCalledWith('second.txt')

@@ -11,7 +11,7 @@ import { parseArgs } from 'node:util'
 const require = createRequire(import.meta.url)
 const ts = require('typescript')
 
-const baselinePatterns = [
+export const baselinePatterns = [
   /^renders$/,
   /^renders the design system class names?$/,
   /^renders an extra class name( on the \w+)?$/,
