@@ -55,7 +55,7 @@ describe('Tabs.Panel', () => {
     expect(component).toHaveClass('ams-tabs__panel extra')
   })
 
-  it('derives its id from tab', () => {
+  it('uses a custom id', () => {
     render(
       <Tabs>
         <Tabs.List>
