@@ -3,7 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -152,12 +153,14 @@ describe('DatePickerDay', () => {
     expect(screen.getByRole('button')).toHaveAttribute('aria-disabled', 'true')
   })
 
-  it('calls onSelect when clicked', () => {
+  it('calls onSelect when clicked', async () => {
+    const user = userEvent.setup()
+
     const onSelect = vi.fn()
 
     render(<DatePickerDay {...defaultProps} onSelect={onSelect} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'zaterdag 14 maart 2026' }))
+    await user.click(screen.getByRole('button', { name: 'zaterdag 14 maart 2026' }))
 
     expect(onSelect).toHaveBeenCalledWith(saturday14March2026)
   })

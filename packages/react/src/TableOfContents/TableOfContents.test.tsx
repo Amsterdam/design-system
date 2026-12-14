@@ -73,7 +73,9 @@ describe('TableOfContents', () => {
   })
 
   describe('when collapsible', () => {
-    it('toggles aria-expanded and the collapsed class name when clicked', () => {
+    it('toggles aria-expanded and the collapsed class name when clicked', async () => {
+      const user = userEvent.setup()
+
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -92,12 +94,12 @@ describe('TableOfContents', () => {
       expect(button).toHaveAttribute('aria-expanded', 'false')
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(button).toHaveAttribute('aria-expanded', 'true')
       expect(item).not.toHaveClass('ams-table-of-contents__item--collapsed')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(button).toHaveAttribute('aria-expanded', 'false')
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
@@ -284,7 +286,9 @@ describe('TableOfContents', () => {
       expect(button).toHaveAccessibleName('Toon submenu van A')
     })
 
-    it('renders a custom showAccessibleLabel and hideAccessibleLabel', () => {
+    it('renders a custom showAccessibleLabel and hideAccessibleLabel', async () => {
+      const user = userEvent.setup()
+
       render(
         <TableOfContents collapsible hideAccessibleLabel="Hide" showAccessibleLabel="Show">
           <TableOfContents.List>
@@ -301,7 +305,7 @@ describe('TableOfContents', () => {
 
       expect(button).toHaveAccessibleName('Show A')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(button).toHaveAccessibleName('Hide A')
     })
@@ -369,7 +373,9 @@ describe('TableOfContents', () => {
       expect(button).toHaveAccessibleName('Verberg submenu van A')
     })
 
-    it('calls onToggle with the new state when the button is clicked', () => {
+    it('calls onToggle with the new state when the button is clicked', async () => {
+      const user = userEvent.setup()
+
       const onToggle = vi.fn()
 
       render(
@@ -386,17 +392,19 @@ describe('TableOfContents', () => {
 
       const button = screen.getByRole('button')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onToggle).toHaveBeenCalledTimes(1)
       expect(onToggle).toHaveBeenCalledWith(true)
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onToggle).toHaveBeenLastCalledWith(false)
     })
 
-    it('does not throw without onToggle', () => {
+    it('does not throw without onToggle', async () => {
+      const user = userEvent.setup()
+
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -411,7 +419,7 @@ describe('TableOfContents', () => {
 
       const button = screen.getByRole('button')
 
-      expect(() => fireEvent.click(button)).not.toThrow()
+      await expect(user.click(button)).resolves.toBeUndefined()
     })
 
     it('moves focus to the toggle button when collapsing hides the focused link', () => {
@@ -437,6 +445,7 @@ describe('TableOfContents', () => {
       // Use `fireEvent.click`, which does not focus the button first, mirroring platforms where
       // clicking a button leaves focus in place. Focus then moves to the toggle only because the
       // component restores it before hiding the subtree, which is the behaviour under test.
+      // eslint-disable-next-line testing-library/prefer-user-event
       fireEvent.click(button)
 
       expect(button).toHaveFocus()

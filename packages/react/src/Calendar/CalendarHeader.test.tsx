@@ -3,7 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 import { CalendarHeader } from './CalendarHeader'
@@ -68,19 +69,20 @@ describe('CalendarHeader', () => {
         goToPreviousYear={noop}
         locale="nl-NL"
         month={june2026}
-        nextMonthButtonIcon={<svg data-testid="next-month" />}
-        nextYearButtonIcon={<svg data-testid="next-year" />}
-        previousMonthButtonIcon={<svg data-testid="previous-month" />}
-        previousYearButtonIcon={<svg data-testid="previous-year" />}
+        nextMonthButtonIcon={<svg className="next-month" />}
+        nextYearButtonIcon={<svg className="next-year" />}
+        previousMonthButtonIcon={<svg className="previous-month" />}
+        previousYearButtonIcon={<svg className="previous-year" />}
       />,
     )
 
-    expect(within(screen.getByRole('button', { name: 'Vorig jaar' })).getByTestId('previous-year')).toBeInTheDocument()
-    expect(
-      within(screen.getByRole('button', { name: 'Vorige maand' })).getByTestId('previous-month'),
-    ).toBeInTheDocument()
-    expect(within(screen.getByRole('button', { name: 'Volgende maand' })).getByTestId('next-month')).toBeInTheDocument()
-    expect(within(screen.getByRole('button', { name: 'Volgend jaar' })).getByTestId('next-year')).toBeInTheDocument()
+    const buttonIcon = (name: string, className: string) =>
+      screen.getByRole('button', { name }).querySelector(`.${className}`)
+
+    expect(buttonIcon('Vorig jaar', 'previous-year')).toBeInTheDocument()
+    expect(buttonIcon('Vorige maand', 'previous-month')).toBeInTheDocument()
+    expect(buttonIcon('Volgende maand', 'next-month')).toBeInTheDocument()
+    expect(buttonIcon('Volgend jaar', 'next-year')).toBeInTheDocument()
   })
 
   it('renders the month and year in the locale', () => {
@@ -98,7 +100,9 @@ describe('CalendarHeader', () => {
     expect(screen.getByText('juni 2026')).toBeInTheDocument()
   })
 
-  it('calls the matching callback for each navigation button', () => {
+  it('calls the matching callback for each navigation button', async () => {
+    const user = userEvent.setup()
+
     const goToNextMonth = vi.fn()
     const goToNextYear = vi.fn()
     const goToPreviousMonth = vi.fn()
@@ -115,10 +119,10 @@ describe('CalendarHeader', () => {
       />,
     )
 
-    screen.getByRole('button', { name: 'Vorig jaar' }).click()
-    screen.getByRole('button', { name: 'Vorige maand' }).click()
-    screen.getByRole('button', { name: 'Volgende maand' }).click()
-    screen.getByRole('button', { name: 'Volgend jaar' }).click()
+    await user.click(screen.getByRole('button', { name: 'Vorig jaar' }))
+    await user.click(screen.getByRole('button', { name: 'Vorige maand' }))
+    await user.click(screen.getByRole('button', { name: 'Volgende maand' }))
+    await user.click(screen.getByRole('button', { name: 'Volgend jaar' }))
 
     expect(goToPreviousYear).toHaveBeenCalledOnce()
     expect(goToPreviousMonth).toHaveBeenCalledOnce()

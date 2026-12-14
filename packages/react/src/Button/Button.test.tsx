@@ -219,6 +219,53 @@ describe('Button', () => {
     expect(label).toBeInTheDocument()
   })
 
+  it('renders no icon before the label without iconBefore', () => {
+    render(
+      <Button icon={CloseIcon}>
+        <span>Sluiten</span>
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button.querySelectorAll('.ams-icon')).toHaveLength(1)
+    expect(button.querySelector('.ams-icon:first-child')).not.toBeInTheDocument()
+  })
+
+  it('renders no icon after the label when iconBefore', () => {
+    render(
+      <Button icon={CloseIcon} iconBefore>
+        <span>Sluiten</span>
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button.querySelectorAll('.ams-icon')).toHaveLength(1)
+    expect(button.querySelector('.ams-icon:last-child')).not.toBeInTheDocument()
+  })
+
+  it('renders no icon after the label when iconOnly', () => {
+    render(
+      <Button icon={CloseIcon} iconOnly>
+        Sluiten
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button.querySelectorAll('.ams-icon')).toHaveLength(1)
+    expect(button.querySelector('.ams-icon:last-child')).not.toBeInTheDocument()
+  })
+
+  it('renders a visible label when the icon is not iconOnly', () => {
+    render(<Button icon={CloseIcon}>Sluiten</Button>)
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button.querySelector('.ams-visually-hidden')).not.toBeInTheDocument()
+  })
+
   it('sets type ‘button’ by default', () => {
     render(<Button>Verzenden</Button>)
 

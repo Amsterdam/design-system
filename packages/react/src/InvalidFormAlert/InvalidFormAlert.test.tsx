@@ -14,6 +14,8 @@ describe('InvalidFormAlert', () => {
     { id: '#', label: 'Vul een geldige datum in (bijvoorbeeld 6 januari 2030).' },
     { id: '#', label: 'De geldigheidsdatum van uw paspoort moet in de toekomst liggen.' },
   ]
+  const docTitle = 'Document title'
+  const singleTestError = [{ id: '#', label: 'De geldigheidsdatum van uw paspoort moet in de toekomst liggen.' }]
 
   it('renders', () => {
     const { container } = render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
@@ -22,14 +24,6 @@ describe('InvalidFormAlert', () => {
 
     expect(component).toBeInTheDocument()
     expect(component).toBeVisible()
-  })
-
-  it('renders nothing without errors', () => {
-    const { container } = render(<InvalidFormAlert errors={[]} headingLevel={2} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).not.toBeInTheDocument()
   })
 
   it('renders the design system class name', () => {
@@ -48,6 +42,27 @@ describe('InvalidFormAlert', () => {
     expect(component).toHaveClass('ams-invalid-form-alert extra')
   })
 
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    const { container } = render(<InvalidFormAlert errors={testErrors} headingLevel={2} ref={ref} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(
+      <InvalidFormAlert aria-hidden="false" data-test="data-test" errors={testErrors} headingLevel={2} id="id" />,
+    )
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders a list item and a link for each error', () => {
     render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
 
@@ -58,32 +73,6 @@ describe('InvalidFormAlert', () => {
     expect(links.length).toBe(2)
   })
 
-  it('names each link and sets its href from the error', () => {
-    render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
-
-    const link1 = screen.getByRole('link', { name: testErrors[0].label })
-    const link2 = screen.getByRole('link', { name: testErrors[1].label })
-
-    expect(link1).toHaveAttribute('href', testErrors[0].id)
-    expect(link2).toHaveAttribute('href', testErrors[1].id)
-  })
-
-  it('renders a default heading', () => {
-    render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
-
-    const component = screen.getByRole('heading', { name: 'Verbeter de fouten voor u verder gaat' })
-
-    expect(component).toBeInTheDocument()
-  })
-
-  it('renders a custom heading', () => {
-    render(<InvalidFormAlert errors={testErrors} heading="Test heading" headingLevel={2} />)
-
-    const component = screen.getByRole('heading', { name: 'Test heading' })
-
-    expect(component).toBeInTheDocument()
-  })
-
   it('renders the heading at the level of headingLevel', () => {
     render(<InvalidFormAlert errors={testErrors} headingLevel={4} />)
 
@@ -91,9 +80,6 @@ describe('InvalidFormAlert', () => {
 
     expect(component).toBeInTheDocument()
   })
-
-  const docTitle = 'Document title'
-  const singleTestError = [{ id: '#', label: 'De geldigheidsdatum van uw paspoort moet in de toekomst liggen.' }]
 
   describe('document title', () => {
     it('prepends the error count for one error', async () => {
@@ -141,6 +127,22 @@ describe('InvalidFormAlert', () => {
     })
   })
 
+  it('renders a custom heading', () => {
+    render(<InvalidFormAlert errors={testErrors} heading="Test heading" headingLevel={2} />)
+
+    const component = screen.getByRole('heading', { name: 'Test heading' })
+
+    expect(component).toBeInTheDocument()
+  })
+
+  it('renders a default heading', () => {
+    render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
+
+    const component = screen.getByRole('heading', { name: 'Verbeter de fouten voor u verder gaat' })
+
+    expect(component).toBeInTheDocument()
+  })
+
   it('has focus on render', async () => {
     const { container } = render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
 
@@ -157,24 +159,21 @@ describe('InvalidFormAlert', () => {
     expect(component).not.toHaveFocus()
   })
 
-  it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
-
-    const { container } = render(<InvalidFormAlert errors={testErrors} headingLevel={2} ref={ref} />)
+  it('renders nothing without errors', () => {
+    const { container } = render(<InvalidFormAlert errors={[]} headingLevel={2} />)
 
     const component = container.querySelector(':only-child')
 
-    expect(ref.current).toBe(component)
+    expect(component).not.toBeInTheDocument()
   })
 
-  it('passes additional props', () => {
-    const { container } = render(
-      <InvalidFormAlert aria-hidden="false" data-test="data-test" errors={testErrors} headingLevel={2} id="id" />,
-    )
-    const component = container.querySelector(':only-child')
+  it('names each link and sets its href from the error', () => {
+    render(<InvalidFormAlert errors={testErrors} headingLevel={2} />)
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    const link1 = screen.getByRole('link', { name: testErrors[0].label })
+    const link2 = screen.getByRole('link', { name: testErrors[1].label })
+
+    expect(link1).toHaveAttribute('href', testErrors[0].id)
+    expect(link2).toHaveAttribute('href', testErrors[1].id)
   })
 })

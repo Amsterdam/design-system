@@ -12,6 +12,15 @@ import { describe, expect, it } from 'vitest'
 import { PageFooter } from './PageFooter'
 
 describe('PageFooter.MenuLink', () => {
+  it('renders', () => {
+    render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toBeVisible()
+  })
+
   it('renders the design system class name', () => {
     render(<PageFooter.MenuLink href="#">Link</PageFooter.MenuLink>)
 

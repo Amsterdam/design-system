@@ -108,11 +108,11 @@ describe('ImageSlider', () => {
   })
 
   it('shows the first image by default', () => {
-    const { getByAltText } = render(<ImageSlider images={images} />)
+    render(<ImageSlider images={images} />)
 
-    const firstImage = getByAltText('One') as HTMLImageElement
-    const secondImage = getByAltText('Two') as HTMLImageElement
-    const thirdImage = getByAltText('Three') as HTMLImageElement
+    const firstImage = screen.getByAltText('One') as HTMLImageElement
+    const secondImage = screen.getByAltText('Two') as HTMLImageElement
+    const thirdImage = screen.getByAltText('Three') as HTMLImageElement
 
     expect(firstImage).not.toHaveAttribute('aria-hidden', 'true')
     expect(secondImage).toHaveAttribute('aria-hidden', 'true')
@@ -126,10 +126,10 @@ describe('ImageSlider', () => {
   it('scrolls to the next image when the next button is clicked', async () => {
     const user = userEvent.setup()
 
-    const { getByRole } = render(<ImageSlider controls images={images} />)
+    render(<ImageSlider controls images={images} />)
 
-    const nextButton = getByRole('button', { name: 'Volgende' })
-    const previousButton = getByRole('button', { name: 'Vorige' })
+    const nextButton = screen.getByRole('button', { name: 'Volgende' })
+    const previousButton = screen.getByRole('button', { name: 'Vorige' })
 
     // At the start, previous button is disabled
     expect(previousButton).toBeDisabled()
@@ -144,12 +144,10 @@ describe('ImageSlider', () => {
   })
 
   it('renders custom nextLabel and previousLabel', () => {
-    const { getByRole } = render(
-      <ImageSlider controls images={images} nextLabel="Next image" previousLabel="Previous image" />,
-    )
+    render(<ImageSlider controls images={images} nextLabel="Next image" previousLabel="Previous image" />)
 
-    const nextButton = getByRole('button', { name: 'Next image' })
-    const previousButton = getByRole('button', { name: 'Previous image' })
+    const nextButton = screen.getByRole('button', { name: 'Next image' })
+    const previousButton = screen.getByRole('button', { name: 'Previous image' })
 
     expect(nextButton).toBeInTheDocument()
     expect(previousButton).toBeInTheDocument()
@@ -243,9 +241,9 @@ describe('ImageSlider', () => {
     scrollIntoView.mockClear()
     const user = userEvent.setup()
 
-    const { getAllByRole } = render(<ImageSlider images={images} />)
+    render(<ImageSlider images={images} />)
 
-    const thumbnails = getAllByRole('tab')
+    const thumbnails = screen.getAllByRole('tab')
 
     const scrollIntoViewCallCountAfterRender = scrollIntoView.mock.calls.length
 
@@ -275,7 +273,7 @@ describe('ImageSlider', () => {
       scrollIntoView.mockClear()
       const user = userEvent.setup()
 
-      const { container, getByRole } = render(<ImageSlider controls images={images} />)
+      const { container } = render(<ImageSlider controls images={images} />)
 
       const scroller = container.querySelector('.ams-image-slider__scroller')!
 
@@ -283,7 +281,7 @@ describe('ImageSlider', () => {
         observerCallback!([{ isIntersecting: true, target: scroller.children[1] } as IntersectionObserverEntry])
       })
 
-      const previousButton = getByRole('button', { name: 'Vorige' })
+      const previousButton = screen.getByRole('button', { name: 'Vorige' })
       expect(previousButton).not.toBeDisabled()
 
       await user.click(previousButton)

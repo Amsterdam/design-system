@@ -3,7 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
@@ -56,8 +56,8 @@ describe('Card.Content', () => {
   })
 
   it('renders its children', () => {
-    const { getByText } = render(<CardContent>content</CardContent>)
+    render(<CardContent>content</CardContent>)
 
-    expect(getByText('content')).toBeInTheDocument()
+    expect(screen.getByText('content')).toBeInTheDocument()
   })
 })

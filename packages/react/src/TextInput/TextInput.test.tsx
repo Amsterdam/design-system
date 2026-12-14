@@ -85,6 +85,8 @@ describe('TextInput', () => {
   })
 
   it('updates its value when controlled', async () => {
+    const user = userEvent.setup()
+
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
@@ -98,9 +100,7 @@ describe('TextInput', () => {
     expect(componentText).toBeInTheDocument()
 
     const component = screen.getByRole('textbox')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    await user.type(component, ', World!')
 
     const newComponentText = screen.getByDisplayValue('Hello, World!')
 
@@ -108,12 +108,12 @@ describe('TextInput', () => {
   })
 
   it('does not change its value when disabled', async () => {
+    const user = userEvent.setup()
+
     render(<TextInput defaultValue="Hello" disabled />)
 
     const component = screen.getByRole('textbox')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    await user.type(component, ', World!')
 
     expect(component).toHaveValue('Hello')
   })

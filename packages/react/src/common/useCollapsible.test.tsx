@@ -8,11 +8,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { useCollapsible } from './useCollapsible'
 
-afterEach(() => {
-  vi.restoreAllMocks()
-})
-
 describe('useCollapsible', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   describe('uncontrolled', () => {
     it('returns false by default', () => {
       const { result } = renderHook(() => useCollapsible({}))

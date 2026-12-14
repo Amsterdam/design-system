@@ -4,6 +4,7 @@
  */
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -63,60 +64,66 @@ describe('Switch', () => {
     expect(switchElement).not.toBeDisabled()
   })
 
-  it('is checked when clicked', () => {
+  it('is checked when clicked', async () => {
+    const user = userEvent.setup()
+
     render(<Switch />)
 
     const switchElement = screen.getByRole('switch')
 
     expect(switchElement).not.toBeChecked()
 
-    switchElement.click()
+    await user.click(switchElement)
 
     expect(switchElement).toBeChecked()
   })
 
-  it('calls onChange when clicked', () => {
+  it('calls onChange when clicked', async () => {
+    const user = userEvent.setup()
+
     const handleChange = vi.fn()
 
     render(<Switch onChange={handleChange} />)
 
     const switchElement = screen.getByRole('switch')
 
-    switchElement.click()
+    await user.click(switchElement)
 
     expect(handleChange).toHaveBeenCalled()
   })
 
-  it('does not call onChange when disabled', () => {
+  it('does not call onChange when disabled', async () => {
+    const user = userEvent.setup()
+
     const handleChange = vi.fn()
 
     render(<Switch disabled onChange={handleChange} />)
 
     const switchElement = screen.getByRole('switch')
 
-    switchElement.click()
+    await user.click(switchElement)
 
     expect(handleChange).not.toHaveBeenCalled()
   })
 
-  it('calls onChange when its label is clicked', () => {
+  it('calls onChange when its label is clicked', async () => {
+    const user = userEvent.setup()
+
     const handleChange = vi.fn()
 
     const MockImpl = () => {
       return (
         <>
-          <label data-testid="switch-label" htmlFor="switch-label">
-            Label
-          </label>
+          <label htmlFor="switch-label">Label</label>
           <Switch id="switch-label" onChange={handleChange} />
         </>
       )
     }
 
     render(<MockImpl />)
-    const label = screen.getByTestId('switch-label')
+    const label = screen.getByText('Label')
 
-    label.click()
+    await user.click(label)
 
     expect(handleChange).toHaveBeenCalled()
   })

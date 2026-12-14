@@ -109,6 +109,8 @@ describe('SearchField.Input', () => {
   })
 
   it('updates its value when controlled', async () => {
+    const user = userEvent.setup()
+
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
@@ -122,9 +124,7 @@ describe('SearchField.Input', () => {
     expect(componentText).toBeInTheDocument()
 
     const component = screen.getByRole('searchbox', { name: 'Zoeken' })
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    await user.type(component, ', World!')
 
     const newComponentText = screen.getByDisplayValue('Hello, World!')
 

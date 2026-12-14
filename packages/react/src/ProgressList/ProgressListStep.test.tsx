@@ -3,7 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -186,7 +187,9 @@ describe('ProgressList.Step', () => {
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('removes the collapsed class name when the button is clicked', () => {
+    it('removes the collapsed class name when the button is clicked', async () => {
+      const user = userEvent.setup()
+
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step" status="completed">
@@ -200,12 +203,14 @@ describe('ProgressList.Step', () => {
 
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('toggles collapsed when the button is clicked', () => {
+    it('toggles collapsed when the button is clicked', async () => {
+      const user = userEvent.setup()
+
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step" status="completed">
@@ -219,16 +224,18 @@ describe('ProgressList.Step', () => {
 
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('sets aria-expanded on the button', () => {
+    it('sets aria-expanded on the button', async () => {
+      const user = userEvent.setup()
+
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step" status="completed">
@@ -241,7 +248,7 @@ describe('ProgressList.Step', () => {
 
       expect(button).toHaveAttribute('aria-expanded', 'false')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(button).toHaveAttribute('aria-expanded', 'true')
     })
@@ -304,7 +311,9 @@ describe('ProgressList.Step', () => {
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('does not toggle itself when controlled', () => {
+    it('does not toggle itself when controlled', async () => {
+      const user = userEvent.setup()
+
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step expanded={false} heading="Test Step">
@@ -318,12 +327,14 @@ describe('ProgressList.Step', () => {
 
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(step).toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('calls onToggle when controlled', () => {
+    it('calls onToggle when controlled', async () => {
+      const user = userEvent.setup()
+
       const onToggle = vi.fn()
 
       render(
@@ -336,7 +347,7 @@ describe('ProgressList.Step', () => {
 
       const button = screen.getByRole('button', { name: /Test Step/ })
 
-      fireEvent.click(button)
+      await user.click(button)
 
       // onToggle receives the desired next expanded state (true = expand).
       // The step stays collapsed because the controlled prop hasn't changed.
@@ -381,7 +392,9 @@ describe('ProgressList.Step', () => {
       expect(step).not.toHaveClass('ams-progress-list__step--collapsed')
     })
 
-    it('calls onToggle with the new state when the button is clicked', () => {
+    it('calls onToggle with the new state when the button is clicked', async () => {
+      const user = userEvent.setup()
+
       const onToggle = vi.fn()
 
       render(
@@ -394,18 +407,20 @@ describe('ProgressList.Step', () => {
 
       const button = screen.getByRole('button', { name: /Test Step/ })
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onToggle).toHaveBeenCalledTimes(1)
       expect(onToggle).toHaveBeenCalledWith(true)
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onToggle).toHaveBeenCalledTimes(2)
       expect(onToggle).toHaveBeenLastCalledWith(false)
     })
 
-    it('does not throw without onToggle', () => {
+    it('does not throw without onToggle', async () => {
+      const user = userEvent.setup()
+
       render(
         <ProgressList collapsible headingLevel={3}>
           <ProgressList.Step heading="Test Step">Content</ProgressList.Step>
@@ -414,7 +429,7 @@ describe('ProgressList.Step', () => {
 
       const button = screen.getByRole('button', { name: /Test Step/ })
 
-      expect(() => fireEvent.click(button)).not.toThrow()
+      await expect(user.click(button)).resolves.toBeUndefined()
     })
 
     it('renders a button in the heading', () => {
@@ -608,7 +623,7 @@ describe('ProgressList.Step', () => {
   })
 
   it('renders its children in the panel', () => {
-    const { container, getByText } = render(
+    const { container } = render(
       <ProgressList headingLevel={3}>
         <ProgressList.Step heading="Test Step">
           <span>Inner child</span>
@@ -619,7 +634,7 @@ describe('ProgressList.Step', () => {
     const panel = container.querySelector('.ams-progress-list__panel')
 
     expect(panel).toBeInTheDocument()
-    expect(panel).toContainElement(getByText('Inner child'))
+    expect(panel).toContainElement(screen.getByText('Inner child'))
   })
 
   it('ignores defaultExpanded unless collapsible', () => {

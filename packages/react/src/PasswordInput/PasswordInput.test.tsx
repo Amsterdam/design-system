@@ -94,22 +94,22 @@ describe('PasswordInput', () => {
   })
 
   it('updates its value when controlled', async () => {
+    const user = userEvent.setup()
+
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
       return <PasswordInput onChange={(e) => setValue(e.target.value)} value={value} />
     }
 
-    const { container } = render(<ControlledComponent />)
+    render(<ControlledComponent />)
 
     const componentText = screen.getByDisplayValue('Hello')
 
     expect(componentText).toBeInTheDocument()
 
-    const component = container.querySelector(':only-child')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    const component = screen.getByDisplayValue('Hello')
+    await user.type(component, ', World!')
 
     const newComponentText = screen.getByDisplayValue('Hello, World!')
 
@@ -133,12 +133,12 @@ describe('PasswordInput', () => {
   })
 
   it('does not change its value when disabled', async () => {
-    const { container } = render(<PasswordInput defaultValue="Hello" disabled />)
+    const user = userEvent.setup()
 
-    const component = container.querySelector(':only-child')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    render(<PasswordInput defaultValue="Hello" disabled />)
+
+    const component = screen.getByDisplayValue('Hello')
+    await user.type(component, ', World!')
 
     expect(component).toHaveValue('Hello')
   })

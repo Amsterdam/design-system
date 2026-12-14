@@ -3,7 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -68,7 +69,9 @@ describe('ModalDialog.Header', () => {
       expect(button).toHaveAttribute('type', 'button')
     })
 
-    it('closes the enclosing dialog when clicked for closeButtonComponent ‘button’', () => {
+    it('closes the enclosing dialog when clicked for closeButtonComponent ‘button’', async () => {
+      const user = userEvent.setup()
+
       const closeMock = vi.fn()
       HTMLDialogElement.prototype.close = closeMock
 
@@ -78,12 +81,14 @@ describe('ModalDialog.Header', () => {
         </dialog>,
       )
 
-      fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
+      await user.click(screen.getByRole('button', { name: 'Sluiten' }))
 
       expect(closeMock).toHaveBeenCalledOnce()
     })
 
-    it('closes the dialog when a custom button calls onClick without an event', () => {
+    it('closes the dialog when a custom button calls onClick without an event', async () => {
+      const user = userEvent.setup()
+
       const closeMock = vi.fn()
       HTMLDialogElement.prototype.close = closeMock
       const CloseButton = ({ onClick }: { readonly onClick: () => void }) => (
@@ -98,7 +103,7 @@ describe('ModalDialog.Header', () => {
         </dialog>,
       )
 
-      fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+      await user.click(screen.getByRole('button', { name: 'Close' }))
 
       expect(closeMock).toHaveBeenCalledOnce()
     })
@@ -154,7 +159,9 @@ describe('ModalDialog.Header', () => {
       expect(header.lastElementChild).toBe(screen.getByRole('button', { name: 'Sluiten' }))
     })
 
-    it('closes the enclosing dialog when clicked', () => {
+    it('closes the enclosing dialog when clicked', async () => {
+      const user = userEvent.setup()
+
       const closeMock = vi.fn()
       HTMLDialogElement.prototype.close = closeMock
 
@@ -164,7 +171,7 @@ describe('ModalDialog.Header', () => {
         </dialog>,
       )
 
-      fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
+      await user.click(screen.getByRole('button', { name: 'Sluiten' }))
 
       expect(closeMock).toHaveBeenCalledOnce()
     })

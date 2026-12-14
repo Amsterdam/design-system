@@ -36,7 +36,7 @@ const TabsRoot = forwardRef(
 
       // TabsList can have 0, 1, or more children
       // If there is only 1 child, it will be an object
-      if (tabsListChildren.props) {
+      if (tabsListChildren?.props) {
         return [tabsListChildren.props['aria-controls']]
       }
 

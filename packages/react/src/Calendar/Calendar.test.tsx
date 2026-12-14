@@ -5,7 +5,8 @@
 
 import type { AnchorHTMLAttributes } from 'react'
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -71,18 +72,22 @@ describe('Calendar', () => {
     expect(screen.getByText('maart 2026')).toBeInTheDocument()
   })
 
-  it('navigates to the next month', () => {
+  it('navigates to the next month', async () => {
+    const user = userEvent.setup()
+
     render(<Calendar defaultMonth={june2026} linkTemplate={() => undefined} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Volgende maand' }))
+    await user.click(screen.getByRole('button', { name: 'Volgende maand' }))
 
     expect(screen.getByText('juli 2026')).toBeInTheDocument()
   })
 
-  it('navigates to the previous year', () => {
+  it('navigates to the previous year', async () => {
+    const user = userEvent.setup()
+
     render(<Calendar defaultMonth={june2026} linkTemplate={() => undefined} />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Vorig jaar' }))
+    await user.click(screen.getByRole('button', { name: 'Vorig jaar' }))
 
     expect(screen.getByText('juni 2025')).toBeInTheDocument()
   })

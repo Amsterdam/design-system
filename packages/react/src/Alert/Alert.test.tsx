@@ -3,7 +3,8 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -166,14 +167,16 @@ describe('Alert', () => {
     expect(component.getAttribute('aria-labelledby')).toBeTruthy()
   })
 
-  it('calls onClose when the close button is clicked', () => {
+  it('calls onClose when the close button is clicked', async () => {
+    const user = userEvent.setup()
+
     const onClose = vi.fn()
     render(<Alert closeable heading="Let op!" headingLevel={2} onClose={onClose} />)
 
     const component = screen.getByRole('region', { name: 'Let op!' })
     const closeButton = component?.querySelector('.ams-icon-button')
 
-    fireEvent.click(closeButton!)
+    await user.click(closeButton!)
 
     expect(onClose).toHaveBeenCalled()
   })

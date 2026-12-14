@@ -130,6 +130,7 @@ The 100% coverage rule catches an untested branch, but not an untested prop, so 
 4. Title each test with the canonical title of its characteristic where there is one.
 5. Run `pnpm --filter @amsterdam/design-system-react test`.
    Fix the file until every test passes and coverage stays at 100%.
+   Then run `pnpm run lint` to check the file against [What the tooling checks](#what-the-tooling-checks).
 6. Read the file from top to bottom once more.
    The five baseline tests come first, and no test sits between two of them.
 
@@ -165,7 +166,10 @@ Then run the tests, and read the changed file from top to bottom to check that t
 - Never use `getByTestId` or `data-testid`.
   To find a custom icon, give it a class name and look for that class inside the element you found by role.
 - Query through `screen`, and take only `container` and `rerender` from `render`.
-- Click and type with `userEvent`, set up once per test with `userEvent.setup()`.
+- Click and type with `userEvent`, set up once per test with `userEvent.setup()`, and `await` each call.
+  Press a key with `fireEvent.keyDown`, which does not need the element to have focus.
+  Use `fireEvent.click` only when the test needs a click that does not move focus, as when it checks that the component moves focus itself.
+  Turn off `testing-library/prefer-user-event` on that line.
 - Render an attached subcomponent through its parent, such as `<Table.Row>`, so the test also checks that the parent exposes it.
 - Put a test in the file of the component that owns the prop, state or handler it checks.
 - Repeat a test for each option with `forEach` and a template literal title, not with `it.each`.
@@ -199,3 +203,32 @@ Vitest prints a test as its `describe` path followed by its `it` title, so toget
   Do not repeat the name of the component or the condition of the enclosing `describe`.
 - Write “class name”, not “class”, and “does not”, not “doesn’t”.
 - If a title needs “and” between two results, split the test.
+
+## What the tooling checks
+
+`pnpm run lint` checks these rules, so a pull request that breaks one fails.
+
+ESLint sets them in `packages/react/eslint.config-partial.mjs`, with the rules of `eslint-plugin-testing-library` and `@vitest/eslint-plugin`:
+
+- No skipped and no empty test: write `it.todo`.
+- No `it.each`.
+- No `getByTestId` and no `data-testid`.
+- Queries through `screen`, and `userEvent` set up with `userEvent.setup()` and awaited.
+- Clicks and typing through `userEvent`, with `fireEvent.keyDown` as the one exception.
+- Every hook inside the root `describe`.
+- A title that starts with a lowercase letter and has 12 words or fewer.
+- The queries that Testing Library recommends, such as `queryBy` to check that something is absent.
+
+`scripts/check-unit-tests.mjs` checks the rest, as `pnpm run lint:unit-tests`:
+
+- Every component exported from the package has a test file.
+- The root `describe` matches the `displayName`.
+- The five baseline tests are there.
+- No title has a straight quote.
+- The tests are in the order of this guide.
+  Run `node scripts/reorder-unit-tests.mjs` to restore it.
+
+Two rules of the plugin are off, `no-container` and `no-node-access`, because this guide asks for `container.querySelector(':only-child')` and for class name lookups.
+
+No tool checks which characteristics apply to a component, whether a title says one behaviour, or whether a test checks the exact result.
+A reviewer checks those.

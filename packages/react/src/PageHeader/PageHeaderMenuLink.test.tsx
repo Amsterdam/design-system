@@ -62,6 +62,14 @@ describe('PageHeader.MenuLink', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders no fixed class name by default', () => {
+    render(<PageHeaderMenuLink href="/" />)
+
+    const component = screen.getByRole('listitem')
+
+    expect(component).not.toHaveClass('ams-page-header__menu-item--fixed')
+  })
+
   it('renders the class name when fixed', () => {
     render(<PageHeaderMenuLink fixed href="/" />)
 
