@@ -58,6 +58,20 @@ updates:
           - "*stylelint*"
         update-types:
           - "major"
+      typescript-eslint-major:
+        applies-to: "version-updates"
+        patterns:
+          - "@typescript-eslint/*"
+        update-types:
+          - "major"
+      # Not "*vitest*", because @vitest/eslint-plugin has its own versions
+      vitest-major:
+        applies-to: "version-updates"
+        patterns:
+          - "vitest"
+          - "@vitest/coverage-v8"
+        update-types:
+          - "major"
       # Security updates, which often concern transitive dependencies, arrive together in one pull request
       security-updates:
         applies-to: "security-updates"
