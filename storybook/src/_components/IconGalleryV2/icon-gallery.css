@@ -4,47 +4,165 @@
  */
 
 ._ams-icon-gallery-v2 {
-  column-gap: var(--ams-space-l);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15ch, 1fr));
-  margin-block: var(--ams-space-l) var(--ams-space-2xl);
-  row-gap: var(--ams-space-xl);
+  gap: 2rem;
+  grid-template-areas:
+    "search"
+    "details"
+    "results";
 }
 
-._ams-icon-gallery-v2__item {
+._ams-icon-gallery-v2-results {
+  align-self: start;
+  column-gap: var(--ams-space-s);
+  display: grid;
+  grid-area: results;
+  grid-template-columns: repeat(auto-fill, minmax(13ch, 1fr));
+  row-gap: var(--ams-space-l);
+}
+
+._ams-icon-gallery-v2-results__item {
   align-items: center;
+  background-color: transparent;
+  border-color: transparent;
+  cursor: var(--ams-button-cursor);
   display: flex;
   flex-direction: column;
   gap: var(--ams-space-s);
+  inline-size: 100%;
+  justify-self: center;
+  padding-block: var(--ams-space-s);
+  padding-inline: var(--ams-space-s);
 }
 
-._ams-icon-gallery-v2__icons {
+@media (hover: hover) {
+  ._ams-icon-gallery-v2-results__item:hover {
+    border-color: currentColor;
+    border-style: solid;
+    border-width: var(--ams-border-width-m);
+  }
+}
+
+._ams-icon-gallery-v2-results__item:focus-visible,
+._ams-icon-gallery-v2-results__item[aria-pressed="true"] {
+  border-color: currentColor;
+  border-style: solid;
+  border-width: var(--ams-border-width-m);
+}
+
+._ams-icon-gallery-v2-results__icons,
+._ams-icon-gallery-v2-details__icons {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ams-space-s);
 }
 
-._ams-icon-gallery-v2__name {
+._ams-icon-gallery-v2-results__name,
+._ams-icon-gallery-v2-results__empty,
+._ams-icon-gallery-v2-details__empty,
+._ams-icon-gallery-v2-details__hint {
   font-family: var(--ams-paragraph-font-family);
   font-size: 1rem;
   hyphens: auto;
-  line-height: 1.5;
+  line-height: var(--ams-typography-body-text-small-line-height);
   margin-block: 0;
   overflow-wrap: anywhere;
+}
+
+._ams-icon-gallery-v2-results__empty {
+  grid-column: 1 / -1;
+}
+
+._ams-icon-gallery-v2-results__name,
+._ams-icon-gallery-v2-details__hint {
   text-align: center;
 }
 
-._ams-icon-gallery-v2__empty {
+._ams-icon-gallery-v2-search {
+  grid-area: search;
+}
+
+._ams-icon-gallery-v2-details {
+  align-self: start;
+  block-size: auto;
+  grid-area: details;
+  padding-block: var(--ams-space-m);
+  padding-inline: var(--ams-space-m);
+}
+
+._ams-icon-gallery-v2-details__preview {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ams-space-xs);
+  text-align: center;
+}
+
+._ams-icon-gallery-v2-details__preview-name {
   font-family: var(--ams-paragraph-font-family);
-  font-size: var(--ams-paragraph-font-size);
   hyphens: auto;
-  line-height: 1.5;
+  line-height: var(--ams-typography-heading-2-line-height);
   margin-block: 0;
   overflow-wrap: anywhere;
 }
 
-/* body:has(._ams-icon-gallery-v2) was added to prevent the toc from disappearing on other pages when switching from the icon overview. */
+._ams-icon-gallery-v2-details__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ams-space-xs);
+}
+
+._ams-icon-gallery-v2-details__unselected {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ams-space-s);
+  text-align: center;
+}
+
+._ams-icon-gallery-v2-details__information {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ams-paragraph-font-family);
+  gap: var(--ams-space-s);
+  hyphens: auto;
+  line-height: var(--ams-typography-body-text-small-line-height);
+  overflow-wrap: anywhere;
+}
+
+._ams-icon-gallery-v2-details__information p {
+  font-size: 1rem;
+  margin-block: 0;
+}
+
+._ams-icon-gallery-v2-details__information h3 {
+  line-height: var(--ams-typography-heading-3-line-height);
+  margin-block: 0;
+}
+
+._ams-icon-gallery-v2-details__selected {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ams-space-l);
+}
+
+@media (width >= 40rem) {
+  ._ams-icon-gallery-v2 {
+    grid-template-areas:
+      "search search"
+      "results details";
+    grid-template-columns: 1.5fr minmax(0, 1fr);
+  }
+
+  ._ams-icon-gallery-v2-details {
+    border-inline-start: var(--ams-border-width-m) solid var(--ams-color-separator);
+    inset-block-start: var(--ams-space-s);
+    position: sticky;
+  }
+}
+
+/* body:has(._ams-icon-gallery-v2-results) was added to prevent the toc from disappearing on other pages when switching from the icon overview. */
 /* stylelint-disable selector-class-pattern */
-body:has(._ams-icon-gallery-v2) .toc-wrapper {
+body:has(._ams-icon-gallery-v2-results) .toc-wrapper {
   display: none;
 }
