@@ -21,6 +21,28 @@ type IconGalleryProps = {
   readonly icons?: Set<IconName> | IconName[]
 }
 
+const groupIcons = (icons: IconName[]) => {
+  const groupedIcons: {
+    [key: string]: { filled?: IconName; outline?: IconName }
+  } = {}
+
+  icons.forEach((key) => {
+    const iconName = key.replace('Fill', '')
+
+    if (!groupedIcons[iconName]) {
+      groupedIcons[iconName] = {}
+    }
+
+    if (key.includes('Fill')) {
+      groupedIcons[iconName].filled = key
+    } else {
+      groupedIcons[iconName].outline = key
+    }
+  })
+
+  return groupedIcons
+}
+
 const normalizeIconName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 const toSet = (value?: Set<IconName> | IconName[]): Set<IconName> | undefined => {
@@ -51,17 +73,21 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
     filteredIcons = filteredIcons.filter((icon) => !excludeIconsSet.has(icon))
   }
 
+  const groupedIcons = groupIcons(filteredIcons)
+
   // Only keep icons whose name contains the submitted query, then sort alphabetically
   const normalizedQuery = normalizeIconName(query)
-  const sortedIcons = filteredIcons
+
+  const sortedIcons = Object.keys(groupedIcons)
     .filter((iconName) => normalizeIconName(iconName.substring(0, iconName.length - 4)).includes(normalizedQuery))
     .sort((a, b) => a.localeCompare(b))
 
-  const getMetadata = (iconName: IconName) =>
+  const getMetadata = (iconName: string) =>
     iconMetadata.find(
       (metadata) => normalizeIconName(metadata.name) === normalizeIconName(iconName.substring(0, iconName.length - 4)),
     )
 
+  const selectedGroup = selectedIcon ? groupedIcons[selectedIcon] : undefined
   const selectedMetadata = selectedIcon ? getMetadata(selectedIcon) : undefined
 
   // Only render the icon badges when at least one badge will show
@@ -96,15 +122,16 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
           sortedIcons.map((iconName) => (
             <button
               aria-pressed={selectedIcon === iconName}
-              className={`_ams-icon-gallery-v2-results__item ${
-                selectedIcon === iconName ? '_ams-icon-gallery-v2-results__item-selected' : ''
-              }`}
+              className="_ams-icon-gallery-v2-results__item"
               key={iconName}
               onClick={() => setSelectedIcon(iconName)}
               type="button"
             >
               <div className="_ams-icon-gallery-v2-results__icons">
-                <Icon size="heading-2" svg={Icons[iconName]} />
+                {groupedIcons[iconName].outline && (
+                  <Icon size="heading-2" svg={Icons[groupedIcons[iconName].outline!]} />
+                )}
+                {groupedIcons[iconName].filled && <Icon size="heading-2" svg={Icons[groupedIcons[iconName].filled!]} />}
               </div>
               <p className="_ams-icon-gallery-v2-results__name">{iconName.substring(0, iconName.length - 4)}</p>
             </button>
@@ -117,11 +144,12 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
         aria-label="Icon information"
         className="_ams-icon-gallery-v2-details sb-unstyled"
       >
-        {selectedIcon ? (
+        {selectedIcon && selectedGroup ? (
           <div className="_ams-icon-gallery-v2-details__selected">
             <div className="_ams-icon-gallery-v2-details__preview">
               <div className="_ams-icon-gallery-v2-details__icons">
-                <Icon size="heading-1" svg={Icons[selectedIcon]} />
+                {selectedGroup.outline && <Icon size="heading-1" svg={Icons[selectedGroup.outline]} />}
+                {selectedGroup.filled && <Icon size="heading-1" svg={Icons[selectedGroup.filled]} />}
               </div>
 
               <h2 className="_ams-icon-gallery-v2-details__preview-name">
