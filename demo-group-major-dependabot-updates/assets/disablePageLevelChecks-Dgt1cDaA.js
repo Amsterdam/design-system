@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t;function n(){return(n=e((()=>{t=(...e)=>({a11y:{config:{rules:e.map(e=>({enabled:!1,id:e}))}}})})))()}export{n,t};
