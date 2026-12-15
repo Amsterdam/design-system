@@ -287,8 +287,8 @@ importers:
         specifier: 1.5.0
         version: 1.5.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
       stylelint-use-logical:
-        specifier: 2.1.3
-        version: 2.1.3(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
+        specifier: 3.0.0
+        version: 3.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
       stylelint-value-no-unknown-custom-properties:
         specifier: 6.1.1
         version: 6.1.1(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
@@ -5338,11 +5338,11 @@ packages:
     peerDependencies:
       stylelint: ^16.8.2 || ^17.0.0 || ^18.0.0
 
-  stylelint-use-logical@2.1.3:
-    resolution: {integrity: sha512-haPkgxKre+eSqr4IZJnHwNT/9/wICykeFZIaz7rZbe4SohTHkw7vBahMOrZJZpdny/EBVHAcPH2IBeoiUcZWWw==}
-    engines: {node: '>=14.0.0'}
+  stylelint-use-logical@3.0.0:
+    resolution: {integrity: sha512-XinyE4l8Z35orx6UCrKK4Ynas659vnhKR3WZYAXJqYZcNB9QUGxDNUFHCR82TNGtgQLsxVlgK4i98PxHApyiUg==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      stylelint: '>= 11 < 18'
+      stylelint: '> 18'
 
   stylelint-value-no-unknown-custom-properties@6.1.1:
     resolution: {integrity: sha512-eQ1zidKD5t9zMEaskjGUY4W47lH76qMlmsDSmCAPEwtaGzB4Ls7ORTfysC1D6hamp2zFC+vN1vpQ+GFz3Tw3lw==}
@@ -11114,7 +11114,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       stylelint: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
 
-  stylelint-use-logical@2.1.3(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3)):
+  stylelint-use-logical@3.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3)):
     dependencies:
       stylelint: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
 

@@ -87,7 +87,7 @@
     "stylelint-order": "9.0.0",
     "stylelint-plugin-defensive-css": "2.10.0",
     "stylelint-plugin-use-baseline": "1.5.0",
-    "stylelint-use-logical": "2.1.3",
+    "stylelint-use-logical": "3.0.0",
     "stylelint-value-no-unknown-custom-properties": "6.1.1",
     "typescript": "6.0.3"
   }
