@@ -45,6 +45,19 @@ updates:
         update-types:
           - "patch"
           - "minor"
+      # Major updates of packages that must move together arrive in one pull request per family
+      storybook-major:
+        applies-to: "version-updates"
+        patterns:
+          - "*storybook*"
+        update-types:
+          - "major"
+      stylelint-major:
+        applies-to: "version-updates"
+        patterns:
+          - "*stylelint*"
+        update-types:
+          - "major"
       # Security updates, which often concern transitive dependencies, arrive together in one pull request
       security-updates:
         applies-to: "security-updates"
