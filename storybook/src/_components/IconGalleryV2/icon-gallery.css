@@ -60,8 +60,9 @@
 ._ams-icon-gallery-v2-results__name,
 ._ams-icon-gallery-v2-results__empty,
 ._ams-icon-gallery-v2-details__empty,
-._ams-icon-gallery-v2-details__hint {
-  font-family: var(--ams-paragraph-font-family);
+._ams-icon-gallery-v2-details__information-content,
+._ams-icon-gallery-v2-details__unselected-content {
+  font-family: var(--ams-typography-font-family);
   font-size: 1rem;
   hyphens: auto;
   line-height: var(--ams-typography-body-text-small-line-height);
@@ -73,8 +74,7 @@
   grid-column: 1 / -1;
 }
 
-._ams-icon-gallery-v2-results__name,
-._ams-icon-gallery-v2-details__hint {
+._ams-icon-gallery-v2-results__name {
   text-align: center;
 }
 
@@ -99,7 +99,7 @@
 }
 
 ._ams-icon-gallery-v2-details__preview-name {
-  font-family: var(--ams-paragraph-font-family);
+  font-family: var(--ams-typography-font-family);
   hyphens: auto;
   line-height: var(--ams-typography-heading-2-line-height);
   margin-block: 0;
@@ -113,31 +113,36 @@
 }
 
 ._ams-icon-gallery-v2-details__unselected {
-  align-items: center;
   display: flex;
   flex-direction: column;
   gap: var(--ams-space-s);
   text-align: center;
 }
 
+._ams-icon-gallery-v2-details__unselected-title,
+._ams-icon-gallery-v2-details__information-title {
+  font-family: var(--ams-typography-font-family);
+  hyphens: auto;
+  line-height: var(--ams-typography-heading-3-line-height);
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+._ams-icon-gallery-v2-details__unselected-title,
+._ams-icon-gallery-v2-details__unselected-content,
+._ams-icon-gallery-v2-results__empty,
+._ams-icon-gallery-v2-details__empty {
+  color: var(--ams-color-text-secondary);
+}
+
 ._ams-icon-gallery-v2-details__information {
   display: flex;
   flex-direction: column;
-  font-family: var(--ams-paragraph-font-family);
+  font-family: var(--ams-typography-font-family);
   gap: var(--ams-space-s);
   hyphens: auto;
   line-height: var(--ams-typography-body-text-small-line-height);
   overflow-wrap: anywhere;
-}
-
-._ams-icon-gallery-v2-details__information p {
-  font-size: 1rem;
-  margin-block: 0;
-}
-
-._ams-icon-gallery-v2-details__information h3 {
-  line-height: var(--ams-typography-heading-3-line-height);
-  margin-block: 0;
 }
 
 ._ams-icon-gallery-v2-details__selected {

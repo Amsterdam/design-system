@@ -6,7 +6,6 @@
 import type { FormEvent } from 'react'
 
 import { Badge, Icon, SearchField } from '@amsterdam/design-system-react'
-import { LightBulbIcon } from '@amsterdam/design-system-react-icons'
 import * as Icons from '@amsterdam/design-system-react-icons/src'
 import { useState } from 'react'
 
@@ -173,22 +172,26 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
                   <div className="_ams-icon-gallery-v2-details__information">
                     {selectedMetadata.category && (
                       <section>
-                        <h3>Category:</h3>
-                        <p>{selectedMetadata.category}</p>
+                        <h3 className="_ams-icon-gallery-v2-details__information-title">Category:</h3>
+                        <p className="_ams-icon-gallery-v2-details__information-content">{selectedMetadata.category}</p>
                       </section>
                     )}
 
                     {selectedMetadata.aliases && selectedMetadata.aliases.length > 0 && (
                       <section>
-                        <h3>Aliases:</h3>
-                        <p>{selectedMetadata.aliases.join(', ')}</p>
+                        <h3 className="_ams-icon-gallery-v2-details__information-title">Aliases:</h3>
+                        <p className="_ams-icon-gallery-v2-details__information-content">
+                          {selectedMetadata.aliases.join(', ')}
+                        </p>
                       </section>
                     )}
 
                     {selectedMetadata.deprecatedBy && (
                       <section>
-                        <h3>Replacement icon:</h3>
-                        <p>{selectedMetadata.deprecatedBy}</p>
+                        <h3 className="_ams-icon-gallery-v2-details__information-title">Replacement icon:</h3>
+                        <p className="_ams-icon-gallery-v2-details__information-content">
+                          {selectedMetadata.deprecatedBy}
+                        </p>
                       </section>
                     )}
                   </div>
@@ -202,10 +205,10 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
           </div>
         ) : (
           <div className="_ams-icon-gallery-v2-details__unselected">
-            <div className="_ams-icon-gallery-v2-details__icons">
-              <Icon size="heading-2" svg={LightBulbIcon} />
-            </div>
-            <p className="_ams-icon-gallery-v2-details__hint">Select an icon for details.</p>
+            <h3 className="_ams-icon-gallery-v2-details__unselected-title">Icon details</h3>
+            <p className="_ams-icon-gallery-v2-details__unselected-content">
+              Select an icon to view information and details.
+            </p>
           </div>
         )}
       </div>
