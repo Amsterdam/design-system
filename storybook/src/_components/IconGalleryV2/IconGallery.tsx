@@ -5,9 +5,12 @@
 
 import type { FormEvent } from 'react'
 
-import { Icon, SearchField } from '@amsterdam/design-system-react'
+import { Badge, Icon, SearchField } from '@amsterdam/design-system-react'
+import { LightBulbIcon } from '@amsterdam/design-system-react-icons'
 import * as Icons from '@amsterdam/design-system-react-icons/src'
 import { useState } from 'react'
+
+import { iconMetadata } from '../../../../packages-proprietary/assets/icons'
 
 import './icon-gallery.css'
 
@@ -18,7 +21,7 @@ type IconGalleryProps = {
   readonly icons?: Set<IconName> | IconName[]
 }
 
-const normalizeSearchTerm = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
+const normalizeIconName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 const toSet = (value?: Set<IconName> | IconName[]): Set<IconName> | undefined => {
   if (!value) return undefined
@@ -33,6 +36,7 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
   }
 
   const [query, setQuery] = useState('')
+  const [selectedIcon, setSelectedIcon] = useState<IconName | null>(null)
 
   const allIcons = Object.keys(Icons) as IconName[]
 
@@ -48,40 +52,135 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
   }
 
   // Only keep icons whose name contains the submitted query, then sort alphabetically
-  const normalizedQuery = normalizeSearchTerm(query)
+  const normalizedQuery = normalizeIconName(query)
   const sortedIcons = filteredIcons
-    .filter((iconName) => normalizeSearchTerm(iconName.substring(0, iconName.length - 4)).includes(normalizedQuery))
+    .filter((iconName) => normalizeIconName(iconName.substring(0, iconName.length - 4)).includes(normalizedQuery))
     .sort((a, b) => a.localeCompare(b))
+
+  const getMetadata = (iconName: IconName) =>
+    iconMetadata.find(
+      (metadata) => normalizeIconName(metadata.name) === normalizeIconName(iconName.substring(0, iconName.length - 4)),
+    )
+
+  const selectedMetadata = selectedIcon ? getMetadata(selectedIcon) : undefined
+
+  // Only render the icon badges when at least one badge will show
+  const hasBadges =
+    selectedMetadata?.requireVisibleLabel || selectedMetadata?.directional || selectedMetadata?.deprecated
+
+  // Only render the icon information when at least one section will show
+  const hasInformation =
+    (selectedMetadata?.category && selectedMetadata.category.length > 0) ||
+    (selectedMetadata?.aliases && selectedMetadata.aliases.length > 0) ||
+    (selectedMetadata?.deprecatedBy && selectedMetadata.deprecatedBy.length > 0)
 
   const status = query ? `${sortedIcons.length} icon(s) found for ‘${query}’` : ''
 
   return (
-    <>
-      <SearchField onSubmit={handleSearch}>
-        <SearchField.Input label="Search an icon by name" name="search-box" placeholder="Search for icons..." />
-        <SearchField.Button>Search</SearchField.Button>
-      </SearchField>
+    <div className="_ams-icon-gallery-v2">
+      <div className="_ams-icon-gallery-v2-search">
+        <SearchField onSubmit={handleSearch}>
+          <SearchField.Input label="Search an icon by name" name="search-box" placeholder="Search for icons..." />
+          <SearchField.Button>Search</SearchField.Button>
+        </SearchField>
 
-      <p className="ams-visually-hidden" role="status">
-        {status}
-      </p>
+        <p className="ams-visually-hidden" role="status">
+          {status}
+        </p>
+      </div>
 
-      <div className="_ams-icon-gallery-v2 sb-unstyled">
+      <div className="_ams-icon-gallery-v2-results sb-unstyled">
         {sortedIcons.length === 0 ? (
-          <p className="_ams-icon-gallery-v2__empty">
-            No icons were found that use <b>{query}</b> in their name.
-          </p>
+          <p className="_ams-icon-gallery-v2-results__empty">{`No icons were found that use '${query}' in their name.`}</p>
         ) : (
           sortedIcons.map((iconName) => (
-            <div className="_ams-icon-gallery-v2__item" key={iconName}>
-              <div className="_ams-icon-gallery-v2__icons">
+            <button
+              aria-pressed={selectedIcon === iconName}
+              className={`_ams-icon-gallery-v2-results__item ${
+                selectedIcon === iconName ? '_ams-icon-gallery-v2-results__item-selected' : ''
+              }`}
+              key={iconName}
+              onClick={() => setSelectedIcon(iconName)}
+              type="button"
+            >
+              <div className="_ams-icon-gallery-v2-results__icons">
                 <Icon size="heading-2" svg={Icons[iconName]} />
               </div>
-              <p className="_ams-icon-gallery-v2__name">{iconName.substring(0, iconName.length - 4)}</p>
-            </div>
+              <p className="_ams-icon-gallery-v2-results__name">{iconName.substring(0, iconName.length - 4)}</p>
+            </button>
           ))
         )}
       </div>
-    </>
+
+      <div
+        aria-hidden={!selectedIcon}
+        aria-label="Icon information"
+        className="_ams-icon-gallery-v2-details sb-unstyled"
+      >
+        {selectedIcon ? (
+          <div className="_ams-icon-gallery-v2-details__selected">
+            <div className="_ams-icon-gallery-v2-details__preview">
+              <div className="_ams-icon-gallery-v2-details__icons">
+                <Icon size="heading-1" svg={Icons[selectedIcon]} />
+              </div>
+
+              <h2 className="_ams-icon-gallery-v2-details__preview-name">
+                {selectedMetadata?.name ?? selectedIcon.substring(0, selectedIcon.length - 4)}
+              </h2>
+            </div>
+
+            {selectedMetadata ? (
+              <>
+                {hasBadges && (
+                  <div className="_ams-icon-gallery-v2-details__badges">
+                    {selectedMetadata.requireVisibleLabel && <Badge color="red" label="Label required" />}
+
+                    {selectedMetadata.directional && <Badge color="azure" label="Directional" />}
+
+                    {selectedMetadata.deprecated && <Badge color="red" label="Deprecated" />}
+                  </div>
+                )}
+
+                {hasInformation && (
+                  <div className="_ams-icon-gallery-v2-details__information">
+                    {selectedMetadata.category && (
+                      <section>
+                        <h3>Category:</h3>
+                        <p>{selectedMetadata.category}</p>
+                      </section>
+                    )}
+
+                    {selectedMetadata.aliases && selectedMetadata.aliases.length > 0 && (
+                      <section>
+                        <h3>Aliases:</h3>
+                        <p>{selectedMetadata.aliases.join(', ')}</p>
+                      </section>
+                    )}
+
+                    {selectedMetadata.deprecatedBy && (
+                      <section>
+                        <h3>Replacement icon:</h3>
+                        <p>{selectedMetadata.deprecatedBy}</p>
+                      </section>
+                    )}
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="_ams-icon-gallery-v2-details__empty">
+                No additional information is available for this icon.
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="_ams-icon-gallery-v2-details__unselected">
+            <div className="_ams-icon-gallery-v2-details__icons">
+              <Icon size="heading-2" svg={LightBulbIcon} />
+            </div>
+            <p className="_ams-icon-gallery-v2-details__hint">Select an icon for details.</p>
+          </div>
+        )}
+      </div>
+    </div>
   )
 }
