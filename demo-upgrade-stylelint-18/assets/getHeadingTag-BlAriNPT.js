@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){switch(e){case 2:return`h2`;case 3:return`h3`;case 4:return`h4`;default:return`h1`}}function n(){return(n=e((()=>{})))()}export{n,t};
