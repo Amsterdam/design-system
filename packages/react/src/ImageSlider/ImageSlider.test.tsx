@@ -343,6 +343,41 @@ describe('ImageSlider', () => {
     expect(thumbnails[1]).toHaveAttribute('aria-selected', 'true')
   })
 
+  it('keeps the selected slide while it scrolls into view', async () => {
+    const user = userEvent.setup()
+    const reportSlideInView = captureObserverCallback()
+
+    render(<ImageSlider images={images} />)
+
+    const thumbnails = screen.getAllByRole('tab')
+    const slides = screen.getAllByRole('tabpanel', { hidden: true })
+
+    await user.click(thumbnails[2])
+    // On its way to the third slide, the scroller passes the second one.
+    reportSlideInView(slides[1])
+
+    expect(thumbnails[2]).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('follows the slide in view again when the scroll ends', async () => {
+    const user = userEvent.setup()
+    const reportSlideInView = captureObserverCallback()
+
+    const { container } = render(<ImageSlider images={images} />)
+
+    const scroller = container.querySelector('.ams-image-slider__scroller')!
+    const thumbnails = screen.getAllByRole('tab')
+    const slides = screen.getAllByRole('tabpanel', { hidden: true })
+
+    await user.click(thumbnails[2])
+    act(() => {
+      scroller.dispatchEvent(new Event('scrollend'))
+    })
+    reportSlideInView(slides[1])
+
+    expect(thumbnails[1]).toHaveAttribute('aria-selected', 'true')
+  })
+
   it('enables the previous button when a later slide becomes visible', async () => {
     let observerCallback: ((entries: IntersectionObserverEntry[]) => void) | undefined
 
