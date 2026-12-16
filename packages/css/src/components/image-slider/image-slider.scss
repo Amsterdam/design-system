@@ -36,7 +36,9 @@
    */
   margin-block: calc(var(--ams-image-slider-scroller-gap) * -1);
   margin-inline: calc(var(--ams-image-slider-scroller-gap) * -1);
-  outline-offset: var(--ams-image-slider-scroller-outline-offset); /* @deprecated */
+  outline-offset: var(
+    --ams-image-slider-scroller-outline-offset
+  ); /* @deprecated Will be removed on or after NEXT_REMOVAL_DATE. */
   /* stylelint-disable-next-line defensive-css/require-scrollbar-gutter -- The scrollbar is hidden. */
   overflow-x: auto;
   /* stylelint-disable-next-line plugin/use-baseline -- Progressive enhancement. */
