@@ -11,10 +11,10 @@
       "slide": {
         "outline-offset": {
           "$value": {
-            "value": 0,
+            "value": -0.25,
             "unit": "rem"
           },
-          "$description": "Zero, so the focus outline fits in the space between two slides.",
+          "$description": "Negative, so the focus outline is drawn inside the slide, where the scroller does not clip it.",
           "$extensions": {
             "nl.amsterdam.subtype": "space",
             "nl.amsterdam.type": "dimension"

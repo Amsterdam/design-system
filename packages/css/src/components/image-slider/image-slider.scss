@@ -28,14 +28,6 @@
   grid-auto-flow: column;
   grid-column: 1/-1;
   grid-row: 1;
-
-  /*
-   * The scroller clips what its slides draw outside it, including the focus outline of the current slide.
-   * The padding makes room for that outline, and the negative margin keeps the slides in place.
-   * Both follow the gap, because more padding would show the edge of the next slide.
-   */
-  margin-block: calc(var(--ams-image-slider-scroller-gap) * -1);
-  margin-inline: calc(var(--ams-image-slider-scroller-gap) * -1);
   outline-offset: var(
     --ams-image-slider-scroller-outline-offset
   ); /* @deprecated Will be removed on or after NEXT_REMOVAL_DATE. */
@@ -43,8 +35,6 @@
   overflow-x: auto;
   /* stylelint-disable-next-line plugin/use-baseline -- Progressive enhancement. */
   overscroll-behavior-x: contain;
-  padding-block: var(--ams-image-slider-scroller-gap);
-  padding-inline: var(--ams-image-slider-scroller-gap);
 
   /*
    * Required for the goToSlide function to work properly.
@@ -66,11 +56,6 @@
 
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
-  }
-
-  // Hides the padding unless a slide shows its focus outline there, so a sliding image does not pass through it.
-  &:not(:has(.ams-image-slider__slide:focus-visible)) {
-    clip-path: inset(var(--ams-image-slider-scroller-gap));
   }
 }
 
