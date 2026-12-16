@@ -6,7 +6,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { ImageSlider } from '@amsterdam/design-system-react/src'
-import { expect, waitFor } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
 
 import { renderComponentVariants } from '#storybook/_common/renderComponentVariants'
 
@@ -58,9 +58,9 @@ export const Test: Story = {
       },
     ],
   },
-  play: async ({ canvas, userEvent }) => {
-    const slidesContainer = canvas.queryAllByRole('group')[0]?.children
-    const slides = Array.from(slidesContainer ?? [])
+  play: async ({ args, canvas, userEvent }) => {
+    const slides = within(canvas.getByTestId('interaction-test')).getAllByRole('tabpanel', { hidden: true })
+    await expect(slides).toHaveLength(args.images.length)
     const [previousButton, nextButton] = canvas.queryAllByRole('button')
 
     if (!nextButton || !previousButton) {
