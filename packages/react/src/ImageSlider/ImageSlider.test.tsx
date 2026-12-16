@@ -3,7 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { act, render } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -57,7 +57,7 @@ describe('ImageSlider', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<ImageSlider images={images} />)
 
     const component = container.querySelector(':only-child')
@@ -73,7 +73,7 @@ describe('ImageSlider', () => {
     expect(component).toHaveClass('ams-image-slider extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<ImageSlider images={images} ref={ref} />)
@@ -83,28 +83,36 @@ describe('ImageSlider', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('does not render controls by default', () => {
-    const { container } = render(<ImageSlider images={images} />)
+  it('passes additional props', () => {
+    const { container } = render(<ImageSlider aria-hidden="false" data-test="data-test" id="id" images={images} />)
 
-    const controls = container.querySelector('.ams-image-slider__controls')
+    const component = container.querySelector(':only-child')
 
-    expect(controls).not.toBeInTheDocument()
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders controls when the controls prop is true', () => {
-    const { container } = render(<ImageSlider controls images={images} />)
+  it('renders a custom imageLabel', () => {
+    render(<ImageSlider imageLabel="Image" images={images} />)
 
-    const controls = container.querySelector('.ams-image-slider__controls')
+    const thumbnail = screen.getByRole('tab', { name: 'Image 1: One' })
 
-    expect(controls).toBeInTheDocument()
+    expect(thumbnail).toBeInTheDocument()
+  })
+
+  it('renders thumbnails', () => {
+    const { container } = render(<ImageSlider images={images} />)
+
+    expect(container.querySelector('.ams-image-slider__thumbnails')).toBeInTheDocument()
   })
 
   it('shows the first image by default', () => {
-    const { getByAltText } = render(<ImageSlider images={images} />)
+    render(<ImageSlider images={images} />)
 
-    const firstImage = getByAltText('One') as HTMLImageElement
-    const secondImage = getByAltText('Two') as HTMLImageElement
-    const thirdImage = getByAltText('Three') as HTMLImageElement
+    const firstImage = screen.getByAltText('One') as HTMLImageElement
+    const secondImage = screen.getByAltText('Two') as HTMLImageElement
+    const thirdImage = screen.getByAltText('Three') as HTMLImageElement
 
     expect(firstImage).not.toHaveAttribute('aria-hidden', 'true')
     expect(secondImage).toHaveAttribute('aria-hidden', 'true')
@@ -115,13 +123,13 @@ describe('ImageSlider', () => {
     expect(thirdImage.src).toBe('https://picsum.photos/id/153/320/180')
   })
 
-  it('scrolls to the next image when clicking the next button', async () => {
+  it('scrolls to the next image when the next button is clicked', async () => {
     const user = userEvent.setup()
 
-    const { getByRole } = render(<ImageSlider controls images={images} />)
+    render(<ImageSlider controls images={images} />)
 
-    const nextButton = getByRole('button', { name: 'Volgende' })
-    const previousButton = getByRole('button', { name: 'Vorige' })
+    const nextButton = screen.getByRole('button', { name: 'Volgende' })
+    const previousButton = screen.getByRole('button', { name: 'Vorige' })
 
     // At the start, previous button is disabled
     expect(previousButton).toBeDisabled()
@@ -135,37 +143,107 @@ describe('ImageSlider', () => {
     expect(scrollIntoView).toHaveBeenCalledTimes(2)
   })
 
-  it('renders custom labels for next and previous buttons', () => {
-    const { getByRole } = render(
-      <ImageSlider controls images={images} nextLabel="Next image" previousLabel="Previous image" />,
-    )
+  it('renders custom nextLabel and previousLabel', () => {
+    render(<ImageSlider controls images={images} nextLabel="Next image" previousLabel="Previous image" />)
 
-    const nextButton = getByRole('button', { name: 'Next image' })
-    const previousButton = getByRole('button', { name: 'Previous image' })
+    const nextButton = screen.getByRole('button', { name: 'Next image' })
+    const previousButton = screen.getByRole('button', { name: 'Previous image' })
 
     expect(nextButton).toBeInTheDocument()
     expect(previousButton).toBeInTheDocument()
   })
 
-  it('renders thumbnails', () => {
-    const { container } = render(<ImageSlider images={images} />)
+  it('renders a default imageLabel', () => {
+    render(<ImageSlider images={images} />)
 
-    expect(container.querySelector('.ams-image-slider__thumbnails')).toBeInTheDocument()
+    const thumbnail = screen.getByRole('tab', { name: 'Afbeelding 1: One' })
+
+    expect(thumbnail).toBeInTheDocument()
   })
 
-  it('does not render anything if there are no images', () => {
+  it('renders a default nextLabel', () => {
+    render(<ImageSlider controls images={images} />)
+
+    const button = screen.getByRole('button', { name: 'Volgende' })
+
+    expect(button).toBeInTheDocument()
+  })
+
+  it('renders a default previousLabel', () => {
+    render(<ImageSlider controls images={images} />)
+
+    const button = screen.getByRole('button', { name: 'Vorige' })
+
+    expect(button).toBeInTheDocument()
+  })
+
+  it('sets aria-roledescription ‘carousel’', () => {
+    const { container } = render(<ImageSlider images={images} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-roledescription', 'carousel')
+  })
+
+  it('sets aria-live ‘polite’ on the group of images', () => {
+    render(<ImageSlider images={images} />)
+
+    const group = screen.getByRole('group')
+
+    expect(group).toHaveAttribute('aria-live', 'polite')
+  })
+
+  it('sets tabindex ‘0’ on the group of images', () => {
+    render(<ImageSlider images={images} />)
+
+    const group = screen.getByRole('group')
+
+    expect(group).toHaveAttribute('tabindex', '0')
+  })
+
+  it('scrolls to the current slide when the window is resized', () => {
+    vi.useFakeTimers()
+    try {
+      render(<ImageSlider images={images} />)
+      act(() => {
+        window.dispatchEvent(new Event('resize'))
+        vi.advanceTimersByTime(100)
+      })
+      expect(scrollToCurrentSlideOnResize).toHaveBeenCalled()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not render controls by default', () => {
+    const { container } = render(<ImageSlider images={images} />)
+
+    const controls = container.querySelector('.ams-image-slider__controls')
+
+    expect(controls).not.toBeInTheDocument()
+  })
+
+  it('renders controls when controls', () => {
+    const { container } = render(<ImageSlider controls images={images} />)
+
+    const controls = container.querySelector('.ams-image-slider__controls')
+
+    expect(controls).toBeInTheDocument()
+  })
+
+  it('renders nothing without images', () => {
     const { container } = render(<ImageSlider images={[]} />)
 
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('calls scrollToSlide when a thumbnail is clicked', async () => {
+  it('scrolls to the matching slide when a thumbnail is clicked', async () => {
     scrollIntoView.mockClear()
     const user = userEvent.setup()
 
-    const { getAllByRole } = render(<ImageSlider images={images} />)
+    render(<ImageSlider images={images} />)
 
-    const thumbnails = getAllByRole('tab')
+    const thumbnails = screen.getAllByRole('tab')
 
     const scrollIntoViewCallCountAfterRender = scrollIntoView.mock.calls.length
 
@@ -174,7 +252,7 @@ describe('ImageSlider', () => {
     expect(scrollIntoView).toHaveBeenCalledTimes(scrollIntoViewCallCountAfterRender + 1)
   })
 
-  it('fires the IntersectionObserver callback and enables the previous button', async () => {
+  it('enables the previous button when a later slide becomes visible', async () => {
     let observerCallback: ((entries: IntersectionObserverEntry[]) => void) | undefined
 
     const originalIntersectionObserver = window.IntersectionObserver
@@ -195,7 +273,7 @@ describe('ImageSlider', () => {
       scrollIntoView.mockClear()
       const user = userEvent.setup()
 
-      const { container, getByRole } = render(<ImageSlider controls images={images} />)
+      const { container } = render(<ImageSlider controls images={images} />)
 
       const scroller = container.querySelector('.ams-image-slider__scroller')!
 
@@ -203,7 +281,7 @@ describe('ImageSlider', () => {
         observerCallback!([{ isIntersecting: true, target: scroller.children[1] } as IntersectionObserverEntry])
       })
 
-      const previousButton = getByRole('button', { name: 'Vorige' })
+      const previousButton = screen.getByRole('button', { name: 'Vorige' })
       expect(previousButton).not.toBeDisabled()
 
       await user.click(previousButton)
@@ -211,29 +289,5 @@ describe('ImageSlider', () => {
     } finally {
       window.IntersectionObserver = originalIntersectionObserver
     }
-  })
-
-  it('calls scrollToCurrentSlideOnResize after a window resize event', () => {
-    vi.useFakeTimers()
-    try {
-      render(<ImageSlider images={images} />)
-      act(() => {
-        window.dispatchEvent(new Event('resize'))
-        vi.advanceTimersByTime(100)
-      })
-      expect(scrollToCurrentSlideOnResize).toHaveBeenCalled()
-    } finally {
-      vi.useRealTimers()
-    }
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<ImageSlider aria-hidden="false" data-test="data-test" id="id" images={images} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { ProgressList } from './ProgressList'
 
-describe('ProgressListSubsteps', () => {
+describe('ProgressList.Substeps', () => {
   it('renders', () => {
     render(<ProgressList.Substeps>Content</ProgressList.Substeps>)
 
@@ -20,7 +20,7 @@ describe('ProgressListSubsteps', () => {
     expect(substeps.tagName).toBe('OL')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<ProgressList.Substeps>Content</ProgressList.Substeps>)
 
     const substeps = screen.getByRole('list')
@@ -36,7 +36,7 @@ describe('ProgressListSubsteps', () => {
     expect(substeps).toHaveClass('ams-progress-list-substeps extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLOListElement>()
 
     render(<ProgressList.Substeps ref={ref}>Content</ProgressList.Substeps>)

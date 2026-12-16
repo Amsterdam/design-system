@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { Button } from './Button'
 
 describe('Button', () => {
-  it('renders an element with role button', () => {
+  it('renders', () => {
     render(<Button>Click me!</Button>)
 
     const button = screen.getByRole('button', {
@@ -22,7 +22,7 @@ describe('Button', () => {
     expect(button).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Button>Click me!</Button>)
 
     const button = screen.getByRole('button', {
@@ -42,7 +42,29 @@ describe('Button', () => {
     expect(button).toHaveClass('ams-button extra')
   })
 
-  it('renders a default button with variant primary', () => {
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLButtonElement>()
+
+    render(<Button ref={ref}>Click me!</Button>)
+
+    const button = screen.getByRole('button', {
+      name: 'Click me!',
+    })
+
+    expect(ref.current).toBe(button)
+  })
+
+  it('passes additional props', () => {
+    render(<Button aria-hidden={false} data-test="data-test" id="id" />)
+
+    const button = screen.getByRole('button')
+
+    expect(button).toHaveAttribute('aria-hidden', 'false')
+    expect(button).toHaveAttribute('id', 'id')
+    expect(button).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for variant ‘primary’ by default', () => {
     render(<Button>primary</Button>)
 
     const button = screen.getByRole('button', {
@@ -54,7 +76,15 @@ describe('Button', () => {
     expect(button).toHaveClass('ams-button--primary')
   })
 
-  it('renders a button with a specified variant', () => {
+  it('renders no iconOnly class name by default', () => {
+    render(<Button icon={CloseIcon}>Sluiten</Button>)
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button).not.toHaveClass('ams-button--icon-only')
+  })
+
+  it('renders the class name for each variant', () => {
     render(
       <>
         <Button variant="primary">primary</Button>
@@ -83,7 +113,19 @@ describe('Button', () => {
     expect(buttonTertiary).toHaveClass('ams-button--tertiary')
   })
 
-  it('renders a disabled button with a specified variant', () => {
+  it('renders the class name when iconOnly', () => {
+    render(
+      <Button icon={CloseIcon} iconOnly>
+        Sluiten
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button).toHaveClass('ams-button--icon-only')
+  })
+
+  it('is disabled when disabled, for each variant', () => {
     render(
       <>
         <Button disabled variant="primary">
@@ -118,19 +160,16 @@ describe('Button', () => {
     expect(buttonTertiary).toBeDisabled()
   })
 
-  it('is able to pass a React ref', () => {
-    const ref = createRef<HTMLButtonElement>()
+  it('renders no icon by default', () => {
+    render(<Button>Sluiten</Button>)
 
-    render(<Button ref={ref}>Click me!</Button>)
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+    const icon = button.querySelector('.ams-icon')
 
-    const button = screen.getByRole('button', {
-      name: 'Click me!',
-    })
-
-    expect(ref.current).toBe(button)
+    expect(icon).not.toBeInTheDocument()
   })
 
-  it('renders a button with an icon at the end', () => {
+  it('renders the icon after the label', () => {
     render(
       <Button icon={CloseIcon}>
         <span>Sluiten</span>
@@ -146,7 +185,7 @@ describe('Button', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders a button with an icon before the label', () => {
+  it('renders the icon before the label when iconBefore', () => {
     render(
       <Button icon={CloseIcon} iconBefore>
         <span>Sluiten</span>
@@ -162,7 +201,7 @@ describe('Button', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders a button with an icon only', () => {
+  it('renders only the icon when iconOnly', () => {
     render(
       <Button icon={CloseIcon} iconOnly variant="tertiary">
         Sluiten
@@ -180,13 +219,66 @@ describe('Button', () => {
     expect(label).toBeInTheDocument()
   })
 
-  it('passes additional props', () => {
-    render(<Button aria-hidden={false} data-test="data-test" id="id" />)
+  it('renders no icon before the label without iconBefore', () => {
+    render(
+      <Button icon={CloseIcon}>
+        <span>Sluiten</span>
+      </Button>,
+    )
 
-    const button = screen.getByRole('button')
+    const button = screen.getByRole('button', { name: 'Sluiten' })
 
-    expect(button).toHaveAttribute('aria-hidden', 'false')
-    expect(button).toHaveAttribute('id', 'id')
-    expect(button).toHaveAttribute('data-test', 'data-test')
+    expect(button.querySelectorAll('.ams-icon')).toHaveLength(1)
+    expect(button.querySelector('.ams-icon:first-child')).not.toBeInTheDocument()
+  })
+
+  it('renders no icon after the label when iconBefore', () => {
+    render(
+      <Button icon={CloseIcon} iconBefore>
+        <span>Sluiten</span>
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button.querySelectorAll('.ams-icon')).toHaveLength(1)
+    expect(button.querySelector('.ams-icon:last-child')).not.toBeInTheDocument()
+  })
+
+  it('renders no icon after the label when iconOnly', () => {
+    render(
+      <Button icon={CloseIcon} iconOnly>
+        Sluiten
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button.querySelectorAll('.ams-icon')).toHaveLength(1)
+    expect(button.querySelector('.ams-icon:last-child')).not.toBeInTheDocument()
+  })
+
+  it('renders a visible label when the icon is not iconOnly', () => {
+    render(<Button icon={CloseIcon}>Sluiten</Button>)
+
+    const button = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(button.querySelector('.ams-visually-hidden')).not.toBeInTheDocument()
+  })
+
+  it('sets type ‘button’ by default', () => {
+    render(<Button>Verzenden</Button>)
+
+    const button = screen.getByRole('button', { name: 'Verzenden' })
+
+    expect(button).toHaveAttribute('type', 'button')
+  })
+
+  it('sets a custom type', () => {
+    render(<Button type="submit">Verzenden</Button>)
+
+    const button = screen.getByRole('button', { name: 'Verzenden' })
+
+    expect(button).toHaveAttribute('type', 'submit')
   })
 })

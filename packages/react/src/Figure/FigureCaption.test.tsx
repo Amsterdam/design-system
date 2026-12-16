@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { FigureCaption } from './FigureCaption'
 
-describe('FigureCaption', () => {
+describe('Figure.Caption', () => {
   it('renders', () => {
     const { container } = render(<FigureCaption />)
 
@@ -19,20 +19,12 @@ describe('FigureCaption', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<FigureCaption />)
 
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass('ams-figure__caption')
-  })
-
-  it('renders the class name for inverse color', () => {
-    const { container } = render(<FigureCaption color="inverse">Caption</FigureCaption>)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-figure__caption--inverse')
   })
 
   it('renders an extra class name', () => {
@@ -43,7 +35,7 @@ describe('FigureCaption', () => {
     expect(component).toHaveClass('ams-figure__caption extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<FigureCaption ref={ref} />)
@@ -61,5 +53,13 @@ describe('FigureCaption', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    const { container } = render(<FigureCaption color="inverse">Caption</FigureCaption>)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-figure__caption--inverse')
   })
 })

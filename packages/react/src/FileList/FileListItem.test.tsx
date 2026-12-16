@@ -3,13 +3,14 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { FileListItem } from './FileListItem'
 
-describe('FileListItem', () => {
+describe('FileList.Item', () => {
   const file = new File(['sample content'], 'sample.txt', { type: 'text/plain' })
 
   afterEach(() => {
@@ -25,7 +26,7 @@ describe('FileListItem', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<FileListItem file={file} />)
 
     const component = screen.getByRole('listitem')
@@ -41,7 +42,7 @@ describe('FileListItem', () => {
     expect(component).toHaveClass('ams-file-list__item extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLLIElement>()
 
     render(<FileListItem file={file} ref={ref} />)
@@ -49,6 +50,16 @@ describe('FileListItem', () => {
     const component = screen.getByRole('listitem')
 
     expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<FileListItem aria-hidden="false" data-test="data-test" file={file} id="id" />)
+
+    const component = screen.getByRole('listitem')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
   it('renders the file name and details', () => {
@@ -61,17 +72,7 @@ describe('FileListItem', () => {
     expect(screen.getByText('(txt, 14 bytes)')).toBeInTheDocument()
   })
 
-  it('calls onDelete when the remove button is clicked', () => {
-    const onDelete = vi.fn()
-
-    render(<FileListItem file={file} onDelete={onDelete} />)
-
-    fireEvent.click(screen.getByRole('button'))
-
-    expect(onDelete).toHaveBeenCalledTimes(1)
-  })
-
-  it('names the delete button after the file it removes, without displaying that name twice', () => {
+  it('renders the file name in the delete button as visually hidden text', () => {
     render(<FileListItem file={file} onDelete={() => {}} />)
 
     const button = screen.getByRole('button', { name: 'Verwijder sample.txt' })
@@ -80,7 +81,7 @@ describe('FileListItem', () => {
     expect(button.querySelector('.ams-visually-hidden')).toHaveTextContent('sample.txt')
   })
 
-  it('renders an image preview for image files', () => {
+  it('renders a preview for an image file', () => {
     vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test')
 
     const imageFile = new File(['image content'], 'photo.png', { type: 'image/png' })
@@ -102,7 +103,7 @@ describe('FileListItem', () => {
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:test')
   })
 
-  it('releases the old preview URL and creates a new one when the file changes', () => {
+  it('replaces the preview URL when the file changes', () => {
     const createObjectURL = vi
       .spyOn(URL, 'createObjectURL')
       .mockReturnValueOnce('blob:first')
@@ -120,7 +121,19 @@ describe('FileListItem', () => {
     expect(screen.getByAltText('')).toHaveAttribute('src', 'blob:second')
   })
 
-  it('creates no preview URL for a non-image file and shows the document icon', () => {
+  it('calls onDelete when the delete button is clicked', async () => {
+    const user = userEvent.setup()
+
+    const onDelete = vi.fn()
+
+    render(<FileListItem file={file} onDelete={onDelete} />)
+
+    await user.click(screen.getByRole('button'))
+
+    expect(onDelete).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders a document icon for a non-image file', () => {
     const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test')
     const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
     const { container } = render(<FileListItem file={file} />)
@@ -131,7 +144,9 @@ describe('FileListItem', () => {
     expect(container.querySelector('.ams-file-list__item-preview svg')).toBeInTheDocument()
   })
 
-  it('moves focus to the next file when the focused delete button leaves the list', () => {
+  it('moves focus to the next delete button when the focused file leaves', async () => {
+    const user = userEvent.setup()
+
     const firstFile = new File(['first'], 'first.txt', { type: 'text/plain' })
     const secondFile = new File(['second'], 'second.txt', { type: 'text/plain' })
     const thirdFile = new File(['third'], 'third.txt', { type: 'text/plain' })
@@ -148,14 +163,14 @@ describe('FileListItem', () => {
     const button = screen.getByRole('button', { name: 'Verwijder second.txt' })
 
     button.focus()
-    fireEvent.click(button)
+    await user.click(button)
     rerender(getList([firstFile, thirdFile]))
 
     expect(onDelete).toHaveBeenCalledWith('second.txt')
     expect(screen.getByRole('button', { name: 'Verwijder third.txt' })).toHaveFocus()
   })
 
-  it('does not move focus when onDelete is removed while the item stays in place', () => {
+  it('does not move focus when onDelete is removed', () => {
     const firstFile = new File(['first'], 'first.txt', { type: 'text/plain' })
     const secondFile = new File(['second'], 'second.txt', { type: 'text/plain' })
     const thirdFile = new File(['third'], 'third.txt', { type: 'text/plain' })
@@ -177,13 +192,9 @@ describe('FileListItem', () => {
     expect(screen.getByRole('button', { name: 'Verwijder third.txt' })).not.toHaveFocus()
   })
 
-  it('passes additional props', () => {
-    render(<FileListItem aria-hidden="false" data-test="data-test" file={file} id="id" />)
+  it('does not render a delete button without onDelete', () => {
+    render(<FileListItem file={file} />)
 
-    const component = screen.getByRole('listitem')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 })

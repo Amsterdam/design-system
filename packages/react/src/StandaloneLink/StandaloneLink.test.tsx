@@ -5,6 +5,7 @@
 
 import type { AnchorHTMLAttributes, SVGProps } from 'react'
 
+import { ChevronForwardIcon } from '@amsterdam/design-system-react-icons'
 import { render, screen } from '@testing-library/react'
 import { createRef, forwardRef } from 'react'
 import { describe, expect, it } from 'vitest'
@@ -14,17 +15,16 @@ import { StandaloneLink } from './StandaloneLink'
 const TestIcon = (props: SVGProps<SVGSVGElement>) => <svg {...props} className="test-class" />
 
 describe('StandaloneLink', () => {
-  it('renders with href attribute', () => {
+  it('renders', () => {
     render(<StandaloneLink href="#" />)
 
     const component = screen.getByRole('link')
 
     expect(component).toBeInTheDocument()
     expect(component).toBeVisible()
-    expect(component).toHaveAttribute('href', '#')
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<StandaloneLink href="#" />)
 
     const component = screen.getByRole('link')
@@ -40,31 +40,7 @@ describe('StandaloneLink', () => {
     expect(component).toHaveClass('ams-standalone-link extra')
   })
 
-  it('renders a custom icon', () => {
-    const { container } = render(<StandaloneLink icon={TestIcon} />)
-
-    const icon = container.querySelector('svg')
-
-    expect(icon).toHaveClass('test-class')
-  })
-
-  it('renders the class name for contrast color', () => {
-    render(<StandaloneLink color="contrast" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-standalone-link ams-standalone-link--contrast')
-  })
-
-  it('renders the class name for inverse color', () => {
-    render(<StandaloneLink color="inverse" href="#" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveClass('ams-standalone-link ams-standalone-link--inverse')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<StandaloneLink href="#" ref={ref} />)
@@ -82,6 +58,33 @@ describe('StandaloneLink', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name for color ‘contrast’', () => {
+    render(<StandaloneLink color="contrast" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-standalone-link ams-standalone-link--contrast')
+  })
+
+  it('renders the class name for color ‘inverse’', () => {
+    render(<StandaloneLink color="inverse" href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveClass('ams-standalone-link ams-standalone-link--inverse')
+  })
+
+  it('renders a default icon', () => {
+    const { container } = render(<StandaloneLink href="#" />)
+    const { container: chevronContainer } = render(<ChevronForwardIcon />)
+
+    const icon = container.querySelector('svg')
+    const chevron = chevronContainer.querySelector('svg')
+
+    expect(icon).toBeInTheDocument()
+    expect(icon?.outerHTML).toBe(chevron?.outerHTML)
   })
 
   it('renders a custom link component', () => {
@@ -119,5 +122,23 @@ describe('StandaloneLink', () => {
     render(<StandaloneLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders a custom icon', () => {
+    const { container } = render(<StandaloneLink icon={TestIcon} />)
+
+    const icon = container.querySelector('svg')
+
+    expect(icon).toHaveClass('test-class')
+  })
+
+  it('renders the href', () => {
+    render(<StandaloneLink href="#" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toBeInTheDocument()
+    expect(component).toBeVisible()
+    expect(component).toHaveAttribute('href', '#')
   })
 })

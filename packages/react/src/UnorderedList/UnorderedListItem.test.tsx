@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { UnorderedListItem } from './UnorderedListItem'
 
-describe('UnorderedListItem', () => {
+describe('UnorderedList.Item', () => {
   it('renders', () => {
     render(<UnorderedListItem />)
 
@@ -18,7 +18,7 @@ describe('UnorderedListItem', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<UnorderedListItem />)
 
     const component = screen.getByRole('listitem')
@@ -34,7 +34,7 @@ describe('UnorderedListItem', () => {
     expect(component).toHaveClass('ams-unordered-list__item extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLLIElement>()
 
     render(<UnorderedListItem ref={ref} />)

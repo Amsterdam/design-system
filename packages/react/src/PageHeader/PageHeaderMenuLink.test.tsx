@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 
 import { PageHeaderMenuLink } from './PageHeaderMenuLink'
 
-describe('PageHeaderMenuLink', () => {
+describe('PageHeader.MenuLink', () => {
   it('renders', () => {
     render(<PageHeaderMenuLink href="/" />)
 
@@ -22,7 +22,7 @@ describe('PageHeaderMenuLink', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<PageHeaderMenuLink href="/" />)
 
     const item = screen.getByRole('listitem')
@@ -42,32 +42,7 @@ describe('PageHeaderMenuLink', () => {
     expect(component).toHaveClass('ams-page-header__menu-link extra')
   })
 
-  it('renders the href attribute', () => {
-    render(<PageHeaderMenuLink href="/" />)
-
-    const component = screen.getByRole('link')
-
-    expect(component).toHaveAttribute('href', '/')
-  })
-
-  it('renders the ‘fixed’ prop classname', () => {
-    render(<PageHeaderMenuLink fixed href="/" />)
-
-    const component = screen.getByRole('listitem')
-
-    expect(component).toHaveClass('ams-page-header__menu-item--fixed')
-  })
-
-  it('renders an icon', () => {
-    render(<PageHeaderMenuLink icon={SearchIcon} />)
-
-    const component = screen.getByRole('listitem')
-    const icon = component.querySelector('svg')
-
-    expect(icon).toBeInTheDocument()
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<PageHeaderMenuLink href="/" ref={ref} />)
@@ -85,6 +60,22 @@ describe('PageHeaderMenuLink', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders no fixed class name by default', () => {
+    render(<PageHeaderMenuLink href="/" />)
+
+    const component = screen.getByRole('listitem')
+
+    expect(component).not.toHaveClass('ams-page-header__menu-item--fixed')
+  })
+
+  it('renders the class name when fixed', () => {
+    render(<PageHeaderMenuLink fixed href="/" />)
+
+    const component = screen.getByRole('listitem')
+
+    expect(component).toHaveClass('ams-page-header__menu-item--fixed')
   })
 
   it('renders a custom link component', () => {
@@ -122,5 +113,31 @@ describe('PageHeaderMenuLink', () => {
     render(<PageHeaderMenuLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders no icon by default', () => {
+    render(<PageHeaderMenuLink href="/" />)
+
+    const component = screen.getByRole('listitem')
+    const icon = component.querySelector('.ams-icon')
+
+    expect(icon).not.toBeInTheDocument()
+  })
+
+  it('renders an icon', () => {
+    render(<PageHeaderMenuLink icon={SearchIcon} />)
+
+    const component = screen.getByRole('listitem')
+    const icon = component.querySelector('svg')
+
+    expect(icon).toBeInTheDocument()
+  })
+
+  it('renders the href', () => {
+    render(<PageHeaderMenuLink href="/" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '/')
   })
 })

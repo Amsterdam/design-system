@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Menu } from './Menu'
 
-describe('MenuLink', () => {
+describe('Menu.Link', () => {
   it('renders', () => {
     const { container } = render(<Menu.Link href="#" icon={DocumentIcon} />)
 
@@ -28,7 +28,7 @@ describe('MenuLink', () => {
     expect(icon).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Menu.Link href="#" icon={DocumentIcon} />)
 
     const component = screen.getByRole('link')
@@ -44,7 +44,7 @@ describe('MenuLink', () => {
     expect(component).toHaveClass('ams-menu__link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<Menu.Link href="#" icon={DocumentIcon} ref={ref} />)
@@ -52,31 +52,6 @@ describe('MenuLink', () => {
     const component = screen.getByRole('link')
 
     expect(ref.current).toBe(component)
-  })
-
-  it('shows a custom icon', () => {
-    render(<Menu.Link href="#" icon={<StarIcon className="test-class" />} />)
-
-    const component = screen.getByRole('link')
-    const icon = component.querySelector('.test-class')
-
-    expect(icon).toBeInTheDocument()
-  })
-
-  it('hides the duplicate current-link label from assistive technology', () => {
-    render(
-      <Menu.Link aria-current="page" href="#" icon={DocumentIcon}>
-        Dashboard
-      </Menu.Link>,
-    )
-
-    const link = screen.getByRole('link', { name: 'Dashboard' })
-    const hiddenLabel = screen.getByText('Dashboard', { selector: '.ams-menu__link-label-hidden' })
-
-    expect(link).toHaveAccessibleName('Dashboard')
-    expect(screen.queryByRole('link', { name: 'Dashboard Dashboard' })).not.toBeInTheDocument()
-    expect(hiddenLabel).toHaveAttribute('aria-hidden', 'true')
-    expect(hiddenLabel).toHaveAttribute('hidden')
   })
 
   it('passes additional props', () => {
@@ -124,5 +99,38 @@ describe('MenuLink', () => {
     render(<Menu.Link href="/test" icon={DocumentIcon} linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders a custom icon', () => {
+    render(<Menu.Link href="#" icon={<StarIcon className="test-class" />} />)
+
+    const component = screen.getByRole('link')
+    const icon = component.querySelector('.test-class')
+
+    expect(icon).toBeInTheDocument()
+  })
+
+  it('hides the duplicate current-link label from assistive technology', () => {
+    render(
+      <Menu.Link aria-current="page" href="#" icon={DocumentIcon}>
+        Dashboard
+      </Menu.Link>,
+    )
+
+    const link = screen.getByRole('link', { name: 'Dashboard' })
+    const hiddenLabel = screen.getByText('Dashboard', { selector: '.ams-menu__link-label-hidden' })
+
+    expect(link).toHaveAccessibleName('Dashboard')
+    expect(screen.queryByRole('link', { name: 'Dashboard Dashboard' })).not.toBeInTheDocument()
+    expect(hiddenLabel).toHaveAttribute('aria-hidden', 'true')
+    expect(hiddenLabel).toHaveAttribute('hidden')
+  })
+
+  it('renders the href', () => {
+    render(<Menu.Link href="/test" icon={DocumentIcon} />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '/test')
   })
 })

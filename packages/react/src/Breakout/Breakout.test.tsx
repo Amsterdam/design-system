@@ -22,7 +22,7 @@ describe('Breakout', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Breakout />)
 
     const component = container.querySelector(':only-child')
@@ -38,57 +38,7 @@ describe('Breakout', () => {
     expect(component).toHaveClass('ams-breakout extra')
   })
 
-  gridGaps.forEach((size) => {
-    it(`renders the correct class name for a ${size} vertical gap`, () => {
-      const { container } = render(<Breakout gapVertical={size} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-breakout--gap-vertical--${size}`)
-    })
-  })
-
-  gridPaddings.forEach((size) => {
-    it(`renders the correct class name for a ${size} bottom padding`, () => {
-      const { container } = render(<Breakout paddingBottom={size} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-breakout--padding-bottom--${size}`)
-    })
-  })
-
-  gridPaddings.forEach((size) => {
-    it(`renders the correct class name for a ${size} top padding`, () => {
-      const { container } = render(<Breakout paddingTop={size} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-breakout--padding-top--${size}`)
-    })
-  })
-
-  gridPaddings.forEach((size) => {
-    it(`renders the correct class name for a ${size} vertical padding`, () => {
-      const { container } = render(<Breakout paddingVertical={size} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-breakout--padding-vertical--${size}`)
-    })
-  })
-
-  breakoutTags.forEach((tag) => {
-    it(`renders with a custom ${tag} tag`, () => {
-      const { container } = render(<Breakout aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
-
-      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
-
-      expect(component).toBeInTheDocument()
-    })
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<Breakout ref={ref} />)
@@ -106,5 +56,55 @@ describe('Breakout', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  breakoutTags.forEach((tag) => {
+    it(`renders a ${tag} element for as ‘${tag}’`, () => {
+      const { container } = render(<Breakout aria-label={tag === 'section' ? 'Accessible name' : undefined} as={tag} />)
+
+      const component = tag === 'div' ? container.querySelector(tag) : screen.getByRole(ariaRoleForTag[tag])
+
+      expect(component).toBeInTheDocument()
+    })
+  })
+
+  gridGaps.forEach((size) => {
+    it(`renders the class name for gapVertical ‘${size}’`, () => {
+      const { container } = render(<Breakout gapVertical={size} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-breakout--gap-vertical--${size}`)
+    })
+  })
+
+  gridPaddings.forEach((size) => {
+    it(`renders the class name for paddingBottom ‘${size}’`, () => {
+      const { container } = render(<Breakout paddingBottom={size} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-breakout--padding-bottom--${size}`)
+    })
+  })
+
+  gridPaddings.forEach((size) => {
+    it(`renders the class name for paddingTop ‘${size}’`, () => {
+      const { container } = render(<Breakout paddingTop={size} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-breakout--padding-top--${size}`)
+    })
+  })
+
+  gridPaddings.forEach((size) => {
+    it(`renders the class name for paddingVertical ‘${size}’`, () => {
+      const { container } = render(<Breakout paddingVertical={size} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-breakout--padding-vertical--${size}`)
+    })
   })
 })

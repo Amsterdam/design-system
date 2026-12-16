@@ -21,7 +21,7 @@ describe('PasswordInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<PasswordInput />)
 
     const component = container.querySelector(':only-child')
@@ -37,50 +37,7 @@ describe('PasswordInput', () => {
     expect(component).toHaveClass('ams-password-input extra')
   })
 
-  it('renders two attributes for privacy', () => {
-    const { container } = render(<PasswordInput />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('autocorrect', 'off')
-    expect(component).toHaveAttribute('spellcheck', 'false')
-  })
-
-  it('should be working in a controlled state', async () => {
-    function ControlledComponent() {
-      const [value, setValue] = useState('Hello')
-
-      return <PasswordInput onChange={(e) => setValue(e.target.value)} value={value} />
-    }
-
-    const { container } = render(<ControlledComponent />)
-
-    const componentText = screen.getByDisplayValue('Hello')
-
-    expect(componentText).toBeInTheDocument()
-
-    const component = container.querySelector(':only-child')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
-
-    const newComponentText = screen.getByDisplayValue('Hello, World!')
-
-    expect(newComponentText).toBeInTheDocument()
-  })
-
-  it('should not update the value when disabled', async () => {
-    const { container } = render(<PasswordInput defaultValue="Hello" disabled />)
-
-    const component = container.querySelector(':only-child')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
-
-    expect(component).toHaveValue('Hello')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     const { container } = render(<PasswordInput ref={ref} />)
@@ -90,7 +47,26 @@ describe('PasswordInput', () => {
     expect(ref.current).toBe(component)
   })
 
-  describe('Invalid state', () => {
+  it('passes additional props', () => {
+    const { container } = render(<PasswordInput aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('sets autocorrect ‘off’ and spellcheck ‘false’', () => {
+    const { container } = render(<PasswordInput />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('autocorrect', 'off')
+    expect(component).toHaveAttribute('spellcheck', 'false')
+  })
+
+  describe('invalid', () => {
     it('is not invalid by default', () => {
       const { container } = render(<PasswordInput />)
 
@@ -99,7 +75,7 @@ describe('PasswordInput', () => {
       expect(component).not.toBeInvalid()
     })
 
-    it('can have an invalid state', () => {
+    it('is invalid when invalid', () => {
       const { container } = render(<PasswordInput invalid />)
 
       const component = container.querySelector(':only-child')
@@ -108,7 +84,7 @@ describe('PasswordInput', () => {
       expect(component).toBeInvalid()
     })
 
-    it('omits non-essential invalid attributes when not invalid', () => {
+    it('omits aria-invalid when invalid is false', () => {
       const { container } = render(<PasswordInput invalid={false} />)
 
       const component = container.querySelector(':only-child')
@@ -117,8 +93,58 @@ describe('PasswordInput', () => {
     })
   })
 
-  describe('Type', () => {
-    it('sets the ‘password’ type', () => {
+  it('updates its value when controlled', async () => {
+    const user = userEvent.setup()
+
+    function ControlledComponent() {
+      const [value, setValue] = useState('Hello')
+
+      return <PasswordInput onChange={(e) => setValue(e.target.value)} value={value} />
+    }
+
+    render(<ControlledComponent />)
+
+    const componentText = screen.getByDisplayValue('Hello')
+
+    expect(componentText).toBeInTheDocument()
+
+    const component = screen.getByDisplayValue('Hello')
+    await user.type(component, ', World!')
+
+    const newComponentText = screen.getByDisplayValue('Hello, World!')
+
+    expect(newComponentText).toBeInTheDocument()
+  })
+
+  it('sets dir ‘auto’ by default', () => {
+    const { container } = render(<PasswordInput />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('dir', 'auto')
+  })
+
+  it('sets a custom dir', () => {
+    const { container } = render(<PasswordInput dir="ltr" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('dir', 'ltr')
+  })
+
+  it('does not change its value when disabled', async () => {
+    const user = userEvent.setup()
+
+    render(<PasswordInput defaultValue="Hello" disabled />)
+
+    const component = screen.getByDisplayValue('Hello')
+    await user.type(component, ', World!')
+
+    expect(component).toHaveValue('Hello')
+  })
+
+  describe('type', () => {
+    it('sets type ‘password’', () => {
       render(
         <>
           <Label htmlFor="password-field">Password</Label>

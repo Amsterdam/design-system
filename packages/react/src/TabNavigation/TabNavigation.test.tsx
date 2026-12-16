@@ -19,7 +19,7 @@ describe('TabNavigation', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TabNavigation />)
 
     const component = screen.getByRole('navigation')
@@ -35,31 +35,43 @@ describe('TabNavigation', () => {
     expect(component).toHaveClass('ams-tab-navigation extra')
   })
 
-  it('renders the default accessible name for the navigation', () => {
-    render(<TabNavigation />)
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLElement>()
 
-    const component = screen.getByRole('navigation', { name: 'Navigatie' })
+    const { container } = render(<TabNavigation ref={ref} />)
 
-    expect(component).toBeInTheDocument()
+    const component = container.querySelector(':only-child')
+
+    expect(ref.current).toBe(component)
   })
 
-  it('renders an accessible name for the navigation', () => {
-    render(<TabNavigation accessibleName="Test accessible name" />)
+  it('passes additional props', () => {
+    render(<TabNavigation aria-hidden={false} data-test="data-test" id="id" />)
 
-    const component = screen.getByRole('navigation', { name: 'Test accessible name' })
+    const component = screen.getByRole('navigation')
 
-    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('sets a custom id for the accessible name', () => {
-    render(<TabNavigation accessibleNameId="test-accessible-name-id" />)
+  it('renders no orientation class name for orientation ‘horizontal’', () => {
+    render(<TabNavigation orientation="horizontal" />)
 
-    const component = screen.getByRole('navigation', { name: 'Navigatie' })
+    const component = screen.getByRole('navigation')
 
-    expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
+    expect(component).not.toHaveClass('ams-tab-navigation--vertical')
   })
 
-  it('renders children', () => {
+  it('renders the class name for orientation ‘vertical’', () => {
+    render(<TabNavigation orientation="vertical" />)
+
+    const component = screen.getByRole('navigation')
+
+    expect(component).toHaveClass('ams-tab-navigation--vertical')
+  })
+
+  it('renders its children', () => {
     render(
       <TabNavigation>
         <TabNavigation.List>
@@ -76,39 +88,35 @@ describe('TabNavigation', () => {
     expect(links).toHaveLength(2)
   })
 
-  it('supports ForwardRef in React', () => {
-    const ref = createRef<HTMLElement>()
+  it('labels the navigation with a default accessibleName', () => {
+    render(<TabNavigation />)
 
-    const { container } = render(<TabNavigation ref={ref} />)
+    const component = screen.getByRole('navigation', { name: 'Navigatie' })
 
-    const component = container.querySelector(':only-child')
-
-    expect(ref.current).toBe(component)
+    expect(component).toBeInTheDocument()
   })
 
-  it('renders a vertical variant', () => {
-    render(<TabNavigation orientation="vertical" />)
+  it('labels the navigation with a custom accessibleName', () => {
+    render(<TabNavigation accessibleName="Test accessible name" />)
 
-    const component = screen.getByRole('navigation')
+    const component = screen.getByRole('navigation', { name: 'Test accessible name' })
 
-    expect(component).toHaveClass('ams-tab-navigation--vertical')
+    expect(component).toBeInTheDocument()
   })
 
-  it('does not render the vertical class for horizontal orientation', () => {
-    render(<TabNavigation orientation="horizontal" />)
+  it('uses a custom accessibleNameId for the accessible name', () => {
+    render(<TabNavigation accessibleNameId="test-accessible-name-id" />)
 
-    const component = screen.getByRole('navigation')
+    const component = screen.getByRole('navigation', { name: 'Navigatie' })
 
-    expect(component).not.toHaveClass('ams-tab-navigation--vertical')
+    expect(component).toHaveAttribute('aria-labelledby', 'test-accessible-name-id')
   })
 
-  it('passes additional props', () => {
-    render(<TabNavigation aria-hidden={false} data-test="data-test" id="id" />)
+  it('renders the default accessibleName as visually hidden text', () => {
+    render(<TabNavigation />)
 
-    const component = screen.getByRole('navigation')
+    const component = screen.getByText('Navigatie')
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(component).toHaveClass('ams-visually-hidden')
   })
 })

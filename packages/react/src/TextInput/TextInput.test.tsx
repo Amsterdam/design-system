@@ -20,7 +20,7 @@ describe('TextInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<TextInput />)
 
     const component = screen.getByRole('textbox')
@@ -36,7 +36,57 @@ describe('TextInput', () => {
     expect(component).toHaveClass('ams-text-input extra')
   })
 
-  it('should be working in a controlled state', async () => {
+  it('forwards the ref', () => {
+    const ref = createRef<HTMLInputElement>()
+
+    render(<TextInput ref={ref} />)
+
+    const component = screen.getByRole('textbox')
+
+    expect(ref.current).toBe(component)
+  })
+
+  it('passes additional props', () => {
+    render(<TextInput aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('textbox')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  describe('invalid', () => {
+    it('is not invalid by default', () => {
+      render(<TextInput />)
+
+      const component = screen.getByRole('textbox')
+
+      expect(component).not.toBeInvalid()
+    })
+
+    it('is invalid when invalid', () => {
+      render(<TextInput invalid />)
+
+      const component = screen.getByRole('textbox')
+
+      expect(component).toHaveAttribute('aria-invalid')
+
+      expect(component).toBeInvalid()
+    })
+
+    it('omits aria-invalid when invalid is false', () => {
+      render(<TextInput invalid={false} />)
+
+      const component = screen.getByRole('textbox')
+
+      expect(component).not.toHaveAttribute('aria-invalid')
+    })
+  })
+
+  it('updates its value when controlled', async () => {
+    const user = userEvent.setup()
+
     function ControlledComponent() {
       const [value, setValue] = useState('Hello')
 
@@ -50,37 +100,25 @@ describe('TextInput', () => {
     expect(componentText).toBeInTheDocument()
 
     const component = screen.getByRole('textbox')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    await user.type(component, ', World!')
 
     const newComponentText = screen.getByDisplayValue('Hello, World!')
 
     expect(newComponentText).toBeInTheDocument()
   })
 
-  it('should not update the value when disabled', async () => {
+  it('does not change its value when disabled', async () => {
+    const user = userEvent.setup()
+
     render(<TextInput defaultValue="Hello" disabled />)
 
     const component = screen.getByRole('textbox')
-    if (component) {
-      await userEvent.type(component, ', World!')
-    }
+    await user.type(component, ', World!')
 
     expect(component).toHaveValue('Hello')
   })
 
-  it('supports ForwardRef in React', () => {
-    const ref = createRef<HTMLInputElement>()
-
-    render(<TextInput ref={ref} />)
-
-    const component = screen.getByRole('textbox')
-
-    expect(ref.current).toBe(component)
-  })
-
-  it('renders bidirectional by default using `dir="auto"`', () => {
+  it('sets dir ‘auto’ by default', () => {
     render(<TextInput />)
 
     const component = screen.getByRole('textbox')
@@ -88,7 +126,7 @@ describe('TextInput', () => {
     expect(component).toHaveAttribute('dir', 'auto')
   })
 
-  it('renders left-to-right by using `dir="ltr"`', () => {
+  it('sets a custom dir', () => {
     render(<TextInput dir="ltr" />)
 
     const component = screen.getByRole('textbox')
@@ -96,37 +134,9 @@ describe('TextInput', () => {
     expect(component).toHaveAttribute('dir', 'ltr')
   })
 
-  describe('Invalid state', () => {
-    it('is not invalid by default', () => {
-      render(<TextInput />)
-
-      const component = screen.getByRole('textbox')
-
-      expect(component).not.toBeInvalid()
-    })
-
-    it('can have an invalid state', () => {
-      render(<TextInput invalid />)
-
-      const component = screen.getByRole('textbox')
-
-      expect(component).toHaveAttribute('aria-invalid')
-
-      expect(component).toBeInvalid()
-    })
-
-    it('omits non-essential invalid attributes when not invalid', () => {
-      render(<TextInput invalid={false} />)
-
-      const component = screen.getByRole('textbox')
-
-      expect(component).not.toHaveAttribute('aria-invalid')
-    })
-  })
-
-  describe('Type', () => {
+  describe('type', () => {
     textInputTypes.map((type) =>
-      it(`sets the ‘${type}’ type`, () => {
+      it(`sets type ‘${type}’`, () => {
         render(<TextInput type={type} />)
 
         const component = screen.getByRole('textbox')
@@ -134,15 +144,5 @@ describe('TextInput', () => {
         expect(component).toHaveAttribute('type', type)
       }),
     )
-  })
-
-  it('passes additional props', () => {
-    render(<TextInput aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('textbox')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

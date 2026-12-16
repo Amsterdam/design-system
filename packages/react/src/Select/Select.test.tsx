@@ -19,7 +19,7 @@ describe('Select', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Select />)
 
     const component = screen.getByRole('combobox')
@@ -35,7 +35,7 @@ describe('Select', () => {
     expect(component).toHaveClass('ams-select extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLSelectElement>()
 
     render(<Select ref={ref} />)
@@ -45,7 +45,68 @@ describe('Select', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders options', () => {
+  it('passes additional props', () => {
+    render(<Select aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = screen.getByRole('combobox')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('is not required by default', () => {
+    render(<Select />)
+
+    const component = screen.getByRole('combobox')
+
+    expect(component).not.toBeRequired()
+  })
+
+  it('is disabled when disabled', () => {
+    render(<Select disabled />)
+
+    const component = screen.getByRole('combobox')
+
+    expect(component).toBeDisabled()
+  })
+
+  describe('invalid', () => {
+    it('is not invalid by default', () => {
+      render(<Select />)
+
+      const component = screen.getByRole('combobox')
+
+      expect(component).not.toBeInvalid()
+    })
+
+    it('is invalid when invalid', () => {
+      render(<Select invalid />)
+
+      const component = screen.getByRole('combobox')
+
+      expect(component).toHaveAttribute('aria-invalid')
+      expect(component).toBeInvalid()
+    })
+
+    it('omits aria-invalid when invalid is false', () => {
+      render(<Select invalid={false} />)
+
+      const component = screen.getByRole('combobox')
+
+      expect(component).not.toHaveAttribute('aria-invalid')
+    })
+  })
+
+  it('omits required when required is false', () => {
+    render(<Select required={false} />)
+
+    const component = screen.getByRole('combobox')
+
+    expect(component).not.toHaveAttribute('required')
+  })
+
+  it('renders its options', () => {
     render(
       <Select>
         <Select.Option value="a">Option A</Select.Option>
@@ -60,66 +121,5 @@ describe('Select', () => {
     })
 
     expect(select).toContain(option)
-  })
-
-  it('can be disabled', () => {
-    render(<Select disabled />)
-
-    const component = screen.getByRole('combobox')
-
-    expect(component).toBeDisabled()
-  })
-
-  describe('Invalid state', () => {
-    it('is not invalid by default', () => {
-      render(<Select />)
-
-      const component = screen.getByRole('combobox')
-
-      expect(component).not.toBeInvalid()
-    })
-
-    it('can have an invalid state', () => {
-      render(<Select invalid />)
-
-      const component = screen.getByRole('combobox')
-
-      expect(component).toHaveAttribute('aria-invalid')
-      expect(component).toBeInvalid()
-    })
-
-    it('omits non-essential invalid attributes when not invalid', () => {
-      render(<Select invalid={false} />)
-
-      const component = screen.getByRole('combobox')
-
-      expect(component).not.toHaveAttribute('aria-invalid')
-    })
-  })
-
-  it('is not required by default', () => {
-    render(<Select />)
-
-    const component = screen.getByRole('combobox')
-
-    expect(component).not.toBeRequired()
-  })
-
-  it('omits the required attribute when not required', () => {
-    render(<Select required={false} />)
-
-    const component = screen.getByRole('combobox')
-
-    expect(component).not.toHaveAttribute('required')
-  })
-
-  it('passes additional props', () => {
-    render(<Select aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = screen.getByRole('combobox')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

@@ -4,6 +4,7 @@
  */
 
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -25,7 +26,7 @@ describe('FileCard', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<FileCard name="besluit.pdf" />)
 
     const component = container.querySelector(':only-child')
@@ -41,7 +42,7 @@ describe('FileCard', () => {
     expect(component).toHaveClass('ams-file-card extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<FileCard name="besluit.pdf" ref={ref} />)
@@ -60,26 +61,32 @@ describe('FileCard', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders the name of the file', () => {
-    render(<FileCard name="besluit.pdf" />)
+  it('renders a custom deleteButtonLabel', () => {
+    render(<FileCard deleteButtonLabel="Verwijderen" name="besluit.pdf" onDelete={() => {}} />)
 
-    expect(screen.getByText('besluit.pdf')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Verwijderen besluit.pdf' })).toBeInTheDocument()
   })
 
-  it('renders the type and size metadata in Dutch by default', () => {
+  it('renders the metadata in Dutch by default', () => {
     render(<FileCard name="besluit.pdf" size={1536000} type="application/pdf" />)
 
     expect(screen.getByText('(pdf, 1,5 MB)')).toBeInTheDocument()
   })
 
-  it('renders the name and metadata as separate blocks, so they stay apart without CSS', () => {
+  it('renders the name', () => {
+    render(<FileCard name="besluit.pdf" />)
+
+    expect(screen.getByText('besluit.pdf')).toBeInTheDocument()
+  })
+
+  it('renders the name and the metadata in separate div elements', () => {
     render(<FileCard name="besluit.pdf" size={1536000} type="application/pdf" />)
 
     expect(screen.getByText('besluit.pdf').tagName).toBe('DIV')
     expect(screen.getByText('(pdf, 1,5 MB)').tagName).toBe('DIV')
   })
 
-  it('renders the metadata returned by a formatter of the consumer', () => {
+  it('renders the metadata from a custom formatMetadataText', () => {
     render(
       <FileCard
         formatMetadataText={({ size, type }) => `${type} – ${size} bytes`}
@@ -92,7 +99,7 @@ describe('FileCard', () => {
     expect(screen.getByText('application/pdf – 1536000 bytes')).toBeInTheDocument()
   })
 
-  it('renders no metadata element when neither the type nor the size is known', () => {
+  it('renders no metadata element without type and size', () => {
     const { container } = render(<FileCard name="besluit.pdf" />)
 
     expect(container.querySelector('.ams-file-card__metadata')).not.toBeInTheDocument()
@@ -109,14 +116,35 @@ describe('FileCard', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
-  it('falls back to the generic document icon without a preview', () => {
+  it('renders the file name in the delete button as visually hidden text', () => {
+    render(<FileCard name="besluit.pdf" onDelete={() => {}} />)
+
+    const button = screen.getByRole('button', { name: 'Verwijder besluit.pdf' })
+
+    expect(button).toHaveTextContent('Verwijder besluit.pdf')
+    expect(button.querySelector('.ams-visually-hidden')).toHaveTextContent('besluit.pdf')
+  })
+
+  it('calls onDelete when the delete button is clicked', async () => {
+    const user = userEvent.setup()
+
+    const onDelete = vi.fn()
+
+    render(<FileCard name="besluit.pdf" onDelete={onDelete} />)
+
+    await user.click(screen.getByRole('button'))
+
+    expect(onDelete).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders a document icon without previewUrl', () => {
     const { container } = render(<FileCard name="besluit.pdf" type="application/pdf" />)
 
     expect(container.querySelector('img')).not.toBeInTheDocument()
     expect(container.querySelector('.ams-file-card__preview svg')).toBeInTheDocument()
   })
 
-  it('renders no actions without an action prop or an onDelete callback', () => {
+  it('renders no actions without actions or onDelete', () => {
     render(<FileCard name="besluit.pdf" />)
 
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
@@ -129,39 +157,14 @@ describe('FileCard', () => {
     expect(screen.getByRole('button', { name: 'Download besluit.pdf' })).toBeInTheDocument()
   })
 
-  it('renders custom actions beside the built-in delete button', () => {
+  it('renders custom actions next to the delete button', () => {
     render(<FileCard actions={downloadButton('besluit.pdf')} name="besluit.pdf" onDelete={() => {}} />)
 
     expect(screen.getByRole('button', { name: 'Download besluit.pdf' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Verwijder besluit.pdf' })).toBeInTheDocument()
   })
 
-  it('calls onDelete when the delete button is activated', () => {
-    const onDelete = vi.fn()
-
-    render(<FileCard name="besluit.pdf" onDelete={onDelete} />)
-
-    fireEvent.click(screen.getByRole('button'))
-
-    expect(onDelete).toHaveBeenCalledTimes(1)
-  })
-
-  it('names the delete button after the file it removes, without displaying that name twice', () => {
-    render(<FileCard name="besluit.pdf" onDelete={() => {}} />)
-
-    const button = screen.getByRole('button', { name: 'Verwijder besluit.pdf' })
-
-    expect(button).toHaveTextContent('Verwijder besluit.pdf')
-    expect(button.querySelector('.ams-visually-hidden')).toHaveTextContent('besluit.pdf')
-  })
-
-  it('renders the delete button label of the consumer', () => {
-    render(<FileCard deleteButtonLabel="Verwijderen" name="besluit.pdf" onDelete={() => {}} />)
-
-    expect(screen.getByRole('button', { name: 'Verwijderen besluit.pdf' })).toBeInTheDocument()
-  })
-
-  describe('moving focus after a delete', () => {
+  describe('focus after a delete', () => {
     const getList = (
       names: string[],
       {
@@ -189,35 +192,41 @@ describe('FileCard', () => {
       </ul>
     )
 
-    it('moves focus to the delete button of the next file', () => {
+    it('moves focus to the next delete button', async () => {
+      const user = userEvent.setup()
+
       const onDelete = vi.fn()
       const { rerender } = render(getList(['eerste.pdf', 'tweede.pdf', 'derde.pdf'], { onDelete }))
 
       const button = screen.getByRole('button', { name: 'Verwijder tweede.pdf' })
 
       button.focus()
-      fireEvent.click(button)
+      await user.click(button)
       rerender(getList(['eerste.pdf', 'derde.pdf'], { onDelete }))
 
       expect(onDelete).toHaveBeenCalledWith('tweede.pdf')
       expect(screen.getByRole('button', { name: 'Verwijder derde.pdf' })).toHaveFocus()
     })
 
-    it('moves focus to the delete button of the previous file when the last one is removed', () => {
+    it('moves focus to the previous delete button after deleting the last file', async () => {
+      const user = userEvent.setup()
+
       const onDelete = vi.fn()
       const { rerender } = render(getList(['eerste.pdf', 'tweede.pdf', 'derde.pdf'], { onDelete }))
 
       const button = screen.getByRole('button', { name: 'Verwijder derde.pdf' })
 
       button.focus()
-      fireEvent.click(button)
+      await user.click(button)
       rerender(getList(['eerste.pdf', 'tweede.pdf'], { onDelete }))
 
       expect(onDelete).toHaveBeenCalledWith('derde.pdf')
       expect(screen.getByRole('button', { name: 'Verwijder tweede.pdf' })).toHaveFocus()
     })
 
-    it('keeps focus on the delete button when onDelete leaves the file in place', () => {
+    it('keeps focus on the delete button when onDelete keeps the file', async () => {
+      const user = userEvent.setup()
+
       const onDelete = vi.fn()
 
       render(getList(['eerste.pdf'], { onDelete }))
@@ -225,13 +234,13 @@ describe('FileCard', () => {
       const button = screen.getByRole('button', { name: 'Verwijder eerste.pdf' })
 
       button.focus()
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onDelete).toHaveBeenCalledWith('eerste.pdf')
       expect(button).toHaveFocus()
     })
 
-    it('keeps focus where it is when the removed file was not focused', () => {
+    it('keeps focus in place when the deleted file was not focused', () => {
       const onDelete = vi.fn()
       const getView = (names: string[]) => (
         <>
@@ -245,6 +254,7 @@ describe('FileCard', () => {
       const otherButton = screen.getByRole('button', { name: 'Ergens anders' })
 
       otherButton.focus()
+      // eslint-disable-next-line testing-library/prefer-user-event
       fireEvent.click(screen.getByRole('button', { name: 'Verwijder tweede.pdf' }))
       rerender(getView(['eerste.pdf', 'derde.pdf']))
 
@@ -252,20 +262,22 @@ describe('FileCard', () => {
       expect(screen.getByRole('button', { name: 'Ergens anders' })).toHaveFocus()
     })
 
-    it('moves focus to the next file when the list is keyed by index', () => {
+    it('moves focus to the next delete button with index keys', async () => {
+      const user = userEvent.setup()
+
       const onDelete = vi.fn()
       const { rerender } = render(getList(['eerste.pdf', 'tweede.pdf', 'derde.pdf'], { keyByIndex: true, onDelete }))
 
       const button = screen.getByRole('button', { name: 'Verwijder tweede.pdf' })
 
       button.focus()
-      fireEvent.click(button)
+      await user.click(button)
       rerender(getList(['eerste.pdf', 'derde.pdf'], { keyByIndex: true, onDelete }))
 
       expect(screen.getByRole('button', { name: 'Verwijder derde.pdf' })).toHaveFocus()
     })
 
-    it('does not move focus when a File Card re-renders with a new onDelete', () => {
+    it('does not move focus when onDelete changes', () => {
       const { rerender } = render(getList(['eerste.pdf', 'tweede.pdf', 'derde.pdf'], { onDelete: vi.fn() }))
 
       const button = screen.getByRole('button', { name: 'Verwijder tweede.pdf' })
@@ -276,7 +288,7 @@ describe('FileCard', () => {
       expect(screen.getByRole('button', { name: 'Verwijder tweede.pdf' })).toHaveFocus()
     })
 
-    it('does not move focus when onDelete is removed while the File Card stays in place', () => {
+    it('does not move focus when onDelete is removed', () => {
       const { rerender } = render(getList(['eerste.pdf', 'tweede.pdf', 'derde.pdf']))
 
       const button = screen.getByRole('button', { name: 'Verwijder tweede.pdf' })
@@ -288,26 +300,30 @@ describe('FileCard', () => {
       expect(screen.getByRole('button', { name: 'Verwijder derde.pdf' })).not.toHaveFocus()
     })
 
-    it('still finds the next delete button when other action buttons are present', () => {
+    it('moves focus to the next delete button beside custom actions', async () => {
+      const user = userEvent.setup()
+
       const onDelete = vi.fn()
       const { rerender } = render(getList(['eerste.pdf', 'tweede.pdf', 'derde.pdf'], { onDelete, withActions: true }))
 
       const button = screen.getByRole('button', { name: 'Verwijder tweede.pdf' })
 
       button.focus()
-      fireEvent.click(button)
+      await user.click(button)
       rerender(getList(['eerste.pdf', 'derde.pdf'], { onDelete, withActions: true }))
 
       expect(screen.getByRole('button', { name: 'Verwijder derde.pdf' })).toHaveFocus()
     })
 
-    it('leaves focus alone for a File Card outside a list', () => {
+    it('does not move focus outside a list', async () => {
+      const user = userEvent.setup()
+
       const { rerender } = render(<FileCard name="besluit.pdf" onDelete={() => {}} />)
 
       const button = screen.getByRole('button', { name: 'Verwijder besluit.pdf' })
 
       button.focus()
-      fireEvent.click(button)
+      await user.click(button)
       rerender(<></>)
 
       expect(document.body).toHaveFocus()

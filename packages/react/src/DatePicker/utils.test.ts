@@ -19,25 +19,25 @@ import {
 } from './utils'
 
 describe('isOutOfBounds', () => {
-  it('is true before the minimum date and after the maximum date', () => {
+  it('returns true before minDate and after maxDate', () => {
     expect(isOutOfBounds(new Date(2026, 2, 9), new Date(2026, 2, 10))).toBe(true)
     expect(isOutOfBounds(new Date(2026, 2, 21), undefined, new Date(2026, 2, 20))).toBe(true)
   })
 
-  it('is false within the bounds and when no bounds are set', () => {
+  it('returns false within the bounds and without bounds', () => {
     expect(isOutOfBounds(new Date(2026, 2, 15), new Date(2026, 2, 10), new Date(2026, 2, 20))).toBe(false)
     expect(isOutOfBounds(new Date(2026, 2, 15))).toBe(false)
   })
 })
 
 describe('isWithinRange', () => {
-  it('is true strictly between the start and end', () => {
+  it('returns true strictly between start and end', () => {
     expect(isWithinRange(new Date(2026, 2, 15), { start: new Date(2026, 2, 10), end: new Date(2026, 2, 20) })).toBe(
       true,
     )
   })
 
-  it('excludes the endpoints and incomplete ranges', () => {
+  it('returns false for the endpoints and incomplete ranges', () => {
     const range = { start: new Date(2026, 2, 10), end: new Date(2026, 2, 20) }
     expect(isWithinRange(new Date(2026, 2, 10), range)).toBe(false)
     expect(isWithinRange(new Date(2026, 2, 20), range)).toBe(false)

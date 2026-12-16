@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { PageHeaderGridCellNarrowWindowOnly } from './PageHeaderGridCellNarrowWindowOnly'
 
-describe('PageHeaderGridCellNarrowWindowOnly', () => {
+describe('PageHeader.GridCellNarrowWindowOnly', () => {
   it('renders', () => {
     const { container } = render(<PageHeaderGridCellNarrowWindowOnly />)
 
@@ -19,15 +19,7 @@ describe('PageHeaderGridCellNarrowWindowOnly', () => {
     expect(component).not.toBeVisible() // The component is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders a Grid.Cell', () => {
-    const { container } = render(<PageHeaderGridCellNarrowWindowOnly />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-grid__cell')
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<PageHeaderGridCellNarrowWindowOnly />)
 
     const component = container.querySelector(':only-child')
@@ -43,7 +35,7 @@ describe('PageHeaderGridCellNarrowWindowOnly', () => {
     expect(component).toHaveClass('ams-page-header__grid-cell-narrow-window-only extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<PageHeaderGridCellNarrowWindowOnly ref={ref} />)
@@ -62,5 +54,13 @@ describe('PageHeaderGridCellNarrowWindowOnly', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the Grid.Cell class name', () => {
+    const { container } = render(<PageHeaderGridCellNarrowWindowOnly />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-grid__cell')
   })
 })

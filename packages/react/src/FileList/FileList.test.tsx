@@ -29,7 +29,7 @@ describe('FileList', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<FileList />)
 
     const component = screen.getByRole('list')
@@ -45,7 +45,7 @@ describe('FileList', () => {
     expect(component).toHaveClass('ams-file-list extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLUListElement>()
 
     render(<FileList ref={ref} />)

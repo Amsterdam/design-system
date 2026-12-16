@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CardImage } from './CardImage'
 
-describe('CardImage', () => {
+describe('Card.Image', () => {
   it('renders', () => {
     render(<CardImage alt="" />)
 
@@ -19,7 +19,7 @@ describe('CardImage', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<CardImage alt="" />)
 
     const component = screen.getByRole('presentation')
@@ -35,39 +35,7 @@ describe('CardImage', () => {
     expect(component).toHaveClass('ams-card__image extra')
   })
 
-  it('renders a design system Image class name', () => {
-    render(<CardImage alt="" />)
-
-    const component = screen.getByRole('presentation')
-
-    expect(component).toHaveClass('ams-image')
-  })
-
-  it('renders the class name for the aspect ratio of the image', () => {
-    render(<CardImage alt="" aspectRatio="3:4" />)
-
-    const component = screen.getByRole('presentation')
-
-    expect(component).toHaveClass('ams-card__image ams-aspect-ratio-3-4')
-  })
-
-  it('fits the image inside the area when fit is set to contain', () => {
-    render(<CardImage alt="" fit="contain" />)
-
-    const component = screen.getByRole('presentation')
-
-    expect(component).toHaveClass('ams-image--contain')
-  })
-
-  it('crops the image by default', () => {
-    render(<CardImage alt="" />)
-
-    const component = screen.getByRole('presentation')
-
-    expect(component).not.toHaveClass('ams-image--contain')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLImageElement>()
 
     render(<CardImage alt="" ref={ref} />)
@@ -85,5 +53,37 @@ describe('CardImage', () => {
     expect(image).toHaveAttribute('aria-hidden', 'false')
     expect(image).toHaveAttribute('id', 'id')
     expect(image).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders no fit class name by default', () => {
+    render(<CardImage alt="" />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(component).not.toHaveClass('ams-image--contain')
+  })
+
+  it('renders the Image class name', () => {
+    render(<CardImage alt="" />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(component).toHaveClass('ams-image')
+  })
+
+  it('renders the class name for aspectRatio', () => {
+    render(<CardImage alt="" aspectRatio="3:4" />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(component).toHaveClass('ams-card__image ams-aspect-ratio-3-4')
+  })
+
+  it('renders the class name for fit ‘contain’', () => {
+    render(<CardImage alt="" fit="contain" />)
+
+    const component = screen.getByRole('presentation')
+
+    expect(component).toHaveClass('ams-image--contain')
   })
 })

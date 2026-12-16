@@ -21,7 +21,7 @@ describe('SkipLink', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<SkipLink href="/" />)
 
     const component = screen.getByRole('link')
@@ -37,7 +37,7 @@ describe('SkipLink', () => {
     expect(component).toHaveClass('ams-skip-link extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>()
 
     render(<SkipLink href="/" ref={ref} />)
@@ -55,6 +55,14 @@ describe('SkipLink', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders its children as visually hidden text', () => {
+    render(<SkipLink href="/">Skip to content</SkipLink>)
+
+    const component = screen.getByRole('link', { name: 'Skip to content' })
+
+    expect(component).toHaveClass('ams-visually-hidden')
   })
 
   it('renders a custom link component', () => {
@@ -92,5 +100,13 @@ describe('SkipLink', () => {
     render(<SkipLink href="/test" linkComponent={CustomLink} ref={ref} />)
 
     expect(ref.current).toBeNull()
+  })
+
+  it('renders the href', () => {
+    render(<SkipLink href="#main" />)
+
+    const component = screen.getByRole('link')
+
+    expect(component).toHaveAttribute('href', '#main')
   })
 })

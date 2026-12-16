@@ -19,7 +19,7 @@ describe('Skeleton.Paragraph', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<SkeletonParagraph />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Skeleton.Paragraph', () => {
     expect(component).toHaveClass('ams-skeleton__paragraph extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<SkeletonParagraph ref={ref} />)
@@ -45,15 +45,30 @@ describe('Skeleton.Paragraph', () => {
     expect(ref.current).toBe(component)
   })
 
+  it('passes additional props', () => {
+    const { container } = render(<SkeletonParagraph data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
   it('renders three lines by default', () => {
     const { container } = render(<SkeletonParagraph />)
 
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(3)
   })
 
-  it('renders the requested number of lines', () => {
+  it('renders the number of lines in lines', () => {
     const { container } = render(<SkeletonParagraph lines={5} />)
 
     expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(5)
+  })
+
+  it('renders no lines when lines is 0', () => {
+    const { container } = render(<SkeletonParagraph lines={0} />)
+
+    expect(container.querySelectorAll('.ams-skeleton__line')).toHaveLength(0)
   })
 })

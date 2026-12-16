@@ -6,6 +6,7 @@
 import type { MouseEvent } from 'react'
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -21,7 +22,7 @@ describe('Dialog', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Dialog heading="Test heading" />)
 
     const component = screen.getByRole('dialog', { hidden: true })
@@ -37,7 +38,7 @@ describe('Dialog', () => {
     expect(component).toHaveClass('ams-dialog extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDialogElement>()
 
     render(<Dialog heading="Test heading" ref={ref} />)
@@ -47,7 +48,17 @@ describe('Dialog', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('is not visible when open attribute is not used', () => {
+  it('passes additional props', () => {
+    render(<Dialog aria-hidden="false" data-test="data-test" heading="Test heading" id="id" open />)
+
+    const component = screen.getByRole('dialog')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('is not visible without open', () => {
     render(<Dialog heading="Test heading" />)
 
     const component = screen.getByRole('dialog', { hidden: true })
@@ -56,7 +67,7 @@ describe('Dialog', () => {
     expect(component).not.toBeVisible()
   })
 
-  it('renders a heading', () => {
+  it('renders the heading', () => {
     render(<Dialog heading="Test heading" open />)
 
     const heading = screen.getByRole('heading', {
@@ -66,27 +77,40 @@ describe('Dialog', () => {
     expect(heading).toBeInTheDocument()
   })
 
-  it('renders children', () => {
-    const { getByText } = render(<Dialog heading="Test heading">Test content</Dialog>)
+  it('renders a custom closeButtonLabel', () => {
+    render(<Dialog closeButtonLabel="Close" heading="Test heading" open />)
 
-    expect(getByText('Test content')).toBeInTheDocument()
+    const closeButton = screen.getByRole('button', { name: 'Close' })
+
+    expect(closeButton).toBeInTheDocument()
   })
 
-  it('wraps the body in a keyboard-focusable group so long content can be scrolled', () => {
-    render(
-      <Dialog heading="Test heading" open>
-        Long content
-      </Dialog>,
-    )
+  it('closes when the close button is clicked', async () => {
+    const user = userEvent.setup()
+    const close = vi.fn()
+    render(<Dialog heading="Test heading" open />)
 
-    const group = screen.getByRole('group')
+    screen.getByRole<HTMLDialogElement>('dialog').close = close
+    await user.click(screen.getByRole('button', { name: 'Sluiten' }))
 
-    expect(group).toHaveClass('ams-dialog__body')
-    expect(group).toHaveAttribute('tabindex', '0')
-    expect(group).toHaveTextContent('Long content')
+    expect(close).toHaveBeenCalledOnce()
   })
 
-  it('renders footer when provided', () => {
+  it('hides its content from assistive technologies when closed', () => {
+    render(<Dialog heading="Test heading">Test content</Dialog>)
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Test heading' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Sluiten' })).not.toBeInTheDocument()
+  })
+
+  it('renders its children', () => {
+    render(<Dialog heading="Test heading">Test content</Dialog>)
+
+    expect(screen.getByText('Test content')).toBeInTheDocument()
+  })
+
+  it('renders the footer', () => {
     render(<Dialog footer={<button>Click Me</button>} heading="Test heading" open />)
 
     const footer = screen.getByRole('contentinfo')
@@ -98,41 +122,7 @@ describe('Dialog', () => {
     expect(button).toBeInTheDocument()
   })
 
-  it('does not render footer when not provided', () => {
-    const { container } = render(<Dialog heading="Test heading" />)
-
-    const component = container.querySelector('footer')
-
-    expect(component).not.toBeInTheDocument()
-  })
-
-  it('renders DialogClose button', () => {
-    render(<Dialog heading="Test heading" open />)
-
-    const closeButton = screen.getByRole('button', { name: 'Sluiten' })
-
-    expect(closeButton).toBeInTheDocument()
-  })
-
-  it('renders a custom close label', () => {
-    render(<Dialog closeButtonLabel="Close" heading="Test heading" open />)
-
-    const closeButton = screen.getByRole('button', { name: 'Close' })
-
-    expect(closeButton).toBeInTheDocument()
-  })
-
-  it.skip('can be closed with the Close button', () => {
-    // We currently can't test this because dialog isn't properly supported in jsdom
-    // https://github.com/jsdom/jsdom/issues/3294
-  })
-
-  it.skip('has no accessible content when it is closed', () => {
-    // We currently can't test this because dialog isn't properly supported in jsdom
-    // https://github.com/jsdom/jsdom/issues/3294
-  })
-
-  it('Dialog.close calls close on the closest dialog element', () => {
+  it('calls close on the closest dialog element', () => {
     const mockClose = vi.fn()
     const event = {
       currentTarget: {
@@ -146,7 +136,7 @@ describe('Dialog', () => {
     expect(mockClose).toHaveBeenCalled()
   })
 
-  it('Dialog.close does nothing when there is no ancestor dialog element', () => {
+  it('does not throw without an ancestor dialog element', () => {
     const event = {
       currentTarget: {
         closest: vi.fn().mockReturnValue(null),
@@ -156,7 +146,7 @@ describe('Dialog', () => {
     expect(() => Dialog.close(event)).not.toThrow()
   })
 
-  it('Dialog.open calls showModal on the selected dialog element', () => {
+  it('opens the dialog matching the selector', () => {
     const mockShowModal = vi.fn()
     const dialog = document.createElement('dialog')
     dialog.id = 'test-dialog'
@@ -169,17 +159,45 @@ describe('Dialog', () => {
     dialog.remove()
   })
 
-  it('Dialog.open does nothing when the selector does not match any element', () => {
+  it('does not throw when the selector matches nothing', () => {
     expect(() => Dialog.open('#nonexistent-dialog')).not.toThrow()
   })
 
-  it('passes additional props', () => {
-    render(<Dialog aria-hidden="false" data-test="data-test" heading="Test heading" id="id" open />)
+  it('wraps the body in a focusable group for scrolling', () => {
+    render(
+      <Dialog heading="Test heading" open>
+        Long content
+      </Dialog>,
+    )
 
-    const component = screen.getByRole('dialog')
+    const group = screen.getByRole('group')
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    expect(group).toHaveClass('ams-dialog__body')
+    expect(group).toHaveAttribute('tabindex', '0')
+    expect(group).toHaveTextContent('Long content')
+  })
+
+  it('does not render a footer without footer', () => {
+    const { container } = render(<Dialog heading="Test heading" />)
+
+    const component = container.querySelector('footer')
+
+    expect(component).not.toBeInTheDocument()
+  })
+
+  it('renders a close button', () => {
+    render(<Dialog heading="Test heading" open />)
+
+    const closeButton = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(closeButton).toBeInTheDocument()
+  })
+
+  it('sets type ‘button’ on the close button', () => {
+    render(<Dialog heading="Test heading" open />)
+
+    const closeButton = screen.getByRole('button', { name: 'Sluiten' })
+
+    expect(closeButton).toHaveAttribute('type', 'button')
   })
 })

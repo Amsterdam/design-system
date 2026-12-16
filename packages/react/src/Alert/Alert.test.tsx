@@ -3,11 +3,14 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { Alert } from './Alert'
+
+const severities = ['error', 'success', 'warning'] as const
 
 describe('Alert', () => {
   it('renders', () => {
@@ -23,7 +26,7 @@ describe('Alert', () => {
     expect(icon).not.toBeVisible() // The icon is hidden by default, and only shown when the CSS loads.
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<Alert heading="Let op!" headingLevel={2} />)
 
     const component = screen.getByRole('region', { name: 'Let op!' })
@@ -39,7 +42,7 @@ describe('Alert', () => {
     expect(component).toHaveClass('ams-alert extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     render(<Alert heading="Let op!" headingLevel={2} ref={ref} />)
@@ -49,7 +52,43 @@ describe('Alert', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('renders a heading', () => {
+  it('passes additional props', () => {
+    render(<Alert aria-hidden={false} data-test="data-test" heading="Let op!" headingLevel={2} id="id" />)
+
+    const component = screen.getByRole('region', { name: 'Let op!' })
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the heading at the level of headingLevel', () => {
+    render(<Alert heading="Let op!" headingLevel={4} />)
+
+    const heading = screen.getByRole('heading', { level: 4, name: 'Let op!' })
+
+    expect(heading).toBeInTheDocument()
+  })
+
+  it('renders no severity class name by default', () => {
+    render(<Alert heading="Let op!" headingLevel={2} />)
+
+    const component = screen.getByRole('region', { name: 'Let op!' })
+
+    expect(component).toHaveAttribute('class', 'ams-alert')
+  })
+
+  severities.forEach((severity) => {
+    it(`renders the class name for severity ‘${severity}’`, () => {
+      render(<Alert heading="Let op!" headingLevel={2} severity={severity} />)
+
+      const component = screen.getByRole('region', { name: 'Let op!' })
+
+      expect(component).toHaveClass(`ams-alert--${severity}`)
+    })
+  })
+
+  it('renders the heading', () => {
     render(<Alert heading="Test heading" headingLevel={2} />)
 
     const heading = screen.getByRole('heading', {
@@ -59,7 +98,7 @@ describe('Alert', () => {
     expect(heading).toBeInTheDocument()
   })
 
-  it('renders the close button', () => {
+  it('renders a close button when closeable', () => {
     render(<Alert closeable heading="Let op!" headingLevel={2} />)
 
     const component = screen.getByRole('region', { name: 'Let op!' })
@@ -69,7 +108,7 @@ describe('Alert', () => {
     expect(closeButton).toBeVisible()
   })
 
-  it('renders the close button with a label', () => {
+  it('renders a custom closeButtonLabel', () => {
     render(<Alert closeable closeButtonLabel="Close" heading="Let op!" headingLevel={2} />)
 
     const closeButton = screen.getByRole('button', { name: 'Close' })
@@ -77,36 +116,15 @@ describe('Alert', () => {
     expect(closeButton).toBeInTheDocument()
   })
 
-  it('fires the onClose event when the close button is clicked', () => {
-    const onClose = vi.fn()
-    render(<Alert closeable heading="Let op!" headingLevel={2} onClose={onClose} />)
+  it('renders a default closeButtonLabel', () => {
+    render(<Alert closeable heading="Let op!" headingLevel={2} />)
 
-    const component = screen.getByRole('region', { name: 'Let op!' })
-    const closeButton = component?.querySelector('.ams-icon-button')
+    const closeButton = screen.getByRole('button', { name: 'Sluiten' })
 
-    fireEvent.click(closeButton!)
-
-    expect(onClose).toHaveBeenCalled()
+    expect(closeButton).toBeInTheDocument()
   })
 
-  it('uses a custom headingId to label the Alert', () => {
-    render(<Alert heading="Let op!" headingId="custom-heading-id" headingLevel={2} />)
-
-    const component = screen.getByRole('region', { name: 'Let op!' })
-
-    expect(component).toBeInTheDocument()
-    expect(component).toHaveAttribute('aria-labelledby', 'custom-heading-id')
-  })
-
-  it('does not label the Alert when headingId is set to null', () => {
-    const { container } = render(<Alert heading="Let op!" headingId={null} headingLevel={2} />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).not.toHaveAttribute('aria-labelledby')
-  })
-
-  it('generates a unique id to label each Alert by default', () => {
+  it('labels each alert with a unique generated id by default', () => {
     render(
       <>
         <Alert heading="First" headingLevel={2} />
@@ -124,7 +142,24 @@ describe('Alert', () => {
     expect(firstId).not.toEqual(secondId)
   })
 
-  it('falls back to a generated id when headingId is an empty string', () => {
+  it('labels the alert with a custom headingId', () => {
+    render(<Alert heading="Let op!" headingId="custom-heading-id" headingLevel={2} />)
+
+    const component = screen.getByRole('region', { name: 'Let op!' })
+
+    expect(component).toBeInTheDocument()
+    expect(component).toHaveAttribute('aria-labelledby', 'custom-heading-id')
+  })
+
+  it('does not label the alert when headingId is null', () => {
+    const { container } = render(<Alert heading="Let op!" headingId={null} headingLevel={2} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).not.toHaveAttribute('aria-labelledby')
+  })
+
+  it('labels the alert with a generated id when headingId is empty', () => {
     render(<Alert heading="Let op!" headingId="" headingLevel={2} />)
 
     const component = screen.getByRole('region', { name: 'Let op!' })
@@ -132,13 +167,17 @@ describe('Alert', () => {
     expect(component.getAttribute('aria-labelledby')).toBeTruthy()
   })
 
-  it('passes additional props', () => {
-    render(<Alert aria-hidden={false} data-test="data-test" heading="Let op!" headingLevel={2} id="id" />)
+  it('calls onClose when the close button is clicked', async () => {
+    const user = userEvent.setup()
+
+    const onClose = vi.fn()
+    render(<Alert closeable heading="Let op!" headingLevel={2} onClose={onClose} />)
 
     const component = screen.getByRole('region', { name: 'Let op!' })
+    const closeButton = component?.querySelector('.ams-icon-button')
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    await user.click(closeButton!)
+
+    expect(onClose).toHaveBeenCalled()
   })
 })

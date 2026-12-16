@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { DescriptionList } from './DescriptionList'
 
-describe('DescriptionListItem', () => {
+describe('DescriptionList.Item', () => {
   it('renders', () => {
     const { container } = render(<DescriptionList.Item>Test</DescriptionList.Item>)
 
@@ -19,7 +19,7 @@ describe('DescriptionListItem', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<DescriptionList.Item>Test</DescriptionList.Item>)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('DescriptionListItem', () => {
     expect(component).toHaveClass('ams-description-list__item extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<DescriptionList.Item ref={ref}>Test</DescriptionList.Item>)
