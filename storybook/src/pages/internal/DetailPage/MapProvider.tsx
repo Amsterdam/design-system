@@ -7,6 +7,7 @@ import type { Feature, FeatureCollection, GeoJsonProperties, Geometry } from 'ge
 import type { Map as LeafletMap } from 'leaflet'
 import type { PropsWithChildren } from 'react'
 
+import isChromatic from 'chromatic/isChromatic'
 import L from 'leaflet'
 import { useEffect, useRef, useState } from 'react'
 
@@ -86,11 +87,15 @@ export const MapProvider = ({ children, geoJson, scrollWheelZoom }: MapProviderP
 
     layer.addTo(map)
 
-    L.tileLayer('https://{s}.data.amsterdam.nl/topo_rd/{z}/{x}/{y}.png', {
-      attribution: '',
-      subdomains: ['t1', 't2', 't3', 't4'],
-      tms: true,
-    }).addTo(map)
+    // Chromatic captures every Pages story, so remote tiles that load late or change would report differences
+    // that aren’t regressions. It gets the map without them; everywhere else shows the tiles.
+    if (!isChromatic()) {
+      L.tileLayer('https://{s}.data.amsterdam.nl/topo_rd/{z}/{x}/{y}.png', {
+        attribution: '',
+        subdomains: ['t1', 't2', 't3', 't4'],
+        tms: true,
+      }).addTo(map)
+    }
 
     setMapInstance(map)
 
