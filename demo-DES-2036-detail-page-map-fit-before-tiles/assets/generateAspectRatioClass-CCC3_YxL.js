@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t;function n(){return(n=e((()=>{t=e=>e&&`ams-aspect-ratio-${e.replace(`:`,`-`)}`})))()}export{n,t};
