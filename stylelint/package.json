@@ -14,7 +14,7 @@
     "postcss": "8.5.35"
   },
   "devDependencies": {
-    "stylelint": "17.16.0",
+    "stylelint": "18.2.0",
     "vitest": "5.1.2"
   }
 }
