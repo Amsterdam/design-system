@@ -24,6 +24,8 @@ They are also smaller in [Compact Mode](https://designsystem.amsterdam/?path=/do
 - Use this utility class to vertically separate the children of a parent element from each other.
 - Do not use it on the Grid component.
   Grid is responsible for its own gaps.
+- Do not use it on Link List, Ordered List or Unordered List.
+  Their items have space between them already, and the gap adds to it.
 - Do not use it for text – various types of elements require different amounts of space between them.
   Wrap editorial content in the [Prose](https://designsystem.amsterdam/?path=/docs/utilities-css-prose--docs) utility class to have all spacing set automatically.
 - It can be used on any other element and sets the `gap` CSS property.

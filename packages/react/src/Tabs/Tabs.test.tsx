@@ -20,7 +20,7 @@ describe('Tabs', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Tabs />)
 
     const component = container.querySelector(':only-child')
@@ -36,7 +36,7 @@ describe('Tabs', () => {
     expect(component).toHaveClass('ams-tabs extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Tabs ref={ref} />)
@@ -46,7 +46,17 @@ describe('Tabs', () => {
     expect(ref.current).toBe(component)
   })
 
-  it('supports children', () => {
+  it('passes additional props', () => {
+    const { container } = render(<Tabs aria-hidden="false" data-test="data-test" id="id" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders its children', () => {
     render(
       <Tabs>
         <Tabs.List>
@@ -63,7 +73,7 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toBeInTheDocument()
   })
 
-  it('should select a tab when clicked', async () => {
+  it('selects a tab when it is clicked', async () => {
     const user = userEvent.setup()
 
     render(
@@ -86,9 +96,7 @@ describe('Tabs', () => {
     expect(tabTwo).toHaveAttribute('tabindex', '-1')
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 1')
 
-    if (tabTwo) {
-      await user.click(tabTwo)
-    }
+    await user.click(tabTwo)
 
     expect(tabOne).toHaveAttribute('aria-selected', 'false')
     expect(tabOne).toHaveAttribute('tabindex', '-1')
@@ -115,7 +123,7 @@ describe('Tabs', () => {
     expect(onTabChange).toHaveBeenCalledWith('one')
   })
 
-  it('should be able to set the initially active tab', () => {
+  it('selects activeTab initially', () => {
     render(
       <Tabs activeTab="three">
         <Tabs.List>
@@ -141,7 +149,7 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 3')
   })
 
-  it('should set the first tab as the initially active tab when the supplied active tab does not exist', async () => {
+  it('selects the first tab when activeTab does not exist', async () => {
     // Disable console.warn for this test, to prevent it from cluttering the test output
     vi.spyOn(console, 'warn').mockImplementation(() => {})
 
@@ -170,7 +178,7 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 1')
   })
 
-  it('sets focus on Tabs buttons when using arrow keys', async () => {
+  it('moves focus between the tab buttons with the arrow keys', async () => {
     const user = userEvent.setup()
 
     render(
@@ -205,7 +213,75 @@ describe('Tabs', () => {
     expect(firstButton).toHaveFocus()
   })
 
-  it('handles TabsList with non-Button children without throwing', () => {
+  it('warns when activeTab does not exist', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    warn.mockClear()
+
+    render(
+      <Tabs activeTab="unknown">
+        <Tabs.List>
+          <Tabs.Button aria-controls="one">Tab 1</Tabs.Button>
+          <Tabs.Button aria-controls="two">Tab 2</Tabs.Button>
+        </Tabs.List>
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+        <Tabs.Panel id="two">Content 2</Tabs.Panel>
+      </Tabs>,
+    )
+
+    expect(warn).toHaveBeenCalledWith('The active tab "unknown" does not exist. Falling back to the first tab.')
+
+    warn.mockRestore()
+  })
+
+  it('does not warn when activeTab exists', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    warn.mockClear()
+
+    render(
+      <Tabs activeTab="two">
+        <Tabs.List>
+          <Tabs.Button aria-controls="one">Tab 1</Tabs.Button>
+          <Tabs.Button aria-controls="two">Tab 2</Tabs.Button>
+        </Tabs.List>
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+        <Tabs.Panel id="two">Content 2</Tabs.Panel>
+      </Tabs>,
+    )
+
+    expect(warn).not.toHaveBeenCalled()
+
+    warn.mockRestore()
+  })
+
+  it('selects the only tab when Tabs.List has a single tab', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one">Tab 1</Tabs.Button>
+        </Tabs.List>
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+      </Tabs>,
+    )
+
+    const tab = screen.getByRole('tab', { name: 'Tab 1' })
+
+    expect(tab).toHaveAttribute('aria-selected', 'true')
+    expect(tab).toHaveAttribute('tabindex', '0')
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Content 1')
+  })
+
+  it('does not throw for an empty Tabs.List', () => {
+    render(
+      <Tabs>
+        <Tabs.List />
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+      </Tabs>,
+    )
+
+    expect(screen.getByRole('tablist')).toBeInTheDocument()
+  })
+
+  it('does not throw for non-button children in Tabs.List', () => {
     const { container } = render(
       <Tabs>
         <Tabs.List>text content</Tabs.List>
@@ -218,7 +294,7 @@ describe('Tabs', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('does not throw when Tabs.Button is rendered outside a Tabs provider', async () => {
+  it('does not throw for a Tabs.Button outside Tabs', async () => {
     const user = userEvent.setup()
 
     render(<Tabs.Button aria-controls="test">Tab</Tabs.Button>)
@@ -226,15 +302,5 @@ describe('Tabs', () => {
     const button = screen.getByRole('tab')
 
     await expect(user.click(button)).resolves.toBeUndefined()
-  })
-
-  it('passes additional props', () => {
-    const { container } = render(<Tabs aria-hidden="false" data-test="data-test" id="id" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
   })
 })

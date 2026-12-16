@@ -12,7 +12,7 @@ import { TableBody } from './TableBody'
 import { TableCell } from './TableCell'
 import { TableRow } from './TableRow'
 
-describe('TableCell', () => {
+describe('Table.Cell', () => {
   it('renders', () => {
     render(
       <Table>
@@ -30,7 +30,7 @@ describe('TableCell', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <Table>
         <TableBody>
@@ -62,7 +62,7 @@ describe('TableCell', () => {
     expect(component).toHaveClass('ams-table__cell extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLTableCellElement>()
 
     render(
@@ -90,7 +90,7 @@ describe('TableCell', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders an alignment modifier class when align is set', () => {
+  it('renders the class name for align', () => {
     render(
       <Table>
         <TableBody>
@@ -106,5 +106,23 @@ describe('TableCell', () => {
 
     expect(endCell).toHaveClass('ams-table__cell--align-end')
     expect(centerCell).toHaveClass('ams-table__cell--align-center')
+  })
+
+  it('renders the class name for alignVertical', () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableCell alignVertical="end">Data</TableCell>
+            <TableCell alignVertical="center">Data</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    )
+
+    const [endCell, centerCell] = screen.getAllByRole('cell')
+
+    expect(endCell).toHaveClass('ams-table__cell--align-vertical-end')
+    expect(centerCell).toHaveClass('ams-table__cell--align-vertical-center')
   })
 })

@@ -36,11 +36,13 @@ export const deprecatedAliases = {
 
 // Fail the build on a malformed removal date.
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+// Split, so the removal date guard only finds real placeholders.
+const placeholderDate = ['NEXT', 'REMOVAL', 'DATE'].join('_')
 
 for (const [iconName, { removeOnOrAfter }] of Object.entries(deprecatedIcons)) {
-  if (!ISO_DATE.test(removeOnOrAfter)) {
+  if (!ISO_DATE.test(removeOnOrAfter) && removeOnOrAfter !== placeholderDate) {
     throw new Error(
-      `deprecatedIcons.${iconName}: ‘removeOnOrAfter’ must be a YYYY-MM-DD date, got ‘${removeOnOrAfter}’.`,
+      `deprecatedIcons.${iconName}: ‘removeOnOrAfter’ must be a YYYY-MM-DD date or ‘${placeholderDate}’, got ‘${removeOnOrAfter}’.`,
     )
   }
 }

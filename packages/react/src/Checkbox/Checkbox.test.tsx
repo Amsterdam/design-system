@@ -5,6 +5,7 @@
 
 import { StarIcon } from '@amsterdam/design-system-react-icons'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -26,7 +27,7 @@ describe('Checkbox', () => {
     expect(label).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Checkbox />)
 
     const wrapper = container.querySelector(':only-child')
@@ -46,160 +47,7 @@ describe('Checkbox', () => {
     expect(wrapper).toHaveClass('ams-checkbox extra')
   })
 
-  describe('Checked state', () => {
-    it('is not checked by default', () => {
-      render(<Checkbox />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).not.toBeChecked()
-    })
-
-    it('can have a checked state', () => {
-      const handleChange = () => {}
-      render(<Checkbox checked onChange={handleChange} />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).toBeChecked()
-    })
-  })
-
-  describe('Indeterminate state', () => {
-    it('is not indeterminate by default', () => {
-      render(<Checkbox />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).not.toBePartiallyChecked()
-    })
-
-    it('can have an indeterminate state', () => {
-      render(<Checkbox indeterminate />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).toBePartiallyChecked()
-    })
-  })
-
-  describe('Invalid state', () => {
-    it('is not invalid by default', () => {
-      render(<Checkbox />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).not.toBeInvalid()
-    })
-
-    it('can have an invalid state', () => {
-      render(<Checkbox invalid />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).toHaveAttribute('aria-invalid')
-      expect(input).toBeInvalid()
-    })
-
-    it('omits non-essential invalid attributes when not invalid', () => {
-      render(<Checkbox invalid={false} />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).not.toHaveAttribute('aria-invalid')
-    })
-  })
-
-  describe('Disabled state', () => {
-    it('is not disabled by default', () => {
-      render(<Checkbox />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).not.toBeDisabled()
-    })
-
-    it('can have a disabled state', () => {
-      render(<Checkbox disabled />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).toBeDisabled()
-    })
-  })
-
-  describe('Disabled invalid state', () => {
-    it('can have a disabled invalid state', () => {
-      render(<Checkbox disabled invalid />)
-
-      const input = screen.getByRole('checkbox')
-
-      expect(input).toBeDisabled()
-      expect(input).toBeInvalid()
-    })
-  })
-
-  it('can trigger a change event', () => {
-    const handleChange = vi.fn()
-
-    render(<Checkbox onChange={handleChange} />)
-
-    const input = screen.getByRole('checkbox')
-
-    input?.click()
-
-    expect(handleChange).toHaveBeenCalled()
-  })
-
-  it('does not trigger a change event when disabled', () => {
-    const handleChange = vi.fn()
-
-    render(<Checkbox disabled onChange={handleChange} />)
-
-    const input = screen.getByRole('checkbox')
-
-    input?.click()
-
-    expect(handleChange).not.toHaveBeenCalled()
-  })
-
-  it('can trigger a change event by clicking on label', () => {
-    const handleChange = vi.fn()
-
-    const { container } = render(<Checkbox onChange={handleChange} />)
-
-    const label = container.querySelector('label')
-
-    label?.click()
-
-    expect(handleChange).toHaveBeenCalled()
-  })
-
-  it('can use a custom id', () => {
-    const handleChange = vi.fn()
-
-    const { container } = render(<Checkbox id="test-id" onChange={handleChange} />)
-
-    const input = screen.getByRole('checkbox')
-
-    expect(input).toHaveAttribute('id', 'test-id')
-
-    const label = container.querySelector('label')
-
-    label?.click()
-
-    expect(handleChange).toHaveBeenCalled()
-  })
-
-  it('shows a custom icon', () => {
-    const { container } = render(<Checkbox icon={<StarIcon className="test-class" />} />)
-
-    const icon = container.querySelector('svg')
-
-    expect(icon).toHaveClass('test-class')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<Checkbox ref={ref} />)
@@ -217,5 +65,166 @@ describe('Checkbox', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  describe('checked', () => {
+    it('is not checked by default', () => {
+      render(<Checkbox />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).not.toBeChecked()
+    })
+
+    it('is checked when checked', () => {
+      const handleChange = () => {}
+      render(<Checkbox checked onChange={handleChange} />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).toBeChecked()
+    })
+  })
+
+  describe('indeterminate', () => {
+    it('is not indeterminate by default', () => {
+      render(<Checkbox />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).not.toBePartiallyChecked()
+    })
+
+    it('is indeterminate when indeterminate', () => {
+      render(<Checkbox indeterminate />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).toBePartiallyChecked()
+    })
+  })
+
+  describe('invalid', () => {
+    it('is not invalid by default', () => {
+      render(<Checkbox />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).not.toBeInvalid()
+    })
+
+    it('is invalid when invalid', () => {
+      render(<Checkbox invalid />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).toHaveAttribute('aria-invalid')
+      expect(input).toBeInvalid()
+    })
+
+    it('omits aria-invalid when invalid is false', () => {
+      render(<Checkbox invalid={false} />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).not.toHaveAttribute('aria-invalid')
+    })
+  })
+
+  describe('disabled', () => {
+    it('is not disabled by default', () => {
+      render(<Checkbox />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).not.toBeDisabled()
+    })
+
+    it('is disabled when disabled', () => {
+      render(<Checkbox disabled />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).toBeDisabled()
+    })
+  })
+
+  describe('disabled and invalid', () => {
+    it('is disabled and invalid when disabled and invalid', () => {
+      render(<Checkbox disabled invalid />)
+
+      const input = screen.getByRole('checkbox')
+
+      expect(input).toBeDisabled()
+      expect(input).toBeInvalid()
+    })
+  })
+
+  it('calls onChange when clicked', async () => {
+    const user = userEvent.setup()
+
+    const handleChange = vi.fn()
+
+    render(<Checkbox onChange={handleChange} />)
+
+    const input = screen.getByRole('checkbox')
+
+    await user.click(input)
+
+    expect(handleChange).toHaveBeenCalled()
+  })
+
+  it('does not call onChange when disabled', async () => {
+    const user = userEvent.setup()
+
+    const handleChange = vi.fn()
+
+    render(<Checkbox disabled onChange={handleChange} />)
+
+    const input = screen.getByRole('checkbox')
+
+    await user.click(input)
+
+    expect(handleChange).not.toHaveBeenCalled()
+  })
+
+  it('calls onChange when its label is clicked', async () => {
+    const user = userEvent.setup()
+
+    const handleChange = vi.fn()
+
+    render(<Checkbox onChange={handleChange}>Label</Checkbox>)
+
+    await user.click(screen.getByText('Label'))
+
+    expect(handleChange).toHaveBeenCalled()
+  })
+
+  it('uses a custom id', async () => {
+    const user = userEvent.setup()
+
+    const handleChange = vi.fn()
+
+    render(
+      <Checkbox id="test-id" onChange={handleChange}>
+        Label
+      </Checkbox>,
+    )
+
+    const input = screen.getByRole('checkbox')
+
+    expect(input).toHaveAttribute('id', 'test-id')
+
+    await user.click(screen.getByText('Label'))
+
+    expect(handleChange).toHaveBeenCalled()
+  })
+
+  it('renders a custom icon', () => {
+    const { container } = render(<Checkbox icon={<StarIcon className="test-class" />} />)
+
+    const icon = container.querySelector('svg')
+
+    expect(icon).toHaveClass('test-class')
   })
 })

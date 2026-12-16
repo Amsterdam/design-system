@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { PageFooter } from './PageFooter'
 
-describe('PageFooterSpotlight', () => {
+describe('PageFooter.Spotlight', () => {
   it('renders', () => {
     const { container } = render(<PageFooter.Spotlight />)
 
@@ -19,7 +19,7 @@ describe('PageFooterSpotlight', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<PageFooter.Spotlight />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('PageFooterSpotlight', () => {
     expect(component).toHaveClass('ams-page-footer__spotlight extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<PageFooter.Spotlight ref={ref} />)

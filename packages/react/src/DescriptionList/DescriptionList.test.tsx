@@ -19,7 +19,7 @@ describe('DescriptionList', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<DescriptionList />)
 
     const component = container.querySelector(':only-child')
@@ -35,17 +35,7 @@ describe('DescriptionList', () => {
     expect(component).toHaveClass('ams-description-list extra')
   })
 
-  descriptionListTermsWidths.map((width) =>
-    it(`renders the class name for the ‘${width}’ terms column width`, () => {
-      const { container } = render(<DescriptionList termsWidth={width} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveClass(`ams-description-list--${width}`)
-    }),
-  )
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDListElement>()
 
     const { container } = render(<DescriptionList ref={ref} />)
@@ -53,14 +43,6 @@ describe('DescriptionList', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
-  })
-
-  it('renders the class name for inverse color', () => {
-    const { container } = render(<DescriptionList color="inverse" />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-description-list--inverse')
   })
 
   it('passes additional props', () => {
@@ -72,4 +54,22 @@ describe('DescriptionList', () => {
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
+
+  it('renders the class name for color ‘inverse’', () => {
+    const { container } = render(<DescriptionList color="inverse" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-description-list--inverse')
+  })
+
+  descriptionListTermsWidths.map((width) =>
+    it(`renders the class name for termsWidth ‘${width}’`, () => {
+      const { container } = render(<DescriptionList termsWidth={width} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-description-list--${width}`)
+    }),
+  )
 })

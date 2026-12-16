@@ -4,18 +4,10 @@ packages:
   - "storybook"
   - "stylelint"
 overrides:
-  "@tootallnate/once@<3.0.1": "^3.0.1"
-  "brace-expansion@<1.1.16": "^1.1.16"
-  "brace-expansion@>=2.0.0 <2.1.2": "^2.1.2"
-  "brace-expansion@>=3.0.0 <5.0.7": "^5.0.7"
-  "esbuild@<0.28.1": "^0.28.1"
-  "fast-uri@<3.1.5": "^3.1.5"
-  "js-yaml@<4.3.1": "^4.3.1"
-  "nanoid@<3.3.18": "^3.3.18"
-  "sigstore@<4.1.1": "^4.1.1"
-  "svgo@>=3.0.0 <3.3.4": "^3.3.4"
-  tar: "^7.5.19"
-  "valibot@<1.4.2": "^1.4.2"
+  "css-what@>=2.0.0 <8.1.0": "^8.1.0"
+  "glob@<=14.0.5": "^14.0.6"
+  "katex@<0.18.2": "^0.18.2"
+  "minimatch@>=7.0.0 <11.0.10": "^11.0.10"
 packageExtensions:
   # stylelint-plugin-defensive-css imports postcss-selector-parser at runtime but lists it under
   # devDependencies, which consumers never receive. Without this, the plugin resolves that import
@@ -30,6 +22,10 @@ peerDependencyRules:
     # version detection is bypassed (see packages/react/eslint.config-partial.mjs).
     # TODO: Remove when the plugin lists ESLint 10 as a peer.
     "eslint-plugin-react>eslint": "10"
+    # Both csstools plugins were released for Stylelint 18, but declare the peer range "> 18", which excludes it.
+    # TODO: Remove when the plugins list Stylelint 18 as a peer.
+    "stylelint-use-logical>stylelint": "18"
+    "stylelint-value-no-unknown-custom-properties>stylelint": "18"
 engineStrict: true
 savePrefix: ""
 # Explicitly mark these dependencies' install scripts as ignored.

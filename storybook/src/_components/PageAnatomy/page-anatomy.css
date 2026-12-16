@@ -266,7 +266,9 @@
   text-transform: uppercase;
 }
 
+/* A Cell or a Subgrid keeps its own height rather than filling the row, as on the real Grid. */
 ._ams-page-anatomy__grid {
+  align-items: start;
   display: grid;
 }
 

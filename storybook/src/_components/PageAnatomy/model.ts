@@ -222,6 +222,8 @@ export type AnatomyBlock = {
   readonly label: string
   /** The number of rows the block spans, per Grid variant. */
   readonly rowSpan: Record<Breakpoint, number | undefined>
+  /** The row the block starts at, per Grid variant. Undefined leaves the placement to the browser. */
+  readonly rowStart: Record<Breakpoint, number | undefined>
   /**
    * The space the content of the Cell puts below itself with an `ams-mb-*` utility. A Grid that has given up its
    * row gap leaves the spacing to that margin, so the drawing has to read it to show the page it stands for.
@@ -353,7 +355,7 @@ const readSpaceAfter = (element: ReactElement): SpaceToken | undefined => {
  * Its own columns are numbered from one again, so a span of ‘all’ is the span of the Subgrid rather than of the Grid.
  */
 const readCell = (element: ReactElement, columns?: Record<Breakpoint, number>): AnatomyBlock => {
-  const { appearance, children, gapVertical, rowSpan, span, start } = propsOf(element)
+  const { appearance, children, gapVertical, rowSpan, rowStart, span, start } = propsOf(element)
   const available = (viewport: AnatomyViewport) => columns?.[viewport.key] ?? viewport.columns
 
   return {
@@ -364,6 +366,7 @@ const readCell = (element: ReactElement, columns?: Record<Breakpoint, number>): 
     height: perViewport(() => defaultBlockHeight),
     label: '',
     rowSpan: perViewport((viewport) => readColumns(rowSpan, viewport)),
+    rowStart: perViewport((viewport) => readColumns(rowStart, viewport)),
     spaceAfter: readSpaceAfter(element),
     // A cell without a `span` spans a single column, as `grid-column-end: auto` does.
     span: perViewport((viewport) => readColumns(span, viewport, available(viewport)) ?? 1),
@@ -431,6 +434,7 @@ const readImage = (element: ReactElement): AnatomyBlock => ({
   height: perViewport(() => defaultBlockHeight),
   label: '',
   rowSpan: perViewport(() => undefined),
+  rowStart: perViewport(() => undefined),
   span: perViewport((viewport) => viewport.columns),
   start: perViewport(() => 1),
 })
@@ -625,6 +629,7 @@ const repeats = (block: AnatomyBlock, other: AnatomyBlock, viewport: AnatomyView
   block.appearance === other.appearance &&
   block.span[viewport.key] === other.span[viewport.key] &&
   block.rowSpan[viewport.key] === other.rowSpan[viewport.key] &&
+  block.rowStart[viewport.key] === other.rowStart[viewport.key] &&
   blockHeight(block, viewport, mode) === blockHeight(other, viewport, mode)
 
 /**
@@ -666,6 +671,7 @@ const elidedBlock = (
     elided,
     height: { ...block.height, [viewport.key]: elidedBlockHeight },
     rowSpan: { ...block.rowSpan, [viewport.key]: undefined },
+    rowStart: { ...block.rowStart, [viewport.key]: undefined },
     span: { ...block.span, [viewport.key]: Math.min(perRow * block.span[viewport.key], columns - start + 1) },
   }
 }

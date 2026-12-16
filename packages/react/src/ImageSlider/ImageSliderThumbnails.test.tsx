@@ -3,7 +3,7 @@
  * Copyright Gemeente Amsterdam
  */
 
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -17,13 +17,7 @@ const thumbnails: ImageSliderProps['images'] = [
   { alt: 'Three', src: 'https://picsum.photos/id/153/320/180' },
 ]
 
-const defaultProps = {
-  baseId: 'image-slider',
-  currentSlideId: 0,
-  goToSlide: vi.fn(),
-  imageLabel: 'Afbeelding',
-  thumbnails: thumbnails,
-}
+const defaultProps = { baseId: 'image-slider', currentSlideId: 0, goToSlide: vi.fn(), thumbnails: thumbnails }
 
 describe('ImageSliderThumbnails', () => {
   it('renders', () => {
@@ -35,6 +29,73 @@ describe('ImageSliderThumbnails', () => {
     expect(component).toBeVisible()
   })
 
+  it('renders the design system class name', () => {
+    const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-image-slider__thumbnails')
+  })
+
+  it('passes additional props', () => {
+    const { container } = render(
+      <ImageSliderThumbnails aria-hidden="false" data-test="data-test" id="id" {...defaultProps} />,
+    )
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('aria-hidden', 'false')
+    expect(component).toHaveAttribute('id', 'id')
+    expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders no aspectRatio class name by default', () => {
+    render(<ImageSliderThumbnails {...defaultProps} />)
+
+    const [firstThumbnail] = screen.getAllByRole('tab')
+    const image = firstThumbnail.querySelector('.ams-image-slider__thumbnail-image')
+
+    expect(image).not.toHaveClass('ams-aspect-ratio-3-4')
+  })
+
+  it('renders the class name for aspectRatio ‘3:4’', () => {
+    const portraitThumbnails = thumbnails.map((thumbnail) => ({ ...thumbnail, aspectRatio: '3:4' as const }))
+
+    render(<ImageSliderThumbnails {...defaultProps} thumbnails={portraitThumbnails} />)
+
+    const [firstThumbnail] = screen.getAllByRole('tab')
+    const image = firstThumbnail.querySelector('.ams-image-slider__thumbnail-image')
+
+    expect(image).toHaveClass('ams-aspect-ratio-3-4')
+  })
+
+  it('renders the in-view class name only for the current thumbnail', () => {
+    render(<ImageSliderThumbnails {...defaultProps} currentSlideId={1} />)
+
+    const [firstThumbnail, secondThumbnail, thirdThumbnail] = screen.getAllByRole('tab')
+
+    expect(firstThumbnail).not.toHaveClass('ams-image-slider__thumbnail--in-view')
+    expect(secondThumbnail).toHaveClass('ams-image-slider__thumbnail--in-view')
+    expect(thirdThumbnail).not.toHaveClass('ams-image-slider__thumbnail--in-view')
+  })
+
+  it('sets aria-selected ‘true’ only on the current thumbnail', () => {
+    render(<ImageSliderThumbnails {...defaultProps} currentSlideId={1} />)
+
+    const [firstThumbnail, secondThumbnail, thirdThumbnail] = screen.getAllByRole('tab')
+
+    expect(firstThumbnail).toHaveAttribute('aria-selected', 'false')
+    expect(secondThumbnail).toHaveAttribute('aria-selected', 'true')
+    expect(thirdThumbnail).toHaveAttribute('aria-selected', 'false')
+  })
+
+  it('renders imageLabel in the accessible name of each thumbnail', () => {
+    render(<ImageSliderThumbnails {...defaultProps} imageLabel="Afbeelding" />)
+
+    expect(screen.getByRole('tab', { name: 'Afbeelding: One' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Afbeelding: Two' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Afbeelding: Three' })).toBeInTheDocument()
+  })
+
   it('renders thumbnails', () => {
     const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
 
@@ -43,44 +104,62 @@ describe('ImageSliderThumbnails', () => {
     expect(thumbs).toHaveLength(thumbnails.length)
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders src as the background image of each thumbnail', () => {
+    render(<ImageSliderThumbnails {...defaultProps} />)
+
+    const [firstThumbnail] = screen.getAllByRole('tab')
+    const image = firstThumbnail.querySelector('.ams-image-slider__thumbnail-image')
+
+    expect(image).toHaveStyle({ backgroundImage: `url(${thumbnails[0].src})` })
+  })
+
+  it('sets role ‘tablist’', () => {
     const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
 
     const component = container.querySelector(':only-child')
 
-    expect(component).toHaveClass('ams-image-slider__thumbnails')
+    expect(component).toHaveAttribute('role', 'tablist')
   })
 
-  it('renders the tablist as a div, not a nav', () => {
-    const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
+  it('sets an id from baseId on each thumbnail', () => {
+    render(<ImageSliderThumbnails {...defaultProps} baseId="slider" />)
 
-    const component = container.querySelector(':only-child') as HTMLElement
+    const [firstThumbnail, secondThumbnail, thirdThumbnail] = screen.getAllByRole('tab')
 
-    expect(component.tagName).toBe('DIV')
+    expect(firstThumbnail).toHaveAttribute('id', 'slider-tab-0')
+    expect(secondThumbnail).toHaveAttribute('id', 'slider-tab-1')
+    expect(thirdThumbnail).toHaveAttribute('id', 'slider-tab-2')
   })
 
-  it('does not render aria-posinset or aria-setsize, since every thumbnail is always in the DOM', () => {
-    const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
+  it('links each thumbnail to its slide with aria-controls', () => {
+    render(<ImageSliderThumbnails {...defaultProps} baseId="slider" />)
 
-    const tabs = container.querySelectorAll('.ams-image-slider__thumbnail')
+    const [firstThumbnail, secondThumbnail, thirdThumbnail] = screen.getAllByRole('tab')
 
-    tabs.forEach((tab) => {
-      expect(tab).not.toHaveAttribute('aria-posinset')
-      expect(tab).not.toHaveAttribute('aria-setsize')
-    })
+    expect(firstThumbnail).toHaveAttribute('aria-controls', 'slider-panel-0')
+    expect(secondThumbnail).toHaveAttribute('aria-controls', 'slider-panel-1')
+    expect(thirdThumbnail).toHaveAttribute('aria-controls', 'slider-panel-2')
   })
 
-  it('links each thumbnail to its panel via aria-controls', () => {
-    const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
+  it('renders the name of each thumbnail as visually hidden text', () => {
+    render(<ImageSliderThumbnails {...defaultProps} imageLabel="Afbeelding" />)
 
-    const tabs = container.querySelectorAll('.ams-image-slider__thumbnail')
+    const name = screen.getByText('Afbeelding: One')
 
-    tabs.forEach((tab, index) => {
-      expect(tab).toHaveAttribute('aria-controls', `${defaultProps.baseId}-panel-${index}`)
-    })
+    expect(name).toHaveClass('ams-visually-hidden')
   })
 
-  it('calls goToSlide on ArrowRight keydown', async () => {
+  it('makes only the current thumbnail focusable with the Tab key', () => {
+    render(<ImageSliderThumbnails {...defaultProps} currentSlideId={2} />)
+
+    const [firstThumbnail, secondThumbnail, thirdThumbnail] = screen.getAllByRole('tab')
+
+    expect(firstThumbnail).toHaveAttribute('tabindex', '-1')
+    expect(secondThumbnail).toHaveAttribute('tabindex', '-1')
+    expect(thirdThumbnail).toHaveAttribute('tabindex', '0')
+  })
+
+  it('calls goToSlide on ArrowRight', async () => {
     const goToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -97,7 +176,7 @@ describe('ImageSliderThumbnails', () => {
     expect(goToSlide).toHaveBeenCalledWith(1)
   })
 
-  it('does not call goToSlide on ArrowRight keydown when at end', async () => {
+  it('does not call goToSlide on ArrowRight at the last thumbnail', async () => {
     const goToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -116,7 +195,7 @@ describe('ImageSliderThumbnails', () => {
     expect(goToSlide).not.toHaveBeenCalled()
   })
 
-  it('calls goToSlide on ArrowLeft keydown', async () => {
+  it('calls goToSlide on ArrowLeft', async () => {
     const goToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -133,7 +212,7 @@ describe('ImageSliderThumbnails', () => {
     expect(goToSlide).toHaveBeenCalledWith(0)
   })
 
-  it('does not call goToSlide on ArrowLeft keydown when at start', async () => {
+  it('does not call goToSlide on ArrowLeft at the first thumbnail', async () => {
     const goToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -150,7 +229,7 @@ describe('ImageSliderThumbnails', () => {
     expect(goToSlide).not.toHaveBeenCalled()
   })
 
-  it('calls goToSlide on thumbnail click', async () => {
+  it('calls goToSlide when a thumbnail is clicked', async () => {
     const goToSlide = vi.fn()
 
     const user = userEvent.setup()
@@ -166,14 +245,31 @@ describe('ImageSliderThumbnails', () => {
     expect(goToSlide).toHaveBeenCalledWith(1)
   })
 
-  it('passes additional props', () => {
-    const { container } = render(
-      <ImageSliderThumbnails aria-hidden="false" data-test="data-test" id="id" {...defaultProps} />,
-    )
-    const component = container.querySelector(':only-child')
+  it('moves focus to the next thumbnail with ArrowRight', async () => {
+    const user = userEvent.setup()
 
-    expect(component).toHaveAttribute('aria-hidden', 'false')
-    expect(component).toHaveAttribute('id', 'id')
-    expect(component).toHaveAttribute('data-test', 'data-test')
+    render(<ImageSliderThumbnails {...defaultProps} />)
+
+    const [firstThumbnail, secondThumbnail] = screen.getAllByRole('tab')
+
+    firstThumbnail.focus()
+
+    await user.keyboard('{ArrowRight}')
+
+    expect(secondThumbnail).toHaveFocus()
+  })
+
+  it('moves focus to the previous thumbnail with ArrowLeft', async () => {
+    const user = userEvent.setup()
+
+    render(<ImageSliderThumbnails {...defaultProps} currentSlideId={1} />)
+
+    const [firstThumbnail, secondThumbnail] = screen.getAllByRole('tab')
+
+    secondThumbnail.focus()
+
+    await user.keyboard('{ArrowLeft}')
+
+    expect(firstThumbnail).toHaveFocus()
   })
 })

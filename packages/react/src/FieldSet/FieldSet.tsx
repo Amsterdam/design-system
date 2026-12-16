@@ -18,7 +18,10 @@ export type FieldSetProps = {
    * This will show the legend in a lighter style.
    */
   readonly inFieldSet?: boolean
-  /** Whether the field set has an input with a validation error. */
+  /**
+   * Whether the question the field set asks has a validation error.
+   * Use this for a field set that asks one question, such as a list of checkboxes or radios.
+   */
   readonly invalid?: boolean
   /** The text for the caption. */
   readonly legend: string

@@ -4,13 +4,14 @@
  */
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { Switch } from './Switch'
 
 describe('Switch', () => {
-  it('renders an element with role switch', () => {
+  it('renders', () => {
     render(<Switch />)
 
     const switchElement = screen.getByRole('switch')
@@ -19,73 +20,7 @@ describe('Switch', () => {
     expect(switchElement).not.toBeChecked()
   })
 
-  it('is not disabled by default', () => {
-    render(<Switch />)
-
-    const switchElement = screen.getByRole('switch')
-
-    expect(switchElement).not.toBeDisabled()
-  })
-
-  it('can trigger a change event', () => {
-    const handleChange = vi.fn()
-
-    render(<Switch onChange={handleChange} />)
-
-    const switchElement = screen.getByRole('switch')
-
-    switchElement.click()
-
-    expect(handleChange).toHaveBeenCalled()
-  })
-
-  it('does not trigger a change event when disabled', () => {
-    const handleChange = vi.fn()
-
-    render(<Switch disabled onChange={handleChange} />)
-
-    const switchElement = screen.getByRole('switch')
-
-    switchElement.click()
-
-    expect(handleChange).not.toHaveBeenCalled()
-  })
-
-  it('does trigger a change event when clicking on associate label', () => {
-    const handleChange = vi.fn()
-
-    const MockImpl = () => {
-      return (
-        <>
-          <label data-testid="switch-label" htmlFor="switch-label">
-            Label
-          </label>
-          <Switch id="switch-label" onChange={handleChange} />
-        </>
-      )
-    }
-
-    render(<MockImpl />)
-    const label = screen.getByTestId('switch-label')
-
-    label.click()
-
-    expect(handleChange).toHaveBeenCalled()
-  })
-
-  it('sets the checked state when switch is clicked', () => {
-    render(<Switch />)
-
-    const switchElement = screen.getByRole('switch')
-
-    expect(switchElement).not.toBeChecked()
-
-    switchElement.click()
-
-    expect(switchElement).toBeChecked()
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Switch />)
 
     const component = container.querySelector(':only-child')
@@ -101,7 +36,7 @@ describe('Switch', () => {
     expect(component).toHaveClass('ams-switch extra')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     render(<Switch ref={ref} />)
@@ -119,5 +54,77 @@ describe('Switch', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('is not disabled by default', () => {
+    render(<Switch />)
+
+    const switchElement = screen.getByRole('switch')
+
+    expect(switchElement).not.toBeDisabled()
+  })
+
+  it('is checked when clicked', async () => {
+    const user = userEvent.setup()
+
+    render(<Switch />)
+
+    const switchElement = screen.getByRole('switch')
+
+    expect(switchElement).not.toBeChecked()
+
+    await user.click(switchElement)
+
+    expect(switchElement).toBeChecked()
+  })
+
+  it('calls onChange when clicked', async () => {
+    const user = userEvent.setup()
+
+    const handleChange = vi.fn()
+
+    render(<Switch onChange={handleChange} />)
+
+    const switchElement = screen.getByRole('switch')
+
+    await user.click(switchElement)
+
+    expect(handleChange).toHaveBeenCalled()
+  })
+
+  it('does not call onChange when disabled', async () => {
+    const user = userEvent.setup()
+
+    const handleChange = vi.fn()
+
+    render(<Switch disabled onChange={handleChange} />)
+
+    const switchElement = screen.getByRole('switch')
+
+    await user.click(switchElement)
+
+    expect(handleChange).not.toHaveBeenCalled()
+  })
+
+  it('calls onChange when its label is clicked', async () => {
+    const user = userEvent.setup()
+
+    const handleChange = vi.fn()
+
+    const MockImpl = () => {
+      return (
+        <>
+          <label htmlFor="switch-label">Label</label>
+          <Switch id="switch-label" onChange={handleChange} />
+        </>
+      )
+    }
+
+    render(<MockImpl />)
+    const label = screen.getByText('Label')
+
+    await user.click(label)
+
+    expect(handleChange).toHaveBeenCalled()
   })
 })

@@ -1,0 +1,57 @@
+/**
+ * @license EUPL-1.2+
+ * Copyright Gemeente Amsterdam
+ */
+
+@use "animation";
+
+.ams-spinner {
+  align-items: baseline;
+  align-self: baseline; // Aligns the spinner with text in flex or grid context
+  display: inline-flex; // Reserves the line height around the ring
+  flex-wrap: nowrap;
+  font-size: var(--ams-spinner-font-size);
+  line-height: var(--ams-spinner-line-height);
+
+  &::before {
+    aspect-ratio: 1;
+    /* stylelint-disable-next-line defensive-css/no-fixed-sizes -- The pixel increment is required for rounding. */
+    block-size: round(var(--ams-spinner-block-size), 2px);
+    border-block-end-color: var(--ams-spinner-border-color);
+    border-block-start-color: transparent; // Leaves a gap in the ring, which makes the rotation visible
+    border-inline-end-color: var(--ams-spinner-border-color);
+    border-inline-start-color: var(--ams-spinner-border-color);
+    border-radius: 50%;
+    border-style: solid;
+    border-width: var(--ams-spinner-border-width);
+    box-sizing: border-box;
+    content: "";
+    translate: 0 calc((round(var(--ams-spinner-block-size), 2px) - 1cap) / 2); // Centres the ring on capital letters
+
+    // Forced colors mode draws transparent borders, which would close the gap.
+    @media (forced-colors: active) {
+      border-block-start-color: Canvas;
+    }
+  }
+
+  &::after {
+    content: "\00200B"; // This zero width space enables baseline alignment.
+  }
+}
+
+.ams-spinner--contrast::before {
+  border-block-end-color: var(--ams-spinner-contrast-border-color);
+  border-inline-end-color: var(--ams-spinner-contrast-border-color);
+  border-inline-start-color: var(--ams-spinner-contrast-border-color);
+}
+
+.ams-spinner--inverse::before {
+  border-block-end-color: var(--ams-spinner-inverse-border-color);
+  border-inline-end-color: var(--ams-spinner-inverse-border-color);
+  border-inline-start-color: var(--ams-spinner-inverse-border-color);
+}
+
+.ams-spinner--square {
+  inline-size: calc(1em * var(--ams-spinner-line-height));
+  justify-content: center;
+}

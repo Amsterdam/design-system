@@ -19,7 +19,7 @@ describe('Page', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Page />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('Page', () => {
     expect(component).toHaveClass('ams-page extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Page ref={ref} />)
@@ -43,14 +43,6 @@ describe('Page', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
-  })
-
-  it('renders the with-menu class when withMenu is true', () => {
-    const { container } = render(<Page withMenu />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-page--with-menu')
   })
 
   it('passes additional props', () => {
@@ -61,5 +53,13 @@ describe('Page', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name when withMenu', () => {
+    const { container } = render(<Page withMenu />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-page--with-menu')
   })
 })

@@ -19,7 +19,7 @@ describe('TimeInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<TimeInput />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('TimeInput', () => {
     expect(component).toHaveClass('ams-time-input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     const { container } = render(<TimeInput ref={ref} />)
@@ -43,33 +43,6 @@ describe('TimeInput', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
-  })
-
-  describe('Invalid state', () => {
-    it('is not invalid by default', () => {
-      const { container } = render(<TimeInput />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).not.toBeInvalid()
-    })
-
-    it('can have an invalid state', () => {
-      const { container } = render(<TimeInput invalid />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveAttribute('aria-invalid')
-      expect(component).toBeInvalid()
-    })
-
-    it('omits non-essential invalid attributes when not invalid', () => {
-      const { container } = render(<TimeInput invalid={false} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).not.toHaveAttribute('aria-invalid')
-    })
   })
 
   it('passes additional props', () => {
@@ -80,5 +53,42 @@ describe('TimeInput', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  describe('invalid', () => {
+    it('is not invalid by default', () => {
+      const { container } = render(<TimeInput />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).not.toBeInvalid()
+    })
+
+    it('is invalid when invalid', () => {
+      const { container } = render(<TimeInput invalid />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveAttribute('aria-invalid')
+      expect(component).toBeInvalid()
+    })
+
+    it('omits aria-invalid when invalid is false', () => {
+      const { container } = render(<TimeInput invalid={false} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).not.toHaveAttribute('aria-invalid')
+    })
+  })
+
+  describe('type', () => {
+    it('sets type ‘time’', () => {
+      const { container } = render(<TimeInput />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveAttribute('type', 'time')
+    })
   })
 })

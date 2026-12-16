@@ -19,7 +19,7 @@ describe('Field', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<Field />)
 
     const component = container.querySelector(':only-child')
@@ -35,15 +35,7 @@ describe('Field', () => {
     expect(component).toHaveClass('ams-field extra')
   })
 
-  it('renders with the error class', () => {
-    const { container } = render(<Field invalid />)
-
-    const component = container.querySelector(':only-child')
-
-    expect(component).toHaveClass('ams-field--invalid')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     const { container } = render(<Field ref={ref} />)
@@ -61,5 +53,13 @@ describe('Field', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the class name when invalid', () => {
+    const { container } = render(<Field invalid />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-field--invalid')
   })
 })

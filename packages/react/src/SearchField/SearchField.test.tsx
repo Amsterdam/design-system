@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { SearchField } from './SearchField'
 
 describe('SearchField', () => {
-  it('renders the form', () => {
+  it('renders', () => {
     render(<SearchField />)
 
     const component = screen.getByRole('search')
@@ -19,7 +19,7 @@ describe('SearchField', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders the design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(<SearchField />)
 
     const component = screen.getByRole('search')
@@ -35,7 +35,7 @@ describe('SearchField', () => {
     expect(component).toHaveClass('ams-search-field extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLFormElement>()
 
     render(<SearchField ref={ref} />)
@@ -55,7 +55,7 @@ describe('SearchField', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('disables the input and the button', () => {
+  it('disables the input and the button when disabled', () => {
     render(
       <SearchField disabled>
         <SearchField.Input />
@@ -79,13 +79,13 @@ describe('SearchField', () => {
     expect(screen.getByRole('button')).toBeEnabled()
   })
 
-  it('does not render the disabled attribute on the form', () => {
+  it('does not set disabled on the form', () => {
     render(<SearchField disabled />)
 
     expect(screen.getByRole('search')).not.toHaveAttribute('disabled')
   })
 
-  it('does not let the input and the button enable themselves', () => {
+  it('overrides disabled false on the input and the button', () => {
     render(
       <SearchField disabled>
         <SearchField.Input disabled={false} />
@@ -97,7 +97,7 @@ describe('SearchField', () => {
     expect(screen.getByRole('button')).toBeDisabled()
   })
 
-  it('lets the input and the button disable themselves', () => {
+  it('lets the input and the button set disabled themselves', () => {
     render(
       <SearchField>
         <SearchField.Input disabled />

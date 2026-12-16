@@ -20,28 +20,7 @@ describe('TableOfContents', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders its children', () => {
-    render(
-      <TableOfContents>
-        <TableOfContents.List />
-      </TableOfContents>,
-    )
-
-    const testChild = screen.getByRole('list')
-
-    expect(testChild).toBeTruthy()
-  })
-
-  it('renders a heading', () => {
-    render(<TableOfContents heading="Test heading" />)
-
-    const heading = screen.getByRole('heading')
-
-    expect(heading).toBeInTheDocument()
-    expect(heading).toHaveTextContent('Test heading')
-  })
-
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<TableOfContents />)
 
     const component = container.querySelector(':only-child')
@@ -57,7 +36,7 @@ describe('TableOfContents', () => {
     expect(component).toHaveClass('ams-table-of-contents extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLElement>()
 
     const { container } = render(<TableOfContents ref={ref} />)
@@ -77,35 +56,55 @@ describe('TableOfContents', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
-  it('renders no toggle buttons by default', () => {
-    render(
-      <TableOfContents>
-        <TableOfContents.List>
-          <TableOfContents.Link href="#a" label="A">
-            <TableOfContents.List>
-              <TableOfContents.Link href="#a-1" label="A.1" />
-            </TableOfContents.List>
-          </TableOfContents.Link>
-        </TableOfContents.List>
-      </TableOfContents>,
-    )
+  it('renders the heading at level 2 by default', () => {
+    render(<TableOfContents heading="Test heading" />)
 
-    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    const heading = screen.getByRole('heading', { level: 2 })
+
+    expect(heading).toHaveTextContent('Test heading')
   })
 
-  it('labels the navigation landmark with its heading', () => {
-    render(
-      <TableOfContents heading="Op deze pagina">
-        <TableOfContents.List>
-          <TableOfContents.Link href="#a" label="A" />
-        </TableOfContents.List>
-      </TableOfContents>,
-    )
+  it('renders the heading at the level of headingLevel', () => {
+    render(<TableOfContents heading="Test heading" headingLevel={4} />)
 
-    expect(screen.getByRole('navigation')).toHaveAccessibleName('Op deze pagina')
+    const heading = screen.getByRole('heading', { level: 4 })
+
+    expect(heading).toHaveTextContent('Test heading')
   })
 
   describe('when collapsible', () => {
+    it('toggles aria-expanded and the collapsed class name when clicked', async () => {
+      const user = userEvent.setup()
+
+      render(
+        <TableOfContents collapsible>
+          <TableOfContents.List>
+            <TableOfContents.Link href="#a" label="A">
+              <TableOfContents.List>
+                <TableOfContents.Link href="#a-1" label="A.1" />
+              </TableOfContents.List>
+            </TableOfContents.Link>
+          </TableOfContents.List>
+        </TableOfContents>,
+      )
+
+      const button = screen.getByRole('button')
+      const item = screen.getAllByRole('listitem').find((li) => li.classList.contains('ams-table-of-contents__item'))
+
+      expect(button).toHaveAttribute('aria-expanded', 'false')
+      expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
+
+      await user.click(button)
+
+      expect(button).toHaveAttribute('aria-expanded', 'true')
+      expect(item).not.toHaveClass('ams-table-of-contents__item--collapsed')
+
+      await user.click(button)
+
+      expect(button).toHaveAttribute('aria-expanded', 'false')
+      expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
+    })
+
     it('renders a toggle button only for items with a nested list', () => {
       render(
         <TableOfContents collapsible>
@@ -148,7 +147,7 @@ describe('TableOfContents', () => {
       expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
     })
 
-    it('honours list defaultExpanded by expanding nested items by default', () => {
+    it('expands nested items when a list has defaultExpanded', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List defaultExpanded>
@@ -172,7 +171,7 @@ describe('TableOfContents', () => {
       expect(buttons[1]).toHaveAttribute('aria-expanded', 'true')
     })
 
-    it('lets nested lists override defaultExpanded', () => {
+    it('lets a nested list override defaultExpanded', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List defaultExpanded>
@@ -196,7 +195,7 @@ describe('TableOfContents', () => {
       expect(buttons[1]).toHaveAttribute('aria-expanded', 'false')
     })
 
-    it('reads the nested defaultExpanded default only on mount, ignoring later changes', () => {
+    it('reads defaultExpanded of a nested list only on mount', () => {
       const { rerender } = render(
         <TableOfContents collapsible>
           <TableOfContents.List defaultExpanded>
@@ -244,7 +243,7 @@ describe('TableOfContents', () => {
       expect(buttons[1]).toHaveAttribute('aria-expanded', 'true')
     })
 
-    it("honours defaultExpanded on a link's direct nested list", () => {
+    it('uses defaultExpanded on the direct nested list of a link', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List defaultExpanded>
@@ -268,7 +267,7 @@ describe('TableOfContents', () => {
       expect(buttons[1]).toHaveAttribute('aria-expanded', 'false')
     })
 
-    it('lets a Link defaultExpanded override the list default', () => {
+    it('lets defaultExpanded on a link override the list', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List defaultExpanded>
@@ -287,28 +286,11 @@ describe('TableOfContents', () => {
       expect(button).toHaveAccessibleName('Toon submenu van A')
     })
 
-    it('honours defaultExpanded', () => {
+    it('renders a custom showAccessibleLabel and hideAccessibleLabel', async () => {
+      const user = userEvent.setup()
+
       render(
-        <TableOfContents collapsible>
-          <TableOfContents.List>
-            <TableOfContents.Link defaultExpanded href="#a" label="A">
-              <TableOfContents.List>
-                <TableOfContents.Link href="#a-1" label="A.1" />
-              </TableOfContents.List>
-            </TableOfContents.Link>
-          </TableOfContents.List>
-        </TableOfContents>,
-      )
-
-      const button = screen.getByRole('button')
-
-      expect(button).toHaveAttribute('aria-expanded', 'true')
-      expect(button).toHaveAccessibleName('Verberg submenu van A')
-    })
-
-    it('toggles aria-expanded and the collapsed class on click', () => {
-      render(
-        <TableOfContents collapsible>
+        <TableOfContents collapsible hideAccessibleLabel="Hide" showAccessibleLabel="Show">
           <TableOfContents.List>
             <TableOfContents.Link href="#a" label="A">
               <TableOfContents.List>
@@ -320,23 +302,15 @@ describe('TableOfContents', () => {
       )
 
       const button = screen.getByRole('button')
-      const item = screen.getAllByRole('listitem').find((li) => li.classList.contains('ams-table-of-contents__item'))
 
-      expect(button).toHaveAttribute('aria-expanded', 'false')
-      expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
+      expect(button).toHaveAccessibleName('Show A')
 
-      fireEvent.click(button)
+      await user.click(button)
 
-      expect(button).toHaveAttribute('aria-expanded', 'true')
-      expect(item).not.toHaveClass('ams-table-of-contents__item--collapsed')
-
-      fireEvent.click(button)
-
-      expect(button).toHaveAttribute('aria-expanded', 'false')
-      expect(item).toHaveClass('ams-table-of-contents__item--collapsed')
+      expect(button).toHaveAccessibleName('Hide A')
     })
 
-    it('links the button to the nested list via aria-controls', () => {
+    it('links the button to the nested list with aria-controls', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -359,7 +333,7 @@ describe('TableOfContents', () => {
       expect(nestedList).toHaveClass('ams-table-of-contents__list')
     })
 
-    it('preserves a custom nested list id for aria-controls', () => {
+    it('keeps a custom id of a nested list for aria-controls', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -380,7 +354,28 @@ describe('TableOfContents', () => {
       expect(nestedList).toHaveClass('ams-table-of-contents__list')
     })
 
-    it('calls onToggle with the new expanded state when the button is clicked', () => {
+    it('expands when defaultExpanded', () => {
+      render(
+        <TableOfContents collapsible>
+          <TableOfContents.List>
+            <TableOfContents.Link defaultExpanded href="#a" label="A">
+              <TableOfContents.List>
+                <TableOfContents.Link href="#a-1" label="A.1" />
+              </TableOfContents.List>
+            </TableOfContents.Link>
+          </TableOfContents.List>
+        </TableOfContents>,
+      )
+
+      const button = screen.getByRole('button')
+
+      expect(button).toHaveAttribute('aria-expanded', 'true')
+      expect(button).toHaveAccessibleName('Verberg submenu van A')
+    })
+
+    it('calls onToggle with the new state when the button is clicked', async () => {
+      const user = userEvent.setup()
+
       const onToggle = vi.fn()
 
       render(
@@ -397,17 +392,19 @@ describe('TableOfContents', () => {
 
       const button = screen.getByRole('button')
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onToggle).toHaveBeenCalledTimes(1)
       expect(onToggle).toHaveBeenCalledWith(true)
 
-      fireEvent.click(button)
+      await user.click(button)
 
       expect(onToggle).toHaveBeenLastCalledWith(false)
     })
 
-    it('does not throw when onToggle is not provided', () => {
+    it('does not throw without onToggle', async () => {
+      const user = userEvent.setup()
+
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -422,32 +419,10 @@ describe('TableOfContents', () => {
 
       const button = screen.getByRole('button')
 
-      expect(() => fireEvent.click(button)).not.toThrow()
+      await expect(user.click(button)).resolves.toBeUndefined()
     })
 
-    it('uses custom accessible labels when provided', () => {
-      render(
-        <TableOfContents collapsible hideAccessibleLabel="Hide" showAccessibleLabel="Show">
-          <TableOfContents.List>
-            <TableOfContents.Link href="#a" label="A">
-              <TableOfContents.List>
-                <TableOfContents.Link href="#a-1" label="A.1" />
-              </TableOfContents.List>
-            </TableOfContents.Link>
-          </TableOfContents.List>
-        </TableOfContents>,
-      )
-
-      const button = screen.getByRole('button')
-
-      expect(button).toHaveAccessibleName('Show A')
-
-      fireEvent.click(button)
-
-      expect(button).toHaveAccessibleName('Hide A')
-    })
-
-    it('moves focus to the toggle button when collapsing a subtree that contains focus', () => {
+    it('moves focus to the toggle button when collapsing hides the focused link', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -470,12 +445,13 @@ describe('TableOfContents', () => {
       // Use `fireEvent.click`, which does not focus the button first, mirroring platforms where
       // clicking a button leaves focus in place. Focus then moves to the toggle only because the
       // component restores it before hiding the subtree, which is the behaviour under test.
+      // eslint-disable-next-line testing-library/prefer-user-event
       fireEvent.click(button)
 
       expect(button).toHaveFocus()
     })
 
-    it('preserves non-list children of an expandable link', () => {
+    it('keeps the other children of an expandable link', () => {
       render(
         <TableOfContents collapsible>
           <TableOfContents.List>
@@ -492,7 +468,7 @@ describe('TableOfContents', () => {
       expect(screen.getByText('Extra content')).toBeInTheDocument()
     })
 
-    it('sets focus on toggle buttons when using arrow keys', async () => {
+    it('moves focus between the toggle buttons with the arrow keys', async () => {
       const user = userEvent.setup()
 
       render(
@@ -534,7 +510,7 @@ describe('TableOfContents', () => {
       expect(firstButton).toHaveFocus()
     })
 
-    it('skips hidden toggles when using arrow keys', async () => {
+    it('skips hidden toggle buttons with the arrow keys', async () => {
       const user = userEvent.setup()
 
       render(
@@ -569,7 +545,7 @@ describe('TableOfContents', () => {
       expect(visibleNextButton).toHaveFocus()
     })
 
-    it('does not move focus from links when using arrow keys', async () => {
+    it('does not move focus from links with the arrow keys', async () => {
       const user = userEvent.setup()
 
       render(
@@ -593,5 +569,62 @@ describe('TableOfContents', () => {
 
       expect(link).toHaveFocus()
     })
+  })
+
+  it('renders the heading', () => {
+    render(<TableOfContents heading="Test heading" />)
+
+    const heading = screen.getByRole('heading')
+
+    expect(heading).toBeInTheDocument()
+    expect(heading).toHaveTextContent('Test heading')
+  })
+
+  it('renders its children', () => {
+    render(
+      <TableOfContents>
+        <TableOfContents.List />
+      </TableOfContents>,
+    )
+
+    const testChild = screen.getByRole('list')
+
+    expect(testChild).toBeTruthy()
+  })
+
+  it('renders no toggle buttons by default', () => {
+    render(
+      <TableOfContents>
+        <TableOfContents.List>
+          <TableOfContents.Link href="#a" label="A">
+            <TableOfContents.List>
+              <TableOfContents.Link href="#a-1" label="A.1" />
+            </TableOfContents.List>
+          </TableOfContents.Link>
+        </TableOfContents.List>
+      </TableOfContents>,
+    )
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('labels the navigation with its heading', () => {
+    render(
+      <TableOfContents heading="Op deze pagina">
+        <TableOfContents.List>
+          <TableOfContents.Link href="#a" label="A" />
+        </TableOfContents.List>
+      </TableOfContents>,
+    )
+
+    expect(screen.getByRole('navigation')).toHaveAccessibleName('Op deze pagina')
+  })
+
+  it('does not render the heading without heading', () => {
+    render(<TableOfContents />)
+
+    const heading = screen.queryByRole('heading')
+
+    expect(heading).not.toBeInTheDocument()
   })
 })

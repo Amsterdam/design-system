@@ -41,7 +41,7 @@ describe('useKeyboardFocus', () => {
     onFocusThreeMock.mockReset()
   })
 
-  it('sets focus when using arrow keys', () => {
+  it('moves focus with the arrow keys', () => {
     const { container } = render(<Component />)
 
     const firstChild = container.firstChild as HTMLElement
@@ -70,7 +70,7 @@ describe('useKeyboardFocus', () => {
     expect(onFocusOneMock).toHaveBeenCalledTimes(2)
   })
 
-  it('rotates focused elements', () => {
+  it('wraps focus around when rotating', () => {
     const { container } = render(<Component rotate />)
 
     const firstChild = container.firstChild as HTMLElement
@@ -92,7 +92,7 @@ describe('useKeyboardFocus', () => {
     expect(onFocusOneMock).toHaveBeenCalledTimes(6)
   })
 
-  it('only navigates direct children when directChildrenOnly is true', () => {
+  it('moves focus only between direct children when directChildrenOnly', () => {
     const onFocusNestedMock = vi.fn()
 
     const DirectChildComponent = () => {
@@ -128,7 +128,7 @@ describe('useKeyboardFocus', () => {
     expect(onFocusNestedMock).not.toHaveBeenCalled()
   })
 
-  it('sets focus to first element when using "Home" key', () => {
+  it('moves focus to the first element with Home', () => {
     const { container } = render(<Component />)
 
     const firstChild = container.firstChild as HTMLElement
@@ -157,7 +157,7 @@ describe('useKeyboardFocus', () => {
     expect(onFocusOneMock).not.toHaveBeenCalled()
   })
 
-  it('sets focus to last element when using "End" key', () => {
+  it('moves focus to the last element with End', () => {
     const { container } = render(<Component />)
 
     const firstChild = container.firstChild as HTMLElement

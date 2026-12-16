@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Tabs } from './Tabs'
 
-describe('TabsPanel', () => {
+describe('Tabs.Panel', () => {
   it('renders', () => {
     render(
       <Tabs>
@@ -25,7 +25,7 @@ describe('TabsPanel', () => {
     expect(component).toBeInTheDocument()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     render(
       <Tabs>
         <Tabs.List>
@@ -55,37 +55,7 @@ describe('TabsPanel', () => {
     expect(component).toHaveClass('ams-tabs__panel extra')
   })
 
-  it('renders the correct id based on the tabs prop', () => {
-    render(
-      <Tabs>
-        <Tabs.List>
-          <Tabs.Button aria-controls="one" />
-        </Tabs.List>
-        <Tabs.Panel id="one" />
-      </Tabs>,
-    )
-
-    const component = screen.getByRole('tabpanel')
-
-    expect(component).toHaveAttribute('id', 'one')
-  })
-
-  it('should associate the tab with the correct button', () => {
-    render(
-      <Tabs>
-        <Tabs.List>
-          <Tabs.Button aria-controls="one" />
-        </Tabs.List>
-        <Tabs.Panel id="one" />
-      </Tabs>,
-    )
-
-    const component = screen.getByRole('tabpanel')
-
-    expect(component).toHaveAttribute('aria-labelledby', 'button-one')
-  })
-
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>()
 
     render(
@@ -117,5 +87,67 @@ describe('TabsPanel', () => {
     expect(component).toHaveAttribute('id', 'one')
     expect(component).toHaveAttribute('data-test', 'data-test')
     expect(component).toHaveAttribute('aria-controls', 'one')
+  })
+
+  it('uses a custom id', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one" />
+        </Tabs.List>
+        <Tabs.Panel id="one" />
+      </Tabs>,
+    )
+
+    const component = screen.getByRole('tabpanel')
+
+    expect(component).toHaveAttribute('id', 'one')
+  })
+
+  it('labels the panel with its button with aria-labelledby', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one" />
+        </Tabs.List>
+        <Tabs.Panel id="one" />
+      </Tabs>,
+    )
+
+    const component = screen.getByRole('tabpanel')
+
+    expect(component).toHaveAttribute('aria-labelledby', 'button-one')
+  })
+
+  it('sets tabindex ‘0’', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one" />
+        </Tabs.List>
+        <Tabs.Panel id="one" />
+      </Tabs>,
+    )
+
+    const component = screen.getByRole('tabpanel')
+
+    expect(component).toHaveAttribute('tabindex', '0')
+  })
+
+  it('renders nothing when its tab is not active', () => {
+    render(
+      <Tabs>
+        <Tabs.List>
+          <Tabs.Button aria-controls="one" />
+          <Tabs.Button aria-controls="two" />
+        </Tabs.List>
+        <Tabs.Panel id="one">Content 1</Tabs.Panel>
+        <Tabs.Panel id="two">Content 2</Tabs.Panel>
+      </Tabs>,
+    )
+
+    const component = screen.queryByText('Content 2')
+
+    expect(component).not.toBeInTheDocument()
   })
 })

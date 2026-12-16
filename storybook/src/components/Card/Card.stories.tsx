@@ -201,3 +201,62 @@ export const TopTasks: Story = {
     </Grid>
   ),
 }
+
+export const WithoutLink: Story = {
+  parameters: {
+    layout: 'fullscreen',
+  },
+  render: (args) => (
+    <Grid as="ul" paddingVertical="x-large">
+      <Grid.Cell as="li" span={{ narrow: 4, medium: 4, wide: 4 }}>
+        <Card {...args}>
+          <Card.HeadingGroup>
+            <Card.Heading level={2}>Toetsenbordweg</Card.Heading>
+            <Metadata size="small">Noord</Metadata>
+          </Card.HeadingGroup>
+          <Paragraph>
+            Toetsenbordweg 41
+            <br />
+            1033 MZ Amsterdam
+            <br />
+            Maandag – zaterdag: 08.00 – 17.00 uur
+            <br />
+            Zondag: 10.00 – 16.00 uur
+          </Paragraph>
+        </Card>
+      </Grid.Cell>
+      <Grid.Cell as="li" span={{ narrow: 4, medium: 4, wide: 4 }}>
+        <Card>
+          <Card.HeadingGroup>
+            <Card.Heading level={2}>Nijverheidslaan</Card.Heading>
+            <Metadata size="small">Weesp</Metadata>
+          </Card.HeadingGroup>
+          <Paragraph>
+            Nijverheidslaan 1
+            <br />
+            1382 LE Weesp
+            <br />
+            Maandag – zaterdag: 08.00 – 17.00 uur
+          </Paragraph>
+        </Card>
+      </Grid.Cell>
+      <Grid.Cell as="li" span={{ narrow: 4, medium: 4, wide: 4 }}>
+        <Card>
+          <Card.HeadingGroup>
+            <Card.Heading level={2}>Meerkerkdreef</Card.Heading>
+            <Metadata size="small">Zuidoost</Metadata>
+          </Card.HeadingGroup>
+          <Paragraph>
+            Meerkerkdreef 31
+            <br />
+            1106 GZ Amsterdam
+            <br />
+            Maandag – zaterdag: 08.00 – 17.00 uur
+            <br />
+            Zondag: 10.00 – 16.00 uur
+          </Paragraph>
+        </Card>
+      </Grid.Cell>
+    </Grid>
+  ),
+}

@@ -19,7 +19,7 @@ describe('DateInput', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders a design system BEM class name', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<DateInput />)
 
     const component = container.querySelector(':only-child')
@@ -35,7 +35,7 @@ describe('DateInput', () => {
     expect(component).toHaveClass('ams-date-input extra')
   })
 
-  it('supports ForwardRef in React', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLInputElement>()
 
     const { container } = render(<DateInput ref={ref} />)
@@ -43,45 +43,6 @@ describe('DateInput', () => {
     const component = container.querySelector(':only-child')
 
     expect(ref.current).toBe(component)
-  })
-
-  describe('Invalid state', () => {
-    it('is not invalid by default', () => {
-      const { container } = render(<DateInput />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).not.toBeInvalid()
-    })
-
-    it('can have an invalid state', () => {
-      const { container } = render(<DateInput invalid />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).toHaveAttribute('aria-invalid')
-      expect(component).toBeInvalid()
-    })
-
-    it('omits non-essential invalid attributes when not invalid', () => {
-      const { container } = render(<DateInput invalid={false} />)
-
-      const component = container.querySelector(':only-child')
-
-      expect(component).not.toHaveAttribute('aria-invalid')
-    })
-  })
-
-  describe('Type', () => {
-    dateInputTypes.map((type) =>
-      it(`sets the ‘${type}’ type`, () => {
-        const { container } = render(<DateInput type={type} />)
-
-        const component = container.querySelector(':only-child')
-
-        expect(component).toHaveAttribute('type', type)
-      }),
-    )
   })
 
   it('passes additional props', () => {
@@ -92,5 +53,44 @@ describe('DateInput', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  describe('invalid', () => {
+    it('is not invalid by default', () => {
+      const { container } = render(<DateInput />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).not.toBeInvalid()
+    })
+
+    it('is invalid when invalid', () => {
+      const { container } = render(<DateInput invalid />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveAttribute('aria-invalid')
+      expect(component).toBeInvalid()
+    })
+
+    it('omits aria-invalid when invalid is false', () => {
+      const { container } = render(<DateInput invalid={false} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).not.toHaveAttribute('aria-invalid')
+    })
+  })
+
+  describe('type', () => {
+    dateInputTypes.map((type) =>
+      it(`sets type ‘${type}’`, () => {
+        const { container } = render(<DateInput type={type} />)
+
+        const component = container.querySelector(':only-child')
+
+        expect(component).toHaveAttribute('type', type)
+      }),
+    )
   })
 })

@@ -9,8 +9,8 @@ import { describe, expect, it } from 'vitest'
 
 import { SearchField } from './SearchField'
 
-describe('SearchFieldButton', () => {
-  it('renders a submit button', () => {
+describe('SearchField.Button', () => {
+  it('renders', () => {
     render(<SearchField.Button>Click me!</SearchField.Button>)
 
     const button = screen.getByRole('button', {
@@ -22,22 +22,14 @@ describe('SearchFieldButton', () => {
     expect(button).toHaveAttribute('type', 'submit')
   })
 
-  it('renders a default label', () => {
-    render(<SearchField.Button />)
-
-    const button = screen.getByRole('button')
-
-    expect(button).toHaveTextContent('Zoeken')
-  })
-
-  it('renders the primary variant of the Button component', () => {
+  it('renders the design system class name', () => {
     render(<SearchField.Button>Click me!</SearchField.Button>)
 
     const button = screen.getByRole('button', {
       name: 'Click me!',
     })
 
-    expect(button).toHaveClass('ams-button ams-button--primary')
+    expect(button).toHaveClass('ams-button')
   })
 
   it('renders an extra class name', () => {
@@ -50,7 +42,7 @@ describe('SearchFieldButton', () => {
     expect(button).toHaveClass('ams-button extra')
   })
 
-  it('is able to pass a React ref', () => {
+  it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>()
 
     render(<SearchField.Button ref={ref}>Click me!</SearchField.Button>)
@@ -70,5 +62,33 @@ describe('SearchFieldButton', () => {
     expect(component).toHaveAttribute('aria-hidden', 'false')
     expect(component).toHaveAttribute('id', 'id')
     expect(component).toHaveAttribute('data-test', 'data-test')
+  })
+
+  it('renders the Button class names for variant ‘primary’', () => {
+    render(<SearchField.Button>Click me!</SearchField.Button>)
+
+    const button = screen.getByRole('button', {
+      name: 'Click me!',
+    })
+
+    expect(button).toHaveClass('ams-button ams-button--primary')
+  })
+
+  it('renders a default label', () => {
+    render(<SearchField.Button />)
+
+    const button = screen.getByRole('button')
+
+    expect(button).toHaveTextContent('Zoeken')
+  })
+
+  it('sets type ‘submit’', () => {
+    render(<SearchField.Button>Click me!</SearchField.Button>)
+
+    const button = screen.getByRole('button', {
+      name: 'Click me!',
+    })
+
+    expect(button).toHaveAttribute('type', 'submit')
   })
 })
