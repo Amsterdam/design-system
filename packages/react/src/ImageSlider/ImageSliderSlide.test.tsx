@@ -53,13 +53,22 @@ describe('ImageSliderSlide', () => {
     expect(image).toHaveAttribute('loading', 'lazy')
   })
 
+  it('passes additional props to the image when caption', () => {
+    render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} data-test="data-test" loading="lazy" />)
+
+    const image = screen.getByRole('presentation')
+
+    expect(image).toHaveAttribute('data-test', 'data-test')
+    expect(image).toHaveAttribute('loading', 'lazy')
+  })
+
   it('renders a figure element with caption', () => {
     render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} />)
 
-    const slide = screen.getByRole('tabpanel')
+    const figure = screen.getByRole('figure')
 
-    expect(slide.tagName).toBe('FIGURE')
-    expect(slide).toHaveTextContent(defaultCaption)
+    expect(figure).toBeInTheDocument()
+    expect(figure).toHaveTextContent(defaultCaption)
   })
 
   it('renders no aspectRatio class name by default', () => {
@@ -70,7 +79,7 @@ describe('ImageSliderSlide', () => {
     expect(image).toHaveAttribute('class', 'ams-image')
   })
 
-  it('renders an extra class name on the figure when caption', () => {
+  it('renders an extra class name on the slide when caption', () => {
     render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} className="extra" />)
 
     const slide = screen.getByRole('tabpanel')
@@ -89,9 +98,9 @@ describe('ImageSliderSlide', () => {
   it('renders the figure class name when caption', () => {
     render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} />)
 
-    const slide = screen.getByRole('tabpanel')
+    const figure = screen.getByRole('figure')
 
-    expect(slide).toHaveClass('ams-image-slider__figure')
+    expect(figure).toHaveClass('ams-image-slider__figure')
   })
 
   it('sets the id', () => {
@@ -138,10 +147,8 @@ describe('ImageSliderSlide', () => {
     render(<ImageSliderSlide {...defaultProps} />)
 
     const figure = screen.queryByRole('figure')
-    const slide = screen.getByRole('tabpanel')
 
     expect(figure).not.toBeInTheDocument()
-    expect(slide.tagName).toBe('DIV')
   })
 
   it('hides a captioned slide from assistive technologies when it is not current', () => {

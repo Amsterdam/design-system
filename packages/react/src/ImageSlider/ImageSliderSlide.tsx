@@ -50,14 +50,18 @@ export const ImageSliderSlide = ({
 
   const imageProps = { alt, aspectRatio, sizes, src, srcSet }
 
-  return caption ? (
-    <Figure {...restProps} {...slideProps} className={clsx(slideProps.className, 'ams-image-slider__figure')}>
-      <Image {...imageProps} />
-      <Figure.Caption className="ams-image-slider__caption">{caption}</Figure.Caption>
-    </Figure>
-  ) : (
+  const image = <Image {...restProps} {...imageProps} />
+
+  return (
     <div {...slideProps}>
-      <Image {...restProps} {...imageProps} />
+      {caption ? (
+        <Figure className="ams-image-slider__figure">
+          {image}
+          <Figure.Caption className="ams-image-slider__caption">{caption}</Figure.Caption>
+        </Figure>
+      ) : (
+        image
+      )}
     </div>
   )
 }
