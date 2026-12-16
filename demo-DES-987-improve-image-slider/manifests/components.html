@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.4s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>4.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -17534,6 +17534,7 @@ Every image needs its own `alt`.
 
 Provide `accessibleName` to give the Image Slider a meaningful name for screen reader users.
 If skipped, the slider uses the generic label ‘Afbeeldingen’.
+Give each Image Slider its own name on a page that has more than one, so screen reader users can tell them apart.
 
 Provide at least 2 images and at most 5.
 Feature the most essential image first.
@@ -17593,7 +17594,7 @@ The other images are hidden so a screen reader does not read all images at once.
 The thumbnails use the tab pattern.
 Each thumbnail controls its matching slide and the slide is labelled by its thumbnail.
 The current slide can receive focus, which helps keyboard users know which slide they are on.
-Its focus outline is drawn directly around the slide, in the space that separates it from the next one.
+Its focus outline is drawn inside the slide, so the edges of the slider do not cut it off.
 
 Each thumbnail uses the image’s alt text as its accessible name.
 The value of the `imageLabel` prop is placed before the alt text, for example: ‘Afbeelding: Het stadhuis van Amsterdam’.
