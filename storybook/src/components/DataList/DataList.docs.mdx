@@ -45,7 +45,7 @@ Give every item a Key and a Value.
 Add Actions only when the reader can change or remove that value, whether that takes them elsewhere or happens in place.
 Do not nest a Data List inside another Data List.
 
-Set the same keys width on Data Lists that appear together.
+Consider giving the key columns the same width across multiple Data Lists displayed together.
 
 ### How to write
 
@@ -70,7 +70,10 @@ Use this when the values are long.
 
 ### Keys width
 
-Give Data Lists the same `keysWidth` to align their columns, even when only one list has actions.
+Column widths are set automatically to keep keys and values close together.
+When multiple Data Lists appear together, their layouts may differ.
+Matching their column widths can make the data easier to scan.
+Set the same `keysWidth` for each list to align them.
 
 <Canvas of={DataListStories.KeysWidth} />
 
