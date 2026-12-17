@@ -9,6 +9,7 @@ import type { ComponentProps } from 'react'
 import { Button, Column, Row, StandaloneLink } from '@amsterdam/design-system-react'
 import { EditIcon } from '@amsterdam/design-system-react-icons'
 import { DataList } from '@amsterdam/design-system-react/src'
+import { Children } from 'react'
 
 import { renderComponentVariants } from '#storybook/_common/renderComponentVariants'
 
@@ -33,6 +34,7 @@ const DataListWithContainerQueryExamples = (props: DataListProps) => {
   return (
     <Column>
       <DataList {...props} />
+      <DataList {...props}>{Children.toArray(props.children)[0]}</DataList>
 
       {/* Data List in a narrow container */}
       <div className="ams-query-container-inline-size" style={{ inlineSize: '31.99rem' }}>
