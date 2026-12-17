@@ -24,6 +24,7 @@ type Story = StoryObj<typeof meta>
 export const Test: Story = {
   args: {
     children: <input readOnly value="Yassine" />,
+    legend: 'Wat is uw naam?',
   },
   parameters: disablePageLevelChecks('label'),
   render: (args, context) => renderComponentVariants(FieldSet, { args, variants: ['disabled'] }, context),
