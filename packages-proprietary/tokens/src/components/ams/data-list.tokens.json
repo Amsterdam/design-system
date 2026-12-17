@@ -56,7 +56,7 @@
           "narrow": {
             "grid-template-columns": {
               "$value": "minmax(0, 20%) minmax(0, 1fr) fit-content(25%)",
-              "$description": "Three columns that every item shares: the key, the value, and the optional actions. The key column takes 20% of the list. The actions column fits its content with a limit of a quarter of the list, and collapses when no item has actions. Min-content sizing can exceed the actions limit.",
+              "$description": "The key column takes 20% of the list’s width. The actions column fits its content up to a quarter of the width, and collapses when no item has actions. The value column takes the rest.",
               "$extensions": {
                 "nl.amsterdam.type": "gridTemplateColumns"
               }
@@ -65,7 +65,7 @@
           "medium": {
             "grid-template-columns": {
               "$value": "minmax(0, 33%) minmax(0, 1fr) fit-content(25%)",
-              "$description": "Three columns that every item shares: the key, the value, and the optional actions. The key column takes 33% of the list. The actions column fits its content with a limit of a quarter of the list, and collapses when no item has actions. Min-content sizing can exceed the actions limit.",
+              "$description": "The key column takes 33% of the list’s width. The actions column fits its content up to a quarter of the width, and collapses when no item has actions. The value column takes the rest.",
               "$extensions": {
                 "nl.amsterdam.type": "gridTemplateColumns"
               }
@@ -74,7 +74,7 @@
           "wide": {
             "grid-template-columns": {
               "$value": "minmax(0, 50%) minmax(0, 1fr) fit-content(25%)",
-              "$description": "Three columns that every item shares: the key, the value, and the optional actions. The key column takes 50% of the list. The actions column fits its content with a limit of a quarter of the list, and collapses when no item has actions. Min-content sizing can exceed the actions limit.",
+              "$description": "The key column takes 50% of the list’s width. The actions column fits its content up to a quarter of the width, and collapses when no item has actions. The value column takes the rest.",
               "$extensions": {
                 "nl.amsterdam.type": "gridTemplateColumns"
               }
