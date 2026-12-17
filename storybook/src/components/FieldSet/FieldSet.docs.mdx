@@ -40,10 +40,9 @@ Mark a Field Set as `optional` only for a list of Radios or Checkboxes, and if s
 ### With description
 
 A Field Set can have a description.
-Make sure to connect this description to the Field Set or a specific input,
-otherwise this won’t be read by a screen reader.
-Add an `aria-describedby` attribute to the Field Set
-and provide the `id` of the describing element as its value.
+Connect this description to the Field Set or a specific input so screen readers read it with the related controls.
+For a list of Checkboxes, use `aria-labelledby`, as the [Checkbox docs explain](/docs/components-forms-checkbox--docs#in-a-field-set).
+Use `aria-describedby` for other controls.
 
 Do not use rich text (such as links or lists) in descriptions. [Find out why](/docs/components-forms-field--docs#no-rich-text).
 
@@ -51,8 +50,10 @@ Do not use rich text (such as links or lists) in descriptions. [Find out why](/d
 
 ### With Hint
 
-A Field Set can indicate whether all of the inputs it contains are optional or required.
-Make sure to add `aria-required` to <em>all</em> form elements in the Field Set when they are required.
+A Field Set can indicate whether its inputs are optional or required.
+Use `optional` for a list of Checkboxes or Radios when the user does not have to select an option.
+Set `hint` to provide a different message.
+Add `aria-required="true"` to each form element in the Field Set when it is required.
 
 <Canvas of={FieldSetStories.WithHint} />
 
@@ -67,10 +68,9 @@ Set `legendIsPageHeading` to include an `h1` element to reflect this.
 
 Mark a Field Set as invalid only when it asks one question, such as a list of Checkboxes or Radios.
 When it groups several questions, mark the [Field](/docs/components-forms-field--docs) of each input that has an error instead.
-Use an [Error Message](/docs/components-forms-error-message--docs) to describe each error.
-Make sure to connect the Error Message to the correct input in the Field Set,
-otherwise it won’t be read by a screen reader.
-Add an `aria-describedby` attribute to the input and provide the `id` of Error Message as its value.
+Use an [Error Message](/docs/components-forms-error-message--docs) to explain what went wrong and how to fix it.
+For a group of Checkboxes, connect the Error Message to the Field Set with `aria-labelledby`, as the [Checkbox docs explain](/docs/components-forms-checkbox--docs#in-a-field-set-with-validation).
+For other controls, connect it to the relevant input with `aria-describedby`.
 
 Do not use rich text (such as links or lists) in an Error Message. [Find out why](/docs/components-forms-error-message--docs#no-rich-text).
 
@@ -81,9 +81,15 @@ Do not use rich text (such as links or lists) in an Error Message. [Find out why
 A disabled Field Set disables every form control it contains, in a single attribute rather than one per control.
 
 The Field Set itself keeps its appearance: the legend and the labels stay in their usual colour.
-Each control inside shows that it is unavailable in its own way, so a [Text Input](/docs/components-forms-text-input--docs) takes the same grey fill and grey text it has when it is disabled on its own.
+Each Checkbox inside shows that it is unavailable in its own way.
 
 <Canvas of={FieldSetStories.Disabled} />
+
+### With name fields
+
+A Field Set can group related text inputs that make up a name.
+
+<Canvas of={FieldSetStories.WithNameFields} />
 
 ### In a Field Set
 
@@ -95,7 +101,7 @@ Use the `inFieldSet` prop to show the legend in a lighter style.
 ### In a Field Set with validation
 
 Mark only the Field Set that holds the error as invalid, not the one around it.
-Give it an [Error Message](/docs/components-forms-error-message--docs) that says what is wrong, and connect it to the Field Set [as the Checkbox docs explain](/docs/components-forms-checkbox--docs#with-validation).
+Give it an [Error Message](/docs/components-forms-error-message--docs) that says what is wrong, and connect it to the Field Set [as the Radio docs explain](/docs/components-forms-radio--docs#with-validation).
 
 <Canvas of={FieldSetStories.InAFieldSetWithValidation} />
 

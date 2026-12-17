@@ -12,6 +12,7 @@ import {
   Field,
   Label,
   Paragraph,
+  Radio,
   TextArea,
   TextInput,
 } from '@amsterdam/design-system-react'
@@ -29,7 +30,7 @@ const meta = {
   args: {
     disabled: false,
     invalid: false,
-    legend: 'Wat is uw naam?',
+    legend: 'Hoe wilt u bericht krijgen?',
   },
   argTypes: {
     disabled: disabledArgType,
@@ -48,105 +49,66 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: (args) => (
-    <FieldSet {...args}>
-      <Field>
-        <Label htmlFor="input-a1" inFieldSet>
-          Voornaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-a1">Vul uw voornaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-a1' : undefined}
-          aria-required="true"
-          id="input-a1"
-          invalid={args.invalid}
-          value={givenName}
-        />
-      </Field>
-      <Field>
-        <Label htmlFor="input-a2" inFieldSet>
-          Achternaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-a2">Vul uw achternaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-a2' : undefined}
-          aria-required="true"
-          id="input-a2"
-          invalid={args.invalid}
-          value={familyName}
-        />
-      </Field>
+  render: ({ invalid, ...args }) => (
+    <FieldSet aria-labelledby={invalid ? 'fieldset-a error-a' : undefined} id="fieldset-a" {...args}>
+      {invalid && <ErrorMessage id="error-a">Kies hoe u bericht wilt krijgen.</ErrorMessage>}
+      <Column gap="x-small">
+        <Checkbox aria-required="true" invalid={invalid} name="contact-a" value="email">
+          Per e-mail
+        </Checkbox>
+        <Checkbox aria-required="true" invalid={invalid} name="contact-a" value="sms">
+          Per sms
+        </Checkbox>
+        <Checkbox aria-required="true" invalid={invalid} name="contact-a" value="letter">
+          Per brief
+        </Checkbox>
+      </Column>
     </FieldSet>
   ),
 }
 
 export const WithDescription: Story = {
-  render: (args) => (
-    <FieldSet aria-describedby="description-b" {...args}>
-      <Paragraph id="description-b">Vul uw naam in zoals in uw paspoort staat.</Paragraph>
-      <Field>
-        <Label htmlFor="input-b1" inFieldSet>
-          Voornaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-b1">Vul uw voornaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-b1' : undefined}
-          aria-required="true"
-          id="input-b1"
-          invalid={args.invalid}
-          value={givenName}
-        />
-      </Field>
-      <Field>
-        <Label htmlFor="input-b2" inFieldSet>
-          Achternaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-b2">Vul uw achternaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-b2' : undefined}
-          aria-required="true"
-          id="input-b2"
-          invalid={args.invalid}
-          value={familyName}
-        />
-      </Field>
+  render: ({ invalid, ...args }) => (
+    <FieldSet aria-labelledby={`fieldset-b description-b${invalid ? ' error-b' : ''}`} id="fieldset-b" {...args}>
+      <Paragraph id="description-b">U kunt meer dan één antwoord kiezen.</Paragraph>
+      {invalid && <ErrorMessage id="error-b">Kies hoe u bericht wilt krijgen.</ErrorMessage>}
+      <Column gap="x-small">
+        <Checkbox aria-required="true" invalid={invalid} name="contact-b" value="email">
+          Per e-mail
+        </Checkbox>
+        <Checkbox aria-required="true" invalid={invalid} name="contact-b" value="sms">
+          Per sms
+        </Checkbox>
+        <Checkbox aria-required="true" invalid={invalid} name="contact-b" value="letter">
+          Per brief
+        </Checkbox>
+      </Column>
     </FieldSet>
   ),
 }
 
 export const WithHint: Story = {
   args: {
-    hint: 'verplicht',
-    optional: false,
+    optional: true,
+  },
+  argTypes: {
+    invalid: {
+      table: { disable: true },
+    },
   },
   render: (args) => (
-    <FieldSet {...args}>
-      <Field>
-        <Label htmlFor="input-b3" inFieldSet>
-          Voornaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-b3">Vul uw voornaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-b3' : undefined}
-          aria-required="true"
-          id="input-b3"
-          invalid={args.invalid}
-          value={givenName}
-        />
-      </Field>
-      <Field>
-        <Label htmlFor="input-b4" inFieldSet>
-          Achternaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-b4">Vul uw achternaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-b4' : undefined}
-          aria-required="true"
-          id="input-b4"
-          invalid={args.invalid}
-          value={familyName}
-        />
-      </Field>
+    <FieldSet {...args} invalid={false}>
+      <Column gap="x-small">
+        <Checkbox name="contact-hint" value="email">
+          Per e-mail
+        </Checkbox>
+        <Checkbox name="contact-hint" value="sms">
+          Per sms
+        </Checkbox>
+        <Checkbox name="contact-hint" value="letter">
+          Per brief
+        </Checkbox>
+      </Column>
     </FieldSet>
   ),
 }
@@ -155,34 +117,20 @@ export const WithHeadingInLegend: Story = {
   args: {
     legendIsPageHeading: true,
   },
-  render: (args) => (
-    <FieldSet {...args}>
-      <Field>
-        <Label htmlFor="input-h1" inFieldSet>
-          Voornaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-h1">Vul uw voornaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-h1' : undefined}
-          aria-required="true"
-          id="input-h1"
-          invalid={args.invalid}
-          value={givenName}
-        />
-      </Field>
-      <Field>
-        <Label htmlFor="input-h2" inFieldSet>
-          Achternaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-h2">Vul uw achternaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-h2' : undefined}
-          aria-required="true"
-          id="input-h2"
-          invalid={args.invalid}
-          value={familyName}
-        />
-      </Field>
+  render: ({ invalid, ...args }) => (
+    <FieldSet aria-labelledby={invalid ? 'fieldset-h error-h' : undefined} id="fieldset-h" {...args}>
+      {invalid && <ErrorMessage id="error-h">Kies hoe u bericht wilt krijgen.</ErrorMessage>}
+      <Column gap="x-small">
+        <Checkbox aria-required="true" invalid={invalid} name="contact-heading" value="email">
+          Per e-mail
+        </Checkbox>
+        <Checkbox aria-required="true" invalid={invalid} name="contact-heading" value="sms">
+          Per sms
+        </Checkbox>
+        <Checkbox aria-required="true" invalid={invalid} name="contact-heading" value="letter">
+          Per brief
+        </Checkbox>
+      </Column>
     </FieldSet>
   ),
 }
@@ -191,35 +139,20 @@ export const WithValidation: Story = {
   args: {
     invalid: true,
   },
-  render: (args) => (
-    <FieldSet aria-describedby="description-c" legend={args.legend}>
-      <Paragraph id="description-c">Vul uw naam in zoals in uw paspoort staat.</Paragraph>
-      <Field invalid={args.invalid}>
-        <Label htmlFor="input-c1" inFieldSet>
-          Voornaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-c1">Vul uw voornaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-c1' : undefined}
-          aria-required="true"
-          id="input-c1"
-          invalid={args.invalid}
-          value=""
-        />
-      </Field>
-      <Field invalid={args.invalid}>
-        <Label htmlFor="input-c2" inFieldSet>
-          Achternaam
-        </Label>
-        {args.invalid && <ErrorMessage id="error-c2">Vul uw achternaam in.</ErrorMessage>}
-        <TextInput
-          aria-describedby={args.invalid ? 'error-c2' : undefined}
-          aria-required="true"
-          id="input-c2"
-          invalid={args.invalid}
-          value=""
-        />
-      </Field>
+  render: ({ invalid, ...args }) => (
+    <FieldSet aria-labelledby={`fieldset-c${invalid ? ' error-c' : ''}`} id="fieldset-c" invalid={invalid} {...args}>
+      {invalid && <ErrorMessage id="error-c">Kies hoe u bericht wilt krijgen.</ErrorMessage>}
+      <Column gap="x-small">
+        <Checkbox aria-required="true" invalid={invalid} name="contact-c" value="email">
+          Per e-mail
+        </Checkbox>
+        <Checkbox aria-required="true" invalid={invalid} name="contact-c" value="sms">
+          Per sms
+        </Checkbox>
+        <Checkbox aria-required="true" invalid={invalid} name="contact-c" value="letter">
+          Per brief
+        </Checkbox>
+      </Column>
     </FieldSet>
   ),
 }
@@ -228,19 +161,59 @@ export const Disabled: Story = {
   args: {
     disabled: true,
   },
+  argTypes: {
+    invalid: {
+      table: { disable: true },
+    },
+  },
   render: (args) => (
-    <FieldSet {...args}>
-      <Field>
-        <Label htmlFor="input-d1" inFieldSet>
+    <FieldSet {...args} invalid={false}>
+      <Column gap="x-small">
+        <Checkbox name="contact-disabled" value="email">
+          Per e-mail
+        </Checkbox>
+        <Checkbox name="contact-disabled" value="sms">
+          Per sms
+        </Checkbox>
+        <Checkbox name="contact-disabled" value="letter">
+          Per brief
+        </Checkbox>
+      </Column>
+    </FieldSet>
+  ),
+}
+
+export const WithNameFields: Story = {
+  args: {
+    legend: 'Wat is uw naam?',
+  },
+  render: ({ invalid, ...args }) => (
+    <FieldSet {...args} invalid={false}>
+      <Field invalid={invalid}>
+        <Label htmlFor="input-name-given" inFieldSet>
           Voornaam
         </Label>
-        <TextInput id="input-d1" value={givenName} />
+        {invalid && <ErrorMessage id="error-name-given">Vul uw voornaam in.</ErrorMessage>}
+        <TextInput
+          aria-describedby={invalid ? 'error-name-given' : undefined}
+          aria-required="true"
+          defaultValue={givenName}
+          id="input-name-given"
+          invalid={invalid}
+        />
       </Field>
-      <Field>
-        <Label htmlFor="input-d2" inFieldSet>
+      <Field invalid={invalid}>
+        <Label htmlFor="input-name-family" inFieldSet>
           Achternaam
         </Label>
-        <TextInput id="input-d2" value={familyName} />
+        {invalid && <ErrorMessage id="error-name-family">Vul uw achternaam in.</ErrorMessage>}
+        <TextInput
+          aria-describedby={invalid ? 'error-name-family' : undefined}
+          aria-required="true"
+          defaultValue={familyName}
+          id="input-name-family"
+          invalid={invalid}
+        />
       </Field>
     </FieldSet>
   ),
@@ -259,23 +232,23 @@ export const InAFieldSet: Story = {
         <TextArea cols={42} id="input-i1" />
       </Field>
       <FieldSet
-        aria-labelledby={invalid ? 'fieldset-i2 error-i2' : undefined}
-        id="fieldset-i2"
+        aria-describedby={invalid ? 'error-i2' : undefined}
         inFieldSet
         invalid={invalid}
         legend="Waar vindt het plaats?"
+        role="radiogroup"
       >
         {invalid && <ErrorMessage id="error-i2">Geef aan waar uw evenement plaatsvindt.</ErrorMessage>}
         <Column gap="x-small">
-          <Checkbox invalid={invalid} name="location-i" value="straat">
+          <Radio aria-required="true" invalid={invalid} name="location-i" value="straat">
             Op straat
-          </Checkbox>
-          <Checkbox invalid={invalid} name="location-i" value="park">
+          </Radio>
+          <Radio aria-required="true" invalid={invalid} name="location-i" value="park">
             In een park
-          </Checkbox>
-          <Checkbox invalid={invalid} name="location-i" value="water">
+          </Radio>
+          <Radio aria-required="true" invalid={invalid} name="location-i" value="water">
             Op het water
-          </Checkbox>
+          </Radio>
         </Column>
       </FieldSet>
     </FieldSet>
@@ -296,23 +269,23 @@ export const InAFieldSetWithValidation: Story = {
         <TextArea cols={42} defaultValue="Een buurtfeest met muziek en een rommelmarkt." id="input-j1" />
       </Field>
       <FieldSet
-        aria-labelledby={invalid ? 'fieldset-j2 error-j2' : undefined}
-        id="fieldset-j2"
+        aria-describedby={invalid ? 'error-j2' : undefined}
         inFieldSet
         invalid={invalid}
         legend="Waar vindt het plaats?"
+        role="radiogroup"
       >
         {invalid && <ErrorMessage id="error-j2">Geef aan waar uw evenement plaatsvindt.</ErrorMessage>}
         <Column gap="x-small">
-          <Checkbox invalid={invalid} name="location-j" value="straat">
+          <Radio aria-required="true" invalid={invalid} name="location-j" value="straat">
             Op straat
-          </Checkbox>
-          <Checkbox invalid={invalid} name="location-j" value="park">
+          </Radio>
+          <Radio aria-required="true" invalid={invalid} name="location-j" value="park">
             In een park
-          </Checkbox>
-          <Checkbox invalid={invalid} name="location-j" value="water">
+          </Radio>
+          <Radio aria-required="true" invalid={invalid} name="location-j" value="water">
             Op het water
-          </Checkbox>
+          </Radio>
         </Column>
       </FieldSet>
     </FieldSet>
