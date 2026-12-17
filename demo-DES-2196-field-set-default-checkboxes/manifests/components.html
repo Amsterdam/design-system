@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.3s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>3.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -10800,19 +10800,19 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const Default = () =&gt; &lt;FieldSet
-    aria-labelledby={invalid ? &#39;fieldset-a error-a&#39; : undefined}
+              <pre><code>const Default = args =&gt; &lt;FieldSet
+    aria-labelledby={args.invalid ? &#39;fieldset-a error-a&#39; : undefined}
     id=&quot;fieldset-a&quot;
     disabled={false}
     invalid={false}
     legend=&quot;Hoe wilt u bericht krijgen?&quot;&gt;
-    {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-a&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
+    {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-a&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
     &lt;Column gap=&quot;x-small&quot;&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-a&quot; value=&quot;email&quot;&gt;Per e-mail
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-a&quot; value=&quot;email&quot;&gt;Per e-mail
                     &lt;/Checkbox&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-a&quot; value=&quot;sms&quot;&gt;Per sms
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-a&quot; value=&quot;sms&quot;&gt;Per sms
                     &lt;/Checkbox&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-a&quot; value=&quot;letter&quot;&gt;Per brief
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-a&quot; value=&quot;letter&quot;&gt;Per brief
                     &lt;/Checkbox&gt;
     &lt;/Column&gt;
 &lt;/FieldSet&gt;;</code></pre>
@@ -10825,20 +10825,20 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const WithDescription = () =&gt; &lt;FieldSet
-    aria-labelledby={`fieldset-b description-b${invalid ? &#39; error-b&#39; : &#39;&#39;}`}
+              <pre><code>const WithDescription = args =&gt; &lt;FieldSet
+    aria-labelledby={`fieldset-b description-b${args.invalid ? &#39; error-b&#39; : &#39;&#39;}`}
     id=&quot;fieldset-b&quot;
     disabled={false}
     invalid={false}
     legend=&quot;Hoe wilt u bericht krijgen?&quot;&gt;
     &lt;Paragraph id=&quot;description-b&quot;&gt;U kunt meer dan één antwoord kiezen.&lt;/Paragraph&gt;
-    {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-b&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
+    {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-b&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
     &lt;Column gap=&quot;x-small&quot;&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-b&quot; value=&quot;email&quot;&gt;Per e-mail
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-b&quot; value=&quot;email&quot;&gt;Per e-mail
                     &lt;/Checkbox&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-b&quot; value=&quot;sms&quot;&gt;Per sms
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-b&quot; value=&quot;sms&quot;&gt;Per sms
                     &lt;/Checkbox&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-b&quot; value=&quot;letter&quot;&gt;Per brief
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-b&quot; value=&quot;letter&quot;&gt;Per brief
                     &lt;/Checkbox&gt;
     &lt;/Column&gt;
 &lt;/FieldSet&gt;;</code></pre>
@@ -10874,26 +10874,22 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const WithHeadingInLegend = () =&gt; &lt;FieldSet
-    aria-labelledby={invalid ? &#39;fieldset-h error-h&#39; : undefined}
+              <pre><code>const WithHeadingInLegend = args =&gt; &lt;FieldSet
+    aria-labelledby={args.invalid ? &#39;fieldset-h error-h&#39; : undefined}
     id=&quot;fieldset-h&quot;
     disabled={false}
     invalid={false}
     legend=&quot;Hoe wilt u bericht krijgen?&quot;
     legendIsPageHeading&gt;
-    {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-h&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
+    {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-h&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
     &lt;Column gap=&quot;x-small&quot;&gt;
-        &lt;Checkbox
-            aria-required=&quot;true&quot;
-            invalid={invalid}
-            name=&quot;contact-heading&quot;
-            value=&quot;email&quot;&gt;Per e-mail
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-heading&quot; value=&quot;email&quot;&gt;Per e-mail
                     &lt;/Checkbox&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-heading&quot; value=&quot;sms&quot;&gt;Per sms
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-heading&quot; value=&quot;sms&quot;&gt;Per sms
                     &lt;/Checkbox&gt;
         &lt;Checkbox
             aria-required=&quot;true&quot;
-            invalid={invalid}
+            invalid={false}
             name=&quot;contact-heading&quot;
             value=&quot;letter&quot;&gt;Per brief
                     &lt;/Checkbox&gt;
@@ -10908,19 +10904,19 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const WithValidation = () =&gt; &lt;FieldSet
-    aria-labelledby={`fieldset-c${invalid ? &#39; error-c&#39; : &#39;&#39;}`}
+              <pre><code>const WithValidation = args =&gt; &lt;FieldSet
+    aria-labelledby={`fieldset-c${args.invalid ? &#39; error-c&#39; : &#39;&#39;}`}
     id=&quot;fieldset-c&quot;
-    invalid={invalid}
     disabled={false}
+    invalid
     legend=&quot;Hoe wilt u bericht krijgen?&quot;&gt;
-    {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-c&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
+    {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-c&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
     &lt;Column gap=&quot;x-small&quot;&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-c&quot; value=&quot;email&quot;&gt;Per e-mail
+        &lt;Checkbox aria-required=&quot;true&quot; invalid name=&quot;contact-c&quot; value=&quot;email&quot;&gt;Per e-mail
                     &lt;/Checkbox&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-c&quot; value=&quot;sms&quot;&gt;Per sms
+        &lt;Checkbox aria-required=&quot;true&quot; invalid name=&quot;contact-c&quot; value=&quot;sms&quot;&gt;Per sms
                     &lt;/Checkbox&gt;
-        &lt;Checkbox aria-required=&quot;true&quot; invalid={invalid} name=&quot;contact-c&quot; value=&quot;letter&quot;&gt;Per brief
+        &lt;Checkbox aria-required=&quot;true&quot; invalid name=&quot;contact-c&quot; value=&quot;letter&quot;&gt;Per brief
                     &lt;/Checkbox&gt;
     &lt;/Column&gt;
 &lt;/FieldSet&gt;;</code></pre>
@@ -10952,28 +10948,28 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const WithNameFields = () =&gt; &lt;FieldSet disabled={false} legend=&quot;Wat is uw naam?&quot; invalid={false}&gt;
-    &lt;Field invalid={invalid}&gt;
+              <pre><code>const WithNameFields = args =&gt; &lt;FieldSet disabled={false} legend=&quot;Wat is uw naam?&quot; invalid={false}&gt;
+    &lt;Field invalid={false}&gt;
         &lt;Label htmlFor=&quot;input-name-given&quot; inFieldSet&gt;Voornaam
                     &lt;/Label&gt;
-        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-name-given&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
+        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-name-given&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
         &lt;TextInput
-            aria-describedby={invalid ? &#39;error-name-given&#39; : undefined}
+            aria-describedby={args.invalid ? &#39;error-name-given&#39; : undefined}
             aria-required=&quot;true&quot;
             defaultValue={givenName}
             id=&quot;input-name-given&quot;
-            invalid={invalid} /&gt;
+            invalid={false} /&gt;
     &lt;/Field&gt;
-    &lt;Field invalid={invalid}&gt;
+    &lt;Field invalid={false}&gt;
         &lt;Label htmlFor=&quot;input-name-family&quot; inFieldSet&gt;Achternaam
                     &lt;/Label&gt;
-        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-name-family&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
+        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-name-family&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
         &lt;TextInput
-            aria-describedby={invalid ? &#39;error-name-family&#39; : undefined}
+            aria-describedby={args.invalid ? &#39;error-name-family&#39; : undefined}
             aria-required=&quot;true&quot;
             defaultValue={familyName}
             id=&quot;input-name-family&quot;
-            invalid={invalid} /&gt;
+            invalid={false} /&gt;
     &lt;/Field&gt;
 &lt;/FieldSet&gt;;</code></pre>
               
@@ -10985,25 +10981,25 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const InAFieldSet = () =&gt; &lt;FieldSet disabled={false} invalid={false} legend=&quot;Uw evenement&quot;&gt;
+              <pre><code>const InAFieldSet = args =&gt; &lt;FieldSet disabled={false} legend=&quot;Uw evenement&quot; invalid={false}&gt;
     &lt;Field&gt;
         &lt;Label htmlFor=&quot;input-i1&quot; inFieldSet&gt;Wat gaat u organiseren?
                     &lt;/Label&gt;
         &lt;TextArea cols={42} id=&quot;input-i1&quot; /&gt;
     &lt;/Field&gt;
     &lt;FieldSet
-        aria-describedby={invalid ? &#39;error-i2&#39; : undefined}
+        aria-describedby={args.invalid ? &#39;error-i2&#39; : undefined}
         inFieldSet
-        invalid={invalid}
+        invalid={false}
         legend=&quot;Waar vindt het plaats?&quot;
         role=&quot;radiogroup&quot;&gt;
-        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-i2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
+        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-i2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
         &lt;Column gap=&quot;x-small&quot;&gt;
-            &lt;Radio aria-required=&quot;true&quot; invalid={invalid} name=&quot;location-i&quot; value=&quot;straat&quot;&gt;Op straat
+            &lt;Radio aria-required=&quot;true&quot; invalid={false} name=&quot;location-i&quot; value=&quot;straat&quot;&gt;Op straat
                           &lt;/Radio&gt;
-            &lt;Radio aria-required=&quot;true&quot; invalid={invalid} name=&quot;location-i&quot; value=&quot;park&quot;&gt;In een park
+            &lt;Radio aria-required=&quot;true&quot; invalid={false} name=&quot;location-i&quot; value=&quot;park&quot;&gt;In een park
                           &lt;/Radio&gt;
-            &lt;Radio aria-required=&quot;true&quot; invalid={invalid} name=&quot;location-i&quot; value=&quot;water&quot;&gt;Op het water
+            &lt;Radio aria-required=&quot;true&quot; invalid={false} name=&quot;location-i&quot; value=&quot;water&quot;&gt;Op het water
                           &lt;/Radio&gt;
         &lt;/Column&gt;
     &lt;/FieldSet&gt;
@@ -11017,7 +11013,7 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const InAFieldSetWithValidation = () =&gt; &lt;FieldSet disabled={false} invalid legend=&quot;Uw evenement&quot;&gt;
+              <pre><code>const InAFieldSetWithValidation = args =&gt; &lt;FieldSet disabled={false} legend=&quot;Uw evenement&quot; invalid={false}&gt;
     &lt;Field&gt;
         &lt;Label htmlFor=&quot;input-j1&quot; inFieldSet&gt;Wat gaat u organiseren?
                     &lt;/Label&gt;
@@ -11027,18 +11023,18 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
             id=&quot;input-j1&quot; /&gt;
     &lt;/Field&gt;
     &lt;FieldSet
-        aria-describedby={invalid ? &#39;error-j2&#39; : undefined}
+        aria-describedby={args.invalid ? &#39;error-j2&#39; : undefined}
         inFieldSet
-        invalid={invalid}
+        invalid
         legend=&quot;Waar vindt het plaats?&quot;
         role=&quot;radiogroup&quot;&gt;
-        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-j2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
+        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-j2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
         &lt;Column gap=&quot;x-small&quot;&gt;
-            &lt;Radio aria-required=&quot;true&quot; invalid={invalid} name=&quot;location-j&quot; value=&quot;straat&quot;&gt;Op straat
+            &lt;Radio aria-required=&quot;true&quot; invalid name=&quot;location-j&quot; value=&quot;straat&quot;&gt;Op straat
                           &lt;/Radio&gt;
-            &lt;Radio aria-required=&quot;true&quot; invalid={invalid} name=&quot;location-j&quot; value=&quot;park&quot;&gt;In een park
+            &lt;Radio aria-required=&quot;true&quot; invalid name=&quot;location-j&quot; value=&quot;park&quot;&gt;In een park
                           &lt;/Radio&gt;
-            &lt;Radio aria-required=&quot;true&quot; invalid={invalid} name=&quot;location-j&quot; value=&quot;water&quot;&gt;Op het water
+            &lt;Radio aria-required=&quot;true&quot; invalid name=&quot;location-j&quot; value=&quot;water&quot;&gt;Op het water
                           &lt;/Radio&gt;
         &lt;/Column&gt;
     &lt;/FieldSet&gt;
