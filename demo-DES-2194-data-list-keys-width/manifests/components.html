@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.3s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -6694,7 +6694,8 @@ Min-content sizing can exceed these limits.
 When no item has actions, the actions track collapses but its gutter remains.
 
 Set `keysWidth` to ‘narrow’ (20%), ‘medium’ (33%), or ‘wide’ (50%) to give the key column a fixed proportion of the list.
-This proportion stays the same with or without actions.
+This proportion stays the same with or without actions, unless an action is too wide to fit beside it.
+The keys column then narrows, and lists with and without actions no longer line up.
 It has no effect in a narrow container or when `orientation` is ‘vertical’.
 
 ## Accessibility
