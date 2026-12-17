@@ -108,22 +108,45 @@ export const KeysWidth: Story = {
   },
   render: (args) => (
     <Column>
-      <DataList {...args} />
-      <DataList {...args}>
-        <DataList.Item>
-          <DataList.Key>Monumentnummer</DataList.Key>
-          <DataList.Value>518366</DataList.Value>
-          <DataList.Actions>
-            <Button variant="tertiary">
-              Wijzigen<span className="ams-visually-hidden"> monumentnummer</span>
-            </Button>
-          </DataList.Actions>
-        </DataList.Item>
-        <DataList.Item>
-          <DataList.Key>Beheerder</DataList.Key>
-          <DataList.Value>Gemeente Amsterdam</DataList.Value>
-        </DataList.Item>
-      </DataList>
+      <Column gap="small">
+        <Heading level={2}>Objectdetails</Heading>
+        <DataList {...args}>
+          <DataList.Item>
+            <DataList.Key>Gebruiksdoel</DataList.Key>
+            <DataList.Value>Woonfunctie</DataList.Value>
+          </DataList.Item>
+          <DataList.Item>
+            <DataList.Key>BAG-proces verblijfsobject</DataList.Key>
+            <DataList.Value>Muteren naar aanleiding van signalering</DataList.Value>
+          </DataList.Item>
+          <DataList.Item>
+            <DataList.Key>Begin geldigheid verblijfsobject</DataList.Key>
+            <DataList.Value>10-02-2013</DataList.Value>
+          </DataList.Item>
+        </DataList>
+      </Column>
+      <Column gap="small">
+        <Heading level={2}>Gebied</Heading>
+        <DataList {...args}>
+          <DataList.Item>
+            <DataList.Key>Stadsdeel</DataList.Key>
+            <DataList.Value>Noord</DataList.Value>
+            <DataList.Actions>
+              <Button variant="tertiary">
+                Wijzigen<span className="ams-visually-hidden"> stadsdeel</span>
+              </Button>
+            </DataList.Actions>
+          </DataList.Item>
+          <DataList.Item>
+            <DataList.Key>Wijk</DataList.Key>
+            <DataList.Value>Oostzanerwerf</DataList.Value>
+          </DataList.Item>
+          <DataList.Item>
+            <DataList.Key>Buurt</DataList.Key>
+            <DataList.Value>Molenwijk</DataList.Value>
+          </DataList.Item>
+        </DataList>
+      </Column>
     </Column>
   ),
 }
