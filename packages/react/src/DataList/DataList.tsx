@@ -16,7 +16,15 @@ import { DataListValue } from './DataListValue'
 export const dataListOrientations = ['vertical'] as const
 type DataListOrientation = (typeof dataListOrientations)[number]
 
+export const dataListKeysWidths = ['narrow', 'medium', 'wide'] as const
+type DataListKeysWidth = (typeof dataListKeysWidths)[number]
+
 export type DataListProps = {
+  /**
+   * The width of the column containing the keys.
+   * Only applies in a wide enough container when the orientation is horizontal.
+   */
+  readonly keysWidth?: DataListKeysWidth
   /**
    * Set to vertical to place every value below its key, regardless of the container width. The orientation is horizontal by default and only applies in a wide enough container.
    */
@@ -24,10 +32,18 @@ export type DataListProps = {
 } & Readonly<PropsWithChildren<HTMLAttributes<HTMLDListElement>>>
 
 const DataListRoot = forwardRef(
-  ({ children, className, orientation, ...restProps }: DataListProps, ref: ForwardedRef<HTMLDListElement>) => (
+  (
+    { children, className, keysWidth, orientation, ...restProps }: DataListProps,
+    ref: ForwardedRef<HTMLDListElement>,
+  ) => (
     <dl
       {...restProps}
-      className={clsx('ams-data-list', orientation === 'vertical' && 'ams-data-list--vertical', className)}
+      className={clsx(
+        'ams-data-list',
+        keysWidth && `ams-data-list--keys-width-${keysWidth}`,
+        orientation === 'vertical' && 'ams-data-list--vertical',
+        className,
+      )}
       ref={ref}
     >
       {children}

@@ -18,7 +18,7 @@ import {
 } from '@amsterdam/design-system-react'
 import { DeleteIcon, EditIcon } from '@amsterdam/design-system-react-icons'
 import { DataList } from '@amsterdam/design-system-react/src'
-import { dataListOrientations } from '@amsterdam/design-system-react/src/DataList/DataList'
+import { dataListKeysWidths, dataListOrientations } from '@amsterdam/design-system-react/src/DataList/DataList'
 
 import { wrapInInlineSizeQueryContainer } from '#storybook/_common/decorators'
 
@@ -46,6 +46,13 @@ const meta = {
     ],
   },
   argTypes: {
+    keysWidth: {
+      control: {
+        labels: { undefined: 'auto (default)' },
+        type: 'radio',
+      },
+      options: [undefined, ...dataListKeysWidths],
+    },
     orientation: {
       control: {
         labels: { undefined: 'horizontal (default)' },
@@ -93,6 +100,32 @@ export const Stacked: Story = {
   args: {
     orientation: 'vertical',
   },
+}
+
+export const KeysWidth: Story = {
+  args: {
+    keysWidth: 'medium',
+  },
+  render: (args) => (
+    <Column>
+      <DataList {...args} />
+      <DataList {...args}>
+        <DataList.Item>
+          <DataList.Key>Monumentnummer</DataList.Key>
+          <DataList.Value>518366</DataList.Value>
+          <DataList.Actions>
+            <Button variant="tertiary">
+              Wijzigen<span className="ams-visually-hidden"> monumentnummer</span>
+            </Button>
+          </DataList.Actions>
+        </DataList.Item>
+        <DataList.Item>
+          <DataList.Key>Beheerder</DataList.Key>
+          <DataList.Value>Gemeente Amsterdam</DataList.Value>
+        </DataList.Item>
+      </DataList>
+    </Column>
+  ),
 }
 
 export const FormFlowActions: Story = {
