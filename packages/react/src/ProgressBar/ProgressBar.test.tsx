@@ -24,7 +24,7 @@ describe('ProgressBar', () => {
     expect(component).toBeVisible()
   })
 
-  it('renders the design system class names', () => {
+  it('renders the design system class name', () => {
     const { container } = render(<ProgressBar {...defaultProps} />)
 
     const component = container.querySelector(':only-child')
@@ -50,7 +50,7 @@ describe('ProgressBar', () => {
     expect(ref.current).toBe(screen.getByRole('progressbar'))
   })
 
-  it('passes additional props to the progress', () => {
+  it('passes additional props', () => {
     const { container } = render(<ProgressBar {...defaultProps} data-test="data-test" id="id" />)
 
     const root = container.querySelector(':only-child')
@@ -62,7 +62,7 @@ describe('ProgressBar', () => {
     expect(root).not.toHaveAttribute('data-test')
   })
 
-  it('renders `hidden` and `style` on the root element', () => {
+  it('renders hidden and style on the root element', () => {
     const { container } = render(<ProgressBar {...defaultProps} hidden style={{ display: 'none' }} />)
 
     const root = container.querySelector(':only-child')
@@ -107,7 +107,7 @@ describe('ProgressBar', () => {
     expect(screen.getByRole('progressbar', { name: '7 van de 9 documenten ontvangen' })).toBeInTheDocument()
   })
 
-  it('names the native progress element after the element that `aria-labelledby` refers to', () => {
+  it('names the native progress element after the element that aria-labelledby refers to', () => {
     render(
       <>
         <p id="text">12 van de 30 meldingen afgehandeld</p>
@@ -118,7 +118,18 @@ describe('ProgressBar', () => {
     expect(screen.getByRole('progressbar')).toHaveAccessibleName('12 van de 30 meldingen afgehandeld')
   })
 
-  it('describes the native progress element with the element that `aria-describedby` refers to', () => {
+  it('prefers the accessible name over aria-labelledby', () => {
+    render(
+      <>
+        <p id="text">12 van de 30 meldingen afgehandeld</p>
+        <ProgressBar {...defaultProps} accessibleName="Voortgang van de meldingen" aria-labelledby="text" />
+      </>,
+    )
+
+    expect(screen.getByRole('progressbar')).toHaveAccessibleName('Voortgang van de meldingen')
+  })
+
+  it('describes the native progress element with the element that aria-describedby refers to', () => {
     render(
       <>
         <p id="description">Bijgewerkt om 14.00 uur</p>
@@ -127,5 +138,22 @@ describe('ProgressBar', () => {
     )
 
     expect(screen.getByRole('progressbar')).toHaveAccessibleDescription('Bijgewerkt om 14.00 uur')
+  })
+
+  it('renders the accessible name as visually hidden text', () => {
+    render(<ProgressBar {...defaultProps} accessibleName="12 van de 30 meldingen afgehandeld" />)
+
+    expect(screen.getByText('12 van de 30 meldingen afgehandeld')).toHaveClass('ams-visually-hidden')
+  })
+
+  it('does not render the visually hidden text when aria-labelledby is set', () => {
+    render(
+      <>
+        <p id="text">12 van de 30 meldingen afgehandeld</p>
+        <ProgressBar {...defaultProps} aria-labelledby="text" />
+      </>,
+    )
+
+    expect(screen.queryByText('Voortgang')).not.toBeInTheDocument()
   })
 })
