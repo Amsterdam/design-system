@@ -63,6 +63,47 @@ describe('TabNavigation.Link', () => {
     expect(component).toHaveAttribute('data-test', 'data-test')
   })
 
+  it('renders the badge', () => {
+    render(
+      <TabNavigationLink badge={{ color: 'red', label: 3 }} href="/">
+        Label
+      </TabNavigationLink>,
+    )
+
+    const component = screen.getByRole('link', { name: 'Label 3' })
+    const badge = screen.getByText('3')
+
+    expect(badge).toHaveClass('ams-badge ams-badge--red')
+    expect(component).toContainElement(badge)
+    expect(component).not.toHaveAttribute('badge')
+  })
+
+  it('renders a badge with a string label without color', () => {
+    render(
+      <TabNavigationLink badge={{ label: 'Nieuw' }} href="/">
+        Label
+      </TabNavigationLink>,
+    )
+
+    const component = screen.getByRole('link', { name: 'Label Nieuw' })
+    const badge = screen.getByText('Nieuw')
+
+    expect(badge).toHaveAttribute('class', 'ams-badge')
+    expect(component).toContainElement(badge)
+  })
+
+  it('renders the badge when its label is zero', () => {
+    render(
+      <TabNavigationLink badge={{ label: 0 }} href="/">
+        Label
+      </TabNavigationLink>,
+    )
+
+    const component = screen.getByRole('link', { name: 'Label 0' })
+
+    expect(component).toContainElement(screen.getByText('0'))
+  })
+
   it('passes aria-current', () => {
     render(<TabNavigationLink aria-current="page" href="/" />)
 
@@ -122,6 +163,14 @@ describe('TabNavigation.Link', () => {
     const icon = component.querySelector('.test-icon')
 
     expect(icon).toBeInTheDocument()
+  })
+
+  it('renders nothing without badge', () => {
+    render(<TabNavigationLink href="/">Label</TabNavigationLink>)
+
+    const component = screen.getByRole('link', { name: 'Label' })
+
+    expect(component.querySelector('.ams-badge')).not.toBeInTheDocument()
   })
 
   it('renders the href', () => {

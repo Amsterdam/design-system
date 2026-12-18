@@ -106,3 +106,28 @@ export const WithIcons: Story = {
     </Tabs>
   ),
 }
+
+export const WithBadges: Story = {
+  render: (args) => (
+    <Tabs {...args}>
+      <Tabs.List>
+        <Tabs.Button aria-controls="gegevens">Gegevens</Tabs.Button>
+        <Tabs.Button aria-controls="documenten" badge={{ color: 'red', label: 3 }} icon={DocumentIcon}>
+          Documenten
+        </Tabs.Button>
+        <Tabs.Button aria-controls="acties" badge={{ label: 'Nieuw' }}>
+          Acties
+        </Tabs.Button>
+      </Tabs.List>
+      <Tabs.Panel id="gegevens">
+        <Paragraph>Uw gegevens</Paragraph>
+      </Tabs.Panel>
+      <Tabs.Panel id="documenten">
+        <Paragraph>Uw documenten</Paragraph>
+      </Tabs.Panel>
+      <Tabs.Panel id="acties">
+        <Paragraph>Uw acties</Paragraph>
+      </Tabs.Panel>
+    </Tabs>
+  ),
+}

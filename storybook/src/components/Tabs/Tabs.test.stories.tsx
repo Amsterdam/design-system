@@ -30,7 +30,7 @@ export const Test: Story = {
         <Tabs.Button aria-controls="Gegevens" data-testid="gegevens" icon={PersonIcon}>
           Gegevens
         </Tabs.Button>
-        <Tabs.Button aria-controls="Aanslagen" data-testid="aanslagen">
+        <Tabs.Button aria-controls="Aanslagen" badge={{ color: 'lime', label: 'Nieuw' }} data-testid="aanslagen">
           Aanslagen
         </Tabs.Button>
         <Tabs.Button aria-controls="Acties">Acties</Tabs.Button>

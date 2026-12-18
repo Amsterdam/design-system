@@ -27,7 +27,9 @@ export const Test: Story = {
           <TabNavigation.Link aria-current="page" href="#">
             Gegevens
           </TabNavigation.Link>
-          <TabNavigation.Link href="#">Aanslagen</TabNavigation.Link>
+          <TabNavigation.Link badge={{ color: 'lime', label: 'Nieuw' }} href="#">
+            Aanslagen
+          </TabNavigation.Link>
           <TabNavigation.Link href="#" icon={DocumentsIcon}>
             Documenten
           </TabNavigation.Link>
@@ -41,7 +43,9 @@ export const Test: Story = {
           <TabNavigation.Link aria-current="page" href="#">
             Gegevens
           </TabNavigation.Link>
-          <TabNavigation.Link href="#">Aanslagen</TabNavigation.Link>
+          <TabNavigation.Link badge={{ color: 'lime', label: 'Nieuw' }} href="#">
+            Aanslagen
+          </TabNavigation.Link>
           <TabNavigation.Link href="#" icon={DocumentsIcon}>
             Documenten
           </TabNavigation.Link>

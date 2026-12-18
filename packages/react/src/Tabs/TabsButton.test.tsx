@@ -85,6 +85,47 @@ describe('Tabs.Button', () => {
     expect(component).toBeInTheDocument()
   })
 
+  it('renders the badge', () => {
+    render(
+      <TabsButton aria-controls="one" badge={{ color: 'red', label: 3 }}>
+        Label
+      </TabsButton>,
+    )
+
+    const component = screen.getByRole('tab', { name: 'Label 3' })
+    const badge = screen.getByText('3')
+
+    expect(badge).toHaveClass('ams-badge ams-badge--red')
+    expect(component).toContainElement(badge)
+    expect(component).not.toHaveAttribute('badge')
+  })
+
+  it('renders a badge with a string label without color', () => {
+    render(
+      <TabsButton aria-controls="one" badge={{ label: 'Nieuw' }}>
+        Label
+      </TabsButton>,
+    )
+
+    const component = screen.getByRole('tab', { name: 'Label Nieuw' })
+    const badge = screen.getByText('Nieuw')
+
+    expect(badge).toHaveAttribute('class', 'ams-badge')
+    expect(component).toContainElement(badge)
+  })
+
+  it('renders the badge when its label is zero', () => {
+    render(
+      <TabsButton aria-controls="one" badge={{ label: 0 }}>
+        Label
+      </TabsButton>,
+    )
+
+    const component = screen.getByRole('tab', { name: 'Label 0' })
+
+    expect(component).toContainElement(screen.getByText('0'))
+  })
+
   it('derives its id from aria-controls', () => {
     const { container } = render(<TabsButton aria-controls="one" />)
 

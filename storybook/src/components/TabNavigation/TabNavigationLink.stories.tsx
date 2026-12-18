@@ -14,6 +14,7 @@ const meta = {
   title: 'Components/Navigation/Tab Navigation',
   component: TabNavigation.Link,
   argTypes: {
+    badge: { control: 'object' },
     children: childrenArgType('The link text.'),
     href: hrefArgType,
     icon: iconArgType(),
