@@ -8,7 +8,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { DocumentsIcon } from '@amsterdam/design-system-react-icons'
 import { TabNavigation } from '@amsterdam/design-system-react/src'
 
-import { default as tabNavigationMeta } from './TabNavigation.stories'
+import { default as tabNavigationMeta, WithBadges as withBadgesStory } from './TabNavigation.stories'
 
 const meta = {
   ...tabNavigationMeta,
@@ -18,6 +18,18 @@ const meta = {
 export default meta
 
 type Story = StoryObj<typeof meta>
+
+export const TestWithBadges: Story = {
+  ...withBadgesStory,
+  tags: ['!dev', '!autodocs', '!manifest'],
+}
+
+export const TestVerticalWithBadges: Story = {
+  ...TestWithBadges,
+  args: {
+    orientation: 'vertical',
+  },
+}
 
 export const Test: Story = {
   render: () => (

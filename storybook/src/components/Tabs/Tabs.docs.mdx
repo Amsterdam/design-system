@@ -67,6 +67,16 @@ In this context, use [Tab Navigation](/docs/components-navigation-tab-navigation
 Create a panel for each button.
 Add an `aria-controls` attribute to each button and match its value to the `id` of the associated panel.
 
+## Examples
+
+### With badges
+
+Set `badge={{ label: 3, color: 'red' }}` on a Button to display a count or short label after its text.
+The `label` accepts a string or number, including zero; `color` is optional and uses the [Badge](/docs/components-feedback-badge--docs) colours.
+Keep the meaning clear from the tab text and badge label, without relying on colour alone.
+
+<Canvas of={TabsStories.WithBadges} />
+
 ## Features
 
 ### Keyboard navigation
@@ -109,6 +119,7 @@ The panel itself can be focused, so Tab from the selected tab lands on the conte
 Panels that are not selected are not rendered at all: their content is absent from the page, so it is neither announced nor found by ‘Find in page’.
 
 The invisible bold copy of each label is hidden from assistive technology, so a tab is announced once rather than twice.
+The badge label is included in the tab’s accessible name after its text.
 
 ## See also
 

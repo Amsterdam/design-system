@@ -8,11 +8,15 @@ import type { AnchorHTMLAttributes, ElementType, ForwardedRef, PropsWithChildren
 import { clsx } from 'clsx'
 import { forwardRef } from 'react'
 
+import type { BadgeProps } from '../Badge/Badge'
 import type { IconProps } from '../Icon/Icon'
 
+import { Badge } from '../Badge/Badge'
 import { Icon } from '../Icon/Icon'
 
 export type TabNavigationLinkProps = {
+  /** A badge to display after the link text. */
+  readonly badge?: Pick<BadgeProps, 'color' | 'label'>
   /** An icon to display before the link text. */
   readonly icon?: IconProps['svg']
   /**
@@ -29,7 +33,7 @@ export type TabNavigationLinkProps = {
  */
 export const TabNavigationLink = forwardRef(
   (
-    { children, className, icon, linkComponent, ...restProps }: TabNavigationLinkProps,
+    { badge, children, className, icon, linkComponent, ...restProps }: TabNavigationLinkProps,
     ref: ForwardedRef<HTMLAnchorElement>,
   ) => {
     const Tag = linkComponent || 'a'
@@ -48,6 +52,7 @@ export const TabNavigationLink = forwardRef(
             </span>
             <span className="ams-tab-navigation__link-label">{children}</span>
           </span>
+          {badge && <Badge {...badge} />}
         </Tag>
       </li>
     )

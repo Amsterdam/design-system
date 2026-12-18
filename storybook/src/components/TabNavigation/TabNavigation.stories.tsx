@@ -169,6 +169,31 @@ export const WithIcons: Story = {
   },
 }
 
+export const WithBadges: Story = {
+  render: (args) => {
+    const { current, handleClick } = useTabNavigation(labels, 'Documenten')
+
+    return (
+      <TabNavigation {...args}>
+        <TabNavigation.List>
+          {labelsWithIcons.map(({ icon, label }) => (
+            <TabNavigation.Link
+              aria-current={current === label ? 'page' : undefined}
+              badge={label === 'Documenten' ? { color: 'red', label: 3 } : undefined}
+              href={`#${label.toLowerCase()}`}
+              icon={icon}
+              key={label}
+              onClick={(e) => handleClick(e, label)}
+            >
+              {label}
+            </TabNavigation.Link>
+          ))}
+        </TabNavigation.List>
+      </TabNavigation>
+    )
+  },
+}
+
 const twelve = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 
 export const WithManyLinks: Story = {

@@ -15,6 +15,7 @@ const meta = {
   title: 'Components/Containers/Tabs',
   component: Tabs.Button,
   argTypes: {
+    badge: { control: 'object' },
     children: childrenArgType('The text for the tab.'),
     icon: iconArgType(),
   },

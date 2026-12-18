@@ -66,6 +66,14 @@ Each link can display an icon before its label.
 
 <Canvas of={TabNavigationStories.WithIcons} />
 
+### With badges
+
+Set `badge={{ label: 3, color: 'red' }}` on a Link to display a count or short label after its text.
+The `label` accepts a string or number, including zero; `color` is optional and uses the [Badge](/docs/components-feedback-badge--docs) colours.
+Keep the meaning clear from the link text and badge label, without relying on colour alone.
+
+<Canvas of={TabNavigationStories.WithBadges} />
+
 ### With many links
 
 The links scroll horizontally when their width exceeds the available space.
@@ -119,6 +127,7 @@ Each link is a real link with its own address, so it can be opened in a new wind
 This is the difference from [Tabs](/docs/components-containers-tabs--docs), where the arrow keys move between controls that reveal panels on the same page.
 
 The invisible bold copy of each label is hidden from assistive technology, so a link is announced once rather than twice.
+The badge label is included in the link’s accessible name after its text.
 
 ## See also
 
