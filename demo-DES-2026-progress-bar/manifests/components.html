@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>3.7s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>4.7s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -6200,9 +6200,9 @@ WebKit cuts off shadows in the same way, and [tracks it as a bug](https://bugs.w
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DataList</h2>
       <div class="badges">
-        <label for="c-19-components-containers-data-list-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-19-components-containers-data-list-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-19-components-containers-data-list-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-19-components-containers-data-list-stories" class="badge ok as-toggle">9 stories</label>
         <label for="c-19-components-containers-data-list-docs" class="badge ok as-toggle">1 doc</label>
         <label for="c-19-components-containers-data-list-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
@@ -6229,11 +6229,17 @@ WebKit cuts off shadows in the same way, and [tracks it as a bug](https://bugs.w
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">1 prop type</span>
+              <span class="badge ok">2 prop types</span>
             </div>
             <pre><code>Component: ../packages/react/src/index.ts::DataList</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
+ * The width of the column containing the keys.
+ * Only applies in a wide enough container when the orientation is horizontal.
+ */
+keysWidth?: &quot;narrow&quot; | &quot;medium&quot; | &quot;wide&quot;
+
+/**
  * Set to vertical to place every value below its key, regardless of the container width. The orientation is horizontal by default and only applies in a wide enough container.
  */
 orientation?: &quot;vertical&quot;</code></pre>
@@ -6329,6 +6335,55 @@ import { EditIcon, DeleteIcon } from '@amsterdam/design-system-react-icons';</co
         &lt;DataList.Value&gt;Over de Amstel, tussen de Kerkstraat en de Nieuwe Kerkstraat&lt;/DataList.Value&gt;
       &lt;/DataList.Item&gt;,
     ]}&lt;/DataList&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Keys Width</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const KeysWidth = () =&gt; &lt;Column&gt;
+    &lt;Column gap=&quot;small&quot;&gt;
+        &lt;Heading level={2}&gt;Objectdetails&lt;/Heading&gt;
+        &lt;DataList keysWidth=&quot;medium&quot;&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Gebruiksdoel&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Woonfunctie&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;BAG-proces verblijfsobject&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Muteren naar aanleiding van signalering&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Begin geldigheid verblijfsobject&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;10-02-2013&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+        &lt;/DataList&gt;
+    &lt;/Column&gt;
+    &lt;Column gap=&quot;small&quot;&gt;
+        &lt;Heading level={2}&gt;Gebied&lt;/Heading&gt;
+        &lt;DataList keysWidth=&quot;medium&quot;&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Stadsdeel&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Noord&lt;/DataList.Value&gt;
+                &lt;DataList.Actions&gt;
+                    &lt;Button variant=&quot;tertiary&quot;&gt;Wijzigen&lt;span className=&quot;ams-visually-hidden&quot;&gt;stadsdeel&lt;/span&gt;
+                    &lt;/Button&gt;
+                &lt;/DataList.Actions&gt;
+            &lt;/DataList.Item&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Wijk&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Oostzanerwerf&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Buurt&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Molenwijk&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+        &lt;/DataList&gt;
+    &lt;/Column&gt;
+&lt;/Column&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -6547,6 +6602,8 @@ Give every item a Key and a Value.
 Add Actions only when the reader can change or remove that value, whether that takes them elsewhere or happens in place.
 Do not nest a Data List inside another Data List.
 
+Consider giving the key columns the same width across multiple Data Lists displayed together.
+
 ### How to write
 
 Keep keys short and write them without a colon.
@@ -6567,6 +6624,15 @@ Set the orientation to ‘vertical’ to place every value below its key, howeve
 Use this when the values are long.
 
 &lt;Canvas of={DataListStories.Stacked} /&gt;
+
+### Keys width
+
+Column widths are set automatically to keep keys and values close together.
+When multiple Data Lists appear together, their layouts may differ.
+Matching their column widths can make the data easier to scan.
+Set the same `keysWidth` for each list to align them.
+
+&lt;Canvas of={DataListStories.KeysWidth} /&gt;
 
 ### Form flow actions
 
@@ -6631,10 +6697,15 @@ Side by side, a key therefore gets half of that difference as extra space above 
 
 Keys and values sit next to each other when their [query container](/docs/utilities-css-query-container--docs) is wide enough (at least `32rem`).
 All items then share the same columns, so keys, values, and actions line up across the list.
-The key column fits its content with a limit of `15rem` or 30% of the list, whichever is smaller.
+By default, the key column fits its content with a limit of `15rem` or 30% of the list, whichever is smaller.
 The actions column fits its content with a limit of a quarter of the list.
 Min-content sizing can exceed these limits.
 When no item has actions, the actions track collapses but its gutter remains.
+
+Set `keysWidth` to ‘narrow’ (20%), ‘medium’ (33%), or ‘wide’ (50%) to give the key column a fixed proportion of the list.
+This proportion stays the same with or without actions, unless an action is too wide to fit beside it.
+The keys column then narrows, and lists with and without actions no longer line up.
+It has no effect in a narrow container or when `orientation` is ‘vertical’.
 
 ## Accessibility
 
@@ -10704,7 +10775,7 @@ The hidden prefix inside the message is what says that something went wrong.
       <div class="badges">
         <label for="c-28-components-forms-field-set-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-28-components-forms-field-set-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-28-components-forms-field-set-stories" class="badge ok as-toggle">9 stories</label>
         <label for="c-28-components-forms-field-set-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -10778,7 +10849,17 @@ optional?: boolean</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Checkbox, Column, ErrorMessage, Field, Label, Paragraph, TextArea, TextInput } from '@amsterdam/design-system-react';
+                <pre><code>import {
+  Checkbox,
+  Column,
+  ErrorMessage,
+  Field,
+  Label,
+  Paragraph,
+  Radio,
+  TextArea,
+  TextInput,
+} from '@amsterdam/design-system-react';
 import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
           
@@ -10790,29 +10871,21 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const Default = args =&gt; &lt;FieldSet disabled={false} invalid={false} legend=&quot;Wat is uw naam?&quot;&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-a1&quot; inFieldSet&gt;Voornaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-a1&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-a1&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-a1&quot;
-            invalid={false}
-            value={givenName} /&gt;
-    &lt;/Field&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-a2&quot; inFieldSet&gt;Achternaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-a2&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-a2&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-a2&quot;
-            invalid={false}
-            value={familyName} /&gt;
-    &lt;/Field&gt;
+              <pre><code>const Default = args =&gt; &lt;FieldSet
+    aria-labelledby={args.invalid ? &#39;fieldset-a error-a&#39; : undefined}
+    id=&quot;fieldset-a&quot;
+    disabled={false}
+    invalid={false}
+    legend=&quot;Hoe wilt u bericht krijgen?&quot;&gt;
+    {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-a&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
+    &lt;Column gap=&quot;x-small&quot;&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-a&quot; value=&quot;email&quot;&gt;Per e-mail
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-a&quot; value=&quot;sms&quot;&gt;Per sms
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-a&quot; value=&quot;letter&quot;&gt;Per brief
+                    &lt;/Checkbox&gt;
+    &lt;/Column&gt;
 &lt;/FieldSet&gt;;</code></pre>
               
             </div>
@@ -10824,33 +10897,21 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               
               
               <pre><code>const WithDescription = args =&gt; &lt;FieldSet
-    aria-describedby=&quot;description-b&quot;
+    aria-labelledby={`fieldset-b description-b${args.invalid ? &#39; error-b&#39; : &#39;&#39;}`}
+    id=&quot;fieldset-b&quot;
     disabled={false}
     invalid={false}
-    legend=&quot;Wat is uw naam?&quot;&gt;
-    &lt;Paragraph id=&quot;description-b&quot;&gt;Vul uw naam in zoals in uw paspoort staat.&lt;/Paragraph&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-b1&quot; inFieldSet&gt;Voornaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-b1&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-b1&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-b1&quot;
-            invalid={false}
-            value={givenName} /&gt;
-    &lt;/Field&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-b2&quot; inFieldSet&gt;Achternaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-b2&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-b2&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-b2&quot;
-            invalid={false}
-            value={familyName} /&gt;
-    &lt;/Field&gt;
+    legend=&quot;Hoe wilt u bericht krijgen?&quot;&gt;
+    &lt;Paragraph id=&quot;description-b&quot;&gt;U kunt meer dan één antwoord kiezen.&lt;/Paragraph&gt;
+    {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-b&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
+    &lt;Column gap=&quot;x-small&quot;&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-b&quot; value=&quot;email&quot;&gt;Per e-mail
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-b&quot; value=&quot;sms&quot;&gt;Per sms
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-b&quot; value=&quot;letter&quot;&gt;Per brief
+                    &lt;/Checkbox&gt;
+    &lt;/Column&gt;
 &lt;/FieldSet&gt;;</code></pre>
               
             </div>
@@ -10861,34 +10922,19 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const WithHint = args =&gt; &lt;FieldSet
+              <pre><code>const WithHint = () =&gt; &lt;FieldSet
     disabled={false}
-    invalid={false}
-    legend=&quot;Wat is uw naam?&quot;
-    hint=&quot;verplicht&quot;
-    optional={false}&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-b3&quot; inFieldSet&gt;Voornaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-b3&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-b3&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-b3&quot;
-            invalid={false}
-            value={givenName} /&gt;
-    &lt;/Field&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-b4&quot; inFieldSet&gt;Achternaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-b4&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-b4&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-b4&quot;
-            invalid={false}
-            value={familyName} /&gt;
-    &lt;/Field&gt;
+    legend=&quot;Hoe wilt u bericht krijgen?&quot;
+    optional
+    invalid={false}&gt;
+    &lt;Column gap=&quot;x-small&quot;&gt;
+        &lt;Checkbox name=&quot;contact-hint&quot; value=&quot;email&quot;&gt;Per e-mail
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox name=&quot;contact-hint&quot; value=&quot;sms&quot;&gt;Per sms
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox name=&quot;contact-hint&quot; value=&quot;letter&quot;&gt;Per brief
+                    &lt;/Checkbox&gt;
+    &lt;/Column&gt;
 &lt;/FieldSet&gt;;</code></pre>
               
             </div>
@@ -10900,32 +10946,25 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               
               
               <pre><code>const WithHeadingInLegend = args =&gt; &lt;FieldSet
+    aria-labelledby={args.invalid ? &#39;fieldset-h error-h&#39; : undefined}
+    id=&quot;fieldset-h&quot;
     disabled={false}
     invalid={false}
-    legend=&quot;Wat is uw naam?&quot;
+    legend=&quot;Hoe wilt u bericht krijgen?&quot;
     legendIsPageHeading&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-h1&quot; inFieldSet&gt;Voornaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-h1&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-h1&#39; : undefined}
+    {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-h&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
+    &lt;Column gap=&quot;x-small&quot;&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-heading&quot; value=&quot;email&quot;&gt;Per e-mail
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid={false} name=&quot;contact-heading&quot; value=&quot;sms&quot;&gt;Per sms
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox
             aria-required=&quot;true&quot;
-            id=&quot;input-h1&quot;
             invalid={false}
-            value={givenName} /&gt;
-    &lt;/Field&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-h2&quot; inFieldSet&gt;Achternaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-h2&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-h2&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-h2&quot;
-            invalid={false}
-            value={familyName} /&gt;
-    &lt;/Field&gt;
+            name=&quot;contact-heading&quot;
+            value=&quot;letter&quot;&gt;Per brief
+                    &lt;/Checkbox&gt;
+    &lt;/Column&gt;
 &lt;/FieldSet&gt;;</code></pre>
               
             </div>
@@ -10936,30 +10975,21 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const WithValidation = args =&gt; &lt;FieldSet aria-describedby=&quot;description-c&quot; legend=&quot;Wat is uw naam?&quot;&gt;
-    &lt;Paragraph id=&quot;description-c&quot;&gt;Vul uw naam in zoals in uw paspoort staat.&lt;/Paragraph&gt;
-    &lt;Field invalid&gt;
-        &lt;Label htmlFor=&quot;input-c1&quot; inFieldSet&gt;Voornaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-c1&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-c1&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-c1&quot;
-            invalid
-            value=&quot;&quot; /&gt;
-    &lt;/Field&gt;
-    &lt;Field invalid&gt;
-        &lt;Label htmlFor=&quot;input-c2&quot; inFieldSet&gt;Achternaam
-                    &lt;/Label&gt;
-        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-c2&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
-        &lt;TextInput
-            aria-describedby={args.invalid ? &#39;error-c2&#39; : undefined}
-            aria-required=&quot;true&quot;
-            id=&quot;input-c2&quot;
-            invalid
-            value=&quot;&quot; /&gt;
-    &lt;/Field&gt;
+              <pre><code>const WithValidation = args =&gt; &lt;FieldSet
+    aria-labelledby={`fieldset-c${args.invalid ? &#39; error-c&#39; : &#39;&#39;}`}
+    id=&quot;fieldset-c&quot;
+    disabled={false}
+    invalid
+    legend=&quot;Hoe wilt u bericht krijgen?&quot;&gt;
+    {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-c&quot;&gt;Kies hoe u bericht wilt krijgen.&lt;/ErrorMessage&gt;}
+    &lt;Column gap=&quot;x-small&quot;&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid name=&quot;contact-c&quot; value=&quot;email&quot;&gt;Per e-mail
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid name=&quot;contact-c&quot; value=&quot;sms&quot;&gt;Per sms
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox aria-required=&quot;true&quot; invalid name=&quot;contact-c&quot; value=&quot;letter&quot;&gt;Per brief
+                    &lt;/Checkbox&gt;
+    &lt;/Column&gt;
 &lt;/FieldSet&gt;;</code></pre>
               
             </div>
@@ -10970,16 +11000,47 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const Disabled = () =&gt; &lt;FieldSet disabled invalid={false} legend=&quot;Wat is uw naam?&quot;&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-d1&quot; inFieldSet&gt;Voornaam
+              <pre><code>const Disabled = () =&gt; &lt;FieldSet disabled legend=&quot;Hoe wilt u bericht krijgen?&quot; invalid={false}&gt;
+    &lt;Column gap=&quot;x-small&quot;&gt;
+        &lt;Checkbox name=&quot;contact-disabled&quot; value=&quot;email&quot;&gt;Per e-mail
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox name=&quot;contact-disabled&quot; value=&quot;sms&quot;&gt;Per sms
+                    &lt;/Checkbox&gt;
+        &lt;Checkbox name=&quot;contact-disabled&quot; value=&quot;letter&quot;&gt;Per brief
+                    &lt;/Checkbox&gt;
+    &lt;/Column&gt;
+&lt;/FieldSet&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Name Fields</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithNameFields = args =&gt; &lt;FieldSet disabled={false} legend=&quot;Wat is uw naam?&quot; invalid={false}&gt;
+    &lt;Field invalid={false}&gt;
+        &lt;Label htmlFor=&quot;input-name-given&quot; inFieldSet&gt;Voornaam
                     &lt;/Label&gt;
-        &lt;TextInput id=&quot;input-d1&quot; value={givenName} /&gt;
+        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-name-given&quot;&gt;Vul uw voornaam in.&lt;/ErrorMessage&gt;}
+        &lt;TextInput
+            aria-describedby={args.invalid ? &#39;error-name-given&#39; : undefined}
+            aria-required=&quot;true&quot;
+            defaultValue={givenName}
+            id=&quot;input-name-given&quot;
+            invalid={false} /&gt;
     &lt;/Field&gt;
-    &lt;Field&gt;
-        &lt;Label htmlFor=&quot;input-d2&quot; inFieldSet&gt;Achternaam
+    &lt;Field invalid={false}&gt;
+        &lt;Label htmlFor=&quot;input-name-family&quot; inFieldSet&gt;Achternaam
                     &lt;/Label&gt;
-        &lt;TextInput id=&quot;input-d2&quot; value={familyName} /&gt;
+        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-name-family&quot;&gt;Vul uw achternaam in.&lt;/ErrorMessage&gt;}
+        &lt;TextInput
+            aria-describedby={args.invalid ? &#39;error-name-family&#39; : undefined}
+            aria-required=&quot;true&quot;
+            defaultValue={familyName}
+            id=&quot;input-name-family&quot;
+            invalid={false} /&gt;
     &lt;/Field&gt;
 &lt;/FieldSet&gt;;</code></pre>
               
@@ -10991,26 +11052,26 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const InAFieldSet = () =&gt; &lt;FieldSet disabled={false} invalid={false} legend=&quot;Uw evenement&quot;&gt;
+              <pre><code>const InAFieldSet = args =&gt; &lt;FieldSet disabled={false} legend=&quot;Uw evenement&quot; invalid={false}&gt;
     &lt;Field&gt;
         &lt;Label htmlFor=&quot;input-i1&quot; inFieldSet&gt;Wat gaat u organiseren?
                     &lt;/Label&gt;
         &lt;TextArea cols={42} id=&quot;input-i1&quot; /&gt;
     &lt;/Field&gt;
     &lt;FieldSet
-        aria-labelledby={invalid ? &#39;fieldset-i2 error-i2&#39; : undefined}
-        id=&quot;fieldset-i2&quot;
+        aria-describedby={args.invalid ? &#39;error-i2&#39; : undefined}
         inFieldSet
-        invalid={invalid}
-        legend=&quot;Waar vindt het plaats?&quot;&gt;
-        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-i2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
+        invalid={false}
+        legend=&quot;Waar vindt het plaats?&quot;
+        role=&quot;radiogroup&quot;&gt;
+        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-i2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
         &lt;Column gap=&quot;x-small&quot;&gt;
-            &lt;Checkbox invalid={invalid} name=&quot;location-i&quot; value=&quot;straat&quot;&gt;Op straat
-                          &lt;/Checkbox&gt;
-            &lt;Checkbox invalid={invalid} name=&quot;location-i&quot; value=&quot;park&quot;&gt;In een park
-                          &lt;/Checkbox&gt;
-            &lt;Checkbox invalid={invalid} name=&quot;location-i&quot; value=&quot;water&quot;&gt;Op het water
-                          &lt;/Checkbox&gt;
+            &lt;Radio aria-required=&quot;true&quot; invalid={false} name=&quot;location-i&quot; value=&quot;straat&quot;&gt;Op straat
+                          &lt;/Radio&gt;
+            &lt;Radio aria-required=&quot;true&quot; invalid={false} name=&quot;location-i&quot; value=&quot;park&quot;&gt;In een park
+                          &lt;/Radio&gt;
+            &lt;Radio aria-required=&quot;true&quot; invalid={false} name=&quot;location-i&quot; value=&quot;water&quot;&gt;Op het water
+                          &lt;/Radio&gt;
         &lt;/Column&gt;
     &lt;/FieldSet&gt;
 &lt;/FieldSet&gt;;</code></pre>
@@ -11023,7 +11084,7 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const InAFieldSetWithValidation = () =&gt; &lt;FieldSet disabled={false} invalid legend=&quot;Uw evenement&quot;&gt;
+              <pre><code>const InAFieldSetWithValidation = args =&gt; &lt;FieldSet disabled={false} legend=&quot;Uw evenement&quot; invalid={false}&gt;
     &lt;Field&gt;
         &lt;Label htmlFor=&quot;input-j1&quot; inFieldSet&gt;Wat gaat u organiseren?
                     &lt;/Label&gt;
@@ -11033,19 +11094,19 @@ import { FieldSet } from '@amsterdam/design-system-react/src';</code></pre>
             id=&quot;input-j1&quot; /&gt;
     &lt;/Field&gt;
     &lt;FieldSet
-        aria-labelledby={invalid ? &#39;fieldset-j2 error-j2&#39; : undefined}
-        id=&quot;fieldset-j2&quot;
+        aria-describedby={args.invalid ? &#39;error-j2&#39; : undefined}
         inFieldSet
-        invalid={invalid}
-        legend=&quot;Waar vindt het plaats?&quot;&gt;
-        {invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-j2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
+        invalid
+        legend=&quot;Waar vindt het plaats?&quot;
+        role=&quot;radiogroup&quot;&gt;
+        {args.invalid &amp;&amp; &lt;ErrorMessage id=&quot;error-j2&quot;&gt;Geef aan waar uw evenement plaatsvindt.&lt;/ErrorMessage&gt;}
         &lt;Column gap=&quot;x-small&quot;&gt;
-            &lt;Checkbox invalid={invalid} name=&quot;location-j&quot; value=&quot;straat&quot;&gt;Op straat
-                          &lt;/Checkbox&gt;
-            &lt;Checkbox invalid={invalid} name=&quot;location-j&quot; value=&quot;park&quot;&gt;In een park
-                          &lt;/Checkbox&gt;
-            &lt;Checkbox invalid={invalid} name=&quot;location-j&quot; value=&quot;water&quot;&gt;Op het water
-                          &lt;/Checkbox&gt;
+            &lt;Radio aria-required=&quot;true&quot; invalid name=&quot;location-j&quot; value=&quot;straat&quot;&gt;Op straat
+                          &lt;/Radio&gt;
+            &lt;Radio aria-required=&quot;true&quot; invalid name=&quot;location-j&quot; value=&quot;park&quot;&gt;In een park
+                          &lt;/Radio&gt;
+            &lt;Radio aria-required=&quot;true&quot; invalid name=&quot;location-j&quot; value=&quot;water&quot;&gt;Op het water
+                          &lt;/Radio&gt;
         &lt;/Column&gt;
     &lt;/FieldSet&gt;
 &lt;/FieldSet&gt;;</code></pre>
@@ -11105,10 +11166,9 @@ Mark a Field Set as `optional` only for a list of Radios or Checkboxes, and if s
 ### With description
 
 A Field Set can have a description.
-Make sure to connect this description to the Field Set or a specific input,
-otherwise this won’t be read by a screen reader.
-Add an `aria-describedby` attribute to the Field Set
-and provide the `id` of the describing element as its value.
+Connect this description to the Field Set or a specific input so screen readers read it with the related controls.
+For a list of Checkboxes, use `aria-labelledby`, as the [Checkbox docs explain](/docs/components-forms-checkbox--docs#in-a-field-set).
+Use `aria-describedby` for other controls.
 
 Do not use rich text (such as links or lists) in descriptions. [Find out why](/docs/components-forms-field--docs#no-rich-text).
 
@@ -11116,8 +11176,10 @@ Do not use rich text (such as links or lists) in descriptions. [Find out why](/d
 
 ### With Hint
 
-A Field Set can indicate whether all of the inputs it contains are optional or required.
-Make sure to add `aria-required` to &lt;em&gt;all&lt;/em&gt; form elements in the Field Set when they are required.
+A Field Set can indicate whether its inputs are optional or required.
+Use `optional` for a list of Checkboxes or Radios when the user does not have to select an option.
+Set `hint` to provide a different message.
+Add `aria-required=&quot;true&quot;` to each form element in the Field Set when it is required.
 
 &lt;Canvas of={FieldSetStories.WithHint} /&gt;
 
@@ -11132,10 +11194,9 @@ Set `legendIsPageHeading` to include an `h1` element to reflect this.
 
 Mark a Field Set as invalid only when it asks one question, such as a list of Checkboxes or Radios.
 When it groups several questions, mark the [Field](/docs/components-forms-field--docs) of each input that has an error instead.
-Use an [Error Message](/docs/components-forms-error-message--docs) to describe each error.
-Make sure to connect the Error Message to the correct input in the Field Set,
-otherwise it won’t be read by a screen reader.
-Add an `aria-describedby` attribute to the input and provide the `id` of Error Message as its value.
+Use an [Error Message](/docs/components-forms-error-message--docs) to explain what went wrong and how to fix it.
+For a group of Checkboxes, connect the Error Message to the Field Set with `aria-labelledby`, as the [Checkbox docs explain](/docs/components-forms-checkbox--docs#in-a-field-set-with-validation).
+For other controls, connect it to the relevant input with `aria-describedby`.
 
 Do not use rich text (such as links or lists) in an Error Message. [Find out why](/docs/components-forms-error-message--docs#no-rich-text).
 
@@ -11146,9 +11207,15 @@ Do not use rich text (such as links or lists) in an Error Message. [Find out why
 A disabled Field Set disables every form control it contains, in a single attribute rather than one per control.
 
 The Field Set itself keeps its appearance: the legend and the labels stay in their usual colour.
-Each control inside shows that it is unavailable in its own way, so a [Text Input](/docs/components-forms-text-input--docs) takes the same grey fill and grey text it has when it is disabled on its own.
+Each Checkbox inside shows that it is unavailable in its own way.
 
 &lt;Canvas of={FieldSetStories.Disabled} /&gt;
+
+### With name fields
+
+A Field Set can group related text inputs that make up a name.
+
+&lt;Canvas of={FieldSetStories.WithNameFields} /&gt;
 
 ### In a Field Set
 
@@ -11160,7 +11227,7 @@ Use the `inFieldSet` prop to show the legend in a lighter style.
 ### In a Field Set with validation
 
 Mark only the Field Set that holds the error as invalid, not the one around it.
-Give it an [Error Message](/docs/components-forms-error-message--docs) that says what is wrong, and connect it to the Field Set [as the Checkbox docs explain](/docs/components-forms-checkbox--docs#with-validation).
+Give it an [Error Message](/docs/components-forms-error-message--docs) that says what is wrong, and connect it to the Field Set [as the Radio docs explain](/docs/components-forms-radio--docs#with-validation).
 
 &lt;Canvas of={FieldSetStories.InAFieldSetWithValidation} /&gt;
 
@@ -32734,9 +32801,9 @@ The Article Page names its equivalent band after its heading, which is what turn
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ProgressBar</h2>
       <div class="badges">
-        <label for="c-71-components-feedback-progress-bar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-71-components-feedback-progress-bar-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-71-components-feedback-progress-bar-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-71-components-feedback-progress-bar-stories" class="badge ok as-toggle">2 stories</label>
         <label for="c-71-components-feedback-progress-bar-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -32763,7 +32830,7 @@ The Article Page names its equivalent band after its heading, which is what turn
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="badge ok">3 prop types</span>
             </div>
             <pre><code>Component: ../packages/react/src/index.ts::ProgressBar</code></pre>
             <pre><code>Props:</code></pre>
@@ -32772,11 +32839,6 @@ The Article Page names its equivalent band after its heading, which is what turn
  * Use this when no visible text describes the progress.
  */
 accessibleName?: string = Voortgang
-
-/**
- * Changes the colours for visibility on a light or dark background.
- */
-color?: &quot;inverse&quot; | &quot;contrast&quot;
 
 /**
  * The value that represents 100% progress.
@@ -32810,60 +32872,10 @@ import { ProgressBar } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const Default = args =&gt; {
-    const labelId = args.color ? `report-count-label-${args.color}` : &#39;report-count-label&#39;
-
-    return (
-        &lt;Column gap=&quot;x-small&quot;&gt;
-            &lt;Paragraph color={args.color === &#39;inverse&#39; ? &#39;inverse&#39; : undefined} id={labelId}&gt;
-                {`${args.value} van de ${args.max} meldingen afgehandeld`}
-            &lt;/Paragraph&gt;
-            &lt;ProgressBar max={30} value={12} aria-labelledby={labelId} /&gt;
-        &lt;/Column&gt;
-    );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Contrast Colour</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const ContrastColour = args =&gt; {
-    const labelId = args.color ? `report-count-label-${args.color}` : &#39;report-count-label&#39;
-
-    return (
-        &lt;Column gap=&quot;x-small&quot;&gt;
-            &lt;Paragraph color={args.color === &#39;inverse&#39; ? &#39;inverse&#39; : undefined} id={labelId}&gt;
-                {`${args.value} van de ${args.max} meldingen afgehandeld`}
-            &lt;/Paragraph&gt;
-            &lt;ProgressBar max={30} value={12} color=&quot;contrast&quot; aria-labelledby={labelId} /&gt;
-        &lt;/Column&gt;
-    );
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Inverse Colour</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const InverseColour = args =&gt; {
-    const labelId = args.color ? `report-count-label-${args.color}` : &#39;report-count-label&#39;
-
-    return (
-        &lt;Column gap=&quot;x-small&quot;&gt;
-            &lt;Paragraph color={args.color === &#39;inverse&#39; ? &#39;inverse&#39; : undefined} id={labelId}&gt;
-                {`${args.value} van de ${args.max} meldingen afgehandeld`}
-            &lt;/Paragraph&gt;
-            &lt;ProgressBar max={30} value={12} color=&quot;inverse&quot; aria-labelledby={labelId} /&gt;
-        &lt;/Column&gt;
-    );
-};</code></pre>
+              <pre><code>const Default = args =&gt; &lt;Column gap=&quot;x-small&quot;&gt;
+    &lt;Paragraph id=&quot;report-count-label&quot;&gt;{`${args.value} van de ${args.max} meldingen afgehandeld`}&lt;/Paragraph&gt;
+    &lt;ProgressBar max={30} value={12} aria-labelledby=&quot;report-count-label&quot; /&gt;
+&lt;/Column&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -32873,7 +32885,7 @@ import { ProgressBar } from '@amsterdam/design-system-react/src';</code></pre>
               </div>
               
               
-              <pre><code>const InATable = ({ color }) =&gt; (
+              <pre><code>const InATable = () =&gt; (
   &lt;Table&gt;
     &lt;Table.Caption&gt;
       &lt;Heading level={3}&gt;Meldingen deze week&lt;/Heading&gt;
@@ -32890,21 +32902,21 @@ import { ProgressBar } from '@amsterdam/design-system-react/src';</code></pre>
         &lt;Table.HeaderCell scope=&quot;row&quot;&gt;Centrum&lt;/Table.HeaderCell&gt;
         &lt;Table.Cell align=&quot;end&quot;&gt;12 van 30&lt;/Table.Cell&gt;
         &lt;Table.Cell alignVertical=&quot;center&quot;&gt;
-          &lt;ProgressBar accessibleName=&quot;12 van de 30 meldingen afgehandeld&quot; color={color} max={30} value={12} /&gt;
+          &lt;ProgressBar accessibleName=&quot;12 van de 30 meldingen afgehandeld&quot; max={30} value={12} /&gt;
         &lt;/Table.Cell&gt;
       &lt;/Table.Row&gt;
       &lt;Table.Row&gt;
         &lt;Table.HeaderCell scope=&quot;row&quot;&gt;Noord&lt;/Table.HeaderCell&gt;
         &lt;Table.Cell align=&quot;end&quot;&gt;41 van 48&lt;/Table.Cell&gt;
         &lt;Table.Cell alignVertical=&quot;center&quot;&gt;
-          &lt;ProgressBar accessibleName=&quot;41 van de 48 meldingen afgehandeld&quot; color={color} max={48} value={41} /&gt;
+          &lt;ProgressBar accessibleName=&quot;41 van de 48 meldingen afgehandeld&quot; max={48} value={41} /&gt;
         &lt;/Table.Cell&gt;
       &lt;/Table.Row&gt;
       &lt;Table.Row&gt;
         &lt;Table.HeaderCell scope=&quot;row&quot;&gt;Zuidoost&lt;/Table.HeaderCell&gt;
         &lt;Table.Cell align=&quot;end&quot;&gt;17 van 17&lt;/Table.Cell&gt;
         &lt;Table.Cell alignVertical=&quot;center&quot;&gt;
-          &lt;ProgressBar accessibleName=&quot;17 van de 17 meldingen afgehandeld&quot; color={color} max={17} value={17} /&gt;
+          &lt;ProgressBar accessibleName=&quot;17 van de 17 meldingen afgehandeld&quot; max={17} value={17} /&gt;
         &lt;/Table.Cell&gt;
       &lt;/Table.Row&gt;
     &lt;/Table.Body&gt;
@@ -32988,22 +33000,9 @@ Only show a total if it holds true for the entire process.
 A Progress Bar does not announce a change of its value.
 If screen reader users should hear the change, let the page announce it with a single status message.
 
+Use on a white background only.
+
 ## Examples
-
-### Contrast colour
-
-Use the contrast colour on a lime, orange, or yellow background.
-It will make the track white and the fill black.
-
-&lt;Canvas of={ProgressBarStories.ContrastColour} /&gt;
-
-### Inverse colour
-
-Use the inverse colour on an azure, blue, green, magenta, or purple background.
-It will make the track white.
-Set the inverse colour on the text as well.
-
-&lt;Canvas of={ProgressBarStories.InverseColour} /&gt;
 
 ### In a table
 
@@ -39236,7 +39235,7 @@ When large items like cards or tables are loading, render Skeleton instead.
 A Skeleton shows users what the content will look like while it is loading, which a Spinner does not.
 
 Do not use a Spinner when the duration or progress is known, such as with a file upload.
-Show the actual progress instead.
+Show the actual progress with a [Progress Bar](/docs/components-feedback-progress-bar--docs) instead.
 
 ### How to use
 
@@ -39322,6 +39321,7 @@ In forced colours mode, the ring takes a system colour and keeps its gap.
 
 ## See also
 
+- [Progress Bar](/docs/components-feedback-progress-bar--docs) – for progress towards a known total.
 - [Skeleton](/docs/components-feedback-skeleton--docs) – for loading states where the shape of the content is known and useful to show while loading.
 
 ## Design tokens
