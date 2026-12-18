@@ -9,6 +9,23 @@
 
 @use "../../common/print-exact" as *;
 
+.ams-progress-bar {
+  position: relative;
+
+  // The stop indicator marks the end of the track, which has little contrast with the page.
+  &::after {
+    background-color: var(--ams-progress-bar-stop-indicator-background-color);
+    block-size: 100%;
+    content: "";
+    inline-size: var(--ams-progress-bar-stop-indicator-inline-size);
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    position: absolute;
+  }
+
+  @include print-exact;
+}
+
 .ams-progress-bar__progress {
   appearance: none;
   background-color: var(--ams-progress-bar-background-color);
@@ -35,12 +52,14 @@
   &::-moz-progress-bar {
     background-color: var(--ams-progress-bar-fill-background-color);
   }
-
-  @include print-exact;
 }
 
 // Backgrounds set to system colours remain visible in forced-colors mode.
 @media (forced-colors: active) {
+  .ams-progress-bar::after {
+    background-color: CanvasText;
+  }
+
   .ams-progress-bar__progress {
     background-color: GrayText;
 
