@@ -187,7 +187,7 @@ describe('Tabs.Button', () => {
     )
 
     const component = screen.getByRole('tab', { name: 'Label' })
-    const icon = component.querySelector('.ams-icon')
+    const icon = component.querySelector('.test-icon')
 
     expect(icon).toBeInTheDocument()
   })
