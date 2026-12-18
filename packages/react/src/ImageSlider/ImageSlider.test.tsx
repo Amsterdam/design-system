@@ -36,6 +36,27 @@ const scrollIntoView = vi.fn()
 // Mock scrollIntoView, which scrollToSlide uses to bring the current slide into view
 Element.prototype.scrollIntoView = scrollIntoView
 
+type ObserverCallback = ConstructorParameters<typeof IntersectionObserver>[0]
+
+// Returns a function that reports a slide as in view to the next IntersectionObserver that is created
+const captureObserverCallback = () => {
+  let callback: ObserverCallback = () => {}
+
+  vi.mocked(window.IntersectionObserver).mockImplementationOnce(function (observerCallback: ObserverCallback) {
+    callback = observerCallback
+
+    return { disconnect: vi.fn(), observe: vi.fn(), unobserve: vi.fn() } as unknown as IntersectionObserver
+  })
+
+  return (slide: Element) =>
+    act(() =>
+      callback(
+        [{ isIntersecting: true, target: slide } as unknown as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      ),
+    )
+}
+
 const images: ImageSliderProps['images'] = [
   { alt: 'One', src: 'https://picsum.photos/id/122/320/180' },
   { alt: 'Two', src: 'https://picsum.photos/id/101/320/180' },
@@ -74,7 +95,7 @@ describe('ImageSlider', () => {
   })
 
   it('forwards the ref', () => {
-    const ref = createRef<HTMLDivElement>()
+    const ref = createRef<HTMLElement>()
 
     const { container } = render(<ImageSlider images={images} ref={ref} />)
 
@@ -96,9 +117,17 @@ describe('ImageSlider', () => {
   it('renders a custom imageLabel', () => {
     render(<ImageSlider imageLabel="Image" images={images} />)
 
-    const thumbnail = screen.getByRole('tab', { name: 'Image 1: One' })
+    const thumbnail = screen.getByRole('tab', { name: 'Image: One' })
 
     expect(thumbnail).toBeInTheDocument()
+  })
+
+  it('renders a custom accessibleName', () => {
+    render(<ImageSlider accessibleName="Photos of the bridge" images={images} />)
+
+    const component = screen.getByRole('region', { name: 'Photos of the bridge' })
+
+    expect(component).toHaveClass('ams-image-slider')
   })
 
   it('renders thumbnails', () => {
@@ -110,13 +139,15 @@ describe('ImageSlider', () => {
   it('shows the first image by default', () => {
     render(<ImageSlider images={images} />)
 
+    const [firstSlide, secondSlide, thirdSlide] = screen.getAllByRole('tabpanel', { hidden: true })
+
+    expect(firstSlide).not.toHaveAttribute('aria-hidden')
+    expect(secondSlide).toHaveAttribute('aria-hidden', 'true')
+    expect(thirdSlide).toHaveAttribute('aria-hidden', 'true')
+
     const firstImage = screen.getByAltText('One') as HTMLImageElement
     const secondImage = screen.getByAltText('Two') as HTMLImageElement
     const thirdImage = screen.getByAltText('Three') as HTMLImageElement
-
-    expect(firstImage).not.toHaveAttribute('aria-hidden', 'true')
-    expect(secondImage).toHaveAttribute('aria-hidden', 'true')
-    expect(thirdImage).toHaveAttribute('aria-hidden', 'true')
 
     expect(firstImage.src).toBe('https://picsum.photos/id/122/320/180')
     expect(secondImage.src).toBe('https://picsum.photos/id/101/320/180')
@@ -153,10 +184,18 @@ describe('ImageSlider', () => {
     expect(previousButton).toBeInTheDocument()
   })
 
+  it('renders a default accessibleName', () => {
+    render(<ImageSlider images={images} />)
+
+    const component = screen.getByRole('region', { name: 'Afbeeldingen' })
+
+    expect(component).toHaveClass('ams-image-slider')
+  })
+
   it('renders a default imageLabel', () => {
     render(<ImageSlider images={images} />)
 
-    const thumbnail = screen.getByRole('tab', { name: 'Afbeelding 1: One' })
+    const thumbnail = screen.getByRole('tab', { name: 'Afbeelding: One' })
 
     expect(thumbnail).toBeInTheDocument()
   })
@@ -185,20 +224,42 @@ describe('ImageSlider', () => {
     expect(component).toHaveAttribute('aria-roledescription', 'carousel')
   })
 
-  it('sets aria-live ‘polite’ on the group of images', () => {
-    render(<ImageSlider images={images} />)
+  it('sets aria-live ‘polite’ on the scroller', () => {
+    const { container } = render(<ImageSlider images={images} />)
 
-    const group = screen.getByRole('group')
+    const scroller = container.querySelector('.ams-image-slider__scroller')
 
-    expect(group).toHaveAttribute('aria-live', 'polite')
+    expect(scroller).toHaveAttribute('aria-live', 'polite')
   })
 
-  it('sets tabindex ‘0’ on the group of images', () => {
+  it('links each thumbnail to its slide with aria-controls', () => {
     render(<ImageSlider images={images} />)
 
-    const group = screen.getByRole('group')
+    const thumbnails = screen.getAllByRole('tab')
+    const slides = screen.getAllByRole('tabpanel', { hidden: true })
 
-    expect(group).toHaveAttribute('tabindex', '0')
+    thumbnails.forEach((thumbnail, index) => {
+      expect(thumbnail).toHaveAttribute('aria-controls', slides[index].id)
+    })
+  })
+
+  it('links each slide to its thumbnail with aria-labelledby', () => {
+    render(<ImageSlider images={images} />)
+
+    const thumbnails = screen.getAllByRole('tab')
+    const slides = screen.getAllByRole('tabpanel', { hidden: true })
+
+    slides.forEach((slide, index) => {
+      expect(slide).toHaveAttribute('aria-labelledby', thumbnails[index].id)
+    })
+  })
+
+  it('renders accessibleName as visually hidden text', () => {
+    render(<ImageSlider accessibleName="Photos of the bridge" images={images} />)
+
+    const name = screen.getByText('Photos of the bridge')
+
+    expect(name).toHaveClass('ams-visually-hidden')
   })
 
   it('scrolls to the current slide when the window is resized', () => {
@@ -250,6 +311,71 @@ describe('ImageSlider', () => {
     await user.click(thumbnails[1])
 
     expect(scrollIntoView).toHaveBeenCalledTimes(scrollIntoViewCallCountAfterRender + 1)
+  })
+
+  it('shows the matching slide at once when a thumbnail is clicked', async () => {
+    const user = userEvent.setup()
+
+    render(<ImageSlider images={images} />)
+
+    const thumbnails = screen.getAllByRole('tab')
+    const slides = screen.getAllByRole('tabpanel', { hidden: true })
+
+    await user.click(thumbnails[1])
+
+    expect(slides[0]).toHaveAttribute('aria-hidden', 'true')
+    expect(slides[1]).not.toHaveAttribute('aria-hidden')
+  })
+
+  it('follows the slide in view after a click on the current thumbnail', async () => {
+    const user = userEvent.setup()
+    const reportSlideInView = captureObserverCallback()
+
+    render(<ImageSlider images={images} />)
+
+    const thumbnails = screen.getAllByRole('tab')
+    const slides = screen.getAllByRole('tabpanel', { hidden: true })
+
+    // The current slide is already in view, so this click does not scroll and no scrollend event follows.
+    await user.click(thumbnails[0])
+    reportSlideInView(slides[1])
+
+    expect(thumbnails[1]).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('keeps the selected slide while it scrolls into view', async () => {
+    const user = userEvent.setup()
+    const reportSlideInView = captureObserverCallback()
+
+    render(<ImageSlider images={images} />)
+
+    const thumbnails = screen.getAllByRole('tab')
+    const slides = screen.getAllByRole('tabpanel', { hidden: true })
+
+    await user.click(thumbnails[2])
+    // On its way to the third slide, the scroller passes the second one.
+    reportSlideInView(slides[1])
+
+    expect(thumbnails[2]).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('follows the slide in view again when the scroll ends', async () => {
+    const user = userEvent.setup()
+    const reportSlideInView = captureObserverCallback()
+
+    const { container } = render(<ImageSlider images={images} />)
+
+    const scroller = container.querySelector('.ams-image-slider__scroller')!
+    const thumbnails = screen.getAllByRole('tab')
+    const slides = screen.getAllByRole('tabpanel', { hidden: true })
+
+    await user.click(thumbnails[2])
+    act(() => {
+      scroller.dispatchEvent(new Event('scrollend'))
+    })
+    reportSlideInView(slides[1])
+
+    expect(thumbnails[1]).toHaveAttribute('aria-selected', 'true')
   })
 
   it('enables the previous button when a later slide becomes visible', async () => {

@@ -17,7 +17,7 @@ const thumbnails: ImageSliderProps['images'] = [
   { alt: 'Three', src: 'https://picsum.photos/id/153/320/180' },
 ]
 
-const defaultProps = { currentSlideId: 0, scrollToSlide: vi.fn(), thumbnails: thumbnails }
+const defaultProps = { baseId: 'image-slider', currentSlideId: 0, goToSlide: vi.fn(), thumbnails: thumbnails }
 
 describe('ImageSliderThumbnails', () => {
   it('renders', () => {
@@ -52,8 +52,9 @@ describe('ImageSliderThumbnails', () => {
     render(<ImageSliderThumbnails {...defaultProps} />)
 
     const [firstThumbnail] = screen.getAllByRole('tab')
+    const image = firstThumbnail.querySelector('.ams-image-slider__thumbnail-image')
 
-    expect(firstThumbnail).not.toHaveClass('ams-aspect-ratio-3-4')
+    expect(image).not.toHaveClass('ams-aspect-ratio-3-4')
   })
 
   it('renders the class name for aspectRatio ‘3:4’', () => {
@@ -62,8 +63,9 @@ describe('ImageSliderThumbnails', () => {
     render(<ImageSliderThumbnails {...defaultProps} thumbnails={portraitThumbnails} />)
 
     const [firstThumbnail] = screen.getAllByRole('tab')
+    const image = firstThumbnail.querySelector('.ams-image-slider__thumbnail-image')
 
-    expect(firstThumbnail).toHaveClass('ams-aspect-ratio-3-4')
+    expect(image).toHaveClass('ams-aspect-ratio-3-4')
   })
 
   it('renders the in-view class name only for the current thumbnail', () => {
@@ -89,9 +91,9 @@ describe('ImageSliderThumbnails', () => {
   it('renders imageLabel in the accessible name of each thumbnail', () => {
     render(<ImageSliderThumbnails {...defaultProps} imageLabel="Afbeelding" />)
 
-    expect(screen.getByRole('tab', { name: 'Afbeelding 1: One' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Afbeelding 2: Two' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Afbeelding 3: Three' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Afbeelding: One' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Afbeelding: Two' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Afbeelding: Three' })).toBeInTheDocument()
   })
 
   it('renders thumbnails', () => {
@@ -106,26 +108,45 @@ describe('ImageSliderThumbnails', () => {
     render(<ImageSliderThumbnails {...defaultProps} />)
 
     const [firstThumbnail] = screen.getAllByRole('tab')
+    const image = firstThumbnail.querySelector('.ams-image-slider__thumbnail-image')
 
-    expect(firstThumbnail).toHaveStyle({ backgroundImage: `url(${thumbnails[0].src})` })
+    expect(image).toHaveStyle({ backgroundImage: `url(${thumbnails[0].src})` })
   })
 
-  it('sets aria-posinset to the position of each thumbnail', () => {
-    render(<ImageSliderThumbnails {...defaultProps} />)
+  it('sets role ‘tablist’', () => {
+    const { container } = render(<ImageSliderThumbnails {...defaultProps} />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveAttribute('role', 'tablist')
+  })
+
+  it('sets an id from baseId on each thumbnail', () => {
+    render(<ImageSliderThumbnails {...defaultProps} baseId="slider" />)
 
     const [firstThumbnail, secondThumbnail, thirdThumbnail] = screen.getAllByRole('tab')
 
-    expect(firstThumbnail).toHaveAttribute('aria-posinset', '1')
-    expect(secondThumbnail).toHaveAttribute('aria-posinset', '2')
-    expect(thirdThumbnail).toHaveAttribute('aria-posinset', '3')
+    expect(firstThumbnail).toHaveAttribute('id', 'slider-tab-0')
+    expect(secondThumbnail).toHaveAttribute('id', 'slider-tab-1')
+    expect(thirdThumbnail).toHaveAttribute('id', 'slider-tab-2')
   })
 
-  it('sets aria-setsize to the number of thumbnails', () => {
-    render(<ImageSliderThumbnails {...defaultProps} />)
+  it('links each thumbnail to its slide with aria-controls', () => {
+    render(<ImageSliderThumbnails {...defaultProps} baseId="slider" />)
 
-    const [firstThumbnail] = screen.getAllByRole('tab')
+    const [firstThumbnail, secondThumbnail, thirdThumbnail] = screen.getAllByRole('tab')
 
-    expect(firstThumbnail).toHaveAttribute('aria-setsize', '3')
+    expect(firstThumbnail).toHaveAttribute('aria-controls', 'slider-panel-0')
+    expect(secondThumbnail).toHaveAttribute('aria-controls', 'slider-panel-1')
+    expect(thirdThumbnail).toHaveAttribute('aria-controls', 'slider-panel-2')
+  })
+
+  it('renders the name of each thumbnail as visually hidden text', () => {
+    render(<ImageSliderThumbnails {...defaultProps} imageLabel="Afbeelding" />)
+
+    const name = screen.getByText('Afbeelding: One')
+
+    expect(name).toHaveClass('ams-visually-hidden')
   })
 
   it('makes only the current thumbnail focusable with the Tab key', () => {
@@ -138,12 +159,12 @@ describe('ImageSliderThumbnails', () => {
     expect(thirdThumbnail).toHaveAttribute('tabindex', '0')
   })
 
-  it('calls scrollToSlide on ArrowRight', async () => {
-    const scrollToSlide = vi.fn()
+  it('calls goToSlide on ArrowRight', async () => {
+    const goToSlide = vi.fn()
 
     const user = userEvent.setup()
 
-    const { container } = render(<ImageSliderThumbnails {...defaultProps} scrollToSlide={scrollToSlide} />)
+    const { container } = render(<ImageSliderThumbnails {...defaultProps} goToSlide={goToSlide} />)
 
     const component = container.querySelector(':only-child') as HTMLElement
 
@@ -152,16 +173,16 @@ describe('ImageSliderThumbnails', () => {
 
     await user.keyboard('{ArrowRight}')
 
-    expect(scrollToSlide).toHaveBeenCalledWith(1)
+    expect(goToSlide).toHaveBeenCalledWith(1)
   })
 
-  it('does not call scrollToSlide on ArrowRight at the last thumbnail', async () => {
-    const scrollToSlide = vi.fn()
+  it('does not call goToSlide on ArrowRight at the last thumbnail', async () => {
+    const goToSlide = vi.fn()
 
     const user = userEvent.setup()
 
     const { container } = render(
-      <ImageSliderThumbnails {...defaultProps} currentSlideId={thumbnails.length - 1} scrollToSlide={scrollToSlide} />,
+      <ImageSliderThumbnails {...defaultProps} currentSlideId={thumbnails.length - 1} goToSlide={goToSlide} />,
     )
 
     const component = container.querySelector(':only-child') as HTMLElement
@@ -171,17 +192,15 @@ describe('ImageSliderThumbnails', () => {
 
     await user.keyboard('{ArrowRight}')
 
-    expect(scrollToSlide).not.toHaveBeenCalled()
+    expect(goToSlide).not.toHaveBeenCalled()
   })
 
-  it('calls scrollToSlide on ArrowLeft', async () => {
-    const scrollToSlide = vi.fn()
+  it('calls goToSlide on ArrowLeft', async () => {
+    const goToSlide = vi.fn()
 
     const user = userEvent.setup()
 
-    const { container } = render(
-      <ImageSliderThumbnails {...defaultProps} currentSlideId={1} scrollToSlide={scrollToSlide} />,
-    )
+    const { container } = render(<ImageSliderThumbnails {...defaultProps} currentSlideId={1} goToSlide={goToSlide} />)
 
     const component = container.querySelector(':only-child') as HTMLElement
 
@@ -190,17 +209,15 @@ describe('ImageSliderThumbnails', () => {
 
     await user.keyboard('{ArrowLeft}')
 
-    expect(scrollToSlide).toHaveBeenCalledWith(0)
+    expect(goToSlide).toHaveBeenCalledWith(0)
   })
 
-  it('does not call scrollToSlide on ArrowLeft at the first thumbnail', async () => {
-    const scrollToSlide = vi.fn()
+  it('does not call goToSlide on ArrowLeft at the first thumbnail', async () => {
+    const goToSlide = vi.fn()
 
     const user = userEvent.setup()
 
-    const { container } = render(
-      <ImageSliderThumbnails {...defaultProps} currentSlideId={0} scrollToSlide={scrollToSlide} />,
-    )
+    const { container } = render(<ImageSliderThumbnails {...defaultProps} currentSlideId={0} goToSlide={goToSlide} />)
 
     const component = container.querySelector(':only-child') as HTMLElement
 
@@ -209,15 +226,15 @@ describe('ImageSliderThumbnails', () => {
 
     await user.keyboard('{ArrowLeft}')
 
-    expect(scrollToSlide).not.toHaveBeenCalled()
+    expect(goToSlide).not.toHaveBeenCalled()
   })
 
-  it('calls scrollToSlide when a thumbnail is clicked', async () => {
-    const scrollToSlide = vi.fn()
+  it('calls goToSlide when a thumbnail is clicked', async () => {
+    const goToSlide = vi.fn()
 
     const user = userEvent.setup()
 
-    const { container } = render(<ImageSliderThumbnails {...defaultProps} scrollToSlide={scrollToSlide} />)
+    const { container } = render(<ImageSliderThumbnails {...defaultProps} goToSlide={goToSlide} />)
 
     const component = container.querySelector(':only-child') as HTMLElement
 
@@ -225,7 +242,7 @@ describe('ImageSliderThumbnails', () => {
 
     await user.click(secondThumbnail)
 
-    expect(scrollToSlide).toHaveBeenCalledWith(1)
+    expect(goToSlide).toHaveBeenCalledWith(1)
   })
 
   it('moves focus to the next thumbnail with ArrowRight', async () => {

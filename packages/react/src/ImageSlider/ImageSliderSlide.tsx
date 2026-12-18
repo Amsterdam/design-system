@@ -12,7 +12,9 @@ import { Image } from '../Image/Image'
 
 type ImageSliderSlideProps = {
   readonly currentSlideId: number
+  readonly id: string
   readonly index: number
+  readonly tabId: string
 } & Readonly<ImageSliderImageProps>
 
 /**
@@ -26,28 +28,41 @@ export const ImageSliderSlide = ({
   caption,
   className,
   currentSlideId,
+  id,
   index,
   sizes,
   src,
   srcSet,
+  tabId,
   ...restProps
 }: ImageSliderSlideProps) => {
   const isCurrentSlide = index === currentSlideId
 
   const slideProps = {
     'aria-hidden': isCurrentSlide ? undefined : true,
+    'aria-labelledby': tabId,
+    'aria-roledescription': 'slide',
     className: clsx('ams-image-slider__slide', className),
+    id,
+    role: 'tabpanel',
+    tabIndex: isCurrentSlide ? 0 : -1,
   }
 
   const imageProps = { alt, aspectRatio, sizes, src, srcSet }
 
-  return caption ? (
-    <Figure {...restProps} {...slideProps} className={clsx(slideProps.className, 'ams-image-slider__figure')}>
-      <Image {...imageProps} />
-      <Figure.Caption className="ams-image-slider__caption">{caption}</Figure.Caption>
-    </Figure>
-  ) : (
-    <Image {...restProps} {...imageProps} {...slideProps} />
+  const image = <Image {...restProps} {...imageProps} />
+
+  return (
+    <div {...slideProps}>
+      {caption ? (
+        <Figure className="ams-image-slider__figure">
+          {image}
+          <Figure.Caption className="ams-image-slider__caption">{caption}</Figure.Caption>
+        </Figure>
+      ) : (
+        image
+      )}
+    </div>
   )
 }
 

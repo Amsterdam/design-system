@@ -14,6 +14,10 @@
 .ams-image-slider__slide {
   scroll-snap-align: center;
   scroll-snap-stop: always;
+
+  &:focus-visible {
+    outline-offset: var(--ams-image-slider-slide-outline-offset);
+  }
 }
 
 .ams-image-slider__scroller {
@@ -24,7 +28,9 @@
   grid-auto-flow: column;
   grid-column: 1/-1;
   grid-row: 1;
-  outline-offset: var(--ams-image-slider-scroller-outline-offset);
+  outline-offset: var(
+    --ams-image-slider-scroller-outline-offset
+  ); /* @deprecated Will be removed on or after NEXT_REMOVAL_DATE. */
   /* stylelint-disable-next-line defensive-css/require-scrollbar-gutter -- The scrollbar is hidden. */
   overflow-x: auto;
   /* stylelint-disable-next-line plugin/use-baseline -- Progressive enhancement. */
@@ -79,23 +85,30 @@
 .ams-image-slider__thumbnail {
   @include reset-button;
 
+  cursor: var(--ams-image-slider-thumbnails-thumbnail-cursor);
+  display: block;
+  inline-size: 100%;
+  outline-offset: var(--ams-image-slider-thumbnails-thumbnail-outline-offset);
+}
+
+.ams-image-slider__thumbnail-image {
   aspect-ratio: var(--ams-image-aspect-ratio); // Use the same default aspect ratio as the Image component
   background-color: var(--ams-image-slider-thumbnails-thumbnail-background-color);
   background-position: var(--ams-image-slider-thumbnails-thumbnail-background-position);
   background-repeat: no-repeat; // Invisible with a covering image; allows modes to move the image out of view
   background-size: cover;
-  cursor: var(--ams-image-slider-thumbnails-thumbnail-cursor);
+  display: block;
+  inline-size: 100%;
   opacity: var(--ams-image-slider-thumbnails-thumbnail-opacity);
-  outline-offset: var(--ams-image-slider-thumbnails-thumbnail-outline-offset);
 
   @media (hover: hover) {
-    &:hover {
+    .ams-image-slider__thumbnail:hover & {
       opacity: var(--ams-image-slider-thumbnails-thumbnail-hover-opacity);
     }
   }
 }
 
-.ams-image-slider__thumbnail--in-view {
+.ams-image-slider__thumbnail--in-view .ams-image-slider__thumbnail-image {
   opacity: var(--ams-image-slider-thumbnails-thumbnail-in-view-opacity);
 }
 

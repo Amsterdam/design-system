@@ -12,43 +12,54 @@ const defaultCaption = 'A bridge over a calm river.'
 const defaultProps = {
   alt: '',
   currentSlideId: 0,
+  id: 'panel-0',
   index: 0,
   src: 'https://picsum.photos/id/122/320/180',
+  tabId: 'tab-0',
 }
 
 describe('ImageSliderSlide', () => {
   it('renders', () => {
     render(<ImageSliderSlide {...defaultProps} />)
 
-    const image = screen.getByRole('presentation')
+    const slide = screen.getByRole('tabpanel')
 
-    expect(image).toBeInTheDocument()
-    expect(image).toBeVisible()
+    expect(slide).toBeInTheDocument()
+    expect(slide).toBeVisible()
   })
 
   it('renders the design system class name', () => {
     render(<ImageSliderSlide {...defaultProps} />)
 
-    const image = screen.getByRole('presentation')
+    const slide = screen.getByRole('tabpanel')
 
-    expect(image).toHaveClass('ams-image-slider__slide')
+    expect(slide).toHaveClass('ams-image-slider__slide')
   })
 
   it('renders an extra class name', () => {
     render(<ImageSliderSlide {...defaultProps} className="extra" />)
 
-    const image = screen.getByRole('presentation')
+    const slide = screen.getByRole('tabpanel')
 
-    expect(image).toHaveClass('ams-image-slider__slide extra')
+    expect(slide).toHaveClass('ams-image-slider__slide extra')
   })
 
-  it('passes additional props', () => {
-    render(<ImageSliderSlide data-test="data-test" id="id" {...defaultProps} />)
+  it('passes additional props to the image', () => {
+    render(<ImageSliderSlide {...defaultProps} data-test="data-test" loading="lazy" />)
 
     const image = screen.getByRole('presentation')
 
-    expect(image).toHaveAttribute('id', 'id')
     expect(image).toHaveAttribute('data-test', 'data-test')
+    expect(image).toHaveAttribute('loading', 'lazy')
+  })
+
+  it('passes additional props to the image when caption', () => {
+    render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} data-test="data-test" loading="lazy" />)
+
+    const image = screen.getByRole('presentation')
+
+    expect(image).toHaveAttribute('data-test', 'data-test')
+    expect(image).toHaveAttribute('loading', 'lazy')
   })
 
   it('renders a figure element with caption', () => {
@@ -65,15 +76,15 @@ describe('ImageSliderSlide', () => {
 
     const image = screen.getByRole('presentation')
 
-    expect(image).toHaveAttribute('class', 'ams-image ams-image-slider__slide')
+    expect(image).toHaveAttribute('class', 'ams-image')
   })
 
-  it('renders an extra class name on the figure when caption', () => {
+  it('renders an extra class name on the slide when caption', () => {
     render(<ImageSliderSlide {...defaultProps} caption={defaultCaption} className="extra" />)
 
-    const figure = screen.getByRole('figure')
+    const slide = screen.getByRole('tabpanel')
 
-    expect(figure).toHaveClass('ams-image-slider__slide extra')
+    expect(slide).toHaveClass('ams-image-slider__slide extra')
   })
 
   it('renders the class name for aspectRatio ‘3:4’', () => {
@@ -92,6 +103,46 @@ describe('ImageSliderSlide', () => {
     expect(figure).toHaveClass('ams-image-slider__figure')
   })
 
+  it('sets the id', () => {
+    render(<ImageSliderSlide {...defaultProps} id="panel-3" />)
+
+    const slide = screen.getByRole('tabpanel')
+
+    expect(slide).toHaveAttribute('id', 'panel-3')
+  })
+
+  it('sets aria-roledescription ‘slide’', () => {
+    render(<ImageSliderSlide {...defaultProps} />)
+
+    const slide = screen.getByRole('tabpanel')
+
+    expect(slide).toHaveAttribute('aria-roledescription', 'slide')
+  })
+
+  it('sets tabindex ‘0’ when it is current', () => {
+    render(<ImageSliderSlide {...defaultProps} />)
+
+    const slide = screen.getByRole('tabpanel')
+
+    expect(slide).toHaveAttribute('tabindex', '0')
+  })
+
+  it('sets tabindex ‘-1’ when it is not current', () => {
+    render(<ImageSliderSlide {...defaultProps} index={1} />)
+
+    const slide = screen.getByRole('tabpanel', { hidden: true })
+
+    expect(slide).toHaveAttribute('tabindex', '-1')
+  })
+
+  it('links the slide to its tab with aria-labelledby', () => {
+    render(<ImageSliderSlide {...defaultProps} tabId="tab-3" />)
+
+    const slide = screen.getByRole('tabpanel')
+
+    expect(slide).toHaveAttribute('aria-labelledby', 'tab-3')
+  })
+
   it('does not render a figure element without caption', () => {
     render(<ImageSliderSlide {...defaultProps} />)
 
@@ -101,34 +152,34 @@ describe('ImageSliderSlide', () => {
   })
 
   it('hides a captioned slide from assistive technologies when it is not current', () => {
-    const { container } = render(<ImageSliderSlide caption={defaultCaption} {...defaultProps} index={1} />)
+    render(<ImageSliderSlide caption={defaultCaption} {...defaultProps} index={1} />)
 
-    const figure = container.querySelector('figure')
+    const slide = screen.getByRole('tabpanel', { hidden: true })
 
-    expect(figure).toHaveAttribute('aria-hidden', 'true')
+    expect(slide).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('keeps a captioned current slide visible to assistive technologies', () => {
     render(<ImageSliderSlide caption={defaultCaption} {...defaultProps} />)
 
-    const figure = screen.getByRole('figure')
+    const slide = screen.getByRole('tabpanel')
 
-    expect(figure).not.toHaveAttribute('aria-hidden')
+    expect(slide).not.toHaveAttribute('aria-hidden')
   })
 
   it('hides a slide without caption from assistive technologies unless current', () => {
-    const { container } = render(<ImageSliderSlide {...defaultProps} index={1} />)
+    render(<ImageSliderSlide {...defaultProps} index={1} />)
 
-    const image = container.querySelector('img')
+    const slide = screen.getByRole('tabpanel', { hidden: true })
 
-    expect(image).toHaveAttribute('aria-hidden', 'true')
+    expect(slide).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('keeps a current slide without caption visible to assistive technologies', () => {
     render(<ImageSliderSlide {...defaultProps} />)
 
-    const image = screen.getByRole('presentation')
+    const slide = screen.getByRole('tabpanel')
 
-    expect(image).not.toHaveAttribute('aria-hidden')
+    expect(slide).not.toHaveAttribute('aria-hidden')
   })
 })
