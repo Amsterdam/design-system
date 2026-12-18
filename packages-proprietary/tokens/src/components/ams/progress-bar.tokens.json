@@ -1,0 +1,57 @@
+{
+  "ams": {
+    "progress-bar": {
+      "background-color": {
+        "$value": "#d1d1d1",
+        "$description": "A neutral grey for the part that is not completed yet. No brand colour represents this use.",
+        "$extensions": {
+          "nl.amsterdam.type": "color"
+        }
+      },
+      "block-size": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$type": "dimension"
+      },
+      "transition-duration": {
+        "$value": "{ams.motion.transition.duration}",
+        "$type": "duration"
+      },
+      "transition-timing-function": {
+        "$value": "{ams.motion.transition.timing-function}",
+        "$extensions": {
+          "nl.amsterdam.type": "transitionTimingFunction"
+        }
+      },
+      "fill": {
+        "background-color": {
+          "$value": "{ams.color.progress.completed}",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        }
+      },
+      "stop-indicator": {
+        "background-color": {
+          "$value": "#767676",
+          "$description": "A darker grey that marks the end of the track. No brand colour represents this use.",
+          "$extensions": {
+            "nl.amsterdam.type": "color"
+          }
+        },
+        "inline-size": {
+          "$value": {
+            "value": 0.125,
+            "unit": "rem"
+          },
+          "$description": "2px equivalent. A literal value, so that the stop indicator keeps its width in compact mode.",
+          "$extensions": {
+            "nl.amsterdam.type": "borderWidth"
+          }
+        }
+      }
+    }
+  }
+}
