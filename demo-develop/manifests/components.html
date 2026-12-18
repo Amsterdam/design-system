@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">16/96 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">16/96 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/96 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/341 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">45/341 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">134 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">16/96 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">16/96 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/96 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/342 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">45/342 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">134 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.5s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -6200,9 +6200,9 @@ WebKit cuts off shadows in the same way, and [tracks it as a bug](https://bugs.w
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DataList</h2>
       <div class="badges">
-        <label for="c-19-components-containers-data-list-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-19-components-containers-data-list-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-19-components-containers-data-list-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-19-components-containers-data-list-stories" class="badge ok as-toggle">9 stories</label>
         <label for="c-19-components-containers-data-list-docs" class="badge ok as-toggle">1 doc</label>
         <label for="c-19-components-containers-data-list-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
@@ -6229,11 +6229,17 @@ WebKit cuts off shadows in the same way, and [tracks it as a bug](https://bugs.w
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">1 prop type</span>
+              <span class="badge ok">2 prop types</span>
             </div>
             <pre><code>Component: ../packages/react/src/index.ts::DataList</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
+ * The width of the column containing the keys.
+ * Only applies in a wide enough container when the orientation is horizontal.
+ */
+keysWidth?: &quot;narrow&quot; | &quot;medium&quot; | &quot;wide&quot;
+
+/**
  * Set to vertical to place every value below its key, regardless of the container width. The orientation is horizontal by default and only applies in a wide enough container.
  */
 orientation?: &quot;vertical&quot;</code></pre>
@@ -6329,6 +6335,55 @@ import { EditIcon, DeleteIcon } from '@amsterdam/design-system-react-icons';</co
         &lt;DataList.Value&gt;Over de Amstel, tussen de Kerkstraat en de Nieuwe Kerkstraat&lt;/DataList.Value&gt;
       &lt;/DataList.Item&gt;,
     ]}&lt;/DataList&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Keys Width</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const KeysWidth = () =&gt; &lt;Column&gt;
+    &lt;Column gap=&quot;small&quot;&gt;
+        &lt;Heading level={2}&gt;Objectdetails&lt;/Heading&gt;
+        &lt;DataList keysWidth=&quot;medium&quot;&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Gebruiksdoel&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Woonfunctie&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;BAG-proces verblijfsobject&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Muteren naar aanleiding van signalering&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Begin geldigheid verblijfsobject&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;10-02-2013&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+        &lt;/DataList&gt;
+    &lt;/Column&gt;
+    &lt;Column gap=&quot;small&quot;&gt;
+        &lt;Heading level={2}&gt;Gebied&lt;/Heading&gt;
+        &lt;DataList keysWidth=&quot;medium&quot;&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Stadsdeel&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Noord&lt;/DataList.Value&gt;
+                &lt;DataList.Actions&gt;
+                    &lt;Button variant=&quot;tertiary&quot;&gt;Wijzigen&lt;span className=&quot;ams-visually-hidden&quot;&gt;stadsdeel&lt;/span&gt;
+                    &lt;/Button&gt;
+                &lt;/DataList.Actions&gt;
+            &lt;/DataList.Item&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Wijk&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Oostzanerwerf&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+            &lt;DataList.Item&gt;
+                &lt;DataList.Key&gt;Buurt&lt;/DataList.Key&gt;
+                &lt;DataList.Value&gt;Molenwijk&lt;/DataList.Value&gt;
+            &lt;/DataList.Item&gt;
+        &lt;/DataList&gt;
+    &lt;/Column&gt;
+&lt;/Column&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -6547,6 +6602,8 @@ Give every item a Key and a Value.
 Add Actions only when the reader can change or remove that value, whether that takes them elsewhere or happens in place.
 Do not nest a Data List inside another Data List.
 
+Consider giving the key columns the same width across multiple Data Lists displayed together.
+
 ### How to write
 
 Keep keys short and write them without a colon.
@@ -6567,6 +6624,15 @@ Set the orientation to ‘vertical’ to place every value below its key, howeve
 Use this when the values are long.
 
 &lt;Canvas of={DataListStories.Stacked} /&gt;
+
+### Keys width
+
+Column widths are set automatically to keep keys and values close together.
+When multiple Data Lists appear together, their layouts may differ.
+Matching their column widths can make the data easier to scan.
+Set the same `keysWidth` for each list to align them.
+
+&lt;Canvas of={DataListStories.KeysWidth} /&gt;
 
 ### Form flow actions
 
@@ -6631,10 +6697,15 @@ Side by side, a key therefore gets half of that difference as extra space above 
 
 Keys and values sit next to each other when their [query container](/docs/utilities-css-query-container--docs) is wide enough (at least `32rem`).
 All items then share the same columns, so keys, values, and actions line up across the list.
-The key column fits its content with a limit of `15rem` or 30% of the list, whichever is smaller.
+By default, the key column fits its content with a limit of `15rem` or 30% of the list, whichever is smaller.
 The actions column fits its content with a limit of a quarter of the list.
 Min-content sizing can exceed these limits.
 When no item has actions, the actions track collapses but its gutter remains.
+
+Set `keysWidth` to ‘narrow’ (20%), ‘medium’ (33%), or ‘wide’ (50%) to give the key column a fixed proportion of the list.
+This proportion stays the same with or without actions, unless an action is too wide to fit beside it.
+The keys column then narrows, and lists with and without actions no longer line up.
+It has no effect in a narrow container or when `orientation` is ‘vertical’.
 
 ## Accessibility
 
