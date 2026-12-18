@@ -22,6 +22,10 @@ peerDependencyRules:
     # version detection is bypassed (see packages/react/eslint.config-partial.mjs).
     # TODO: Remove when the plugin lists ESLint 10 as a peer.
     "eslint-plugin-react>eslint": "10"
+    # Both csstools plugins were released for Stylelint 18, but declare the peer range "> 18", which excludes it.
+    # TODO: Remove when the plugins list Stylelint 18 as a peer.
+    "stylelint-use-logical>stylelint": "18"
+    "stylelint-value-no-unknown-custom-properties>stylelint": "18"
 engineStrict: true
 savePrefix: ""
 # Explicitly mark these dependencies' install scripts as ignored.

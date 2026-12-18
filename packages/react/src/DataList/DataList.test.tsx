@@ -7,7 +7,7 @@ import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
-import { DataList, dataListOrientations } from './DataList'
+import { DataList, dataListKeysWidths, dataListOrientations } from './DataList'
 
 describe('DataList', () => {
   it('renders', () => {
@@ -63,12 +63,22 @@ describe('DataList', () => {
     expect(component?.tagName).toBe('DL')
   })
 
-  it('renders no orientation class name by default', () => {
+  it('renders no modifier class names by default', () => {
     const { container } = render(<DataList />)
 
     const component = container.querySelector(':only-child')
 
     expect(component).toHaveClass('ams-data-list', { exact: true })
+  })
+
+  dataListKeysWidths.forEach((keysWidth) => {
+    it(`renders the class name for keysWidth ‘${keysWidth}’`, () => {
+      const { container } = render(<DataList keysWidth={keysWidth} />)
+
+      const component = container.querySelector(':only-child')
+
+      expect(component).toHaveClass(`ams-data-list ams-data-list--keys-width-${keysWidth}`, { exact: true })
+    })
   })
 
   dataListOrientations.forEach((orientation) => {
@@ -78,6 +88,16 @@ describe('DataList', () => {
       const component = container.querySelector(':only-child')
 
       expect(component).toHaveClass(`ams-data-list--${orientation}`)
+    })
+  })
+
+  it('renders combined keysWidth, orientation, and extra class names', () => {
+    const { container } = render(<DataList className="extra" keysWidth="medium" orientation="vertical" />)
+
+    const component = container.querySelector(':only-child')
+
+    expect(component).toHaveClass('ams-data-list ams-data-list--keys-width-medium ams-data-list--vertical extra', {
+      exact: true,
     })
   })
 

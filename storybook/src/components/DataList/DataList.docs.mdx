@@ -45,6 +45,8 @@ Give every item a Key and a Value.
 Add Actions only when the reader can change or remove that value, whether that takes them elsewhere or happens in place.
 Do not nest a Data List inside another Data List.
 
+Consider giving the key columns the same width across multiple Data Lists displayed together.
+
 ### How to write
 
 Keep keys short and write them without a colon.
@@ -65,6 +67,15 @@ Set the orientation to ‘vertical’ to place every value below its key, howeve
 Use this when the values are long.
 
 <Canvas of={DataListStories.Stacked} />
+
+### Keys width
+
+Column widths are set automatically to keep keys and values close together.
+When multiple Data Lists appear together, their layouts may differ.
+Matching their column widths can make the data easier to scan.
+Set the same `keysWidth` for each list to align them.
+
+<Canvas of={DataListStories.KeysWidth} />
 
 ### Form flow actions
 
@@ -129,10 +140,15 @@ Side by side, a key therefore gets half of that difference as extra space above 
 
 Keys and values sit next to each other when their [query container](/docs/utilities-css-query-container--docs) is wide enough (at least `32rem`).
 All items then share the same columns, so keys, values, and actions line up across the list.
-The key column fits its content with a limit of `15rem` or 30% of the list, whichever is smaller.
+By default, the key column fits its content with a limit of `15rem` or 30% of the list, whichever is smaller.
 The actions column fits its content with a limit of a quarter of the list.
 Min-content sizing can exceed these limits.
 When no item has actions, the actions track collapses but its gutter remains.
+
+Set `keysWidth` to ‘narrow’ (20%), ‘medium’ (33%), or ‘wide’ (50%) to give the key column a fixed proportion of the list.
+This proportion stays the same with or without actions, unless an action is too wide to fit beside it.
+The keys column then narrows, and lists with and without actions no longer line up.
+It has no effect in a narrow container or when `orientation` is ‘vertical’.
 
 ## Accessibility
 
