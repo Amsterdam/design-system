@@ -7,8 +7,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { ProgressBar } from '@amsterdam/design-system-react/src'
 
-import { renderComponentVariants } from '#storybook/_common/renderComponentVariants'
-
 import { default as progressBarMeta } from './ProgressBar.stories'
 
 const meta = {
@@ -21,17 +19,19 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Test: Story = {
-  args: {
-    'aria-labelledby': 'report-count-label',
-  },
-  decorators: [
-    (Story) => (
-      <>
-        <p id="report-count-label">12 van de 30 meldingen afgehandeld</p>
-        <Story />
-      </>
-    ),
-  ],
-  render: (args, context) => renderComponentVariants(ProgressBar, { args }, context),
+  /*
+   * Three values by hand rather than a generated matrix. A Progress Bar has no enum or boolean prop to vary,
+   * and its states are its values: an empty bar shows only the track, and a complete one only the fill.
+   */
+  render: (args) => (
+    <>
+      <p id="empty">Empty</p>
+      <ProgressBar {...args} aria-labelledby="empty" value={0} />
+      <p id="partial">Partial</p>
+      <ProgressBar {...args} aria-labelledby="partial" />
+      <p id="complete">Complete</p>
+      <ProgressBar {...args} aria-labelledby="complete" value={args.max} />
+    </>
+  ),
   tags: ['!dev', '!autodocs', '!manifest'],
 }
