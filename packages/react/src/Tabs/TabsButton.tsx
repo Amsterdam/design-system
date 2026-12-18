@@ -8,11 +8,16 @@ import type { ButtonHTMLAttributes, ForwardedRef, MouseEvent, PropsWithChildren 
 import { clsx } from 'clsx'
 import { forwardRef, startTransition, useContext } from 'react'
 
+import type { IconProps } from '../Icon/Icon'
+
+import { Icon } from '../Icon/Icon'
 import { TabsContext } from './TabsContext'
 
 export type TabsButtonProps = {
   /** The identifier of the corresponding tab panel. */
   readonly 'aria-controls': string
+  /** An icon to display before the tab text. */
+  readonly icon?: IconProps['svg']
 } & Readonly<PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>>
 
 /**
@@ -22,7 +27,7 @@ export type TabsButtonProps = {
  */
 export const TabsButton = forwardRef(
   (
-    { 'aria-controls': ariaControls, children, className, onClick, ...restProps }: TabsButtonProps,
+    { 'aria-controls': ariaControls, children, className, icon, onClick, ...restProps }: TabsButtonProps,
     ref: ForwardedRef<HTMLButtonElement>,
   ) => {
     const { activeTabId, updateTab } = useContext(TabsContext)
@@ -51,10 +56,13 @@ export const TabsButton = forwardRef(
         tabIndex={activeTabId === ariaControls ? 0 : -1}
         type="button"
       >
-        <span aria-hidden="true" className="ams-tabs__button-label-hidden">
-          {children}
+        {icon && <Icon svg={icon} />}
+        <span className="ams-tabs__button-label-wrapper">
+          <span aria-hidden="true" className="ams-tabs__button-label-hidden">
+            {children}
+          </span>
+          <span className="ams-tabs__button-label">{children}</span>
         </span>
-        <span className="ams-tabs__button-label">{children}</span>
       </button>
     )
   },

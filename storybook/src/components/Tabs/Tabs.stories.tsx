@@ -6,6 +6,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Paragraph } from '@amsterdam/design-system-react'
+import { DocumentIcon, EuroIcon, MegaphoneIcon, PersonIcon } from '@amsterdam/design-system-react-icons'
 import { Tabs } from '@amsterdam/design-system-react/src'
 
 import { maximiseInlineSize } from '#storybook/_common/decorators'
@@ -59,4 +60,49 @@ export const Default: Story = {
     ],
   },
   decorators: [maximiseInlineSize('24rem')],
+}
+
+const tabsWithIcons = [
+  { icon: PersonIcon, id: 'gegevens', label: 'Gegevens' },
+  { icon: EuroIcon, id: 'aanslagen', label: 'Aanslagen' },
+  { icon: DocumentIcon, id: 'documenten', label: 'Documenten' },
+  { icon: MegaphoneIcon, id: 'acties', label: 'Acties' },
+]
+
+export const WithIcons: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `<Tabs>
+  <Tabs.List>
+    <Tabs.Button aria-controls="gegevens" icon={PersonIcon}>Gegevens</Tabs.Button>
+    <Tabs.Button aria-controls="aanslagen" icon={EuroIcon}>Aanslagen</Tabs.Button>
+    <Tabs.Button aria-controls="documenten" icon={DocumentIcon}>Documenten</Tabs.Button>
+    <Tabs.Button aria-controls="acties" icon={MegaphoneIcon}>Acties</Tabs.Button>
+  </Tabs.List>
+  <Tabs.Panel id="gegevens">...</Tabs.Panel>
+  <Tabs.Panel id="aanslagen">...</Tabs.Panel>
+  <Tabs.Panel id="documenten">...</Tabs.Panel>
+  <Tabs.Panel id="acties">...</Tabs.Panel>
+</Tabs>`,
+        language: 'tsx',
+      },
+    },
+  },
+  render: (args) => (
+    <Tabs {...args}>
+      <Tabs.List>
+        {tabsWithIcons.map(({ icon, id, label }) => (
+          <Tabs.Button aria-controls={id} icon={icon} key={id}>
+            {label}
+          </Tabs.Button>
+        ))}
+      </Tabs.List>
+      {tabsWithIcons.map(({ id, label }) => (
+        <Tabs.Panel id={id} key={id}>
+          <Paragraph>{label}</Paragraph>
+        </Tabs.Panel>
+      ))}
+    </Tabs>
+  ),
 }
