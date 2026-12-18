@@ -11001,7 +11001,7 @@
     "components-navigation-tab-navigation": {
       "id": "components-navigation-tab-navigation",
       "name": "TabNavigation",
-      "path": "./src/components/TabNavigation/TabNavigation.test.stories.tsx",
+      "path": "./src/components/TabNavigation/TabNavigation.stories.tsx",
       "jsDocTags": {
         "see": [
           "{@link https://designsystem.amsterdam/?path=/docs/components-navigation-tab-navigation--docs Tab Navigation docs at Amsterdam Design System}"
@@ -11087,12 +11087,114 @@
           }
         }
       },
+      "subcomponents": {
+        "TabNavigation.Link": {
+          "name": "TabNavigation.Link",
+          "path": "/home/runner/work/design-system/design-system/packages/react/src/index.ts",
+          "description": "A tab link within a Tab Navigation.",
+          "import": "import { TabNavigation } from '@amsterdam/design-system-react/src';",
+          "jsDocTags": {
+            "see": [
+              "{@link https://designsystem.amsterdam/?path=/docs/components-navigation-tab-navigation--docs Tab Navigation docs at Amsterdam Design System}"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "TabNavigation.Link",
+            "exportName": "TabNavigation",
+            "filePath": "/home/runner/work/design-system/design-system/packages/react/src/index.ts",
+            "description": "A tab link within a Tab Navigation.",
+            "jsDocTags": {
+              "see": [
+                "{@link https://designsystem.amsterdam/?path=/docs/components-navigation-tab-navigation--docs Tab Navigation docs at Amsterdam Design System}"
+              ]
+            },
+            "props": {
+              "badge": {
+                "name": "badge",
+                "required": false,
+                "type": {
+                  "name": "Pick<BadgeProps, \"color\" | \"label\">"
+                },
+                "description": "A badge to display after the link text.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabNavigationLinkProps",
+                  "fileName": "../packages/react/src/TabNavigation/TabNavigationLink.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "../packages/react/src/TabNavigation/TabNavigationLink.tsx"
+                  }
+                ]
+              },
+              "icon": {
+                "name": "icon",
+                "required": false,
+                "type": {
+                  "name": "IconSvg | undefined"
+                },
+                "description": "An icon to display before the link text.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabNavigationLinkProps",
+                  "fileName": "../packages/react/src/TabNavigation/TabNavigationLink.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "../packages/react/src/TabNavigation/TabNavigationLink.tsx"
+                  }
+                ]
+              },
+              "linkComponent": {
+                "name": "linkComponent",
+                "required": false,
+                "type": {
+                  "name": "ElementType | undefined"
+                },
+                "description": "The React component or intrinsic element to use for the link.\nRefs are forwarded only to a plain anchor (the default, or `linkComponent=\"a\"`), not to any other `linkComponent`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabNavigationLinkProps",
+                  "fileName": "../packages/react/src/TabNavigation/TabNavigationLink.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "../packages/react/src/TabNavigation/TabNavigationLink.tsx"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
       "stories": [
         {
-          "id": "components-navigation-tab-navigation--test-vertical-with-badges",
-          "name": "Test Vertical With Badges",
-          "snippet": "const TestVerticalWithBadges = () => <TabNavigation orientation=\"vertical\" />;",
-          "warning": "Incomplete snippet: `...tabNavigationMeta`, `...TestWithBadges` could not be resolved statically."
+          "id": "components-navigation-tab-navigation--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n    const { current, handleClick } = useTabNavigation(labels)\n\n    return (\n        <TabNavigation>\n            <TabNavigation.List>\n                {labels.map((label) => (\n                  <TabNavigation.Link\n                    aria-current={current === label ? 'page' : undefined}\n                    href={`#${label.toLowerCase()}`}\n                    key={label}\n                    onClick={(e) => handleClick(e, label)}\n                  >\n                    {label}\n                  </TabNavigation.Link>\n                ))}\n            </TabNavigation.List>\n        </TabNavigation>\n    );\n};"
+        },
+        {
+          "id": "components-navigation-tab-navigation--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => {\n    const { current, handleClick } = useTabNavigation(labels)\n\n    return (\n        <TabNavigation orientation=\"vertical\">\n            <TabNavigation.List>\n                {labels.map((label) => (\n                  <TabNavigation.Link\n                    aria-current={current === label ? 'page' : undefined}\n                    href={`#${label.toLowerCase()}`}\n                    key={label}\n                    onClick={(e) => handleClick(e, label)}\n                  >\n                    {label}\n                  </TabNavigation.Link>\n                ))}\n            </TabNavigation.List>\n        </TabNavigation>\n    );\n};"
+        },
+        {
+          "id": "components-navigation-tab-navigation--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n    const { current, handleClick } = useTabNavigation(labelsWithIcons.map(({ label }) => label))\n\n    return (\n        <TabNavigation>\n            <TabNavigation.List>\n                {labelsWithIcons.map(({ icon, label }) => (\n                  <TabNavigation.Link\n                    aria-current={current === label ? 'page' : undefined}\n                    href={`#${label.toLowerCase()}`}\n                    icon={icon}\n                    key={label}\n                    onClick={(e) => handleClick(e, label)}\n                  >\n                    {label}\n                  </TabNavigation.Link>\n                ))}\n            </TabNavigation.List>\n        </TabNavigation>\n    );\n};"
+        },
+        {
+          "id": "components-navigation-tab-navigation--with-badges",
+          "name": "With Badges",
+          "snippet": "const WithBadges = () => {\n    const { current, handleClick } = useTabNavigation(labels, 'Documenten')\n\n    return (\n        <TabNavigation>\n            <TabNavigation.List>\n                {labelsWithIcons.map(({ icon, label }) => (\n                  <TabNavigation.Link\n                    aria-current={current === label ? 'page' : undefined}\n                    badge={label === 'Documenten' ? { color: 'red', label: 3 } : undefined}\n                    href={`#${label.toLowerCase()}`}\n                    icon={icon}\n                    key={label}\n                    onClick={(e) => handleClick(e, label)}\n                  >\n                    {label}\n                  </TabNavigation.Link>\n                ))}\n            </TabNavigation.List>\n        </TabNavigation>\n    );\n};"
+        },
+        {
+          "id": "components-navigation-tab-navigation--with-many-links",
+          "name": "With Many Links",
+          "snippet": "const WithManyLinks = () => {\n    const { current, handleClick } = useTabNavigation(twelve)\n\n    return (\n        <TabNavigation>\n            <TabNavigation.List>\n                {twelve.map((name) => (\n                  <TabNavigation.Link\n                    aria-current={current === name ? 'page' : undefined}\n                    href={`#${name.toLowerCase()}`}\n                    key={name}\n                    onClick={(e) => handleClick(e, name)}\n                  >\n                    Tab {name}\n                  </TabNavigation.Link>\n                ))}\n            </TabNavigation.List>\n        </TabNavigation>\n    );\n};"
         }
       ],
       "import": "import { TabNavigation } from '@amsterdam/design-system-react/src';",
@@ -13331,6 +13433,6 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 5433
+    "durationMs": 5048
   }
 }

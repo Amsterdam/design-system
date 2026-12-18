@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">16/96 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">16/96 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/96 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/340 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">46/340 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">134 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">16/96 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">16/96 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/96 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/344 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">45/344 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">134 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>5.4s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>5.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -40803,7 +40803,7 @@ The heading text is duplicated for assistive technology; this is the trade-off f
   no-error
   no-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -40814,12 +40814,12 @@ The heading text is duplicated for assistive technology; this is the trade-off f
       <div class="badges">
         <label for="c-89-components-navigation-tab-navigation-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-89-components-navigation-tab-navigation-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-89-components-navigation-tab-navigation-stories" class="badge ok as-toggle">5 stories</label>
         <label for="c-89-components-navigation-tab-navigation-docs" class="badge ok as-toggle">1 doc</label>
-        
+        <label for="c-89-components-navigation-tab-navigation-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
-    <div class="meta" title="./src/components/TabNavigation/TabNavigation.test.stories.tsx">components-navigation-tab-navigation · ./src/components/TabNavigation/TabNavigation.test.stories.tsx</div>
+    <div class="meta" title="./src/components/TabNavigation/TabNavigation.stories.tsx">components-navigation-tab-navigation · ./src/components/TabNavigation/TabNavigation.stories.tsx</div>
     
     <div class="hint">A horizontal or vertical list of links, styled as tabs, to navigate between a set of related pages.</div>
     <div class="kv"><span class="chip">see: {@link https://designsystem.amsterdam/?path=/docs/components-navigation-tab-navigation--docs Tab Navigation docs at Amsterdam Design System}</span></div>
@@ -40830,7 +40830,7 @@ The heading text is duplicated for assistive technology; this is the trade-off f
   
   <input id="c-89-components-navigation-tab-navigation-stories" class="tg tg-stories" type="checkbox" hidden />
   <input id="c-89-components-navigation-tab-navigation-docs" class="tg tg-docs" type="checkbox" hidden />
-  
+  <input id="c-89-components-navigation-tab-navigation-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   <input id="c-89-components-navigation-tab-navigation-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
@@ -40877,13 +40877,151 @@ orientation?: &quot;horizontal&quot; | &quot;vertical&quot;</code></pre>
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Test Vertical With Badges</span>
-                <span class="badge info">incomplete example</span>
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const TestVerticalWithBadges = () =&gt; &lt;TabNavigation orientation=&quot;vertical&quot; /&gt;;</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...tabNavigationMeta`, `...TestWithBadges` could not be resolved statically.</div>
+              <pre><code>const Default = () =&gt; {
+    const { current, handleClick } = useTabNavigation(labels)
+
+    return (
+        &lt;TabNavigation&gt;
+            &lt;TabNavigation.List&gt;
+                {labels.map((label) =&gt; (
+                  &lt;TabNavigation.Link
+                    aria-current={current === label ? &#39;page&#39; : undefined}
+                    href={`#${label.toLowerCase()}`}
+                    key={label}
+                    onClick={(e) =&gt; handleClick(e, label)}
+                  &gt;
+                    {label}
+                  &lt;/TabNavigation.Link&gt;
+                ))}
+            &lt;/TabNavigation.List&gt;
+        &lt;/TabNavigation&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Vertical</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Vertical = () =&gt; {
+    const { current, handleClick } = useTabNavigation(labels)
+
+    return (
+        &lt;TabNavigation orientation=&quot;vertical&quot;&gt;
+            &lt;TabNavigation.List&gt;
+                {labels.map((label) =&gt; (
+                  &lt;TabNavigation.Link
+                    aria-current={current === label ? &#39;page&#39; : undefined}
+                    href={`#${label.toLowerCase()}`}
+                    key={label}
+                    onClick={(e) =&gt; handleClick(e, label)}
+                  &gt;
+                    {label}
+                  &lt;/TabNavigation.Link&gt;
+                ))}
+            &lt;/TabNavigation.List&gt;
+        &lt;/TabNavigation&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Icons</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithIcons = () =&gt; {
+    const { current, handleClick } = useTabNavigation(labelsWithIcons.map(({ label }) =&gt; label))
+
+    return (
+        &lt;TabNavigation&gt;
+            &lt;TabNavigation.List&gt;
+                {labelsWithIcons.map(({ icon, label }) =&gt; (
+                  &lt;TabNavigation.Link
+                    aria-current={current === label ? &#39;page&#39; : undefined}
+                    href={`#${label.toLowerCase()}`}
+                    icon={icon}
+                    key={label}
+                    onClick={(e) =&gt; handleClick(e, label)}
+                  &gt;
+                    {label}
+                  &lt;/TabNavigation.Link&gt;
+                ))}
+            &lt;/TabNavigation.List&gt;
+        &lt;/TabNavigation&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Badges</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithBadges = () =&gt; {
+    const { current, handleClick } = useTabNavigation(labels, &#39;Documenten&#39;)
+
+    return (
+        &lt;TabNavigation&gt;
+            &lt;TabNavigation.List&gt;
+                {labelsWithIcons.map(({ icon, label }) =&gt; (
+                  &lt;TabNavigation.Link
+                    aria-current={current === label ? &#39;page&#39; : undefined}
+                    badge={label === &#39;Documenten&#39; ? { color: &#39;red&#39;, label: 3 } : undefined}
+                    href={`#${label.toLowerCase()}`}
+                    icon={icon}
+                    key={label}
+                    onClick={(e) =&gt; handleClick(e, label)}
+                  &gt;
+                    {label}
+                  &lt;/TabNavigation.Link&gt;
+                ))}
+            &lt;/TabNavigation.List&gt;
+        &lt;/TabNavigation&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Many Links</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithManyLinks = () =&gt; {
+    const { current, handleClick } = useTabNavigation(twelve)
+
+    return (
+        &lt;TabNavigation&gt;
+            &lt;TabNavigation.List&gt;
+                {twelve.map((name) =&gt; (
+                  &lt;TabNavigation.Link
+                    aria-current={current === name ? &#39;page&#39; : undefined}
+                    href={`#${name.toLowerCase()}`}
+                    key={name}
+                    onClick={(e) =&gt; handleClick(e, name)}
+                  &gt;
+                    Tab {name}
+                  &lt;/TabNavigation.Link&gt;
+                ))}
+            &lt;/TabNavigation.List&gt;
+        &lt;/TabNavigation&gt;
+    );
+};</code></pre>
+              
             </div>
         </div>
     
@@ -41039,6 +41177,42 @@ The badge label is included in the link’s accessible name after its text.
             </div>
         </div>
     
+        <div class="panel panel-subcomponents">
+          
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">TabNavigation.Link</span>
+        <span class="badge ok">
+          3 prop types
+        </span>
+      </div>
+      <div class="hint">/home/runner/work/design-system/design-system/packages/react/src/index.ts</div>
+      
+      <div class="hint">A tab link within a Tab Navigation.</div>
+      <div class="kv"><span class="chip">see: {@link https://designsystem.amsterdam/?path=/docs/components-navigation-tab-navigation--docs Tab Navigation docs at Amsterdam Design System}</span></div>
+      <pre><code>import { TabNavigation } from &#39;@amsterdam/design-system-react/src&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: ../packages/react/src/index.ts::TabNavigation (react-component-meta)</code></pre>
+          <pre><code>/**
+ * A badge to display after the link text.
+ */
+badge?: Pick&lt;BadgeProps, &quot;color&quot; | &quot;label&quot;&gt;
+
+/**
+ * An icon to display before the link text.
+ */
+icon?: IconSvg | undefined
+
+/**
+ * The React component or intrinsic element to use for the link.
+ * Refs are forwarded only to a plain anchor (the default, or `linkComponent=&quot;a&quot;`), not to any other `linkComponent`.
+ */
+linkComponent?: ElementType | undefined</code></pre>
+    </div>
+  
+        </div>
   </div>
 </article>
 <article
