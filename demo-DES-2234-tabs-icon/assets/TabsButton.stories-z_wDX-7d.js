@@ -1,0 +1,6 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{N as n}from"./iframe-u1LppEqo.js";import{V as r,rt as i}from"./index.esm-BrHh-pxO.js";import{n as a,t as o}from"./Tabs-XOwNP0_K.js";import{f as s,r as c}from"./argTypes-wd7-Lkhj.js";import{n as l,t as u}from"./iconArgTypes-Dp_0RbtK.js";var d=t({Button:()=>m,__namedExportsOrder:()=>h,default:()=>p}),f,p,m,h;function g(){return(g=e((()=>{i(),a(),s(),l(),f=n(),p={title:`Components/Containers/Tabs`,component:o.Button,argTypes:{children:c(`The text for the tab.`),icon:u()},decorators:[e=>(0,f.jsxs)(o,{children:[(0,f.jsx)(o.List,{children:(0,f.jsx)(e,{})}),(0,f.jsx)(o.Panel,{id:`panel-1`,children:(0,f.jsx)(r,{children:`Bos en Lommerplein 250, 1055 EK Amsterdam`})})]})],render:({children:e,...t})=>(0,f.jsx)(o.Button,{...t,children:e}),tags:[`!manifest`]},m={args:{"aria-controls":`panel-1`,children:`West`}},h=[`Button`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: {
+    'aria-controls': 'panel-1',
+    children: 'West'
+  }
+}`,...m.parameters?.docs?.source}}}})))()}export{d as n,g as r,m as t};
