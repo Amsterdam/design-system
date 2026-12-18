@@ -18,7 +18,7 @@ import {
 } from '@amsterdam/design-system-react'
 import { DeleteIcon, EditIcon } from '@amsterdam/design-system-react-icons'
 import { DataList } from '@amsterdam/design-system-react/src'
-import { dataListOrientations } from '@amsterdam/design-system-react/src/DataList/DataList'
+import { dataListKeysWidths, dataListOrientations } from '@amsterdam/design-system-react/src/DataList/DataList'
 
 import { wrapInInlineSizeQueryContainer } from '#storybook/_common/decorators'
 
@@ -46,6 +46,13 @@ const meta = {
     ],
   },
   argTypes: {
+    keysWidth: {
+      control: {
+        labels: { undefined: 'auto (default)' },
+        type: 'radio',
+      },
+      options: [undefined, ...dataListKeysWidths],
+    },
     orientation: {
       control: {
         labels: { undefined: 'horizontal (default)' },
@@ -93,6 +100,55 @@ export const Stacked: Story = {
   args: {
     orientation: 'vertical',
   },
+}
+
+export const KeysWidth: Story = {
+  args: {
+    keysWidth: 'medium',
+  },
+  render: (args) => (
+    <Column>
+      <Column gap="small">
+        <Heading level={2}>Objectdetails</Heading>
+        <DataList {...args}>
+          <DataList.Item>
+            <DataList.Key>Gebruiksdoel</DataList.Key>
+            <DataList.Value>Woonfunctie</DataList.Value>
+          </DataList.Item>
+          <DataList.Item>
+            <DataList.Key>BAG-proces verblijfsobject</DataList.Key>
+            <DataList.Value>Muteren naar aanleiding van signalering</DataList.Value>
+          </DataList.Item>
+          <DataList.Item>
+            <DataList.Key>Begin geldigheid verblijfsobject</DataList.Key>
+            <DataList.Value>10-02-2013</DataList.Value>
+          </DataList.Item>
+        </DataList>
+      </Column>
+      <Column gap="small">
+        <Heading level={2}>Gebied</Heading>
+        <DataList {...args}>
+          <DataList.Item>
+            <DataList.Key>Stadsdeel</DataList.Key>
+            <DataList.Value>Noord</DataList.Value>
+            <DataList.Actions>
+              <Button variant="tertiary">
+                Wijzigen<span className="ams-visually-hidden"> stadsdeel</span>
+              </Button>
+            </DataList.Actions>
+          </DataList.Item>
+          <DataList.Item>
+            <DataList.Key>Wijk</DataList.Key>
+            <DataList.Value>Oostzanerwerf</DataList.Value>
+          </DataList.Item>
+          <DataList.Item>
+            <DataList.Key>Buurt</DataList.Key>
+            <DataList.Value>Molenwijk</DataList.Value>
+          </DataList.Item>
+        </DataList>
+      </Column>
+    </Column>
+  ),
 }
 
 export const FormFlowActions: Story = {

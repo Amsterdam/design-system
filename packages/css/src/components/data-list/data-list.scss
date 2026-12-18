@@ -57,6 +57,18 @@ $ams-data-list-breakpoint: 32rem;
     column-gap: var(--ams-data-list-vi-medium-column-gap);
     grid-template-columns: var(--ams-data-list-vi-medium-grid-template-columns);
 
+    &.ams-data-list--keys-width-narrow {
+      grid-template-columns: var(--ams-data-list-vi-medium-keys-width-narrow-grid-template-columns);
+    }
+
+    &.ams-data-list--keys-width-medium {
+      grid-template-columns: var(--ams-data-list-vi-medium-keys-width-medium-grid-template-columns);
+    }
+
+    &.ams-data-list--keys-width-wide {
+      grid-template-columns: var(--ams-data-list-vi-medium-keys-width-wide-grid-template-columns);
+    }
+
     // Every item follows the columns of the list, so values line up whatever actions an item has.
     .ams-data-list__item {
       align-items: start;

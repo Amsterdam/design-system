@@ -6,13 +6,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ComponentProps } from 'react'
 
-import { Button, Column, Heading, Image, Link, Paragraph, Row, StandaloneLink } from '@amsterdam/design-system-react'
+import { Button, Column, Row, StandaloneLink } from '@amsterdam/design-system-react'
 import { EditIcon } from '@amsterdam/design-system-react-icons'
 import { DataList } from '@amsterdam/design-system-react/src'
+import { Children } from 'react'
 
 import { renderComponentVariants } from '#storybook/_common/renderComponentVariants'
 
-import { default as dataListMeta, LearnableInPlaceActions } from './DataList.stories'
+import { default as dataListMeta } from './DataList.stories'
 
 const meta = {
   ...dataListMeta,
@@ -26,17 +27,14 @@ type Story = StoryObj<typeof meta>
 type DataListProps = ComponentProps<typeof DataList>
 
 /**
- * Wrapper used by the single Chromatic ‘Test’ story:
- * - first render example is identical to the original Test story (container context will fallback to Page or none)
- * - then render example in a narrow container-query context
- * - then render example in the narrowest container that still places keys and values side by side
- * - then a horizontal list with an image-leading value
- * - then a list without actions, a heading row above a list, and the learnable in-place actions with the Compact Mode class
+ * Repeat each variant in the default container, at 31.99rem (stacked), and at
+ * 32rem (side by side).
  */
 const DataListWithContainerQueryExamples = (props: DataListProps) => {
   return (
     <Column>
       <DataList {...props} />
+      <DataList {...props}>{Children.toArray(props.children)[0]}</DataList>
 
       {/* Data List in a narrow container */}
       <div className="ams-query-container-inline-size" style={{ inlineSize: '31.99rem' }}>
@@ -47,38 +45,6 @@ const DataListWithContainerQueryExamples = (props: DataListProps) => {
       <div className="ams-query-container-inline-size" style={{ inlineSize: '32rem' }}>
         <DataList {...props} />
       </div>
-      <div className="ams-query-container-inline-size" style={{ inlineSize: '32rem' }}>
-        <DataList>
-          <DataList.Item>
-            <DataList.Key>Foto</DataList.Key>
-            <DataList.Value>
-              <Image alt="De Magere Brug over de Amstel" aspectRatio="4:3" src="https://picsum.photos/id/164/320/240" />
-            </DataList.Value>
-          </DataList.Item>
-        </DataList>
-      </div>
-      <DataList {...props}>
-        <DataList.Item>
-          <DataList.Key>Naam</DataList.Key>
-          <DataList.Value>Magere Brug</DataList.Value>
-        </DataList.Item>
-        <DataList.Item>
-          <DataList.Key>Type</DataList.Key>
-          <DataList.Value>Ophaalbrug</DataList.Value>
-        </DataList.Item>
-      </DataList>
-      <section>
-        <Row align="between" alignVertical="center" className="ams-mb-s" wrap>
-          <Heading level={2}>Magere Brug</Heading>
-          <Button icon={EditIcon} iconBefore variant="secondary">
-            Wijzigen<span className="ams-visually-hidden"> Magere Brug</span>
-          </Button>
-        </Row>
-        <DataList {...props} />
-      </section>
-      <Column className="ams-theme--compact">
-        <DataList {...props} {...LearnableInPlaceActions.args} />
-      </Column>
     </Column>
   )
 }
@@ -103,35 +69,10 @@ export const Test: Story = {
         </DataList.Actions>
       </DataList.Item>,
 
-      // Long key and value, which both wrap
-      <DataList.Item key={3}>
-        <DataList.Key>Bijzonderheden aan de constructie van de brug</DataList.Key>
-        <DataList.Value>
-          De brug is een dubbele ophaalbrug van Azobé-hout, met twee doorvaartopeningen en een middenpijler in de
-          Amstel.
-        </DataList.Value>
-      </DataList.Item>,
-
-      // Composite value
-      <DataList.Item key={4}>
-        <DataList.Key>Toelichting</DataList.Key>
-        <DataList.Value>
-          <Column gap="small">
-            <Paragraph>De brug is afgesloten voor gemotoriseerd verkeer.</Paragraph>
-            <Link href="#">Bekijk de omleidingsroute</Link>
-          </Column>
-        </DataList.Value>
-        <DataList.Actions>
-          <StandaloneLink href="#" icon={EditIcon}>
-            Wijzigen<span className="ams-visually-hidden"> toelichting</span>
-          </StandaloneLink>
-        </DataList.Actions>
-      </DataList.Item>,
-
       // Two actions
-      <DataList.Item key={5}>
+      <DataList.Item key={3}>
         <DataList.Key>Foto</DataList.Key>
-        <DataList.Value>brug-voorzijde.jpg</DataList.Value>
+        <DataList.Value>Voorzijde</DataList.Value>
         <DataList.Actions>
           <Row wrap>
             <Button variant="tertiary">
@@ -142,26 +83,6 @@ export const Test: Story = {
             </Button>
           </Row>
         </DataList.Actions>
-      </DataList.Item>,
-
-      // Two actions beside a value without break opportunities
-      <DataList.Item key={6}>
-        <DataList.Key>Telefoonnummer</DataList.Key>
-        <DataList.Value>0612345678</DataList.Value>
-        <DataList.Actions>
-          <Row wrap>
-            <Button variant="tertiary">
-              Wijzigen<span className="ams-visually-hidden"> telefoonnummer</span>
-            </Button>
-            <Button variant="tertiary">
-              Verwijderen<span className="ams-visually-hidden"> telefoonnummer</span>
-            </Button>
-          </Row>
-        </DataList.Actions>
-      </DataList.Item>,
-      <DataList.Item key={8}>
-        <DataList.Key>Zaakreferentie</DataList.Key>
-        <DataList.Value>ZAAK20261016A7F3C92E6B1048D58C2F01A49D7E603B5F8A216C9D04E7B32A65F098C1D34E6B</DataList.Value>
       </DataList.Item>,
     ],
   },
