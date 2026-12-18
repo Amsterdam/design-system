@@ -8,7 +8,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { DocumentsIcon } from '@amsterdam/design-system-react-icons'
 import { TabNavigation } from '@amsterdam/design-system-react/src'
 
-import { default as tabNavigationMeta, WithBadges as withBadgesStory } from './TabNavigation.stories'
+import { default as tabNavigationMeta } from './TabNavigation.stories'
 
 const meta = {
   ...tabNavigationMeta,
@@ -19,18 +19,6 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const TestWithBadges: Story = {
-  ...withBadgesStory,
-  tags: ['!dev', '!autodocs', '!manifest'],
-}
-
-export const TestVerticalWithBadges: Story = {
-  ...TestWithBadges,
-  args: {
-    orientation: 'vertical',
-  },
-}
-
 export const Test: Story = {
   render: () => (
     <div className="_ams-tests-grid">
@@ -39,7 +27,9 @@ export const Test: Story = {
           <TabNavigation.Link aria-current="page" href="#">
             Gegevens
           </TabNavigation.Link>
-          <TabNavigation.Link href="#">Aanslagen</TabNavigation.Link>
+          <TabNavigation.Link badge={{ color: 'lime', label: 'Nieuw' }} href="#">
+            Aanslagen
+          </TabNavigation.Link>
           <TabNavigation.Link href="#" icon={DocumentsIcon}>
             Documenten
           </TabNavigation.Link>
@@ -53,7 +43,9 @@ export const Test: Story = {
           <TabNavigation.Link aria-current="page" href="#">
             Gegevens
           </TabNavigation.Link>
-          <TabNavigation.Link href="#">Aanslagen</TabNavigation.Link>
+          <TabNavigation.Link badge={{ color: 'lime', label: 'Nieuw' }} href="#">
+            Aanslagen
+          </TabNavigation.Link>
           <TabNavigation.Link href="#" icon={DocumentsIcon}>
             Documenten
           </TabNavigation.Link>
