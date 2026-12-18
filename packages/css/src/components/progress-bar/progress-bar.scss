@@ -39,34 +39,9 @@
   @include print-exact;
 }
 
-.ams-progress-bar--contrast .ams-progress-bar__progress {
-  background-color: var(--ams-progress-bar-contrast-background-color);
-
-  &::-webkit-progress-bar {
-    background-color: var(--ams-progress-bar-contrast-background-color);
-  }
-
-  &::-webkit-progress-value {
-    background-color: var(--ams-progress-bar-contrast-fill-background-color);
-  }
-
-  &::-moz-progress-bar {
-    background-color: var(--ams-progress-bar-contrast-fill-background-color);
-  }
-}
-
-.ams-progress-bar--inverse .ams-progress-bar__progress {
-  background-color: var(--ams-progress-bar-inverse-background-color);
-
-  &::-webkit-progress-bar {
-    background-color: var(--ams-progress-bar-inverse-background-color);
-  }
-}
-
-// Backgrounds set to system colours remain visible in forced-colors mode. The selector matches
-// the specificity of the colour options, so that it overrides them.
+// Backgrounds set to system colours remain visible in forced-colors mode.
 @media (forced-colors: active) {
-  .ams-progress-bar .ams-progress-bar__progress {
+  .ams-progress-bar__progress {
     background-color: GrayText;
 
     &::-webkit-progress-bar {

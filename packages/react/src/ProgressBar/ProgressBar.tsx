@@ -15,8 +15,6 @@ export type ProgressBarProps = {
    * @default Voortgang
    */
   readonly accessibleName?: string
-  /** Changes the colours for visibility on a light or dark background. */
-  readonly color?: 'contrast' | 'inverse'
   /** The value that represents 100% progress. */
   readonly max: number
   /** The current progress value. */
@@ -34,7 +32,6 @@ export const ProgressBar = forwardRef(
       accessibleName,
       'aria-labelledby': ariaLabelledBy,
       className,
-      color,
       hidden,
       max,
       style,
@@ -47,11 +44,7 @@ export const ProgressBar = forwardRef(
     const rendersAccessibleName = Boolean(accessibleName) || !ariaLabelledBy
 
     return (
-      <div
-        className={clsx('ams-progress-bar', color && `ams-progress-bar--${color}`, className)}
-        hidden={hidden}
-        style={style}
-      >
+      <div className={clsx('ams-progress-bar', className)} hidden={hidden} style={style}>
         {rendersAccessibleName && (
           <span className="ams-visually-hidden" id={accessibleNameId}>
             {accessibleName || 'Voortgang'}
