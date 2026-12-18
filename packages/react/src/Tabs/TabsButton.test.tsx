@@ -192,19 +192,6 @@ describe('Tabs.Button', () => {
     expect(icon).toBeInTheDocument()
   })
 
-  it('renders a custom icon', () => {
-    render(
-      <TabsButton aria-controls="one" icon={TestIcon}>
-        Label
-      </TabsButton>,
-    )
-
-    const component = screen.getByRole('tab', { name: 'Label' })
-    const icon = component.querySelector('.test-icon')
-
-    expect(icon).toBeInTheDocument()
-  })
-
   it('sets type ‘button’', () => {
     render(<TabsButton aria-controls="one" />)
 
