@@ -35,7 +35,8 @@ export const InATable: Story = {
     max: { control: false },
     value: { control: false },
   },
-  render: () => (
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  render: (args) => (
     <Table>
       <Table.Caption>
         <Heading level={3}>Meldingen deze week</Heading>
