@@ -27,14 +27,17 @@
 .ams-tabs__button {
   @include reset-button;
 
+  align-items: center;
   background-color: transparent;
   color: var(--ams-tabs-button-color);
   cursor: var(--ams-tabs-button-cursor);
-  display: grid;
+  display: flex;
   flex-shrink: 0;
+  flex-wrap: nowrap;
   font-family: var(--ams-tabs-button-font-family);
   font-size: var(--ams-tabs-button-font-size);
   font-weight: var(--ams-tabs-button-font-weight);
+  gap: var(--ams-tabs-button-gap);
   line-height: var(--ams-tabs-button-line-height);
   outline-offset: var(--ams-tabs-button-outline-offset);
   padding-block: var(--ams-tabs-button-padding-block);
@@ -72,8 +75,13 @@
   }
 }
 
+.ams-tabs__button-label-wrapper {
+  display: grid;
+}
+
 .ams-tabs__button-label,
 .ams-tabs__button-label-hidden {
+  display: initial;
   grid-area: 1 / 1;
 }
 

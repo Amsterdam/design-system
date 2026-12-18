@@ -9,12 +9,14 @@ import { Paragraph } from '@amsterdam/design-system-react'
 import { Tabs } from '@amsterdam/design-system-react/src'
 
 import { childrenArgType } from '#storybook/_common/argTypes'
+import { iconArgType } from '#storybook/_common/iconArgTypes'
 
 const meta = {
   title: 'Components/Containers/Tabs',
   component: Tabs.Button,
   argTypes: {
     children: childrenArgType('The text for the tab.'),
+    icon: iconArgType(),
   },
   decorators: [
     (Story) => (

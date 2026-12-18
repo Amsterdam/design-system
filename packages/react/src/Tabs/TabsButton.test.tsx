@@ -11,6 +11,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { TabsButton } from './TabsButton'
 import { TabsContext } from './TabsContext'
 
+const TestIcon = () => <svg className="test-icon" />
+
 describe('Tabs.Button', () => {
   it('renders', () => {
     render(<TabsButton aria-controls="one" />)
@@ -167,6 +169,27 @@ describe('Tabs.Button', () => {
     await user.click(button)
 
     expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders no icon by default', () => {
+    const { container } = render(<TabsButton aria-controls="one">Label</TabsButton>)
+
+    const icon = container.querySelector('.ams-icon')
+
+    expect(icon).not.toBeInTheDocument()
+  })
+
+  it('renders an icon', () => {
+    render(
+      <TabsButton aria-controls="one" icon={TestIcon}>
+        Label
+      </TabsButton>,
+    )
+
+    const component = screen.getByRole('tab', { name: 'Label' })
+    const icon = component.querySelector('.test-icon')
+
+    expect(icon).toBeInTheDocument()
   })
 
   it('sets type ‘button’', () => {

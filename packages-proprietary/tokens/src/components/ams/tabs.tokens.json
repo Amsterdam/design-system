@@ -31,6 +31,13 @@
         }
       },
       "button": {
+        "gap": {
+          "$value": "{ams.space.s}",
+          "$extensions": {
+            "nl.amsterdam.subtype": "space",
+            "nl.amsterdam.type": "dimension"
+          }
+        },
         "color": {
           "$value": "{ams.color.interactive.default}",
           "$extensions": {
