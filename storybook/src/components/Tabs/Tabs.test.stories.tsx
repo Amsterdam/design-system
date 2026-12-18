@@ -5,6 +5,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { PersonIcon } from '@amsterdam/design-system-react-icons'
 import { Tabs } from '@amsterdam/design-system-react/src'
 import { expect } from 'storybook/test'
 
@@ -26,7 +27,7 @@ export const Test: Story = {
     activeTab: 'Gegevens',
     children: [
       <Tabs.List key={1}>
-        <Tabs.Button aria-controls="Gegevens" data-testid="gegevens">
+        <Tabs.Button aria-controls="Gegevens" data-testid="gegevens" icon={PersonIcon}>
           Gegevens
         </Tabs.Button>
         <Tabs.Button aria-controls="Aanslagen" data-testid="aanslagen">
