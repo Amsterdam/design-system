@@ -1,0 +1,50 @@
+/**
+ * @license EUPL-1.2+
+ * Copyright Gemeente Amsterdam
+ */
+
+._ams-icon-gallery-v2 {
+  column-gap: var(--ams-space-l);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15ch, 1fr));
+  margin-block: var(--ams-space-l) var(--ams-space-2xl);
+  row-gap: var(--ams-space-xl);
+}
+
+._ams-icon-gallery-v2__item {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ams-space-s);
+}
+
+._ams-icon-gallery-v2__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ams-space-s);
+}
+
+._ams-icon-gallery-v2__name {
+  font-family: var(--ams-paragraph-font-family);
+  font-size: 1rem;
+  hyphens: auto;
+  line-height: 1.5;
+  margin-block: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+._ams-icon-gallery-v2__empty {
+  font-family: var(--ams-paragraph-font-family);
+  font-size: var(--ams-paragraph-font-size);
+  hyphens: auto;
+  line-height: 1.5;
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+/* body:has(._ams-icon-gallery-v2) was added to prevent the toc from disappearing on other pages when switching from the icon overview. */
+/* stylelint-disable selector-class-pattern */
+body:has(._ams-icon-gallery-v2) .toc-wrapper {
+  display: none;
+}
