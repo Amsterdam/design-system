@@ -11,7 +11,7 @@ import { expect } from 'storybook/test'
 
 import { renderComponentVariants } from '#storybook/_common/renderComponentVariants'
 
-import { default as tabsMeta, WithBadges as withBadgesStory } from './Tabs.stories'
+import { default as tabsMeta } from './Tabs.stories'
 
 const meta = {
   ...tabsMeta,
@@ -22,19 +22,6 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const TestWithBadges: Story = {
-  ...withBadgesStory,
-  play: async ({ canvas, userEvent }) => {
-    const tab = canvas.getByRole('tab', { name: 'Documenten 3' })
-
-    await userEvent.click(tab)
-
-    await expect(tab).toHaveAttribute('aria-selected', 'true')
-    await expect(canvas.getByRole('tabpanel', { name: 'Documenten 3' })).toBeVisible()
-  },
-  tags: ['!dev', '!autodocs', '!manifest'],
-}
-
 export const Test: Story = {
   args: {
     activeTab: 'Gegevens',
@@ -43,7 +30,7 @@ export const Test: Story = {
         <Tabs.Button aria-controls="Gegevens" data-testid="gegevens" icon={PersonIcon}>
           Gegevens
         </Tabs.Button>
-        <Tabs.Button aria-controls="Aanslagen" data-testid="aanslagen">
+        <Tabs.Button aria-controls="Aanslagen" badge={{ color: 'lime', label: 'Nieuw' }} data-testid="aanslagen">
           Aanslagen
         </Tabs.Button>
         <Tabs.Button aria-controls="Acties">Acties</Tabs.Button>
