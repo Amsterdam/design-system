@@ -45,7 +45,7 @@
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "6.3.1",
-    "chromatic": "18.19.1",
+    "chromatic": "19.0.3",
     "eslint-plugin-mdx": "3.10.2",
     "eslint-plugin-storybook": "10.6.10",
     "react": "18.3.1",
