@@ -210,7 +210,7 @@ importers:
         version: 8.75.0(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
       '@vitest/eslint-plugin':
         specifier: 1.6.28
-        version: 1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)(vitest@5.1.2)
+        version: 1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(@vitest/coverage-v8@5.1.2)(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))(vitest@5.1.2)
       baseline-browser-mapping:
         specifier: 2.11.44
         version: 2.11.44
@@ -346,7 +346,7 @@ importers:
         version: 5.8.0
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
 
   packages/css:
     dependencies:
@@ -358,8 +358,8 @@ importers:
         version: link:../../packages-proprietary/tokens
     devDependencies:
       sass:
-        specifier: 1.109.0
-        version: 1.109.0
+        specifier: 2.2.0
+        version: 2.2.0
 
   packages/react:
     dependencies:
@@ -387,7 +387,7 @@ importers:
         version: 10.4.2
       '@testing-library/jest-dom':
         specifier: 8.0.0
-        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
+        version: 8.0.0(@testing-library/dom@10.4.2)(@vitest/coverage-v8@5.1.2)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))(vitest@5.1.2)
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -402,10 +402,10 @@ importers:
         version: 18.3.7(@types/react@18.3.31)
       '@vitejs/plugin-react':
         specifier: 6.3.1
-        version: 6.3.1(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+        version: 6.3.1(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
       '@vitest/coverage-v8':
         specifier: 5.1.2
-        version: 5.1.2(vitest@5.1.2)
+        version: 5.1.2(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))(vitest@5.1.2)
       eslint-plugin-react:
         specifier: 7.37.5
         version: 7.37.5(eslint@10.16.0(supports-color@9.4.0))
@@ -429,7 +429,7 @@ importers:
         version: 6.5.1(rollup@4.71.0)(typescript@6.0.3)
       rollup-plugin-node-externals:
         specifier: 9.0.3
-        version: 9.0.3(rollup@4.71.0)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+        version: 9.0.3(rollup@4.71.0)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
       rollup-plugin-node-polyfills:
         specifier: 0.2.1
         version: 0.2.1
@@ -440,11 +440,11 @@ importers:
         specifier: 0.37.0
         version: 0.37.0(rollup@4.71.0)(typescript@6.0.3)
       sass:
-        specifier: 1.109.0
-        version: 1.109.0
+        specifier: 2.2.0
+        version: 2.2.0
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
 
   storybook:
     dependencies:
@@ -496,7 +496,7 @@ importers:
         version: 1.1.0
       '@storybook/react-vite':
         specifier: 10.6.5
-        version: 10.6.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.0)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(supports-color@9.4.0)(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+        version: 10.6.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.0)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(supports-color@9.4.0)(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
       '@types/geojson':
         specifier: 7946.0.16
         version: 7946.0.16
@@ -511,7 +511,7 @@ importers:
         version: 18.3.7(@types/react@18.3.31)
       '@vitejs/plugin-react':
         specifier: 6.3.1
-        version: 6.3.1(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+        version: 6.3.1(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
       chromatic:
         specifier: 18.19.1
         version: 18.19.1
@@ -538,10 +538,10 @@ importers:
         version: 10.6.10(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))
       vite:
         specifier: 8.4.3
-        version: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)
+        version: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
 
   stylelint:
     dependencies:
@@ -554,7 +554,7 @@ importers:
         version: 18.2.0
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
 
 packages:
 
@@ -4959,8 +4959,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  sass@1.109.0:
-    resolution: {integrity: sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==}
+  sass@2.2.0:
+    resolution: {integrity: sha512-+siJGE7GCLFbsU2n1E0QsqE0qwCqDRFTkCV12yfjTvHGT5i/n5GRYQia+IdbSQgKmAi6kxiZbd9ePPKqPA2RkA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -6190,11 +6190,11 @@ snapshots:
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
-  '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))':
+  '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))':
     dependencies:
       glob: 14.0.9
       react-docgen-typescript: 2.4.0(typescript@6.0.3)
-      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)
     optionalDependencies:
       typescript: 6.0.3
 
@@ -6836,11 +6836,11 @@ snapshots:
       - '@tmcp/auth'
       - typescript
 
-  '@storybook/builder-vite@10.6.5(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))':
+  '@storybook/builder-vite@10.6.5(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))':
     dependencies:
       storybook: 10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1)
       ts-dedent: 2.3.0
-      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)
 
   '@storybook/global@5.0.0': {}
 
@@ -6859,11 +6859,11 @@ snapshots:
       '@types/react': 18.3.31
       '@types/react-dom': 18.3.7(@types/react@18.3.31)
 
-  '@storybook/react-vite@10.6.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.0)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(supports-color@9.4.0)(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))':
+  '@storybook/react-vite@10.6.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.71.0)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(supports-color@9.4.0)(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))':
     dependencies:
-      '@joshwooding/vite-plugin-react-docgen-typescript': 0.7.0(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+      '@joshwooding/vite-plugin-react-docgen-typescript': 0.7.0(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
       '@rollup/pluginutils': 5.6.0(rollup@4.71.0)
-      '@storybook/builder-vite': 10.6.5(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+      '@storybook/builder-vite': 10.6.5(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
       '@storybook/react': 10.6.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1))(supports-color@9.4.0)(typescript@6.0.3)
       empathic: 2.1.0
       magic-string: 1.4.5
@@ -6873,7 +6873,7 @@ snapshots:
       resolve: 1.22.14
       storybook: 10.6.5(@types/react@18.3.31)(prettier@3.10.3)(react@18.3.1)
       tsconfig-paths: 4.2.0
-      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -7019,7 +7019,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
 
-  '@testing-library/jest-dom@8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)':
+  '@testing-library/jest-dom@8.0.0(@testing-library/dom@10.4.2)(@vitest/coverage-v8@5.1.2)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@adobe/css-tools': 4.5.0
       '@testing-library/dom': 10.4.2
@@ -7029,7 +7029,10 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - '@vitest/coverage-v8'
+      - vite
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
@@ -7344,12 +7347,12 @@ snapshots:
     dependencies:
       valibot: 1.6.0(typescript@6.0.3)
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)
 
-  '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
+  '@vitest/coverage-v8@5.1.2(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@bcoe/v8-coverage': 1.0.2
       '@vitest/istanbul-lib-coverage': 2.1.1
@@ -7359,9 +7362,11 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - vite
 
-  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)(vitest@5.1.2)':
+  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(@vitest/coverage-v8@5.1.2)(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.75.0
       '@typescript-eslint/utils': 8.75.0(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
@@ -7369,10 +7374,12 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
       typescript: 6.0.3
-      vitest: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@typescript/native'
+      - '@vitest/coverage-v8'
       - supports-color
+      - vite
 
   '@vitest/expect@3.2.4':
     dependencies:
@@ -7388,14 +7395,14 @@ snapshots:
     dependencies:
       '@vitest/istanbul-lib-coverage': 2.1.1
 
-  '@vitest/mocker@5.1.2(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)
 
   '@vitest/pretty-format@3.2.4':
     dependencies:
@@ -10446,10 +10453,10 @@ snapshots:
       magic-string: 0.25.9
       rollup-pluginutils: 2.8.2
 
-  rollup-plugin-node-externals@9.0.3(rollup@4.71.0)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)):
+  rollup-plugin-node-externals@9.0.3(rollup@4.71.0)(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)):
     optionalDependencies:
       rollup: 4.71.0
-      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)
 
   rollup-plugin-node-polyfills@0.2.1:
     dependencies:
@@ -10542,7 +10549,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sass@1.109.0:
+  sass@2.2.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.2.1
@@ -11267,7 +11274,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1):
+  vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -11279,13 +11286,13 @@ snapshots:
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
-      sass: 1.109.0
+      sass: 2.2.0
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(jsdom@26.1.0(supports-color@9.4.0))(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -11296,11 +11303,11 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.11
-      '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
+      '@vitest/coverage-v8': 5.1.2(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@2.2.0)(yaml@2.9.1))(vitest@5.1.2)
       jsdom: 26.1.0(supports-color@9.4.0)
     transitivePeerDependencies:
       - msw
