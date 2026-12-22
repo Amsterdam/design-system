@@ -513,8 +513,8 @@ importers:
         specifier: 6.3.1
         version: 6.3.1(vite@8.4.3(@types/node@26.6.11)(esbuild@0.28.2)(sass@1.109.0)(yaml@2.9.1))
       chromatic:
-        specifier: 18.19.1
-        version: 18.19.1
+        specifier: 19.0.3
+        version: 19.0.3
       eslint-plugin-mdx:
         specifier: 3.10.2
         version: 3.10.2(@types/estree@1.0.11)(eslint@10.16.0(supports-color@9.4.0))(supports-color@9.4.0)
@@ -2712,8 +2712,8 @@ packages:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
 
-  chromatic@18.19.1:
-    resolution: {integrity: sha512-ejQXqLqce09Wb1SagdT9/lKKD1nntX2g6Y8ZonBl9y8RftjOTgP22lYmQLHJU0dYssGLWt+PjymlQIM4khAIqw==}
+  chromatic@19.0.3:
+    resolution: {integrity: sha512-PgMMOw6+FG4QVIF6XJ4Wz02SVOJa+su+e0nGlu7Ue0CFuE2GZHchqN1IsKjcpaOgReozVj/kcfN9RV7GlNopdQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -7718,7 +7718,7 @@ snapshots:
     dependencies:
       readdirp: 5.1.1
 
-  chromatic@18.19.1:
+  chromatic@19.0.3:
     dependencies:
       semver: 7.8.6
 
