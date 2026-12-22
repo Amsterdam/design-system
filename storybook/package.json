@@ -34,7 +34,7 @@
     "@amsterdam/design-system-tokens": "workspace:*",
     "@linus_janns/storybook-addon-html": "9.0.0",
     "@mdx-js/react": "3.1.1",
-    "@storybook/addon-a11y": "10.6.10",
+    "@storybook/addon-a11y": "10.6.11",
     "@storybook/addon-docs": "10.6.5",
     "@storybook/addon-links": "10.6.5",
     "@storybook/addon-mcp": "10.6.9",
@@ -47,13 +47,13 @@
     "@vitejs/plugin-react": "6.3.1",
     "chromatic": "18.19.1",
     "eslint-plugin-mdx": "3.10.2",
-    "eslint-plugin-storybook": "10.6.10",
+    "eslint-plugin-storybook": "10.6.11",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remark-gfm": "4.0.1",
     "storybook": "10.6.5",
-    "storybook-addon-pseudo-states": "10.6.10",
-    "vite": "8.4.3",
+    "storybook-addon-pseudo-states": "10.6.11",
+    "vite": "8.4.4",
     "vitest": "5.1.2"
   }
 }
