@@ -88,16 +88,23 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
 
   const selectedGroup = selectedIcon ? groupedIcons[selectedIcon] : undefined
   const selectedMetadata = selectedIcon ? getMetadata(selectedIcon) : undefined
+  const replacementName = selectedMetadata?.deprecatedBy
 
   // Only render the icon badges when at least one badge will show
-  const hasBadges =
-    selectedMetadata?.requireVisibleLabel || selectedMetadata?.directional || selectedMetadata?.deprecated
+  const hasBadges = selectedMetadata?.deprecated
 
   // Only render the icon information when at least one section will show
   const hasInformation =
     (selectedMetadata?.category && selectedMetadata.category.length > 0) ||
     (selectedMetadata?.aliases && selectedMetadata.aliases.length > 0) ||
-    (selectedMetadata?.deprecatedBy && selectedMetadata.deprecatedBy.length > 0)
+    (selectedMetadata?.requireVisibleLabel && selectedMetadata.requireVisibleLabel.length > 0) ||
+    selectedMetadata?.directional
+
+  const replacementIcon = replacementName
+    ? (Object.keys(groupedIcons).find(
+        (key) => normalizeIconName(key.substring(0, key.length - 4)) === normalizeIconName(replacementName),
+      ) as IconName | undefined)
+    : undefined
 
   const status = query ? `${sortedIcons.length} icon(s) found for ‘${query}’` : ''
 
@@ -160,23 +167,33 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
               <>
                 {hasBadges && (
                   <div className="_ams-icon-gallery-v2-details__badges">
-                    {selectedMetadata.requireVisibleLabel && <Badge color="red" label="Label required" />}
-
-                    {selectedMetadata.directional && <Badge color="azure" label="Directional" />}
-
                     {selectedMetadata.deprecated && <Badge color="red" label="Deprecated" />}
+
+                    {selectedMetadata.deprecatedBy && (
+                      <section>
+                        <h3 className="_ams-icon-gallery-v2-details__information-title">Replacement icon:</h3>
+                        <p className="_ams-icon-gallery-v2-details__information-content">
+                          {replacementIcon ? (
+                            <button
+                              className="_ams-icon-gallery-v2-details__replacement"
+                              onClick={() => {
+                                setSelectedIcon(replacementIcon)
+                              }}
+                              type="button"
+                            >
+                              {replacementName}
+                            </button>
+                          ) : (
+                            replacementName
+                          )}
+                        </p>
+                      </section>
+                    )}
                   </div>
                 )}
 
                 {hasInformation && (
                   <div className="_ams-icon-gallery-v2-details__information">
-                    {selectedMetadata.category && (
-                      <section>
-                        <h3 className="_ams-icon-gallery-v2-details__information-title">Category:</h3>
-                        <p className="_ams-icon-gallery-v2-details__information-content">{selectedMetadata.category}</p>
-                      </section>
-                    )}
-
                     {selectedMetadata.aliases && selectedMetadata.aliases.length > 0 && (
                       <section>
                         <h3 className="_ams-icon-gallery-v2-details__information-title">Aliases:</h3>
@@ -186,12 +203,28 @@ export const IconGallery = ({ excludeIcons, icons }: IconGalleryProps) => {
                       </section>
                     )}
 
-                    {selectedMetadata.deprecatedBy && (
+                    {selectedMetadata.category && (
                       <section>
-                        <h3 className="_ams-icon-gallery-v2-details__information-title">Replacement icon:</h3>
+                        <h3 className="_ams-icon-gallery-v2-details__information-title">Category:</h3>
+                        <p className="_ams-icon-gallery-v2-details__information-content">{selectedMetadata.category}</p>
+                      </section>
+                    )}
+
+                    {selectedMetadata.requireVisibleLabel && (
+                      <section>
+                        <h3 className="_ams-icon-gallery-v2-details__information-title">Displaying a label:</h3>
                         <p className="_ams-icon-gallery-v2-details__information-content">
-                          {selectedMetadata.deprecatedBy}
+                          {selectedMetadata.requireVisibleLabel}
                         </p>
+                      </section>
+                    )}
+
+                    {selectedMetadata.directional && (
+                      <section>
+                        <h3 className="_ams-icon-gallery-v2-details__information-title">
+                          <abbr title="right to left writing direction, e.g. Arabic or Hebrew">Mirrors in RTL:</abbr>
+                        </h3>
+                        <p className="_ams-icon-gallery-v2-details__information-content">Yes</p>
                       </section>
                     )}
                   </div>
