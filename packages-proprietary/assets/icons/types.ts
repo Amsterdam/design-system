@@ -3,7 +3,7 @@ type BaseIconMeta = {
   category?: string
   directional?: boolean
   name: string
-  requireVisibleLabel?: boolean
+  requireVisibleLabel?: string
 }
 
 export type IconMetadata =

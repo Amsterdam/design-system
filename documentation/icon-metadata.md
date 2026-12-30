@@ -17,7 +17,7 @@ Only `name` is required. All other properties are optional.
 | `deprecatedBy`        | `string`   | No       | The name of the icon that replaces this one. Only allowed when `deprecated` is `true`, and only needed when a fitting replacement exists. |
 | `directional`         | `boolean`  | No       | Set to `true` if the icon gets mirrored on pages with `rtl`.                                                                              |
 | `name`                | `string`   | Yes      | The name of the icon.                                                                                                                     |
-| `requireVisibleLabel` | `boolean`  | No       | Set to `true` when the icon must always be used together with a visible label, because the icon alone is not clear enough on its own.     |
+| `requireVisibleLabel` | `string`   | No       | Write information on when the icon must be used together with a visible label, because the icon alone is not clear enough on its own.     |
 
 ## Structure
 
@@ -34,7 +34,7 @@ type BaseIconMeta = {
   category?: string;
   directional?: boolean;
   name: string;
-  requireVisibleLabel?: boolean;
+  requireVisibleLabel?: string;
 };
 
 export type IconMetadata =
@@ -94,7 +94,7 @@ const iconMeta: IconMetadata = {
   deprecatedBy: "Better Example",
   directional: true,
   name: "Example Icon",
-  requireVisibleLabel: true,
+  requireVisibleLabel: "Example reason",
 };
 ```
 
