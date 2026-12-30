@@ -187,9 +187,3 @@
     position: sticky;
   }
 }
-
-/* body:has(._ams-icon-gallery-v2-results) was added to prevent the toc from disappearing on other pages when switching from the icon overview. */
-/* stylelint-disable selector-class-pattern */
-body:has(._ams-icon-gallery-v2-results) .toc-wrapper {
-  display: none;
-}
