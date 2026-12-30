@@ -1,0 +1,3 @@
+import{n as e,r as t}from"./rolldown-runtime-sJBDdmOt.js";import{n,t as r}from"./IconGallery-D41P5abv.js";var i=t({Default:()=>o,__namedExportsOrder:()=>s,default:()=>a}),a,o,s;function c(){return(c=e((()=>{n(),a={title:`Brand/Assets/Icons`,component:r,parameters:{docs:{toc:!1}}},o={tags:[`!autodocs`,`!dev`]},s=[`Default`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  tags: ['!autodocs', '!dev']
+}`,...o.parameters?.docs?.source}}}})))()}export{c as n,i as t};

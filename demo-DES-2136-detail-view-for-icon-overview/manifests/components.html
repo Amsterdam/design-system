@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/93 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/93 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/93 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/327 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/327 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">131 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/94 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">16/94 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">18/94 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/328 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">44/328 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">131 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>4.2s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>6.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -1215,7 +1215,7 @@ headingId?: string | null | undefined
  * There is no default value; determine the correct level for each instance.
  * The size of the heading is fixed at level 3.
  */
-headingLevel: 3 | 1 | 2 | 4
+headingLevel: 1 | 3 | 2 | 4
 
 /**
  * A function to run when dismissing.
@@ -4824,7 +4824,7 @@ color?: &quot;inverse&quot;
 /**
  * The hierarchical level within the document.
  */
-level: 3 | 1 | 2 | 4
+level: 1 | 3 | 2 | 4
 
 /**
  * Uses larger or smaller text without changing its position in the heading hierarchy.
@@ -14404,7 +14404,7 @@ color?: &quot;inverse&quot;
 /**
  * The hierarchical level within the document.
  */
-level: 3 | 1 | 2 | 4
+level: 1 | 3 | 2 | 4
 
 /**
  * Uses larger or smaller text without changing its position in the heading hierarchy.
@@ -15772,7 +15772,7 @@ It is decoration for text that carries the meaning, which is why ‘When to use�
 ## See also
 
 - [Icon Button](/docs/components-buttons-icon-button--docs) – a button that consists of a single icon.
-- [Icons overview](/docs/brand-assets-icons-icon-overview--docs) – the full set of available icons.
+- [Icons overview](/docs/brand-assets-icons--icon-overview) – the full set of available icons.
 
 ## Design tokens
 
@@ -15999,6 +15999,138 @@ Its `type` defaults to `button` rather than `submit`, so it never submits a form
   </div>
 </article>
 <article
+  id="brand-assets-icons"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="IconGallery">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> IconGallery</h2>
+      <div class="badges">
+        <label for="c-41-brand-assets-icons-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-41-brand-assets-icons-info" class="badge info as-toggle">1 info</label>
+        <label for="c-41-brand-assets-icons-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-41-brand-assets-icons-docs" class="badge ok as-toggle">1 doc</label>
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/_components/IconGalleryV2/IconGallery.stories.tsx">brand-assets-icons · ./src/_components/IconGalleryV2/IconGallery.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-41-brand-assets-icons-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-41-brand-assets-icons-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-brand-assets-icons-docs" class="tg tg-docs" type="checkbox" hidden />
+  
+  <input id="c-41-brand-assets-icons-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/_components/IconGalleryV2/IconGallery.tsx::IconGallery</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>excludeIcons?: Set&lt;&quot;AirplaneIcon&quot; | &quot;AppleIcon&quot; | &quot;AppleFillIcon&quot; | &quot;ArchiveBoxIcon&quot; | &quot;ArchiveBoxFillIcon&quot; | &quot;AreaIcon&quot; | &quot;AreaFillIcon&quot; | &quot;ArrowBackwardIcon&quot; | &quot;ArrowDownIcon&quot; | &quot;ArrowForwardIcon&quot; | ... 362 more ... | &quot;ZoomOutFillIcon&quot;&gt; | (&quot;AirplaneIcon&quot; | ... 371 more ... | &quot;ZoomOutFillIcon&quot;)[] | undefined
+
+icons?: Set&lt;&quot;AirplaneIcon&quot; | &quot;AppleIcon&quot; | &quot;AppleFillIcon&quot; | &quot;ArchiveBoxIcon&quot; | &quot;ArchiveBoxFillIcon&quot; | &quot;AreaIcon&quot; | &quot;AreaFillIcon&quot; | &quot;ArrowBackwardIcon&quot; | &quot;ArrowDownIcon&quot; | &quot;ArrowForwardIcon&quot; | ... 362 more ... | &quot;ZoomOutFillIcon&quot;&gt; | (&quot;AirplaneIcon&quot; | ... 371 more ... | &quot;ZoomOutFillIcon&quot;)[] | undefined</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { IconGallery } from '@amsterdam/storybook';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;IconGallery /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Icon overview</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/brand/assets/icons-v2.docs.mdx</div>
+              <div># Icons We have designed our own set of icons. They can only be used on websites where the...</div>
+              <div class="mdx-content"><pre><code>{/* @license CC0-1.0 */}
+
+import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+
+import { IconGallery } from &quot;#storybook/_components/IconGalleryV2/IconGallery&quot;;
+
+import * as IconGalleryStories from &quot;../../_components/IconGalleryV2/IconGallery.stories&quot;;
+
+&lt;Meta of={IconGalleryStories} name=&quot;Icon overview&quot; /&gt;
+
+# Icons
+
+We have designed our own set of icons.
+
+They can only be used on websites where the City of Amsterdam is the main communicator.
+
+We distinguish **functional icons**, which have a specific meaning and can be used without labels, from **general icons**.
+
+Where possible, our icons have both an outlined and a filled variant.
+
+## All icons
+
+&lt;IconGallery /&gt;
+
+## See also
+
+- [Icon](/docs/components-media-icon--docs)
+
+## Requests
+
+If you need an icon that is not in our set, [check this Figma library](https://www.figma.com/design/SZa5JuGk9AkvAcVKJ9qu6B/Icon-Guidelines?node-id=2006-933) to contact our icon designers.
+</code></pre></div>
+            </div>
+        </div>
+    
+  </div>
+</article>
+<article
   id="components-media-image"
   class="card 
   no-error
@@ -16013,10 +16145,10 @@ Its `type` defaults to `button` rather than `submit`, so it never submits a form
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Image</h2>
       <div class="badges">
-        <label for="c-41-components-media-image-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-42-components-media-image-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-41-components-media-image-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-41-components-media-image-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-42-components-media-image-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-42-components-media-image-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -16029,10 +16161,10 @@ Its `type` defaults to `button` rather than `submit`, so it never submits a form
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-41-components-media-image-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-41-components-media-image-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-42-components-media-image-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-components-media-image-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-41-components-media-image-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-42-components-media-image-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16288,10 +16420,10 @@ Someone reading with a screen magnifier or following a keyboard focus ring does 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ImageSlider</h2>
       <div class="badges">
-        <label for="c-42-components-media-image-slider-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-43-components-media-image-slider-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-42-components-media-image-slider-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-42-components-media-image-slider-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-43-components-media-image-slider-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-43-components-media-image-slider-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -16304,10 +16436,10 @@ Someone reading with a screen magnifier or following a keyboard focus ring does 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-42-components-media-image-slider-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-42-components-media-image-slider-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-43-components-media-image-slider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-components-media-image-slider-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-42-components-media-image-slider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-43-components-media-image-slider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16599,10 +16731,10 @@ Assistive technology therefore announces the thumbnails as tabs without being ab
     <div class="title">
       <h2><span class="status-dot dot-err"></span> InformationPage</h2>
       <div class="badges">
-        <label for="c-43-pages-public-information-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-43-pages-public-information-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-43-pages-public-information-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
-        <label for="c-43-pages-public-information-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-44-pages-public-information-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-44-pages-public-information-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-44-pages-public-information-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-44-pages-public-information-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -16613,10 +16745,10 @@ Assistive technology therefore announces the thumbnails as tabs without being ab
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-43-pages-public-information-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-43-pages-public-information-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-43-pages-public-information-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-43-pages-public-information-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-44-pages-public-information-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-44-pages-public-information-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-44-pages-public-information-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-pages-public-information-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -17668,10 +17800,10 @@ What a Table and a Figure each take their accessible name from is the part of th
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InvalidFormAlert</h2>
       <div class="badges">
-        <label for="c-44-components-forms-invalid-form-alert-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-45-components-forms-invalid-form-alert-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-44-components-forms-invalid-form-alert-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-44-components-forms-invalid-form-alert-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-45-components-forms-invalid-form-alert-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-45-components-forms-invalid-form-alert-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -17684,10 +17816,10 @@ What a Table and a Figure each take their accessible name from is the part of th
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-44-components-forms-invalid-form-alert-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-44-components-forms-invalid-form-alert-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-45-components-forms-invalid-form-alert-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-components-forms-invalid-form-alert-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-44-components-forms-invalid-form-alert-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-45-components-forms-invalid-form-alert-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -17727,7 +17859,7 @@ heading?: string = Verbeter de fouten voor u verder gaat
  * There is no default value; determine the correct level for each instance.
  * The size of the heading is fixed at level 3.
  */
-headingLevel: 3 | 1 | 2 | 4</code></pre>
+headingLevel: 1 | 3 | 2 | 4</code></pre>
           </div>
         </div>
     
@@ -17874,11 +18006,11 @@ Placing the component outside the `form` element, as ‘How to use’ asks, is w
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> KnownDateInput</h2>
       <div class="badges">
-        <label for="c-45-components-forms-known-date-input-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-46-components-forms-known-date-input-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-45-components-forms-known-date-input-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-45-components-forms-known-date-input-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-45-components-forms-known-date-input-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
+        <label for="c-46-components-forms-known-date-input-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-46-components-forms-known-date-input-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-46-components-forms-known-date-input-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/KnownDateInput/KnownDateInput.stories.tsx">components-forms-known-date-input · ./src/components/KnownDateInput/KnownDateInput.stories.tsx</div>
@@ -17891,10 +18023,10 @@ Typing these separately is easier for known dates than browsing through a date c
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-45-components-forms-known-date-input-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-45-components-forms-known-date-input-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-45-components-forms-known-date-input-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-45-components-forms-known-date-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-46-components-forms-known-date-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-46-components-forms-known-date-input-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-46-components-forms-known-date-input-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-46-components-forms-known-date-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18258,10 +18390,10 @@ label?: string = &#39;Jaar&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Label</h2>
       <div class="badges">
-        <label for="c-46-components-forms-label-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-47-components-forms-label-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-46-components-forms-label-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-46-components-forms-label-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-47-components-forms-label-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-47-components-forms-label-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -18274,10 +18406,10 @@ label?: string = &#39;Jaar&#39;</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-46-components-forms-label-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-46-components-forms-label-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-47-components-forms-label-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-47-components-forms-label-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-46-components-forms-label-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-47-components-forms-label-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18504,10 +18636,10 @@ The text then serves as the heading of the page and as the name of the field at 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Link</h2>
       <div class="badges">
-        <label for="c-47-components-navigation-link-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-48-components-navigation-link-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-47-components-navigation-link-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-47-components-navigation-link-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-48-components-navigation-link-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-48-components-navigation-link-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -18520,10 +18652,10 @@ The text then serves as the heading of the page and as the name of the field at 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-47-components-navigation-link-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-47-components-navigation-link-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-48-components-navigation-link-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-48-components-navigation-link-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-47-components-navigation-link-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-48-components-navigation-link-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18732,9 +18864,9 @@ Opening a new window also takes someone to a context they did not ask for and ca
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-48-components-navigation-link-list-stories" class="badge ok as-toggle">5 stories · 3 incomplete</label>
-        <label for="c-48-components-navigation-link-list-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-48-components-navigation-link-list-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-49-components-navigation-link-list-stories" class="badge ok as-toggle">5 stories · 3 incomplete</label>
+        <label for="c-49-components-navigation-link-list-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-49-components-navigation-link-list-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/LinkList/LinkList.stories.tsx">components-navigation-link-list · ./src/components/LinkList/LinkList.stories.tsx</div>
@@ -18746,9 +18878,9 @@ Opening a new window also takes someone to a context they did not ask for and ca
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-48-components-navigation-link-list-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-48-components-navigation-link-list-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-48-components-navigation-link-list-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-49-components-navigation-link-list-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-49-components-navigation-link-list-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-49-components-navigation-link-list-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -19056,10 +19188,10 @@ size?: &quot;small&quot; | &quot;large&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> LoadingPage</h2>
       <div class="badges">
-        <label for="c-49-pages-public-loading-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-49-pages-public-loading-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-49-pages-public-loading-page-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
-        <label for="c-49-pages-public-loading-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-50-pages-public-loading-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-50-pages-public-loading-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-50-pages-public-loading-page-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-50-pages-public-loading-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -19070,10 +19202,10 @@ size?: &quot;small&quot; | &quot;large&quot;</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-49-pages-public-loading-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-49-pages-public-loading-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-49-pages-public-loading-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-49-pages-public-loading-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-50-pages-public-loading-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-50-pages-public-loading-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-50-pages-public-loading-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-50-pages-public-loading-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -19945,10 +20077,10 @@ No component wraps this pattern yet, so the Grid carries the busy state and the 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Logo</h2>
       <div class="badges">
-        <label for="c-50-components-media-logo-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-51-components-media-logo-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-50-components-media-logo-stories" class="badge ok as-toggle">2 stories</label>
-        <label for="c-50-components-media-logo-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-51-components-media-logo-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-51-components-media-logo-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -19962,10 +20094,10 @@ It has a fixed colour, size, and position and is present on all our websites.</d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-50-components-media-logo-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-50-components-media-logo-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-51-components-media-logo-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-components-media-logo-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-50-components-media-logo-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-51-components-media-logo-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20137,10 +20269,10 @@ That label is fixed text, not something automatic translation picks up, which is
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Margin</h2>
       <div class="badges">
-        <label for="c-51-utilities-css-margin-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-52-utilities-css-margin-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-51-utilities-css-margin-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-51-utilities-css-margin-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-52-utilities-css-margin-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-52-utilities-css-margin-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -20153,10 +20285,10 @@ That label is fixed text, not something automatic translation picks up, which is
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-51-utilities-css-margin-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-51-utilities-css-margin-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-52-utilities-css-margin-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-52-utilities-css-margin-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-51-utilities-css-margin-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-52-utilities-css-margin-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20260,8 +20392,8 @@ import * as MarginStories from &quot;./Margin.stories.tsx&quot;;
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-52-components-text-mark-stories" class="badge ok as-toggle">2 stories</label>
-        <label for="c-52-components-text-mark-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-53-components-text-mark-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-53-components-text-mark-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -20274,8 +20406,8 @@ import * as MarginStories from &quot;./Margin.stories.tsx&quot;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-52-components-text-mark-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-52-components-text-mark-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-53-components-text-mark-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-components-text-mark-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -20463,11 +20595,11 @@ The component cannot make up for that on its own, so what the highlight conveys 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Menu</h2>
       <div class="badges">
-        <label for="c-53-components-navigation-menu-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-54-components-navigation-menu-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-53-components-navigation-menu-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
-        <label for="c-53-components-navigation-menu-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-53-components-navigation-menu-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-54-components-navigation-menu-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-54-components-navigation-menu-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-54-components-navigation-menu-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Menu/Menu.stories.tsx">components-navigation-menu · ./src/components/Menu/Menu.stories.tsx</div>
@@ -20479,10 +20611,10 @@ The component cannot make up for that on its own, so what the highlight conveys 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-53-components-navigation-menu-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-53-components-navigation-menu-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-53-components-navigation-menu-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-53-components-navigation-menu-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-54-components-navigation-menu-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-54-components-navigation-menu-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-54-components-navigation-menu-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-54-components-navigation-menu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20588,7 +20720,7 @@ On the page for the Story, you can change the size of the preview with the relat
 
 ### Link
 
-Each link in the Menu can be given a target url, a label and one of our [icons](/docs/brand-assets-icons-icon-overview--docs).
+Each link in the Menu can be given a target url, a label and one of our [icons](/docs/brand-assets-icons--icon-overview).
 Use the filled variant.
 
 &lt;Canvas of={MenuLinkStories.Link} /&gt;
@@ -20705,11 +20837,11 @@ linkComponent?: ElementType | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Metadata</h2>
       <div class="badges">
-        <label for="c-54-components-text-metadata-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-55-components-text-metadata-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-54-components-text-metadata-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-54-components-text-metadata-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-54-components-text-metadata-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-55-components-text-metadata-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-55-components-text-metadata-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-55-components-text-metadata-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Metadata/Metadata.stories.tsx">components-text-metadata · ./src/components/Metadata/Metadata.stories.tsx</div>
@@ -20721,10 +20853,10 @@ linkComponent?: ElementType | undefined</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-54-components-text-metadata-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-54-components-text-metadata-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-54-components-text-metadata-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-54-components-text-metadata-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-55-components-text-metadata-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-55-components-text-metadata-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-55-components-text-metadata-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-55-components-text-metadata-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20980,11 +21112,11 @@ That is what [WCAG 1.3.1](https://www.w3.org/TR/WCAG22/#info-and-relationships) 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ModalDialog</h2>
       <div class="badges">
-        <label for="c-55-components-containers-modal-dialog-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-56-components-containers-modal-dialog-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-55-components-containers-modal-dialog-stories" class="badge ok as-toggle">4 stories · 1 incomplete</label>
-        <label for="c-55-components-containers-modal-dialog-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-55-components-containers-modal-dialog-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
+        <label for="c-56-components-containers-modal-dialog-stories" class="badge ok as-toggle">4 stories · 1 incomplete</label>
+        <label for="c-56-components-containers-modal-dialog-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-56-components-containers-modal-dialog-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ModalDialog/ModalDialog.stories.tsx">components-containers-modal-dialog · ./src/components/ModalDialog/ModalDialog.stories.tsx</div>
@@ -20996,10 +21128,10 @@ That is what [WCAG 1.3.1](https://www.w3.org/TR/WCAG22/#info-and-relationships) 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-55-components-containers-modal-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-55-components-containers-modal-dialog-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-55-components-containers-modal-dialog-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-55-components-containers-modal-dialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-56-components-containers-modal-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-56-components-containers-modal-dialog-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-56-components-containers-modal-dialog-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-56-components-containers-modal-dialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -21488,10 +21620,10 @@ closeButtonSize?: &quot;heading-1&quot; | &quot;heading-2&quot; | &quot;heading-
     <div class="title">
       <h2><span class="status-dot dot-err"></span> NavigationPage</h2>
       <div class="badges">
-        <label for="c-56-pages-public-navigation-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-56-pages-public-navigation-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-56-pages-public-navigation-page-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
-        <label for="c-56-pages-public-navigation-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-57-pages-public-navigation-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-57-pages-public-navigation-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-57-pages-public-navigation-page-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
+        <label for="c-57-pages-public-navigation-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -21502,10 +21634,10 @@ closeButtonSize?: &quot;heading-1&quot; | &quot;heading-2&quot; | &quot;heading-
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-56-pages-public-navigation-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-56-pages-public-navigation-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-56-pages-public-navigation-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-56-pages-public-navigation-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-57-pages-public-navigation-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-57-pages-public-navigation-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-57-pages-public-navigation-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-pages-public-navigation-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -23682,10 +23814,10 @@ The suffix follows the visible label, so that label stays a contiguous part of t
     <div class="title">
       <h2><span class="status-dot dot-err"></span> NavigationPage</h2>
       <div class="badges">
-        <label for="c-57-pages-internal-navigation-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-57-pages-internal-navigation-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-57-pages-internal-navigation-page-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
-        <label for="c-57-pages-internal-navigation-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-58-pages-internal-navigation-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-58-pages-internal-navigation-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-58-pages-internal-navigation-page-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-58-pages-internal-navigation-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -23696,10 +23828,10 @@ The suffix follows the visible label, so that label stays a contiguous part of t
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-57-pages-internal-navigation-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-57-pages-internal-navigation-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-57-pages-internal-navigation-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-57-pages-internal-navigation-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-58-pages-internal-navigation-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-58-pages-internal-navigation-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-58-pages-internal-navigation-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-pages-internal-navigation-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -24140,10 +24272,10 @@ That is the cost of the layout recorded above, and the part of this template sti
     <div class="title">
       <h2><span class="status-dot dot-err"></span> NewsOverviewPage</h2>
       <div class="badges">
-        <label for="c-58-pages-public-news-overview-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-58-pages-public-news-overview-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-58-pages-public-news-overview-page-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
-        <label for="c-58-pages-public-news-overview-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-59-pages-public-news-overview-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-59-pages-public-news-overview-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-59-pages-public-news-overview-page-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-59-pages-public-news-overview-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -24154,10 +24286,10 @@ That is the cost of the layout recorded above, and the part of this template sti
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-58-pages-public-news-overview-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-58-pages-public-news-overview-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-58-pages-public-news-overview-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-58-pages-public-news-overview-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-59-pages-public-news-overview-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-59-pages-public-news-overview-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-59-pages-public-news-overview-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-pages-public-news-overview-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -24887,10 +25019,10 @@ A screen reader then announces how many there are and which one it is on, and ca
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> OrderedList</h2>
       <div class="badges">
-        <label for="c-59-components-text-ordered-list-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-60-components-text-ordered-list-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-59-components-text-ordered-list-stories" class="badge ok as-toggle">6 stories</label>
-        <label for="c-59-components-text-ordered-list-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-60-components-text-ordered-list-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-60-components-text-ordered-list-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -24903,10 +25035,10 @@ A screen reader then announces how many there are and which one it is on, and ca
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-59-components-text-ordered-list-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-59-components-text-ordered-list-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-60-components-text-ordered-list-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-components-text-ordered-list-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-59-components-text-ordered-list-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-60-components-text-ordered-list-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25181,8 +25313,8 @@ That is the point of the variant: the sequence still reaches assistive technolog
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-60-components-layout-overlap-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-60-components-layout-overlap-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-61-components-layout-overlap-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-61-components-layout-overlap-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -25195,8 +25327,8 @@ That is the point of the variant: the sequence still reaches assistive technolog
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-60-components-layout-overlap-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-60-components-layout-overlap-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-61-components-layout-overlap-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-components-layout-overlap-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -25338,10 +25470,10 @@ The visual arrangement and the reading order cannot drift apart here, which is t
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Page</h2>
       <div class="badges">
-        <label for="c-61-components-containers-page-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-62-components-containers-page-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-61-components-containers-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
-        <label for="c-61-components-containers-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-62-components-containers-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-62-components-containers-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -25354,10 +25486,10 @@ The visual arrangement and the reading order cannot drift apart here, which is t
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-61-components-containers-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-61-components-containers-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-62-components-containers-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-62-components-containers-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-61-components-containers-page-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-62-components-containers-page-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25588,9 +25720,9 @@ The children are still announced and reached by keyboard in the order they are w
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-62-components-containers-page-footer-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-62-components-containers-page-footer-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-62-components-containers-page-footer-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-63-components-containers-page-footer-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-63-components-containers-page-footer-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-63-components-containers-page-footer-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/PageFooter/PageFooter.stories.tsx">components-containers-page-footer · ./src/components/PageFooter/PageFooter.stories.tsx</div>
@@ -25602,9 +25734,9 @@ The children are still announced and reached by keyboard in the order they are w
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-62-components-containers-page-footer-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-62-components-containers-page-footer-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-62-components-containers-page-footer-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-63-components-containers-page-footer-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-63-components-containers-page-footer-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-63-components-containers-page-footer-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -25893,7 +26025,7 @@ heading?: string = &#39;Over deze website&#39;
  * The hierarchical level of the Heading within the document.
  * The default value is 2. This will almost always be correct – but verify this yourself.
  */
-headingLevel?: 3 | 1 | 2 | 4 = 2</code></pre>
+headingLevel?: 1 | 3 | 2 | 4 = 2</code></pre>
     </div>
   
     <div class="note ok">
@@ -25937,11 +26069,11 @@ linkComponent?: ElementType | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PageHeader</h2>
       <div class="badges">
-        <label for="c-63-components-containers-page-header-props" class="badge ok as-toggle">17 prop types</label>
+        <label for="c-64-components-containers-page-header-props" class="badge ok as-toggle">17 prop types</label>
         
-        <label for="c-63-components-containers-page-header-stories" class="badge ok as-toggle">8 stories</label>
-        <label for="c-63-components-containers-page-header-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-63-components-containers-page-header-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-64-components-containers-page-header-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-64-components-containers-page-header-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-64-components-containers-page-header-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/PageHeader/PageHeader.stories.tsx">components-containers-page-header · ./src/components/PageHeader/PageHeader.stories.tsx</div>
@@ -25953,10 +26085,10 @@ linkComponent?: ElementType | undefined</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-63-components-containers-page-header-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-63-components-containers-page-header-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-63-components-containers-page-header-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-63-components-containers-page-header-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-64-components-containers-page-header-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-64-components-containers-page-header-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-64-components-containers-page-header-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-64-components-containers-page-header-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26523,7 +26655,7 @@ An abbreviated brand name can be shown in narrow or medium-wide windows if the f
 
 The menu to the right can contain a maximum of 5 items, including the menu button.
 Labels should be short to help the menu fit on a single line whenever possible.
-An [icon](/docs/brand-assets-icons-icon-overview--docs) can be added to a menu item if it helps clarify it.
+An [icon](/docs/brand-assets-icons--icon-overview) can be added to a menu item if it helps clarify it.
 Links move into the collapsible menu on narrow windows, unless they have the `fixed` prop.
 
 #### Menu button
@@ -26752,10 +26884,10 @@ linkComponent?: ElementType | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Pagination</h2>
       <div class="badges">
-        <label for="c-64-components-navigation-pagination-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-65-components-navigation-pagination-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-64-components-navigation-pagination-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-64-components-navigation-pagination-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-65-components-navigation-pagination-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-65-components-navigation-pagination-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -26768,10 +26900,10 @@ linkComponent?: ElementType | undefined</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-64-components-navigation-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-64-components-navigation-pagination-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-65-components-navigation-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-65-components-navigation-pagination-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-64-components-navigation-pagination-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-65-components-navigation-pagination-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -27020,10 +27152,10 @@ If that stylesheet never arrives, the fuller accessible text shows in its place 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Paragraph</h2>
       <div class="badges">
-        <label for="c-65-components-text-paragraph-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-66-components-text-paragraph-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-65-components-text-paragraph-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-65-components-text-paragraph-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-66-components-text-paragraph-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-66-components-text-paragraph-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -27036,10 +27168,10 @@ If that stylesheet never arrives, the fuller accessible text shows in its place 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-65-components-text-paragraph-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-65-components-text-paragraph-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-66-components-text-paragraph-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-66-components-text-paragraph-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-65-components-text-paragraph-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-66-components-text-paragraph-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -27264,10 +27396,10 @@ A lead paragraph and small print are therefore a visual distinction only, and ne
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PasswordInput</h2>
       <div class="badges">
-        <label for="c-66-components-forms-password-input-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-67-components-forms-password-input-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-66-components-forms-password-input-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-66-components-forms-password-input-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-67-components-forms-password-input-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-67-components-forms-password-input-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -27280,10 +27412,10 @@ A lead paragraph and small print are therefore a visual distinction only, and ne
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-66-components-forms-password-input-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-66-components-forms-password-input-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-67-components-forms-password-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-67-components-forms-password-input-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-66-components-forms-password-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-67-components-forms-password-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -27531,10 +27663,10 @@ A password is incomplete for most of the time it is being typed, so a `required`
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ProductPage</h2>
       <div class="badges">
-        <label for="c-67-pages-public-product-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-67-pages-public-product-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-67-pages-public-product-page-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
-        <label for="c-67-pages-public-product-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-68-pages-public-product-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-68-pages-public-product-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-68-pages-public-product-page-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-68-pages-public-product-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -27545,10 +27677,10 @@ A password is incomplete for most of the time it is being typed, so a `required`
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-67-pages-public-product-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-67-pages-public-product-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-67-pages-public-product-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-67-pages-public-product-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-68-pages-public-product-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-68-pages-public-product-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-68-pages-public-product-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-68-pages-public-product-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -28120,10 +28252,10 @@ The body ends in a [Call to Action Link](/docs/components-navigation-call-to-act
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ProfilePage</h2>
       <div class="badges">
-        <label for="c-68-pages-public-profile-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-68-pages-public-profile-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-68-pages-public-profile-page-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
-        <label for="c-68-pages-public-profile-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-69-pages-public-profile-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-69-pages-public-profile-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-69-pages-public-profile-page-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
+        <label for="c-69-pages-public-profile-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -28134,10 +28266,10 @@ The body ends in a [Call to Action Link](/docs/components-navigation-call-to-act
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-68-pages-public-profile-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-68-pages-public-profile-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-68-pages-public-profile-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-68-pages-public-profile-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-69-pages-public-profile-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-69-pages-public-profile-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-69-pages-public-profile-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-69-pages-public-profile-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -31645,11 +31777,11 @@ The Article Page names its equivalent band after its heading, which is what turn
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ProgressList</h2>
       <div class="badges">
-        <label for="c-69-components-containers-progress-list-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-70-components-containers-progress-list-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-69-components-containers-progress-list-stories" class="badge ok as-toggle">4 stories · 2 incomplete</label>
-        <label for="c-69-components-containers-progress-list-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-69-components-containers-progress-list-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-70-components-containers-progress-list-stories" class="badge ok as-toggle">4 stories · 2 incomplete</label>
+        <label for="c-70-components-containers-progress-list-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-70-components-containers-progress-list-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ProgressList/ProgressList.stories.tsx">components-containers-progress-list · ./src/components/ProgressList/ProgressList.stories.tsx</div>
@@ -31661,10 +31793,10 @@ The Article Page names its equivalent band after its heading, which is what turn
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-69-components-containers-progress-list-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-69-components-containers-progress-list-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-69-components-containers-progress-list-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-69-components-containers-progress-list-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-70-components-containers-progress-list-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-70-components-containers-progress-list-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-70-components-containers-progress-list-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-70-components-containers-progress-list-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -32081,10 +32213,10 @@ status?: &quot;current&quot; | &quot;completed&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ProjectPage</h2>
       <div class="badges">
-        <label for="c-70-pages-public-project-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-70-pages-public-project-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-70-pages-public-project-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
-        <label for="c-70-pages-public-project-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-71-pages-public-project-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-71-pages-public-project-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-71-pages-public-project-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-71-pages-public-project-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -32095,10 +32227,10 @@ status?: &quot;current&quot; | &quot;completed&quot;</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-70-pages-public-project-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-70-pages-public-project-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-70-pages-public-project-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-70-pages-public-project-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-71-pages-public-project-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-71-pages-public-project-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-71-pages-public-project-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-71-pages-public-project-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -34707,8 +34839,8 @@ Images that illustrate what the text already describes take an empty `alt`.
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-71-utilities-css-prose-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-71-utilities-css-prose-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-72-utilities-css-prose-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-72-utilities-css-prose-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -34721,8 +34853,8 @@ Images that illustrate what the text already describes take an empty `alt`.
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-71-utilities-css-prose-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-71-utilities-css-prose-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-72-utilities-css-prose-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-72-utilities-css-prose-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -34970,8 +35102,8 @@ import * as ProseStories from &quot;./Prose.stories.tsx&quot;;
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-72-utilities-css-query-container-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-72-utilities-css-query-container-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-73-utilities-css-query-container-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-73-utilities-css-query-container-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -34984,8 +35116,8 @@ import * as ProseStories from &quot;./Prose.stories.tsx&quot;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-72-utilities-css-query-container-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-72-utilities-css-query-container-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-73-utilities-css-query-container-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-73-utilities-css-query-container-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -35087,10 +35219,10 @@ import * as QueryContainerStories from &quot;./QueryContainer.stories.tsx&quot;;
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Radio</h2>
       <div class="badges">
-        <label for="c-73-components-forms-radio-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-74-components-forms-radio-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-73-components-forms-radio-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-73-components-forms-radio-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-74-components-forms-radio-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-74-components-forms-radio-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -35103,10 +35235,10 @@ import * as QueryContainerStories from &quot;./QueryContainer.stories.tsx&quot;;
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-73-components-forms-radio-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-73-components-forms-radio-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-74-components-forms-radio-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-74-components-forms-radio-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-73-components-forms-radio-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-74-components-forms-radio-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35451,10 +35583,10 @@ Marking every Radio in a failed group as invalid — as ‘How to use’ asks �
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Row</h2>
       <div class="badges">
-        <label for="c-74-components-layout-row-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-75-components-layout-row-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-74-components-layout-row-stories" class="badge ok as-toggle">7 stories</label>
-        <label for="c-74-components-layout-row-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-75-components-layout-row-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-75-components-layout-row-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -35467,10 +35599,10 @@ Marking every Radio in a failed group as invalid — as ‘How to use’ asks �
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-74-components-layout-row-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-74-components-layout-row-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-75-components-layout-row-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-75-components-layout-row-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-74-components-layout-row-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-75-components-layout-row-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35775,11 +35907,11 @@ Alignment never changes that order.
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SearchField</h2>
       <div class="badges">
-        <label for="c-75-components-forms-search-field-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-76-components-forms-search-field-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-75-components-forms-search-field-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-75-components-forms-search-field-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-75-components-forms-search-field-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-76-components-forms-search-field-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-76-components-forms-search-field-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-76-components-forms-search-field-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/SearchField/SearchField.stories.tsx">components-forms-search-field · ./src/components/SearchField/SearchField.stories.tsx</div>
@@ -35791,10 +35923,10 @@ Alignment never changes that order.
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-75-components-forms-search-field-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-75-components-forms-search-field-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-75-components-forms-search-field-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-75-components-forms-search-field-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-76-components-forms-search-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-76-components-forms-search-field-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-76-components-forms-search-field-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-76-components-forms-search-field-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -36129,10 +36261,10 @@ label?: string = &#39;Zoeken&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> SearchResultsPage</h2>
       <div class="badges">
-        <label for="c-76-pages-public-search-results-page-err" class="badge err as-toggle">API error</label>
-        <label for="c-76-pages-public-search-results-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-76-pages-public-search-results-page-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
-        <label for="c-76-pages-public-search-results-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-77-pages-public-search-results-page-err" class="badge err as-toggle">API error</label>
+        <label for="c-77-pages-public-search-results-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-77-pages-public-search-results-page-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-77-pages-public-search-results-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -36143,10 +36275,10 @@ label?: string = &#39;Zoeken&#39;</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-76-pages-public-search-results-page-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-76-pages-public-search-results-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-76-pages-public-search-results-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-76-pages-public-search-results-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-77-pages-public-search-results-page-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-77-pages-public-search-results-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-77-pages-public-search-results-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-77-pages-public-search-results-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -36756,10 +36888,10 @@ Highlighting the term inside it leaves the name the link is announced with uncha
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Select</h2>
       <div class="badges">
-        <label for="c-77-components-forms-select-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-78-components-forms-select-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-77-components-forms-select-stories" class="badge ok as-toggle">6 stories</label>
-        <label for="c-77-components-forms-select-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-78-components-forms-select-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-78-components-forms-select-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -36772,10 +36904,10 @@ Highlighting the term inside it leaves the name the link is announced with uncha
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-77-components-forms-select-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-77-components-forms-select-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-78-components-forms-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-78-components-forms-select-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-77-components-forms-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-78-components-forms-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -37091,9 +37223,9 @@ A disabled option is greyed but still announced, so the user hears that a choice
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-78-components-feedback-skeleton-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-78-components-feedback-skeleton-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-78-components-feedback-skeleton-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
+        <label for="c-79-components-feedback-skeleton-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-79-components-feedback-skeleton-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-79-components-feedback-skeleton-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Skeleton/Skeleton.stories.tsx">components-feedback-skeleton · ./src/components/Skeleton/Skeleton.stories.tsx</div>
@@ -37106,9 +37238,9 @@ Compose its parts to mirror the content to come, so the layout barely shifts onc
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-78-components-feedback-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-78-components-feedback-skeleton-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-78-components-feedback-skeleton-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-79-components-feedback-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-79-components-feedback-skeleton-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-79-components-feedback-skeleton-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -37446,10 +37578,10 @@ rows?: number = 3</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SkipLink</h2>
       <div class="badges">
-        <label for="c-79-components-navigation-skip-link-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-80-components-navigation-skip-link-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-79-components-navigation-skip-link-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-79-components-navigation-skip-link-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-80-components-navigation-skip-link-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-80-components-navigation-skip-link-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -37462,10 +37594,10 @@ rows?: number = 3</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-79-components-navigation-skip-link-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-79-components-navigation-skip-link-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-80-components-navigation-skip-link-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-80-components-navigation-skip-link-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-79-components-navigation-skip-link-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-80-components-navigation-skip-link-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -37666,10 +37798,10 @@ The [Utrecht design system](https://github.com/nl-design-system/utrecht/blob/mai
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Spotlight</h2>
       <div class="badges">
-        <label for="c-80-components-containers-spotlight-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-81-components-containers-spotlight-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-80-components-containers-spotlight-stories" class="badge ok as-toggle">2 stories</label>
-        <label for="c-80-components-containers-spotlight-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-81-components-containers-spotlight-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-81-components-containers-spotlight-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -37682,10 +37814,10 @@ The [Utrecht design system](https://github.com/nl-design-system/utrecht/blob/mai
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-80-components-containers-spotlight-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-80-components-containers-spotlight-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-81-components-containers-spotlight-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-81-components-containers-spotlight-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-80-components-containers-spotlight-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-81-components-containers-spotlight-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -37898,10 +38030,10 @@ Which foreground colour to use depends on the highlight colour behind it, since 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StandaloneLink</h2>
       <div class="badges">
-        <label for="c-81-components-navigation-standalone-link-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-82-components-navigation-standalone-link-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-81-components-navigation-standalone-link-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-81-components-navigation-standalone-link-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-82-components-navigation-standalone-link-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-82-components-navigation-standalone-link-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -37914,10 +38046,10 @@ Which foreground colour to use depends on the highlight colour behind it, since 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-81-components-navigation-standalone-link-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-81-components-navigation-standalone-link-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-82-components-navigation-standalone-link-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-82-components-navigation-standalone-link-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-81-components-navigation-standalone-link-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-82-components-navigation-standalone-link-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -38146,8 +38278,8 @@ This is what makes dropping the underline safe here, where an inline [Link](/doc
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-82-components-forms-switch-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-82-components-forms-switch-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-83-components-forms-switch-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-83-components-forms-switch-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -38160,8 +38292,8 @@ This is what makes dropping the underline safe here, where an inline [Link](/doc
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-82-components-forms-switch-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-82-components-forms-switch-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-83-components-forms-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-83-components-forms-switch-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -38361,9 +38493,9 @@ Its focus ring is moved onto the track so the ring surrounds the switch rather t
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-83-components-containers-table-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-83-components-containers-table-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-83-components-containers-table-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-84-components-containers-table-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-84-components-containers-table-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-84-components-containers-table-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Table/Table.stories.tsx">components-containers-table · ./src/components/Table/Table.stories.tsx</div>
@@ -38375,9 +38507,9 @@ Its focus ring is moved onto the track so the ring surrounds the switch rather t
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-83-components-containers-table-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-83-components-containers-table-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-83-components-containers-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-84-components-containers-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-84-components-containers-table-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-84-components-containers-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -38759,11 +38891,11 @@ align?: &quot;center&quot; | &quot;end&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TableOfContents</h2>
       <div class="badges">
-        <label for="c-84-components-navigation-table-of-contents-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-85-components-navigation-table-of-contents-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-84-components-navigation-table-of-contents-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-84-components-navigation-table-of-contents-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-84-components-navigation-table-of-contents-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-85-components-navigation-table-of-contents-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-85-components-navigation-table-of-contents-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-85-components-navigation-table-of-contents-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/TableOfContents/TableOfContents.stories.tsx">components-navigation-table-of-contents · ./src/components/TableOfContents/TableOfContents.stories.tsx</div>
@@ -38775,10 +38907,10 @@ align?: &quot;center&quot; | &quot;end&quot;</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-84-components-navigation-table-of-contents-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-84-components-navigation-table-of-contents-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-84-components-navigation-table-of-contents-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-84-components-navigation-table-of-contents-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-85-components-navigation-table-of-contents-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-85-components-navigation-table-of-contents-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-85-components-navigation-table-of-contents-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-85-components-navigation-table-of-contents-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -38806,7 +38938,7 @@ heading?: string
  * The hierarchical level of the Heading within the document.
  * Visually, it always has the size of a level 3 Heading.
  */
-headingLevel?: 3 | 1 | 2 | 4 = 2
+headingLevel?: 1 | 3 | 2 | 4 = 2
 
 /**
  * An accessible phrase used in the toggle button label when a section is expanded.
@@ -39196,8 +39328,8 @@ onToggle?: (expanded: boolean) =&gt; void</code></pre>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-85-pages-internal-table-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
-        <label for="c-85-pages-internal-table-page-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-86-pages-internal-table-page-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-86-pages-internal-table-page-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -39210,8 +39342,8 @@ onToggle?: (expanded: boolean) =&gt; void</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-85-pages-internal-table-page-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-85-pages-internal-table-page-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-86-pages-internal-table-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-86-pages-internal-table-page-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -39456,11 +39588,11 @@ The heading text is duplicated for assistive technology; this is the trade-off f
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TabNavigation</h2>
       <div class="badges">
-        <label for="c-86-components-navigation-tab-navigation-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-87-components-navigation-tab-navigation-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-86-components-navigation-tab-navigation-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-86-components-navigation-tab-navigation-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-86-components-navigation-tab-navigation-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-87-components-navigation-tab-navigation-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-87-components-navigation-tab-navigation-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-87-components-navigation-tab-navigation-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/TabNavigation/TabNavigation.stories.tsx">components-navigation-tab-navigation · ./src/components/TabNavigation/TabNavigation.stories.tsx</div>
@@ -39472,10 +39604,10 @@ The heading text is duplicated for assistive technology; this is the trade-off f
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-86-components-navigation-tab-navigation-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-86-components-navigation-tab-navigation-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-86-components-navigation-tab-navigation-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-86-components-navigation-tab-navigation-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-87-components-navigation-tab-navigation-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-87-components-navigation-tab-navigation-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-87-components-navigation-tab-navigation-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-87-components-navigation-tab-navigation-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -39829,11 +39961,11 @@ linkComponent?: ElementType | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-87-components-containers-tabs-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-88-components-containers-tabs-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-87-components-containers-tabs-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-87-components-containers-tabs-docs" class="badge ok as-toggle">1 doc</label>
-        <label for="c-87-components-containers-tabs-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-88-components-containers-tabs-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-88-components-containers-tabs-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-88-components-containers-tabs-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/Tabs/Tabs.stories.tsx">components-containers-tabs · ./src/components/Tabs/Tabs.stories.tsx</div>
@@ -39845,10 +39977,10 @@ linkComponent?: ElementType | undefined</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-87-components-containers-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-87-components-containers-tabs-docs" class="tg tg-docs" type="checkbox" hidden />
-  <input id="c-87-components-containers-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-87-components-containers-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-88-components-containers-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-88-components-containers-tabs-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-88-components-containers-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-88-components-containers-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40117,10 +40249,10 @@ id: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextArea</h2>
       <div class="badges">
-        <label for="c-88-components-forms-text-area-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-89-components-forms-text-area-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-88-components-forms-text-area-stories" class="badge ok as-toggle">8 stories</label>
-        <label for="c-88-components-forms-text-area-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-89-components-forms-text-area-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-89-components-forms-text-area-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -40133,10 +40265,10 @@ id: string</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-88-components-forms-text-area-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-88-components-forms-text-area-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-89-components-forms-text-area-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-89-components-forms-text-area-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-88-components-forms-text-area-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-89-components-forms-text-area-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40424,10 +40556,10 @@ The invalid styling responds to `aria-invalid=&quot;true&quot;` and to the brows
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextInput</h2>
       <div class="badges">
-        <label for="c-89-components-forms-text-input-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-90-components-forms-text-input-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-89-components-forms-text-input-stories" class="badge ok as-toggle">11 stories</label>
-        <label for="c-89-components-forms-text-input-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-90-components-forms-text-input-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-90-components-forms-text-input-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -40440,10 +40572,10 @@ The invalid styling responds to `aria-invalid=&quot;true&quot;` and to the brows
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-89-components-forms-text-input-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-89-components-forms-text-input-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-90-components-forms-text-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-90-components-forms-text-input-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-89-components-forms-text-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-90-components-forms-text-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -40925,10 +41057,10 @@ Placeholder text is styled but not recommended, and it is not a label: it disapp
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TimeInput</h2>
       <div class="badges">
-        <label for="c-90-components-forms-time-input-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-91-components-forms-time-input-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-90-components-forms-time-input-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-90-components-forms-time-input-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-91-components-forms-time-input-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-91-components-forms-time-input-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -40941,10 +41073,10 @@ Placeholder text is styled but not recommended, and it is not a label: it disapp
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-90-components-forms-time-input-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-90-components-forms-time-input-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-91-components-forms-time-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-91-components-forms-time-input-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-90-components-forms-time-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-91-components-forms-time-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41168,10 +41300,10 @@ The invalid styling responds to `aria-invalid=&quot;true&quot;` and to the brows
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> UnorderedList</h2>
       <div class="badges">
-        <label for="c-91-components-text-unordered-list-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-92-components-text-unordered-list-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-91-components-text-unordered-list-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-91-components-text-unordered-list-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-92-components-text-unordered-list-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-92-components-text-unordered-list-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -41184,10 +41316,10 @@ The invalid styling responds to `aria-invalid=&quot;true&quot;` and to the brows
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-91-components-text-unordered-list-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-91-components-text-unordered-list-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-92-components-text-unordered-list-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-92-components-text-unordered-list-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-91-components-text-unordered-list-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-92-components-text-unordered-list-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -41426,8 +41558,8 @@ That is the point of the variant: the grouping still reaches assistive technolog
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-92-utilities-css-visually-hidden-stories" class="badge ok as-toggle">1 story</label>
-        <label for="c-92-utilities-css-visually-hidden-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-93-utilities-css-visually-hidden-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-93-utilities-css-visually-hidden-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -41440,8 +41572,8 @@ That is the point of the variant: the grouping still reaches assistive technolog
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-92-utilities-css-visually-hidden-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-92-utilities-css-visually-hidden-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-93-utilities-css-visually-hidden-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-93-utilities-css-visually-hidden-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -61643,69 +61775,10 @@ For additional details about the font, refer to [Typography on Stijlweb](https:/
   aria-label="Docs">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-ok"></span> Brand/Assets/Icons/Icon overview</h2>
-      <div class="badges">
-        
-        <label for="doc-19-brand-assets-icons-icon-overview-docs-content" class="badge ok as-toggle">view content</label>
-      </div>
-    </div>
-    <div class="meta" title="./src/brand/assets/icons-v2.docs.mdx">brand-assets-icons-icon-overview--docs · ./src/brand/assets/icons-v2.docs.mdx</div>
-    <div># Icons We have designed our own set of icons. They can only be used on websites where the...</div>
-  </div>
-
-  <!-- Hidden toggles must be siblings BEFORE .panels -->
-  
-  <input id="doc-19-brand-assets-icons-icon-overview-docs-content" class="tg tg-content" type="checkbox" hidden />
-
-  <div class="panels">
-    
-    
-        <div class="panel panel-content">
-          <div class="mdx-content">
-            <pre><code>{/* @license CC0-1.0 */}
-
-import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
-
-import { IconGallery } from &quot;#storybook/_components/IconGalleryV2/IconGallery&quot;;
-
-&lt;Meta title=&quot;Brand/Assets/Icons/Icon overview&quot; /&gt;
-
-# Icons
-
-We have designed our own set of icons.
-
-They can only be used on websites where the City of Amsterdam is the main communicator.
-
-We distinguish **functional icons**, which have a specific meaning and can be used without labels, from **general icons**.
-
-Where possible, our icons have both an outlined and a filled variant.
-
-## All icons
-
-&lt;IconGallery /&gt;
-
-## See also
-
-- [Icon](/docs/components-media-icon--docs)
-
-## Requests
-
-If you need an icon that is not in our set, [check this Figma library](https://www.figma.com/design/SZa5JuGk9AkvAcVKJ9qu6B/Icon-Guidelines?node-id=2006-933) to contact our icon designers.
-</code></pre>
-          </div>
-        </div>
-  </div>
-</article>
-<article
-  class="card is-doc no-doc-error"
-  role="listitem"
-  aria-label="Docs">
-  <div class="head">
-    <div class="title">
       <h2><span class="status-dot dot-ok"></span> Brand/Assets/Icons/Old icon overview</h2>
       <div class="badges">
         
-        <label for="doc-20-brand-assets-icons-old-icon-overview-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-19-brand-assets-icons-old-icon-overview-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/assets/icons.docs.mdx">brand-assets-icons-old-icon-overview--docs · ./src/brand/assets/icons.docs.mdx</div>
@@ -61714,7 +61787,7 @@ If you need an icon that is not in our set, [check this Figma library](https://w
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-20-brand-assets-icons-old-icon-overview-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-19-brand-assets-icons-old-icon-overview-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -61855,7 +61928,7 @@ If you need an icon that is not in our set, [check this Figma library](https://w
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Aspect ratio</h2>
       <div class="badges">
         
-        <label for="doc-21-brand-design-tokens-aspect-ratio-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-20-brand-design-tokens-aspect-ratio-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/aspect-ratio.docs.mdx">brand-design-tokens-aspect-ratio--docs · ./src/brand/design-tokens/aspect-ratio.docs.mdx</div>
@@ -61864,7 +61937,7 @@ If you need an icon that is not in our set, [check this Figma library](https://w
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-21-brand-design-tokens-aspect-ratio-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-20-brand-design-tokens-aspect-ratio-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -61914,7 +61987,7 @@ Content with intrinsic dimensions that do not match an aspect ratio will be crop
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Border</h2>
       <div class="badges">
         
-        <label for="doc-22-brand-design-tokens-border-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-21-brand-design-tokens-border-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/border.docs.mdx">brand-design-tokens-border--docs · ./src/brand/design-tokens/border.docs.mdx</div>
@@ -61923,7 +61996,7 @@ Content with intrinsic dimensions that do not match an aspect ratio will be crop
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-22-brand-design-tokens-border-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-21-brand-design-tokens-border-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -61978,7 +62051,7 @@ All borders are a pixel thinner in [Compact Mode](/docs/docs-guidelines-modes--d
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Colour</h2>
       <div class="badges">
         
-        <label for="doc-23-brand-design-tokens-colour-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-22-brand-design-tokens-colour-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/colour.docs.mdx">brand-design-tokens-colour--docs · ./src/brand/design-tokens/colour.docs.mdx</div>
@@ -61987,7 +62060,7 @@ All borders are a pixel thinner in [Compact Mode](/docs/docs-guidelines-modes--d
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-23-brand-design-tokens-colour-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-22-brand-design-tokens-colour-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62200,7 +62273,7 @@ On these, both text and links are white – the **‘inverse’** text and inter
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Cursor</h2>
       <div class="badges">
         
-        <label for="doc-24-brand-design-tokens-cursor-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-23-brand-design-tokens-cursor-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/cursor.docs.mdx">brand-design-tokens-cursor--docs · ./src/brand/design-tokens/cursor.docs.mdx</div>
@@ -62209,7 +62282,7 @@ On these, both text and links are white – the **‘inverse’** text and inter
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-24-brand-design-tokens-cursor-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-23-brand-design-tokens-cursor-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62244,7 +62317,7 @@ import tokens from &quot;#tokens/brand/ams/cursor.tokens.json&quot;;
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Focus</h2>
       <div class="badges">
         
-        <label for="doc-25-brand-design-tokens-focus-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-24-brand-design-tokens-focus-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/focus.docs.mdx">brand-design-tokens-focus--docs · ./src/brand/design-tokens/focus.docs.mdx</div>
@@ -62253,7 +62326,7 @@ import tokens from &quot;#tokens/brand/ams/cursor.tokens.json&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-25-brand-design-tokens-focus-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-24-brand-design-tokens-focus-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62299,7 +62372,7 @@ When setting up a page, ensure that the interactive elements are in a logical or
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Inputs</h2>
       <div class="badges">
         
-        <label for="doc-26-brand-design-tokens-inputs-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-25-brand-design-tokens-inputs-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/inputs.docs.mdx">brand-design-tokens-inputs--docs · ./src/brand/design-tokens/inputs.docs.mdx</div>
@@ -62308,7 +62381,7 @@ When setting up a page, ensure that the interactive elements are in a logical or
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-26-brand-design-tokens-inputs-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-25-brand-design-tokens-inputs-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62390,7 +62463,7 @@ Use these tokens if you recreate our React components with different technology,
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Links</h2>
       <div class="badges">
         
-        <label for="doc-27-brand-design-tokens-links-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-26-brand-design-tokens-links-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/links.docs.mdx">brand-design-tokens-links--docs · ./src/brand/design-tokens/links.docs.mdx</div>
@@ -62399,7 +62472,7 @@ Use these tokens if you recreate our React components with different technology,
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-27-brand-design-tokens-links-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-26-brand-design-tokens-links-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62463,7 +62536,7 @@ Use these tokens if you recreate our React components with different technology,
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Space</h2>
       <div class="badges">
         
-        <label for="doc-28-brand-design-tokens-space-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-27-brand-design-tokens-space-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/space.docs.mdx">brand-design-tokens-space--docs · ./src/brand/design-tokens/space.docs.mdx</div>
@@ -62472,7 +62545,7 @@ Use these tokens if you recreate our React components with different technology,
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-28-brand-design-tokens-space-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-27-brand-design-tokens-space-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62547,7 +62620,7 @@ The responsive values above are specified using the [clamp function](https://dev
       <h2><span class="status-dot dot-ok"></span> Brand/Design tokens/Typography</h2>
       <div class="badges">
         
-        <label for="doc-29-brand-design-tokens-typography-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-28-brand-design-tokens-typography-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/brand/design-tokens/typography.docs.mdx">brand-design-tokens-typography--docs · ./src/brand/design-tokens/typography.docs.mdx</div>
@@ -62556,7 +62629,7 @@ The responsive values above are specified using the [clamp function](https://dev
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-29-brand-design-tokens-typography-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-28-brand-design-tokens-typography-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62750,7 +62823,7 @@ They use [Compact Mode](/docs/docs-guidelines-modes--docs), where both body text
       <h2><span class="status-dot dot-ok"></span> Pages/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-30-pages-introduction-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-29-pages-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/Introduction.docs.mdx">pages-introduction--docs · ./src/pages/Introduction.docs.mdx</div>
@@ -62759,7 +62832,7 @@ They use [Compact Mode](/docs/docs-guidelines-modes--docs), where both body text
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-30-pages-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-29-pages-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62822,7 +62895,7 @@ Use the ‘Go to full screen’ (or press `alt+F`) or ‘Open canvas in new tab�
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Choosing a page type</h2>
       <div class="badges">
         
-        <label for="doc-31-pages-guidelines-choosing-a-page-type-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-30-pages-guidelines-choosing-a-page-type-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/choosing-a-page-type.docs.mdx">pages-guidelines-choosing-a-page-type--docs · ./src/pages/guidelines/choosing-a-page-type.docs.mdx</div>
@@ -62831,7 +62904,7 @@ Use the ‘Go to full screen’ (or press `alt+F`) or ‘Open canvas in new tab�
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-31-pages-guidelines-choosing-a-page-type-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-30-pages-guidelines-choosing-a-page-type-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -62895,7 +62968,7 @@ Where your context needs something else, design it, and tell us about it: templa
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Page structure</h2>
       <div class="badges">
         
-        <label for="doc-32-pages-guidelines-page-structure-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-31-pages-guidelines-page-structure-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/page-structure.docs.mdx">pages-guidelines-page-structure--docs · ./src/pages/guidelines/page-structure.docs.mdx</div>
@@ -62904,7 +62977,7 @@ Where your context needs something else, design it, and tell us about it: templa
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-32-pages-guidelines-page-structure-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-31-pages-guidelines-page-structure-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63027,7 +63100,7 @@ Compact Mode already sets the type down a step, and a second reduction would lea
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Layout and spacing</h2>
       <div class="badges">
         
-        <label for="doc-33-pages-guidelines-layout-and-spacing-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-32-pages-guidelines-layout-and-spacing-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/layout-and-spacing.docs.mdx">pages-guidelines-layout-and-spacing--docs · ./src/pages/guidelines/layout-and-spacing.docs.mdx</div>
@@ -63036,7 +63109,7 @@ Compact Mode already sets the type down a step, and a second reduction would lea
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-33-pages-guidelines-layout-and-spacing-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-32-pages-guidelines-layout-and-spacing-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63248,7 +63321,7 @@ These layouts require **4 columns** for each Card, which can be achieved with a 
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Reading the anatomy</h2>
       <div class="badges">
         
-        <label for="doc-34-pages-guidelines-reading-the-anatomy-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-33-pages-guidelines-reading-the-anatomy-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/reading-the-anatomy.docs.mdx">pages-guidelines-reading-the-anatomy--docs · ./src/pages/guidelines/reading-the-anatomy.docs.mdx</div>
@@ -63257,7 +63330,7 @@ These layouts require **4 columns** for each Card, which can be achieved with a 
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-34-pages-guidelines-reading-the-anatomy-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-33-pages-guidelines-reading-the-anatomy-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63306,7 +63379,7 @@ It all happens per Grid variant, because a run that fills a phone from top to bo
       <h2><span class="status-dot dot-ok"></span> Pages/Guidelines/Composing your own page</h2>
       <div class="badges">
         
-        <label for="doc-35-pages-guidelines-composing-your-own-page-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-34-pages-guidelines-composing-your-own-page-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/guidelines/composing-your-own-page.docs.mdx">pages-guidelines-composing-your-own-page--docs · ./src/pages/guidelines/composing-your-own-page.docs.mdx</div>
@@ -63315,7 +63388,7 @@ It all happens per Grid variant, because a run that fills a phone from top to bo
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-35-pages-guidelines-composing-your-own-page-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-34-pages-guidelines-composing-your-own-page-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63388,7 +63461,7 @@ Tell us what you built and what you had to invent for it, and we will look at ta
       <h2><span class="status-dot dot-ok"></span> Pages/Public/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-36-pages-public-introduction-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-35-pages-public-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/public/Introduction.docs.mdx">pages-public-introduction--docs · ./src/pages/public/Introduction.docs.mdx</div>
@@ -63397,7 +63470,7 @@ Tell us what you built and what you had to invent for it, and we will look at ta
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-36-pages-public-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-35-pages-public-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -63450,7 +63523,7 @@ Both differences are covered where the rules are: [Page structure](/docs/pages-g
       <h2><span class="status-dot dot-ok"></span> Pages/Internal/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-37-pages-internal-introduction-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-36-pages-internal-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/pages/internal/Introduction.docs.mdx">pages-internal-introduction--docs · ./src/pages/internal/Introduction.docs.mdx</div>
@@ -63459,7 +63532,7 @@ Both differences are covered where the rules are: [Page structure](/docs/pages-g
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-37-pages-internal-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-36-pages-internal-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
